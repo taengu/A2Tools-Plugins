@@ -230,6 +230,8 @@ body.tab-content .list, body.tab-content .empty, body.tab-content .foot { displa
 .unknownValue b { color: var(--dim); }
 .cellValue .extra { color: #4fd8ff; font-weight: 600; }
 .cell.full .cellValue b, .cellNote.isFull { color: var(--full); }
+.cell.odyle .barSeen { background: var(--odyle); }
+.cell.odyle .barGrown { background: repeating-linear-gradient(135deg, var(--odyle) 0 3px, transparent 3px 6px); }
 .cell.full .barSeen { background: var(--full); }
 .cell.full .barGrown { background: repeating-linear-gradient(135deg, var(--full) 0 3px, transparent 3px 6px); }
 

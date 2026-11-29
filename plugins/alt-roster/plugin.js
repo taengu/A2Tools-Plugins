@@ -616,7 +616,9 @@ function sumOfChars(c, chars, now) {
 // the game hasn't said it yet (or its entry isn't known).
 function cellOf(c, seen, at, now, cls = "") {
   if (seen?.cap >= 0 && (seen.cap > 0 || c.siege)) c = { ...c, cap: seen.cap };
-  const td = el("td", `cell ${cls}`.trim());
+  // Odyle Energy's rows in the energy's blue.
+  const odyle = c.name === "odyleCraft" || c.name === "buyOdyle" ? " odyle" : "";
+  const td = el("td", `cell${odyle} ${cls}`.trim());
   // Nothing to do (your side holds no corridor's artifact): a dash.
   if (c.cap === 0 && seen) {
     td.append(el("div", "cellValue unknownValue", "—"), el("div", "bar"), el("div", "cellNote", c.siege ? t.noneHeld : ""));

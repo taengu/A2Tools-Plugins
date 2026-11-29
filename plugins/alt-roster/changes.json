@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.18",
+    "en": "Odyle Energy's bars in the content table are blue too.",
+    "ko": "콘텐츠 표의 오드 에너지 막대도 파란색입니다.",
+    "ja": "コンテンツ表のオードエネルギーのバーも青になりました。",
+    "de": "Die Odyle-Energie-Balken in der Inhaltstabelle sind jetzt auch blau.",
+    "fr": "Les barres d'Énergie d'Odyle du tableau des contenus sont aussi en bleu.",
+    "es": "Las barras de Energía de Odyle de la tabla de contenido también son azules.",
+    "pt": "As barras de Energia de Odyle na tabela de conteúdo também ficam azuis.",
+    "ru": "Полоски Энергии Одила в таблице контента тоже синие.",
+    "zh-Hans": "内容表中的奥德能量进度条也改为蓝色。",
+    "zh-Hant": "內容表中的奧德能量進度條也改為藍色。"
+  },
+  {
     "version": "1.4.17",
     "en": "Each character shows its class emblem, as on the Discord status, instead of an initial; Odyle energy is in blue.",
     "ko": "캐릭터마다 첫 글자 대신 디스코드 상태와 같은 직업 문장이 보이고, 오드 에너지는 파란색으로 표시됩니다.",
