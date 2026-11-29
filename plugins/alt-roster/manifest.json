@@ -9,6 +9,7 @@
     "storage",
     "events:character",
     "events:stats",
+    "events:inventory",
     "feed:boss-timers",
     "widgets"
   ],

@@ -1,16 +1,16 @@
 [
   {
     "version": "1.4.20",
-    "en": "The Content tab shows each Conquest and Exploration dungeon's rewards left, and its names stay in view while it scrolls sideways. A narrow window fits more: each character takes less room, and the settings line up. The alert sound has a volume slider.",
-    "ko": "콘텐츠 탭에 정복·탐험 던전마다 남은 보상 횟수를 표시하고, 옆으로 스크롤해도 이름이 보입니다. 창이 좁을 때 캐릭터마다 차지하는 공간이 줄고 설정이 가지런해집니다. 알림 소리 음량을 조절할 수 있습니다.",
-    "ja": "コンテンツタブに征服・探険ダンジョンごとの残り報酬回数を表示し、横にスクロールしても名前が見えます。ウィンドウが狭いときはキャラクターごとの場所が小さくなり、設定がそろいます。 通知音の音量を調整できます。",
-    "de": "Der Inhalt-Tab zeigt die verbleibenden Belohnungen jedes Eroberungs- und Erkundungs-Dungeons, und die Namen bleiben beim seitlichen Scrollen sichtbar. Ein schmales Fenster zeigt mehr: Charaktere brauchen weniger Platz, die Einstellungen stehen bündig. Der Alarmton hat einen Lautstärkeregler.",
-    "fr": "L'onglet Contenu affiche les récompenses restantes de chaque donjon de conquête et d'exploration, et les noms restent visibles pendant le défilement horizontal. Une fenêtre étroite en montre plus : chaque personnage prend moins de place. Le son de l'alerte a un réglage du volume.",
-    "es": "La pestaña Contenido muestra las recompensas restantes de cada mazmorra de Conquista y Exploración, y los nombres siguen visibles al desplazarse de lado. Una ventana estrecha muestra más: cada personaje ocupa menos espacio. El sonido de la alerta tiene control de volumen.",
-    "pt": "A aba Conteúdo mostra as recompensas restantes de cada masmorra de Conquista e Exploração, e os nomes ficam visíveis ao rolar para o lado. Uma janela estreita mostra mais: cada personagem ocupa menos espaço. O som do alerta tem controle de volume.",
-    "ru": "Во вкладке «Контент» — оставшиеся награды каждого подземелья завоевания и исследования, а названия остаются на виду при прокрутке вбок. В узком окне помещается больше: персонажи занимают меньше места. У звука оповещения есть регулятор громкости.",
-    "zh-Hans": "内容页显示每个征服与探险副本的剩余奖励次数，横向滚动时名称保持可见。窗口较窄时，每个角色占用更少空间，设置项也对齐了。 提醒音效可调节音量。",
-    "zh-Hant": "內容頁顯示每個征服與探險副本的剩餘獎勵次數，橫向捲動時名稱保持可見。視窗較窄時，每個角色佔用更少空間，設定項也對齊了。 提醒音效可調整音量。"
+    "en": "Odyle energy and entry tickets in your bag and warehouse count toward each character's total, with a warning before they expire (meter 2.1.7). Rift Stones and added Abyss time, each Conquest and Exploration dungeon, a volume slider, a Keys switch and a tidier narrow window.",
+    "ko": "가방과 창고의 오드 에너지와 입장권을 캐릭터마다 합계에 더하고, 만료 전에 알려 줍니다(미터 2.1.7). 균열석과 추가된 어비스 시간, 정복·탐험 던전별 횟수, 음량 조절, 열쇠 표시 스위치, 더 깔끔한 좁은 창.",
+    "ja": "かばんと倉庫のオードエネルギーと入場券をキャラクターごとの合計に加え、期限前に知らせます (メーター 2.1.7)。亀裂石と追加されたアビス時間、征服・探険ダンジョンごとの回数、音量調整、鍵の表示切替、狭いウィンドウの見やすさ。",
+    "de": "Odyle-Energie und Eintrittstickets in Inventar und Lager zählen zur Summe jedes Charakters, mit Warnung vor dem Ablauf (Meter 2.1.7). Rissteine und zusätzliche Abyss-Zeit, jeder Dungeon, ein Lautstärkeregler, ein Schlüssel-Schalter, ein aufgeräumtes schmales Fenster.",
+    "fr": "L'énergie d'Odyle et les tickets du sac et de l'entrepôt comptent dans le total de chaque personnage, avec une alerte avant expiration (meter 2.1.7). Pierres de faille et temps d'Abysse ajouté, chaque donjon, un réglage du volume, un interrupteur Clés.",
+    "es": "La energía de Odyle y los tickets de la bolsa y el almacén cuentan en el total de cada personaje, con aviso antes de caducar (medidor 2.1.7). Piedras de grieta y tiempo de Abismo añadido, cada mazmorra, control de volumen, interruptor de Llaves.",
+    "pt": "A energia de Odyle e os bilhetes da bolsa e do armazém contam no total de cada personagem, com aviso antes de expirar (medidor 2.1.7). Pedras da Fenda e tempo de Abismo adicionado, cada masmorra, controle de volume, opção de Chaves.",
+    "ru": "Энергия Одила и билеты в сумке и хранилище входят в итог каждого персонажа, с предупреждением до истечения (метр 2.1.7). Камни разлома и добавленное время Бездны, каждое подземелье, громкость, переключатель ключей, удобнее в узком окне.",
+    "zh-Hans": "背包与仓库中的奥德能量和入场券计入每个角色的总计，到期前会提醒（计量器 2.1.7）。裂缝石与追加的深渊时间、每个征服与探险副本、音量调节、钥匙显示开关，窄窗口也更整齐。",
+    "zh-Hant": "背包與倉庫中的奧德能量和入場券計入每個角色的總計，到期前會提醒（計量器 2.1.7）。裂縫石與追加的深淵時間、每個征服與探險副本、音量調整、鑰匙顯示開關，窄視窗也更整齊。"
   },
   {
     "version": "1.4.19",

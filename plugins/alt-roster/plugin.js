@@ -200,13 +200,27 @@ a2.on("character", (c) => {
   // The Abyss zones' usage time left (ABYSS_ZONES), each as the game last
   // said it: it runs down only while inside, and the game sends the change.
   // Only those that came (a meter started mid-session has only the changed).
+  // With it the time Rift Stones added (meter 2.1.7 on), 0 when none.
   const zoneTimes = c.contentTimes || {};
   for (const z of ABYSS_ZONES) {
     const v = zoneTimes[z.id];
     const ms = Number(Array.isArray(v) ? v[0] : v);
     if (v == null || !Number.isFinite(ms)) continue;
     const at = Array.isArray(v) && Number.isFinite(Number(v[1])) ? Number(v[1]) : Date.now();
-    (ch.abyss ||= {})[z.id] = { ms, at };
+    const added = Number(c.contentAdded?.[z.id]) || 0;
+    (ch.abyss ||= {})[z.id] = { ms, at, added };
+  }
+  // The items in the bag and personal warehouse that add to content
+  // (items.js: Odyle energy, entry tickets, Rift Stones, the selection
+  // chests), from each login's list and each change (meter 2.1.7 on, the
+  // "events:inventory" permission). Only those are kept.
+  if (Array.isArray(c.inventory)) {
+    ch.items = {
+      at: Date.now(),
+      stacks: c.inventory
+        .filter((s) => ROSTER_ITEMS.adds[s?.item] || ROSTER_ITEMS.chests[s?.item])
+        .map((s) => ({ item: s.item, count: Number(s.count) || 0, place: s.place, expires: Number(s.expires) || null })),
+    };
   }
   corridors(ch);
   // Seen now: kept fresh every 30 s while playing (below), so an event alone
@@ -456,6 +470,19 @@ function render() {
     );
   }
 
+  // Items ending within the week: who, how much Odyle energy, and when.
+  const ending = all
+    .map((r) => ({ r, e: odyleEnding(heldOf(r.ch, now)) }))
+    .filter(({ e }) => e && e.at - now < ENDS_WARN_MS)
+    .sort((a, b) => a.e.at - b.e.at);
+  $(".ending").hidden = !ending.length;
+  if (ending.length) {
+    $(".ending").replaceChildren(
+      el("strong", null, t.endingTitle),
+      ...ending.map(({ r, e }) => el("span", `endingName${e.at - now < ENDS_URGENT_MS ? " urgent" : ""}`, t.endingLine(r.ch.name, fmt.format(e.amount), span(e.at - now)))),
+    );
+  }
+
   renderHead();
   const list = $(".list");
   list.replaceChildren(...rows.map(rowOf));
@@ -672,8 +699,11 @@ function renderContent() {
       tr.append(name);
       const shared = c.ofChars ? sumOfChars(c, mine, now) : state.servers[serverId ?? ""]?.counts?.[c.id];
       const rowAt = c.cycle ? nextCycle(c.cycle, now) : at;
-      tr.append(c.scope === "server" ? cellOf(c, shared, rowAt, now, "serverCol") : el("td", "serverCol na"));
-      for (const m of visible) tr.append(c.scope === "char" ? cellOf(c, m.ch.counts?.[c.id], rowAt, now) : el("td", "na"));
+      // Tickets held for it: each character's, or on the server row all of
+      // the server's characters'.
+      const heldBy = (list) => list.reduce((n, m) => n + (heldOf(m.ch, now).adds[c.id] || 0), 0);
+      tr.append(c.scope === "server" ? withHeld(cellOf(c, shared, rowAt, now, "serverCol"), heldBy(mine)) : el("td", "serverCol na"));
+      for (const m of visible) tr.append(c.scope === "char" ? withHeld(cellOf(c, m.ch.counts?.[c.id], rowAt, now), heldBy([m])) : el("td", "na"));
       tbody.append(tr);
     }
   }
@@ -683,6 +713,16 @@ function renderContent() {
   const has = (counts) => counts && Object.keys(counts).some((id) => ids.has(id));
   const any = chars.some(({ ch }) => has(ch.counts)) || Object.values(state.servers).some((s) => has(s.counts));
   $(".placeholder").textContent = other ? (any ? t.otherNote : t.otherNone) : any ? t.placeholder : t.placeholderNone;
+}
+
+// A content cell with the tickets held for it under its note.
+function withHeld(td, n) {
+  if (n > 0) {
+    const note = el("div", "cellHeld", t.heldTickets(fmt.format(n)));
+    note.title = t.tipHeldCell;
+    td.append(note);
+  }
+  return td;
 }
 
 // A server's total of a count kept per character (Daily Duty): each one's
@@ -773,6 +813,41 @@ function nextWeekly(now) {
   return t;
 }
 
+// What a character holds that adds to content, as last seen, without what
+// has ended since: by content id how much (a count, or ms of time), the
+// selection chests, and each stack that ends, with how much and when.
+function heldOf(ch, now) {
+  const out = { adds: {}, chests: 0, ending: [] };
+  for (const s of ch.items?.stacks || []) {
+    if (s.expires && s.expires <= now) continue;
+    const add = ROSTER_ITEMS.adds[s.item];
+    if (add) {
+      const amount = add[1] * s.count;
+      out.adds[add[0]] = (out.adds[add[0]] || 0) + amount;
+      if (s.expires) out.ending.push({ content: add[0], amount, at: s.expires });
+    } else if (ROSTER_ITEMS.chests[s.item]) {
+      out.chests += s.count;
+      if (s.expires) out.ending.push({ content: "chest", amount: s.count, at: s.expires });
+    }
+  }
+  return out;
+}
+const ODYLE = 60000001;
+const LOWER_ABYSS = 3;
+// What items can add to an Abyss zone at most (the game's "Added Usage
+// Time", ContentsTicket ItemChargeMaxTime): 7 h each.
+const ADDED_MAX = 7 * 3_600_000;
+// Items ending this soon are called out (amber), and sooner still (red).
+const ENDS_WARN_MS = 7 * 86_400_000;
+const ENDS_URGENT_MS = 2 * 86_400_000;
+// The soonest Odyle energy to end: { amount, at } (all that ends that day).
+function odyleEnding(held) {
+  const ends = held.ending.filter((e) => e.content === ODYLE).sort((a, b) => a.at - b.at);
+  if (!ends.length) return null;
+  const first = ends[0].at;
+  return { at: first, amount: ends.filter((e) => e.at - first < 86_400_000).reduce((n, e) => n + e.amount, 0) };
+}
+
 // Under each character: its server's Shugo Festival and Dimensional
 // Invasion keys (with when the next come) and its own Abyss time per zone.
 // Shugo keys fill to 12, 21 with a membership (ContentsTicket 1).
@@ -796,14 +871,76 @@ function extrasOf(ch, now) {
   if (refill) keys.append(el("span", "facet when", t.refillIn(span(refill - now))));
   const zones = el("span", "group");
   zones.append(el("b", "groupName", t.short.abyss));
+  const held = heldOf(ch, now);
   for (const z of ABYSS_ZONES) {
-    const ms = zoneNow(z, ch.abyss?.[z.id], now);
-    const item = el("span", `facet zone${ms == null ? " unknown" : ms <= 0 ? " spent" : ""}`);
+    const seen = ch.abyss?.[z.id];
+    const ms = zoneNow(z, seen, now);
+    const added = seen?.added || 0;
+    const item = el("span", `facet zone${ms == null ? " unknown" : ms + added <= 0 ? " spent" : ""}`);
     item.append(el("b", null, t.short[z.name]), el("span", "v", ms == null ? "—" : span(ms)));
-    item.title = `${t.zones[z.name]}: ${ms == null ? t.tipNotSeen : t.tipZone(span(z.max), clock(nextWeekly(now)))}`;
+    // The time Rift Stones added, apart, as the game shows it.
+    if (added > 0) item.append(el("span", "plus", `+${span(added)}`));
+    item.title = `${t.zones[z.name]}: ${ms == null ? t.tipNotSeen : t.tipZone(span(z.max), clock(nextWeekly(now)))}`
+      + (ms == null ? "" : `\n${t.tipAdded(span(added), span(ADDED_MAX))}`);
+    zones.append(item);
+  }
+  // Rift Stones held for the Lower Abyss, and how much of them fits.
+  const stones = held.adds[LOWER_ABYSS] || 0;
+  if (stones > 0) {
+    const room = Math.max(0, ADDED_MAX - (ch.abyss?.[LOWER_ABYSS]?.added || 0));
+    const item = el("span", "facet held");
+    item.append(el("b", null, t.short.stones), el("span", "v", span(stones)));
+    item.title = t.tipStones(span(stones), span(room));
     zones.append(item);
   }
   line.append(keys, zones);
+
+  // Odyle energy held in items, what it all comes to, and the soonest to end.
+  const stored = held.adds[ODYLE] || 0;
+  if (ch.items && stored > 0) {
+    const odyle = el("span", "group odyleHeld");
+    odyle.append(el("b", "groupName", t.short.odyle));
+    const est = estimate(ch.energy, now, capFor(ch, now));
+    const heldChip = el("span", "facet odyle");
+    heldChip.append(el("b", null, t.short.held), el("span", "v", fmt.format(stored)));
+    heldChip.title = t.tipHeld;
+    odyle.append(heldChip);
+    if (est) {
+      const total = el("span", "facet odyle");
+      total.append(el("b", null, t.short.total), el("span", "v", fmt.format(est.basic + est.charged + stored)));
+      total.title = t.tipTotal(fmt.format(est.basic), fmt.format(est.charged), fmt.format(stored));
+      odyle.append(total);
+    }
+    const ending = odyleEnding(held);
+    if (ending) {
+      const left = ending.at - now;
+      const chip = el("span", `facet ends${left < ENDS_URGENT_MS ? " urgent" : left < ENDS_WARN_MS ? " warn" : ""}`);
+      chip.append(el("span", "v", fmt.format(ending.amount)), el("b", null, t.endsIn(span(left))));
+      chip.title = t.tipEnds(fmt.format(ending.amount), clock(ending.at));
+      odyle.append(chip);
+    }
+    line.append(odyle);
+  }
+  if (ch.items) {
+    // Entry tickets and selection chests held, by content.
+    const tickets = el("span", "group tickets");
+    tickets.append(el("b", "groupName", t.short.items));
+    for (const c of CONTENT) {
+      const n = held.adds[c.id];
+      if (!n) continue;
+      const chip = el("span", "facet held");
+      chip.append(el("b", null, t.short[c.name] || t.names[c.name]), el("span", "v", `+${fmt.format(n)}`));
+      chip.title = t.tipTickets(t.names[c.name], fmt.format(n));
+      tickets.append(chip);
+    }
+    if (held.chests) {
+      const chip = el("span", "facet held");
+      chip.append(el("b", null, t.short.chests), el("span", "v", fmt.format(held.chests)));
+      chip.title = t.tipChests;
+      tickets.append(chip);
+    }
+    if (tickets.children.length > 1) line.append(tickets);
+  }
   return line;
 }
 

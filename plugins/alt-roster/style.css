@@ -95,6 +95,26 @@ body.hideKeys .extras .group.keys { display: none; }
 .facet.unknown .v { color: var(--dim); font-weight: 400; }
 .facet.spent { box-shadow: inset 0 0 0 1px rgba(255, 139, 139, 0.4); }
 .facet.spent .v { color: #ff8b8b; }
+.facet .plus { color: var(--odyle-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.facet.held .v { color: #c9d3e6; }
+.facet.odyle .v { color: var(--odyle-text); }
+.facet.ends { gap: 4px; }
+.facet.ends b { color: var(--dim); }
+.facet.ends.warn { box-shadow: inset 0 0 0 1px rgba(242, 184, 75, 0.5); }
+.facet.ends.warn .v { color: var(--full); }
+.facet.ends.urgent { box-shadow: inset 0 0 0 1px rgba(255, 139, 139, 0.6); background: rgba(255, 90, 90, 0.1); }
+.facet.ends.urgent .v { color: #ff8b8b; }
+.cellHeld { margin-top: 1px; font-size: 10.5px; color: var(--odyle-text); white-space: nowrap; }
+/* Items ending within the week (heldOf). */
+.ending {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+  margin-top: 8px; padding: 5px 8px; border-radius: 5px;
+  background: rgba(255, 139, 139, 0.08); border: 1px solid rgba(255, 139, 139, 0.4);
+}
+.ending strong { color: #ff8b8b; font-weight: 600; margin-right: 4px; }
+.endingName { padding: 0 6px; border-radius: 9px; background: rgba(255, 139, 139, 0.12); font-size: 12px; }
+.endingName.urgent { background: rgba(255, 90, 90, 0.25); }
+body.tab-content .ending, body.compact .ending { display: none; }
 body.compact .extras { display: none; }
 .alertBar .alertTest { padding: 2px 8px; cursor: pointer; }
 .alertBar .soundGroup { display: flex; gap: 6px; align-items: center; }
