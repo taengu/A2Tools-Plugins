@@ -2,7 +2,7 @@
 // them (class, level, combat power, gear score, Odyle energy), kept between
 // sessions. Basic energy refills while you are away, so it is shown as it
 // likely is now (≈), until the game says again.
-const { CAPS, STEP, ALERT_MODES, nextRefill, estimate, fullAt, EVERY, wastesNext, alertsDue, abyssSide: sideIn, corridorsOpen } =
+const { CAPS, STEP, ALERT_MODES, nextRefill, estimate, fullAt, EVERY, wastesNext, alertsDue, abyssSide: sideIn, corridorsOpen, shortPower } =
   globalThis.RosterLogic;
 const SERVERS = globalThis.ROSTER_SERVERS || {};
 const UI = globalThis.ROSTER_UI;
@@ -188,12 +188,14 @@ a2.on("character", (c) => {
     const time = (id) => Number(Array.isArray(times[id]) ? times[id][0] : times[id]);
     const states = PASSAGES.map((id) => (time(id) > 0 ? "left" : Array.isArray(counts[id]) ? "used" : null));
     if (!states.includes(null)) ch.passages = states;
+    const pity = time(PITY) > 0 ? "left" : Array.isArray(counts[PITY]) ? "used" : null;
+    if (pity) ch.pity = pity;
     // One with time left: the passages were handed out for the holding
     // that lasts until the next siege (or, not known, the weekly reset).
     // Refreshed every 5 minutes at most, so a repeated event writes nothing.
     const until = state.servers[ch.serverId ?? ""]?.siege?.next;
     const left = ch.passagesLeft;
-    if (states.includes("left") && (!left || left.until !== until || Date.now() - left.at > 300_000)) {
+    if ((states.includes("left") || pity === "left") && (!left || left.until !== until || Date.now() - left.at > 300_000)) {
       ch.passagesLeft = { at: Date.now(), until };
     }
   }
@@ -311,22 +313,25 @@ function askSiege(serverId) {
 // both (as far as known); one the meter can't name doesn't.
 function corridors(ch) {
   const states = ch.passages;
-  if (!states) return;
+  if (!states && !ch.pity) return;
   askSiege(ch.serverId);
   const now = Date.now();
   const siege = state.servers[ch.serverId ?? ""]?.siege;
   const side = abyssSide(ch.serverId);
   const ours = corridorsOpen(siege?.holders, side);
-  const cap = ours.filter(Boolean).length;
-  const done = states.filter((st, k) => ours[k] && st === "used").length;
+  // A side that holds none (its side known) has the pity corridor instead.
+  const pity = ours.every((open) => !open);
+  const cap = pity ? 1 : ours.filter(Boolean).length;
+  if (!pity && !states) return;
+  const done = pity ? (ch.pity === "used" ? 1 : 0) : states.filter((st, k) => ours[k] && st === "used").length;
   const prev = ch.counts?.["abyss:corridors"];
   const inPeriod = (x) => x && (x.until ?? x.reset ? now < (x.until ?? x.reset) : !resetsBetween("weekly", x.at, now));
   // None held: nothing to run, whatever the timers say.
   const sure = cap === 0 || done < cap || inPeriod(ch.passagesLeft) || (!prev?.guess && inPeriod(prev));
   ch.counts ||= {};
   ch.counts["abyss:corridors"] = sure
-    ? kept(prev, { v: [done, 0], at: now, reset: siege?.next, cap })
-    : kept(prev, { v: [0, 0], at: now, reset: siege?.next, cap, guess: true });
+    ? kept(prev, { v: [done, 0], at: now, reset: siege?.next, cap, ...(pity && { pity: true }) })
+    : kept(prev, { v: [0, 0], at: now, reset: siege?.next, cap, guess: true, ...(pity && { pity: true }) });
 }
 
 a2.on("game", ({ running }) => {
@@ -348,6 +353,18 @@ a2.on("language", (code) => {
 
 // ── Drawing ────────────────────────────────────────────────────────────────
 let fmt = new Intl.NumberFormat("en");
+// The game's Odyle Energy crystal, beside what counts it.
+function withOdyle(node) {
+  node.prepend(odyleIcon());
+  return node;
+}
+function odyleIcon() {
+  const img = el("img", "odyleIcon");
+  img.src = "icons/odyle.png";
+  img.alt = "";
+  img.setAttribute("aria-hidden", "true");
+  return img;
+}
 function span(ms) {
   const m = Math.max(0, Math.round(ms / 60_000));
   const u = t.units;
@@ -478,7 +495,7 @@ function render() {
   $(".ending").hidden = !ending.length;
   if (ending.length) {
     $(".ending").replaceChildren(
-      el("strong", null, t.endingTitle),
+      withOdyle(el("strong", null, t.endingTitle)),
       ...ending.map(({ r, e }) => el("span", `endingName${e.at - now < ENDS_URGENT_MS ? " urgent" : ""}`, t.endingLine(r.ch.name, fmt.format(e.amount), span(e.at - now)))),
     );
   }
@@ -588,6 +605,11 @@ const OTHER = [
   { name: "abyss", id: "abyss:week", scope: "char", cap: 2_000_000, add: 0, every: "weekly", used: true, capFromGame: true },
 ];
 const PASSAGES = [10000001, 10000002, 10000003];
+// The pity corridor (Dungeon_Artifact_Lose_L_01 / _D_01): a portal in each
+// side's base for a side that holds none of the artifacts, one run until the
+// next siege, on passage 103 (ContentsTicket 10000009; 10000010 is the
+// second layer's, level 99, not open yet).
+const PITY = 10000009;
 // The Abyss zones' usage time, each character's own (the game's
 // ContentsTicket: Abyss 3, Abyss_Reshanta_B 9, Abyss_Reshanta_D 13; time
 // entries in ms). It falls only while inside (Lower Abyss on map 20, read
@@ -690,7 +712,9 @@ function renderContent() {
       const at = every === "daily" ? nextDaily(now) : nextWeekly(now);
       const tr = el("tr");
       const name = el("td");
-      name.append(el("div", "cName", contentName(c)));
+      const cName = el("div", "cName", contentName(c));
+      if (c.name === "odyleCraft" || c.name === "buyOdyle") cName.prepend(odyleIcon());
+      name.append(cName);
       const meta = el("div", "cMeta");
       meta.append(el("span", `scope ${c.scope}`, c.scope === "char" ? t.perChar : t.serverWide),
         el("span", null, c.siege ? t.perSiege(c.cap) : c.used ? (every === "weekly" ? t.perWeek(fmt.format(c.cap)) : t.perDay(fmt.format(c.cap)))
@@ -766,7 +790,7 @@ function cellOf(c, seen, at, now, cls = "") {
     ? (c.siege ? (est && seen.reset > now ? t.untilSiege(span(seen.reset - now)) : "")
       : est?.full ? t.allDone : c.id === 0 ? t.doneToday(span(at - now)) : c.every === "daily" ? t.usedToday(span(next - now)) : t.usedWeek(span(next - now)))
     : est?.full ? t.full : t.plusIn(c.add, span(at - now));
-  td.append(value, bar, el("div", `cellNote${est?.full ? " isFull" : ""}`, note));
+  td.append(value, bar, el("div", `cellNote${est?.full ? " isFull" : ""}`, seen?.pity ? [t.pity, note].filter(Boolean).join(" · ") : note));
   if (est?.full) td.classList.add("full");
   td.title = !est
     ? (c.id == null ? t.tipUnknownRecord : c.siege ? (seen ? t.tipAfterSiege : t.tipCorridorsUnknown) : t.tipNotSeen)
@@ -776,6 +800,8 @@ function cellOf(c, seen, at, now, cls = "") {
     : est.gained
       ? t.tipGained(est.left - est.gained, ago(seen.at, now), est.gained, est.extra)
       : t.tipSaid(ago(seen.at, now), est.extra);
+  if (seen?.pity) td.title = `${t.tipPity}
+${td.title}`.trim();
   return td;
 }
 
@@ -899,7 +925,7 @@ function extrasOf(ch, now) {
   const stored = held.adds[ODYLE] || 0;
   if (ch.items && stored > 0) {
     const odyle = el("span", "group odyleHeld");
-    odyle.append(el("b", "groupName", t.short.odyle));
+    odyle.append(withOdyle(el("b", "groupName", t.short.odyle)));
     const est = estimate(ch.energy, now, capFor(ch, now));
     const heldChip = el("span", "facet odyle");
     heldChip.append(el("b", null, t.short.held), el("span", "v", fmt.format(stored)));
@@ -1006,7 +1032,8 @@ ${t.codeNoGenus}`;
   }
   who.append(...parts, bell, remove);
 
-  const cp = el("div", `num cp${ch.cp ? "" : " none"}`, ch.cp ? fmt.format(ch.cp) : "—");
+  const cp = el("div", `num cp${ch.cp ? "" : " none"}`, ch.cp ? shortPower(ch.cp, lang) : "—");
+  if (ch.cp) cp.title = fmt.format(ch.cp);
   cp.dataset.label = t.colCombat;
   const gs = el("div", `num gs${ch.gs ? "" : " none"}`, ch.gs ? fmt.format(ch.gs) : "—");
   gs.dataset.label = t.colGear;
@@ -1265,7 +1292,10 @@ function applyLanguage() {
   for (const o of $(".display").options) o.textContent = t.display[o.value];
   for (const o of $(".sort").options) o.textContent = t.sort[o.value] ?? (o.value === "charged" ? t.colCharged : o.textContent);
   const cols = [t.colChar, t.colCombat, t.colGear, t.colBasic, t.colCharged, t.colFullIn];
-  document.querySelectorAll(".head button").forEach((s, i) => (s.textContent = cols[i] ?? s.textContent));
+  document.querySelectorAll(".head button").forEach((s, i) => {
+    s.textContent = cols[i] ?? s.textContent;
+    if (s.dataset.sort === "energy" || s.dataset.sort === "charged") s.prepend(odyleIcon());
+  });
 }
 
 // ── Start ──────────────────────────────────────────────────────────────────

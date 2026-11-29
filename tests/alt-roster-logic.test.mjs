@@ -85,3 +85,13 @@ test("the corridors open are those whose artifact the side holds", () => {
   assert.deepEqual([...L.corridorsOpen({ 1001: "none", 1002: "unknown-3" }, "elyos")], [false, true, true]);
   assert.deepEqual([...L.corridorsOpen(holders, undefined)], [true, true, true]);
 });
+
+test("combat power shortens as the game shows it", () => {
+  assert.equal(L.shortPower(113_170), "113.1K");
+  assert.equal(L.shortPower(113_199), "113.1K", "cut down, not rounded");
+  assert.equal(L.shortPower(98_000), "98K");
+  assert.equal(L.shortPower(1_000), "1K");
+  assert.equal(L.shortPower(950), "950");
+  assert.equal(L.shortPower(1_254_300), "1.2M");
+  assert.equal(L.shortPower(113_170, "de"), "113,1K", "the language's decimal mark");
+});

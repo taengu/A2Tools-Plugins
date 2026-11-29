@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.21",
+    "en": "Abyss Corridors count the new pity corridor when your side holds no artifact. Combat power in aqua and short, as in the game (113.1K, full number on hover). The Odyle Energy icon beside energy, held Odyle and items ending soon.",
+    "ko": "우리 진영이 유물을 하나도 차지하지 못했을 때 열리는 보상 회랑을 어비스 회랑에 셉니다. 전투력을 게임처럼 청록색으로 짧게 표시(113.1K, 마우스를 올리면 전체 숫자). 에너지, 보유한 오드, 곧 만료되는 아이템 옆에 오드 에너지 아이콘.",
+    "ja": "自陣営がアーティファクトを一つも持たないときの救済回廊をアビス回廊に数えます。戦闘力をゲームと同じく水色で短く表示 (113.1K、カーソルで全体の数値)。エネルギー、所持オード、期限間近の横にオードエネルギーのアイコン。",
+    "de": "Abyss-Korridore zählen den neuen Trostkorridor, wenn deine Seite kein Artefakt hält. Kampfkraft in Türkis und kurz wie im Spiel (113,1K, volle Zahl beim Darüberfahren). Das Odyle-Energie-Symbol bei Energie, gehaltener Odyle und bald Ablaufendem.",
+    "fr": "Les couloirs des Abysses comptent le nouveau couloir de consolation quand ton camp ne tient aucun artefact. Puissance en turquoise et abrégée comme en jeu (113,1K, nombre complet au survol). L'icône d'énergie d'Odyle près de l'énergie et des objets.",
+    "es": "Los corredores del Abismo cuentan el nuevo corredor de consuelo cuando tu bando no tiene artefactos. Poder de combate en aguamarina y abreviado como en el juego (113,1K, número completo al pasar el ratón). Icono de energía de Odyle junto a la energía.",
+    "pt": "Os corredores do Abismo contam o novo corredor de consolo quando seu lado não tem artefatos. Poder de combate em água-marinha e abreviado como no jogo (113,1K, número completo ao passar o mouse). Ícone de energia de Odyle junto à energia.",
+    "ru": "Коридоры Бездны учитывают новый утешительный коридор, когда у вашей стороны нет артефактов. Боевая мощь бирюзовым и кратко, как в игре (113,1K, полное число при наведении). Значок энергии Одила рядом с энергией и предметами.",
+    "zh-Hans": "阵营未持有任何神器时，深渊回廊会计入新的补偿回廊。战斗力像游戏中一样以青色简写显示（113.1K，悬停显示完整数字）。能量、持有的奥德和即将到期的物品旁显示奥德能量图标。",
+    "zh-Hant": "陣營未持有任何神器時，深淵迴廊會計入新的補償迴廊。戰鬥力像遊戲中一樣以青色簡寫顯示（113.1K，游標停留顯示完整數字）。能量、持有的奧德和即將到期的物品旁顯示奧德能量圖示。"
+  },
+  {
     "version": "1.4.20",
     "en": "Odyle energy and entry tickets in your bag and warehouse count toward each character's total, with a warning before they expire (meter 2.1.7). Rift Stones and added Abyss time, each Conquest and Exploration dungeon, a volume slider, a Keys switch and a tidier narrow window.",
     "ko": "가방과 창고의 오드 에너지와 입장권을 캐릭터마다 합계에 더하고, 만료 전에 알려 줍니다(미터 2.1.7). 균열석과 추가된 어비스 시간, 정복·탐험 던전별 횟수, 음량 조절, 열쇠 표시 스위치, 더 깔끔한 좁은 창.",
@@ -50,18 +63,5 @@
     "ru": "У каждого персонажа вместо буквы — эмблема класса, как в статусе Discord; энергия Одила показана синим.",
     "zh-Hans": "每个角色显示与 Discord 状态相同的职业徽章，而不是首字母；奥德能量改为蓝色。",
     "zh-Hant": "每個角色顯示與 Discord 狀態相同的職業徽章，而非首字母；奧德能量改為藍色。"
-  },
-  {
-    "version": "1.4.16",
-    "en": "The button to copy a character's code is easier to see.",
-    "ko": "캐릭터 코드 복사 버튼이 더 잘 보입니다.",
-    "ja": "キャラクターコードをコピーするボタンが見やすくなりました。",
-    "de": "Die Schaltfläche zum Kopieren des Charaktercodes ist besser zu sehen.",
-    "fr": "Le bouton pour copier le code d'un personnage est plus visible.",
-    "es": "El botón para copiar el código de un personaje se ve mejor.",
-    "pt": "O botão para copiar o código de um personagem está mais visível.",
-    "ru": "Кнопку копирования кода персонажа теперь лучше видно.",
-    "zh-Hans": "复制角色代码的按钮更显眼了。",
-    "zh-Hant": "複製角色代碼的按鈕更顯眼了。"
   }
 ]

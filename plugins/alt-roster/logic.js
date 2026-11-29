@@ -91,8 +91,17 @@
     });
   }
 
+  // Combat power as the game shows it: 113,170 as 113.1K, cut down rather
+  // than rounded (113,190 is still 113.1K); millions as M, under 1,000 whole.
+  function shortPower(n, lang = "en") {
+    const one = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+    if (n >= 1_000_000) return `${one.format(Math.floor(n / 100_000) / 10)}M`;
+    if (n >= 1_000) return `${one.format(Math.floor(n / 100) / 10)}K`;
+    return one.format(Math.floor(n));
+  }
+
   globalThis.RosterLogic = {
     STEP, EVERY, CAPS, ALERT_MODES, nextRefill, refillsBetween, estimate, fullAt, wastesNext, alertMark, alertsDue,
-    abyssSide, corridorsOpen,
+    abyssSide, corridorsOpen, shortPower,
   };
 })();

@@ -180,7 +180,7 @@ body.alertTicked .bell { display: inline-flex; align-items: center; justify-cont
 .row:hover .remove, .remove.confirm { display: block; }
 .remove.confirm { font-size: 11px; color: #ff8b8b; background: rgba(255, 90, 90, 0.12); }
 
-.cp { color: #ff9f7a; }
+.cp { color: #5fe3dc; }
 .energy { min-width: 0; }
 .energyTop { display: flex; align-items: baseline; gap: 4px; }
 .energyValue { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--odyle-text); }
@@ -331,3 +331,7 @@ body.tab-content .list, body.tab-content .empty, body.tab-content .foot { displa
 ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active {
   background-color: color-mix(in srgb, var(--accent) 70%, transparent);
 }
+
+/* The game's Odyle Energy crystal beside what counts it. */
+.odyleIcon { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; object-fit: contain; }
+.head .odyleIcon, .extras .groupName .odyleIcon { width: 12px; height: 12px; vertical-align: -1px; }
