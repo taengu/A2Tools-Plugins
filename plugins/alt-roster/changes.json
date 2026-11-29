@@ -1,16 +1,16 @@
 [
   {
     "version": "1.4.20",
-    "en": "The Content tab shows each Conquest and Exploration dungeon's rewards left, and its names stay in view while it scrolls sideways. A narrow window fits more: each character takes less room, and the settings line up.",
-    "ko": "콘텐츠 탭에 정복·탐험 던전마다 남은 보상 횟수를 표시하고, 옆으로 스크롤해도 이름이 보입니다. 창이 좁을 때 캐릭터마다 차지하는 공간이 줄고 설정이 가지런해집니다.",
-    "ja": "コンテンツタブに征服・探険ダンジョンごとの残り報酬回数を表示し、横にスクロールしても名前が見えます。ウィンドウが狭いときはキャラクターごとの場所が小さくなり、設定がそろいます。",
-    "de": "Der Inhalt-Tab zeigt die verbleibenden Belohnungen jedes Eroberungs- und Erkundungs-Dungeons, und die Namen bleiben beim seitlichen Scrollen sichtbar. Ein schmales Fenster zeigt mehr: Charaktere brauchen weniger Platz, die Einstellungen stehen bündig.",
-    "fr": "L'onglet Contenu affiche les récompenses restantes de chaque donjon de conquête et d'exploration, et les noms restent visibles pendant le défilement horizontal. Une fenêtre étroite en montre plus : chaque personnage prend moins de place.",
-    "es": "La pestaña Contenido muestra las recompensas restantes de cada mazmorra de Conquista y Exploración, y los nombres siguen visibles al desplazarse de lado. Una ventana estrecha muestra más: cada personaje ocupa menos espacio.",
-    "pt": "A aba Conteúdo mostra as recompensas restantes de cada masmorra de Conquista e Exploração, e os nomes ficam visíveis ao rolar para o lado. Uma janela estreita mostra mais: cada personagem ocupa menos espaço.",
-    "ru": "Во вкладке «Контент» — оставшиеся награды каждого подземелья завоевания и исследования, а названия остаются на виду при прокрутке вбок. В узком окне помещается больше: персонажи занимают меньше места.",
-    "zh-Hans": "内容页显示每个征服与探险副本的剩余奖励次数，横向滚动时名称保持可见。窗口较窄时，每个角色占用更少空间，设置项也对齐了。",
-    "zh-Hant": "內容頁顯示每個征服與探險副本的剩餘獎勵次數，橫向捲動時名稱保持可見。視窗較窄時，每個角色佔用更少空間，設定項也對齊了。"
+    "en": "The Content tab shows each Conquest and Exploration dungeon's rewards left, and its names stay in view while it scrolls sideways. A narrow window fits more: each character takes less room, and the settings line up. The alert sound has a volume slider.",
+    "ko": "콘텐츠 탭에 정복·탐험 던전마다 남은 보상 횟수를 표시하고, 옆으로 스크롤해도 이름이 보입니다. 창이 좁을 때 캐릭터마다 차지하는 공간이 줄고 설정이 가지런해집니다. 알림 소리 음량을 조절할 수 있습니다.",
+    "ja": "コンテンツタブに征服・探険ダンジョンごとの残り報酬回数を表示し、横にスクロールしても名前が見えます。ウィンドウが狭いときはキャラクターごとの場所が小さくなり、設定がそろいます。 通知音の音量を調整できます。",
+    "de": "Der Inhalt-Tab zeigt die verbleibenden Belohnungen jedes Eroberungs- und Erkundungs-Dungeons, und die Namen bleiben beim seitlichen Scrollen sichtbar. Ein schmales Fenster zeigt mehr: Charaktere brauchen weniger Platz, die Einstellungen stehen bündig. Der Alarmton hat einen Lautstärkeregler.",
+    "fr": "L'onglet Contenu affiche les récompenses restantes de chaque donjon de conquête et d'exploration, et les noms restent visibles pendant le défilement horizontal. Une fenêtre étroite en montre plus : chaque personnage prend moins de place. Le son de l'alerte a un réglage du volume.",
+    "es": "La pestaña Contenido muestra las recompensas restantes de cada mazmorra de Conquista y Exploración, y los nombres siguen visibles al desplazarse de lado. Una ventana estrecha muestra más: cada personaje ocupa menos espacio. El sonido de la alerta tiene control de volumen.",
+    "pt": "A aba Conteúdo mostra as recompensas restantes de cada masmorra de Conquista e Exploração, e os nomes ficam visíveis ao rolar para o lado. Uma janela estreita mostra mais: cada personagem ocupa menos espaço. O som do alerta tem controle de volume.",
+    "ru": "Во вкладке «Контент» — оставшиеся награды каждого подземелья завоевания и исследования, а названия остаются на виду при прокрутке вбок. В узком окне помещается больше: персонажи занимают меньше места. У звука оповещения есть регулятор громкости.",
+    "zh-Hans": "内容页显示每个征服与探险副本的剩余奖励次数，横向滚动时名称保持可见。窗口较窄时，每个角色占用更少空间，设置项也对齐了。 提醒音效可调节音量。",
+    "zh-Hant": "內容頁顯示每個征服與探險副本的剩餘獎勵次數，橫向捲動時名稱保持可見。視窗較窄時，每個角色佔用更少空間，設定項也對齊了。 提醒音效可調整音量。"
   },
   {
     "version": "1.4.19",

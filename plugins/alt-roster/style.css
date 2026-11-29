@@ -88,6 +88,7 @@ body.compact .displayFilter { display: none; }
 body.compact .extras { display: none; }
 .alertBar .alertTest { padding: 2px 8px; cursor: pointer; }
 .alertBar .soundGroup { display: flex; gap: 6px; align-items: center; }
+.alertBar .alertVolume { width: 80px; accent-color: var(--accent); }
 body.compact .alertBar { display: none; }
 /* Each row's bell, with "Alert for: Ticked characters": lit when ticked. */
 .bell {
@@ -194,7 +195,7 @@ body.alertTicked .bell { display: inline-flex; align-items: center; justify-cont
   .extras { grid-area: extras; margin-left: 0; flex-direction: column; gap: 2px; }
   .resets { margin-left: 0; }
   /* The settings line up: each label as wide as the longest. */
-  .displayFilter > span, .alertBar > label:first-child > span, .alertBar .soundGroup label > span { min-width: 3.4em; }
+  .displayFilter > span, .alertBar > label:first-child > span, .alertBar .soundGroup label:first-child > span { min-width: 3.4em; }
   /* The content table: names wrap in a narrower first column. */
   .contentTable th, .contentTable td { padding: 5px 6px; }
   .contentTable tbody tr:not(.group) td:first-child { max-width: 120px; min-width: 96px; }

@@ -38,7 +38,7 @@ const CLASSES = {
 const state = {
   chars: {},
   servers: {},
-  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", alerted: {} },
+  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", volume: 100, alerted: {} },
 };
 let current = null; // the key of who is playing now
 let gameRunning = true; // meters before 2.0.65 don't say
@@ -1071,6 +1071,16 @@ $(".alertSound").addEventListener("change", (e) => {
   chime();
   save();
 });
+// The alert's volume (0-100 %, as Event Timers' Volume): set as the slider
+// moves, played once at the new level when it is let go.
+$(".alertVolume").addEventListener("input", (e) => {
+  state.prefs.volume = Number(e.target.value);
+  if (typeof setSoundVolume === "function") setSoundVolume(state.prefs.volume);
+});
+$(".alertVolume").addEventListener("change", () => {
+  chime();
+  save();
+});
 // What it looks like: the characters over the mark now, else the one played
 // (or the first), and the chime; nothing is marked alerted.
 $(".alertTest").addEventListener("click", () => {
@@ -1098,6 +1108,7 @@ function applyLanguage() {
   $(".alertForLabel").textContent = t.alertFor;
   for (const o of $(".alertWho").options) o.textContent = t.alertWho[o.value] ?? o.textContent;
   $(".soundLabel").textContent = t.alertSound;
+  $(".volumeLabel").textContent = t.alertVolume;
   $(".alertSound").replaceChildren(...[...SOUND_ORDER, "off"].map((v) => {
     const o = el("option", null, v === "off" ? t.soundNone : t.sounds[v]);
     o.value = v;
@@ -1147,6 +1158,10 @@ function applyLanguage() {
   $(".alertMode").value = state.prefs.alert;
   $(".alertWho").value = state.prefs.alertWho;
   if (state.prefs.sound !== "off" && !SOUND_ORDER.includes(state.prefs.sound)) state.prefs.sound = "chime";
+  const volume = Number(state.prefs.volume);
+  state.prefs.volume = Number.isFinite(volume) ? Math.max(0, Math.min(100, volume)) : 100;
+  $(".alertVolume").value = String(state.prefs.volume);
+  if (typeof setSoundVolume === "function") setSoundVolume(state.prefs.volume);
   $(".alertSound").value = state.prefs.sound;
   document.body.classList.toggle("alertTicked", state.prefs.alertWho === "ticked");
   showTab(state.prefs.tab);
