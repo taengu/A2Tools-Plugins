@@ -493,7 +493,31 @@ const CONTENT = [
   // The game's tooltip: 14/14 (+3), +14 a week, applied per server; the
   // only 14+3 entry in the list (2026-10-24).
   { name: "dungeon", id: 101, scope: "server", cap: 14, add: 14, every: "weekly" },
+  // The other instanced content with limited entries, rewards or boss kills
+  // (the game's ContentsTicket, 2026-11-28 tables): the daily dungeons, the
+  // Transcendence and Conquest reward counts, Subjugation, the Ordeal and
+  // the three Sanctuaries' attempts and final boss kills. cycle: one comes
+  // every so many hours instead of at the daily reset; taken to fall on the
+  // hours that meet it, as Odyle energy's do (not seen refilling yet).
+  { name: "balaur", id: 102, scope: "char", cap: 7, add: 1, every: "daily" },
+  { name: "fafnium", id: 103, scope: "char", cap: 7, add: 1, every: "daily" },
+  { name: "deus", id: 60005301, scope: "char", cap: 4, add: 2, every: "daily" },
+  { name: "arkanis", id: 60006301, scope: "char", cap: 4, add: 2, every: "daily" },
+  { name: "transcend", id: 60000002, scope: "char", cap: 14, add: 1, every: "daily", cycle: 12 },
+  { name: "conquest", id: 60000006, scope: "char", cap: 21, add: 1, every: "daily", cycle: 8 },
+  { name: "subjugation", id: 70000001, scope: "char", cap: 3, add: 3, every: "weekly" },
+  { name: "ordeal", id: 60015101, scope: "char", cap: 7, add: 7, every: "weekly" },
+  { name: "forge", id: 90000001, scope: "char", cap: 4, add: 4, every: "weekly" },
+  { name: "forgeBoss", id: 90000002, scope: "char", cap: 1, add: 1, every: "weekly" },
+  { name: "decon", id: 90000003, scope: "char", cap: 4, add: 4, every: "weekly" },
+  { name: "deconBoss", id: 90000004, scope: "char", cap: 7, add: 7, every: "weekly" },
+  { name: "chalice", id: 90000005, scope: "char", cap: 4, add: 4, every: "weekly" },
+  { name: "chaliceBoss", id: 90000006, scope: "char", cap: 2, add: 2, every: "weekly" },
 ];
+// A cycled count's steps: every `hours`, on the hours that meet the 07:00
+// UTC daily reset.
+const cycleTick = (hours, t) => Math.floor((t - 7 * 3_600_000) / (hours * 3_600_000));
+const nextCycle = (hours, now) => (cycleTick(hours, now) + 1) * hours * 3_600_000 + 7 * 3_600_000;
 
 // The Other tab: weekly limits from the shop and the crafting window. id:
 // "shop:<item>" or "craft:<recipe>" (as the meter names them, 2026-10-25:
@@ -550,7 +574,9 @@ function countNow(c, seen, now) {
   // No time on any passage and none seen this holding: likely none done.
   if (seen.guess) return { left: 0, extra: 0, gained: 0, full: false, reset: true };
   // The shop says when its count resets; else the game's daily or weekly.
-  const passed = seen.reset ? (now >= seen.reset ? 1 : 0) : resetsBetween(c.every, seen.at, now);
+  const passed = seen.reset ? (now >= seen.reset ? 1 : 0)
+    : c.cycle ? Math.max(0, cycleTick(c.cycle, now) - cycleTick(c.cycle, seen.at))
+    : resetsBetween(c.every, seen.at, now);
   const [was, extra] = seen.v;
   // Taken today: none again after a reset.
   if (c.used) {
@@ -610,12 +636,14 @@ function renderContent() {
       name.append(el("div", "cName", t.names[c.name]));
       const meta = el("div", "cMeta");
       meta.append(el("span", `scope ${c.scope}`, c.scope === "char" ? t.perChar : t.serverWide),
-        el("span", null, c.siege ? t.perSiege(c.cap) : c.used ? (every === "weekly" ? t.perWeek(fmt.format(c.cap)) : t.perDay(fmt.format(c.cap))) : t.capLine(c.cap, c.add, every === "weekly")));
+        el("span", null, c.siege ? t.perSiege(c.cap) : c.used ? (every === "weekly" ? t.perWeek(fmt.format(c.cap)) : t.perDay(fmt.format(c.cap)))
+          : c.cycle ? t.capCycle(c.cap, c.add, c.cycle) : t.capLine(c.cap, c.add, every === "weekly")));
       name.append(meta);
       tr.append(name);
       const shared = c.ofChars ? sumOfChars(c, mine, now) : state.servers[serverId ?? ""]?.counts?.[c.id];
-      tr.append(c.scope === "server" ? cellOf(c, shared, at, now, "serverCol") : el("td", "serverCol na"));
-      for (const m of visible) tr.append(c.scope === "char" ? cellOf(c, m.ch.counts?.[c.id], at, now) : el("td", "na"));
+      const rowAt = c.cycle ? nextCycle(c.cycle, now) : at;
+      tr.append(c.scope === "server" ? cellOf(c, shared, rowAt, now, "serverCol") : el("td", "serverCol na"));
+      for (const m of visible) tr.append(c.scope === "char" ? cellOf(c, m.ch.counts?.[c.id], rowAt, now) : el("td", "na"));
       tbody.append(tr);
     }
   }

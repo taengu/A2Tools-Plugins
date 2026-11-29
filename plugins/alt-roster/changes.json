@@ -1,16 +1,16 @@
 [
   {
     "version": "1.4.19",
-    "en": "Under each character: its server's Shugo Festival and Dimensional Invasion keys with when the next come, and its Lower, Middle and Outer Abyss time left. The energy alert can use any of Event Timers' sounds.",
-    "ko": "캐릭터마다 아래에 서버의 슈고 페스타·차원 침공 열쇠와 다음 충전까지 남은 시간, 어비스 하층·중층·표층 남은 이용 시간을 표시합니다. 에너지 알림에 이벤트 타이머의 소리를 모두 쓸 수 있습니다.",
-    "ja": "各キャラクターの下に、サーバーのシューゴ フェスタと次元侵攻の鍵と次の補充まで、アビス下層・中層・表層の残り利用時間を表示します。エネルギー通知にイベントタイマーのサウンドをすべて使えます。",
-    "de": "Unter jedem Charakter: die Shugofesta- und Invasionsschlüssel seines Servers mit dem nächsten Nachschub sowie seine verbleibende Zeit in der unteren, mittleren und äußeren Ebene des Abyss. Der Energiealarm kann alle Töne von Event Timers nutzen.",
-    "fr": "Sous chaque personnage : les clés du Festival des Shugos et de l'Invasion dimensionnelle de son serveur avec la prochaine recharge, et son temps restant dans l'Abysse inférieur, intermédiaire et extérieur. L'alerte d'énergie peut utiliser tous les sons d'Event Timers.",
-    "es": "Bajo cada personaje: las llaves del Festival de Shugo y de la Invasión dimensional de su servidor con la próxima recarga, y su tiempo restante en el Abismo inferior, intermedio y exterior. La alerta de energía puede usar cualquier sonido de Event Timers.",
-    "pt": "Abaixo de cada personagem: as chaves da Shugo Festa e da Invasão Dimensional do seu servidor com a próxima recarga, e o tempo restante no Abismo inferior, intermediário e exterior. O alerta de energia pode usar qualquer som do Event Timers.",
-    "ru": "Под каждым персонажем: ключи Фестиваля шиго и Межпространственного вторжения его сервера со временем пополнения, а также оставшееся время в нижней, средней и внешней Бездне. Для оповещения об энергии можно выбрать любой звук Event Timers.",
-    "zh-Hans": "每个角色下方显示其服务器的树古庆典与次元进攻钥匙及下次补充时间，以及深渊下层、中层、表层的剩余使用时间。能量提醒可使用活动计时器的所有音效。",
-    "zh-Hant": "每個角色下方顯示其伺服器的樹古慶典與次元進攻鑰匙及下次補充時間，以及深淵下層、中層、表層的剩餘使用時間。能量提醒可使用活動計時器的所有音效。"
+    "en": "Each character shows its server's Shugo and Invasion keys with the next refill, and its Lower, Middle and Outer Abyss time. The Content tab adds every other limited instance (daily dungeons, Transcendence, Conquest, Subjugation, Ordeal, Sanctuaries). Alerts can use Event Timers' sounds.",
+    "ko": "캐릭터마다 서버의 슈고·침공 열쇠와 다음 충전, 어비스 하층·중층·표층 남은 시간을 표시합니다. 콘텐츠 탭에 다른 횟수 제한 인스턴스(일일 던전, 초월, 정복, 토벌전, 시련, 성역)를 추가했습니다. 알림에 이벤트 타이머 소리를 쓸 수 있습니다.",
+    "ja": "各キャラクターにサーバーのシューゴ・侵攻の鍵と次の補充、アビス下層・中層・表層の残り時間を表示。コンテンツタブに他の回数制限インスタンス (デイリーダンジョン、超越、征服、討伐戦、試練、聖域) を追加。通知にイベントタイマーのサウンドを使えます。",
+    "de": "Jeder Charakter zeigt die Shugo- und Invasionsschlüssel seines Servers mit dem nächsten Nachschub und seine Abyss-Zeit (unten, Mitte, außen). Der Inhalt-Tab zeigt alle übrigen begrenzten Instanzen. Der Alarm kann die Töne von Event Timers nutzen.",
+    "fr": "Chaque personnage affiche les clés Shugo et Invasion de son serveur avec la prochaine recharge, et son temps dans l'Abysse inférieur, intermédiaire et extérieur. L'onglet Contenu ajoute les autres instances limitées. L'alerte peut utiliser les sons d'Event Timers.",
+    "es": "Cada personaje muestra las llaves de Shugo e Invasión de su servidor con la próxima recarga, y su tiempo en el Abismo inferior, intermedio y exterior. La pestaña Contenido añade el resto de instancias limitadas. La alerta puede usar los sonidos de Event Timers.",
+    "pt": "Cada personagem mostra as chaves de Shugo e Invasão do servidor com a próxima recarga e o tempo no Abismo inferior, intermediário e exterior. A aba Conteúdo inclui as demais instâncias limitadas. O alerta pode usar os sons do Event Timers.",
+    "ru": "У каждого персонажа — ключи шиго и вторжения его сервера с пополнением и время в нижней, средней и внешней Бездне. Во вкладке «Контент» — остальные ограниченные инстансы. Для оповещения доступны звуки Event Timers.",
+    "zh-Hans": "每个角色显示其服务器的树古与进攻钥匙及下次补充，以及深渊下层、中层、表层的剩余时间。内容页新增其他限次副本（每日副本、超越、征服、讨伐战、试炼、圣域）。提醒可使用活动计时器的音效。",
+    "zh-Hant": "每個角色顯示其伺服器的樹古與進攻鑰匙及下次補充，以及深淵下層、中層、表層的剩餘時間。內容頁新增其他限次副本（每日副本、超越、征服、討伐戰、試煉、聖域）。提醒可使用活動計時器的音效。"
   },
   {
     "version": "1.4.18",
