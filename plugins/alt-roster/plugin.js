@@ -38,7 +38,7 @@ const CLASSES = {
 const state = {
   chars: {},
   servers: {},
-  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", volume: 100, alerted: {} },
+  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", volume: 100, showKeys: true, alerted: {} },
 };
 let current = null; // the key of who is playing now
 let gameRunning = true; // meters before 2.0.65 don't say
@@ -779,7 +779,7 @@ function nextWeekly(now) {
 function extrasOf(ch, now) {
   const line = el("div", "extras");
   const shared = state.servers[ch.serverId ?? ""]?.counts || {};
-  const keys = el("span", "group");
+  const keys = el("span", "group keys");
   keys.append(el("b", "groupName", t.short.keys));
   let refill = null;
   for (const name of ["shugo", "invasion"]) {
@@ -980,6 +980,12 @@ $(".display").addEventListener("change", (e) => {
   save();
   render();
 });
+// The Shugo Festival and Dimensional Invasion keys under each character.
+$(".showKeys").addEventListener("change", (e) => {
+  state.prefs.showKeys = e.target.checked;
+  document.body.classList.toggle("hideKeys", !state.prefs.showKeys);
+  save();
+});
 
 // ── The energy alert ───────────────────────────────────────────────────────
 // A pop-up over the game (a widget) naming each character over the mark the
@@ -1103,6 +1109,8 @@ function applyLanguage() {
   $(".search").placeholder = t.search;
   $(".sort").title = t.order;
   $(".displayFilter span").textContent = t.show;
+  $(".keysToggle span").textContent = t.short.keys;
+  $(".keysToggle").title = t.keysToggleTip;
   $(".alertLabel").textContent = t.alertLabel;
   for (const o of $(".alertMode").options) o.textContent = t.alertModes[o.value] ?? o.textContent;
   $(".alertForLabel").textContent = t.alertFor;
@@ -1164,6 +1172,9 @@ function applyLanguage() {
   if (typeof setSoundVolume === "function") setSoundVolume(state.prefs.volume);
   $(".alertSound").value = state.prefs.sound;
   document.body.classList.toggle("alertTicked", state.prefs.alertWho === "ticked");
+  state.prefs.showKeys = state.prefs.showKeys !== false;
+  $(".showKeys").checked = state.prefs.showKeys;
+  document.body.classList.toggle("hideKeys", !state.prefs.showKeys);
   showTab(state.prefs.tab);
   a2.ready();
   sheetsReady = true;

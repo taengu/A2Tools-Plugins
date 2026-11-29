@@ -68,8 +68,14 @@ button { cursor: pointer; }
 .cappedName { padding: 0 6px; border-radius: 9px; background: rgba(242, 184, 75, 0.18); font-size: 12px; }
 
 .toolbar { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
-.displayFilter { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
-body.compact .displayFilter { display: none; }
+.displayRow { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-top: 8px; }
+.displayFilter { display: flex; gap: 6px; align-items: center; }
+body.compact .displayRow { display: none; }
+/* Keys under each character, on or off (prefs.showKeys); Roster tab only. */
+.keysToggle { display: flex; gap: 4px; align-items: center; font-size: 12px; cursor: pointer; }
+.keysToggle input { margin: 0; accent-color: var(--accent); }
+body.tab-content .keysToggle { display: none; }
+body.hideKeys .extras .group.keys { display: none; }
 /* The energy alert's settings (plugin.js checkAlerts), under Show. */
 .alertBar { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12px; }
 .alertBar label { display: flex; gap: 5px; align-items: center; }

@@ -5,6 +5,7 @@
 // and Daily Dungeon are translated.
 globalThis.ROSTER_UI = {
   en: {
+    keysToggleTip: "Show each character's Shugo Festival and Dimensional Invasion keys",
     dungeonGroups: { conquest: "Conquest dungeons", exploration: "Exploration dungeons" },
     dungeons: { KraoCave: "Krao Cave", Urugugu_Canyon: "Urugugu Canyon", Fire_Temple: "Fire Temple", Draupnir: "Draupnir", DeadDramataNest: "Dying Dramata's Nest", BakronIsland: "Vakron Sky Island", HornCave: "Ferocious Horn Den", CradleNihility: "Cradle of Nihility", PhantomsHall: "Hall of Illusion", BlueBreathIsle: "Azure Breath Island" },
     capCycle: (cap, add, h) => `cap ${cap} · +${add} every ${h} h`,
@@ -65,6 +66,7 @@ globalThis.ROSTER_UI = {
     classes: ["Gladiator", "Templar", "Assassin", "Ranger", "Sorcerer", "Spiritmaster", "Cleric", "Chanter", "Brawler"],
   },
   ko: {
+    keysToggleTip: "캐릭터마다 슈고 페스타·차원 침공 열쇠 표시",
     dungeonGroups: { conquest: "정복 던전", exploration: "탐험 던전" },
     dungeons: { KraoCave: "크라오 동굴", Urugugu_Canyon: "우루구구 협곡", Fire_Temple: "불의 신전", Draupnir: "드라웁니르", DeadDramataNest: "죽은 드라마타의 둥지", BakronIsland: "바크론의 공중섬", HornCave: "사나운 뿔 암굴", CradleNihility: "무의 요람", PhantomsHall: "환영의 회랑", BlueBreathIsle: "푸른 숨의 섬" },
     capCycle: (cap, add, h) => `최대 ${cap} · ${h}시간마다 +${add}`,
@@ -125,6 +127,7 @@ globalThis.ROSTER_UI = {
     classes: ["검성", "수호성", "살성", "궁성", "마도성", "정령성", "치유성", "호법성", "권성"],
   },
   ja: {
+    keysToggleTip: "各キャラクターのシューゴ フェスタと次元侵攻の鍵を表示",
     dungeonGroups: { conquest: "征服ダンジョン", exploration: "探険ダンジョン" },
     dungeons: { KraoCave: "クラオ洞窟", Urugugu_Canyon: "ウルググ峡谷", Fire_Temple: "炎の神殿", Draupnir: "ドラウプニル", DeadDramataNest: "死んだドラマタの巣", BakronIsland: "バクロンの空中島", HornCave: "獰猛な角岩窟", CradleNihility: "無の揺りかご", PhantomsHall: "幻影の回廊", BlueBreathIsle: "青い息の島" },
     capCycle: (cap, add, h) => `上限 ${cap} · ${h}時間ごとに +${add}`,
@@ -185,6 +188,7 @@ globalThis.ROSTER_UI = {
     classes: ["グラディエーター", "テンプラー", "アサシン", "レンジャー", "ソーサラー", "スピリットマスター", "クレリック", "チャンター", "ファイター"],
   },
   de: {
+    keysToggleTip: "Shugofesta- und Invasionsschlüssel bei jedem Charakter zeigen",
     dungeonGroups: { conquest: "Eroberungs-Dungeons", exploration: "Erkundungs-Dungeons" },
     dungeons: { KraoCave: "Kraohöhle", Urugugu_Canyon: "Uruguguschlucht", Fire_Temple: "Feuertempel", Draupnir: "Draupnir", DeadDramataNest: "Nest des Toten Dramatha", BakronIsland: "Vakrons Luftinsel", HornCave: "Grimmhornhöhle", CradleNihility: "Wiege des Nichts", PhantomsHall: "Illusionskorridor", BlueBreathIsle: "Insel des Blauatems" },
     capCycle: (cap, add, h) => `max. ${cap} · +${add} alle ${h} Std.`,
@@ -245,6 +249,7 @@ globalThis.ROSTER_UI = {
     classes: ["Gladiator", "Templer", "Assassine", "Waldläufer", "Magier", "Beschwörer", "Kleriker", "Kantor", "Faustkämpfer"],
   },
   fr: {
+    keysToggleTip: "Afficher les clés du Festival des Shugos et de l’Invasion dimensionnelle de chaque personnage",
     dungeonGroups: { conquest: "Donjons de conquête", exploration: "Donjons d'exploration" },
     dungeons: { KraoCave: "Grotte de Krao", Urugugu_Canyon: "Canyon Urugugu", Fire_Temple: "Temple Divin du Feu", Draupnir: "Draupnir", DeadDramataNest: "Nid du Dramata Mort", BakronIsland: "Île Céleste de Vakron", HornCave: "Grotte de la Corne Féroce", CradleNihility: "Berceau du Néant", PhantomsHall: "Corridor d'Illusion", BlueBreathIsle: "Île du Souffle Azuré" },
     capCycle: (cap, add, h) => `max ${cap} · +${add} toutes les ${h} h`,
@@ -305,6 +310,7 @@ globalThis.ROSTER_UI = {
     classes: ["Gladiateur", "Templier", "Assassin", "Rôdeur", "Sorcier", "Spiritualiste", "Clerc", "Aède", "Pugiliste"],
   },
   es: {
+    keysToggleTip: "Mostrar las llaves del Festival de Shugo y de la Invasión dimensional de cada personaje",
     dungeonGroups: { conquest: "Mazmorras de Conquista", exploration: "Mazmorras de Exploración" },
     dungeons: { KraoCave: "Cueva de Krao", Urugugu_Canyon: "Cañón de Urugugu", Fire_Temple: "Templo de Fuego", Draupnir: "Draupnir", DeadDramataNest: "Nido del Dramata Muerto", BakronIsland: "Isla Aérea de Vakron", HornCave: "Caverna del Cuerno Feroz", CradleNihility: "Cuna de la Nada", PhantomsHall: "Corredor de la Ilusión", BlueBreathIsle: "Isla del Aliento Azul" },
     capCycle: (cap, add, h) => `máx. ${cap} · +${add} cada ${h} h`,
@@ -365,6 +371,7 @@ globalThis.ROSTER_UI = {
     classes: ["Gladiador", "Templario", "Sicario", "Ranger", "Hechicero", "Espiritualista", "Clérigo", "Conjurador", "Luchador"],
   },
   pt: {
+    keysToggleTip: "Mostrar as chaves da Shugo Festa e da Invasão Dimensional de cada personagem",
     dungeonGroups: { conquest: "Masmorras de Conquista", exploration: "Masmorras de Exploração" },
     dungeons: { KraoCave: "Caverna de Krao", Urugugu_Canyon: "Desfiladeiro de Urugugu", Fire_Temple: "Templo Divino do Fogo", Draupnir: "Draupnir", DeadDramataNest: "Ninho de Dramata Morto", BakronIsland: "Ilha Aérea de Vakron", HornCave: "Gruta do Chifre Feroz", CradleNihility: "Berço do Vazio", PhantomsHall: "Corredor da Ilusão", BlueBreathIsle: "Ilha do Sopro Azul" },
     capCycle: (cap, add, h) => `máx. ${cap} · +${add} a cada ${h} h`,
@@ -425,6 +432,7 @@ globalThis.ROSTER_UI = {
     classes: ["Gladiador", "Templário", "Assassino", "Arqueiro", "Mago", "Espiritualista", "Clérigo", "Encantador", "Lutador"],
   },
   ru: {
+    keysToggleTip: "Показывать ключи Фестиваля шиго и Межпространственного вторжения у каждого персонажа",
     dungeonGroups: { conquest: "Подземелья завоевания", exploration: "Подземелья исследования" },
     dungeons: { KraoCave: "Пещера крао", Urugugu_Canyon: "Ущелье ауругу", Fire_Temple: "Храм огня", Draupnir: "Драупнир", DeadDramataNest: "Гнездо мертвой драматы", BakronIsland: "Парящий остров Вакрона", HornCave: "Логово Свирепого Рога", CradleNihility: "Колыбель пустоты", PhantomsHall: "Галерея иллюзий", BlueBreathIsle: "Остров лазурного дыхания" },
     capCycle: (cap, add, h) => `макс. ${cap} · +${add} каждые ${h} ч`,
@@ -485,6 +493,7 @@ globalThis.ROSTER_UI = {
     classes: ["Гладиатор", "Страж", "Убийца", "Стрелок", "Волшебник", "Заклинатель", "Целитель", "Чародей", "Мастер кулака"],
   },
   "zh-Hans": {
+    keysToggleTip: "显示每个角色的树古庆典与次元进攻钥匙",
     dungeonGroups: { conquest: "征服副本", exploration: "探险副本" },
     dungeons: { KraoCave: "克劳洞穴", Urugugu_Canyon: "乌努库库峡谷", Fire_Temple: "火之神殿", Draupnir: "德拉乌伯尼尔", DeadDramataNest: "死亡德拉玛塔巢穴", BakronIsland: "巴克隆空中岛", HornCave: "凶猛的角岩窟", CradleNihility: "无之摇篮", PhantomsHall: "幻影回廊", BlueBreathIsle: "青息之岛" },
     capCycle: (cap, add, h) => `上限 ${cap} · 每${h}小时 +${add}`,
@@ -545,6 +554,7 @@ globalThis.ROSTER_UI = {
     classes: ["剑圣", "守护圣", "杀圣", "弓圣", "魔道圣", "精灵圣", "治愈圣", "护法圣", "拳圣"],
   },
   "zh-Hant": {
+    keysToggleTip: "顯示每個角色的樹古慶典與次元進攻鑰匙",
     dungeonGroups: { conquest: "征服副本", exploration: "探險副本" },
     dungeons: { KraoCave: "克勞洞穴", Urugugu_Canyon: "烏努庫庫峽谷", Fire_Temple: "火之神殿", Draupnir: "德拉烏伯尼爾", DeadDramataNest: "死亡德拉瑪塔巢穴", BakronIsland: "巴克隆空中島", HornCave: "凶猛的角岩窟", CradleNihility: "無之搖籃", PhantomsHall: "幻影迴廊", BlueBreathIsle: "青息之島" },
     capCycle: (cap, add, h) => `上限 ${cap} · 每${h}小時 +${add}`,
