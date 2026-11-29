@@ -74,8 +74,20 @@ body.compact .displayFilter { display: none; }
 .alertBar { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12px; }
 .alertBar label { display: flex; gap: 5px; align-items: center; }
 .alertBar .alertMode { max-width: 230px; }
-.alertBar .chimeLabel { gap: 4px; cursor: pointer; }
+/* Under each character: the server's keys and its Abyss time (extrasOf). */
+.extras { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 3px 0 0 34px; font-size: 11px; color: var(--dim); }
+.extras .group { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.extras .groupName { font-weight: 500; color: var(--dim); }
+.facet { white-space: nowrap; }
+.facet b { font-weight: 500; margin-right: 4px; }
+.facet .v { color: var(--text); font-variant-numeric: tabular-nums; }
+.facet.when { font-size: 10.5px; }
+.facet.full .v { color: var(--full); }
+.facet.unknown .v { color: var(--dim); }
+.facet.spent .v { color: #ff8b8b; }
+body.compact .extras { display: none; }
 .alertBar .alertTest { padding: 2px 8px; cursor: pointer; }
+.alertBar .soundGroup { display: flex; gap: 6px; align-items: center; }
 body.compact .alertBar { display: none; }
 /* Each row's bell, with "Alert for: Ticked characters": lit when ticked. */
 .bell {
@@ -176,6 +188,7 @@ body.alertTicked .bell { display: inline-flex; align-items: center; justify-cont
   .row .num { text-align: left; align-items: flex-start; }
   .row .num::before { content: attr(data-label); display: block; font-size: 10px; color: var(--dim); text-transform: uppercase; }
   .resets { margin-left: 0; }
+  .extras { margin-left: 0; }
 }
 
 /* The fold button: name and energy (basic and charged) only. */

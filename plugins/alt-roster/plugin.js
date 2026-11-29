@@ -32,13 +32,13 @@ const CLASSES = {
 //   energy: { basic, charged, at }, cap, seen, counts } }
 // servers: { "<serverId>": { counts } } for content shared on a server.
 // counts: { "<entry id>": { v: [left, extra], at } } as the game last said.
-// prefs.alert / alertWho / chime: the energy alert (checkAlerts);
+// prefs.alert / alertWho / sound: the energy alert (checkAlerts);
 // prefs.alerted: { key: mode } the characters alerted for and still over.
 // A character's `watch`: its bell, for "Alert for: Ticked characters".
 const state = {
   chars: {},
   servers: {},
-  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", chime: true, alerted: {} },
+  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", alerted: {} },
 };
 let current = null; // the key of who is playing now
 let gameRunning = true; // meters before 2.0.65 don't say
@@ -196,6 +196,17 @@ a2.on("character", (c) => {
     if (states.includes("left") && (!left || left.until !== until || Date.now() - left.at > 300_000)) {
       ch.passagesLeft = { at: Date.now(), until };
     }
+  }
+  // The Abyss zones' usage time left (ABYSS_ZONES), each as the game last
+  // said it: it runs down only while inside, and the game sends the change.
+  // Only those that came (a meter started mid-session has only the changed).
+  const zoneTimes = c.contentTimes || {};
+  for (const z of ABYSS_ZONES) {
+    const v = zoneTimes[z.id];
+    const ms = Number(Array.isArray(v) ? v[0] : v);
+    if (v == null || !Number.isFinite(ms)) continue;
+    const at = Array.isArray(v) && Number.isFinite(Number(v[1])) ? Number(v[1]) : Date.now();
+    (ch.abyss ||= {})[z.id] = { ms, at };
   }
   corridors(ch);
   // Seen now: kept fresh every 30 s while playing (below), so an event alone
@@ -503,6 +514,21 @@ const OTHER = [
   { name: "abyss", id: "abyss:week", scope: "char", cap: 2_000_000, add: 0, every: "weekly", used: true, capFromGame: true },
 ];
 const PASSAGES = [10000001, 10000002, 10000003];
+// The Abyss zones' usage time, each character's own (the game's
+// ContentsTicket: Abyss 3, Abyss_Reshanta_B 9, Abyss_Reshanta_D 13; time
+// entries in ms). It falls only while inside (Lower Abyss on map 20, read
+// 2026-11-28) and is back to its basic time at the weekly reset.
+const ABYSS_ZONES = [
+  { id: 3, name: "lower", max: 7 * 3_600_000 },
+  { id: 9, name: "middle", max: 7 * 3_600_000 },
+  { id: 13, name: "outer", max: 3 * 3_600_000 },
+];
+// A zone's time left now: the basic time again once a weekly reset has
+// passed since the game said it.
+function zoneNow(z, seen, now) {
+  if (!seen) return null;
+  return resetsBetween("weekly", seen.at, now) > 0 ? Math.max(seen.ms, z.max) : seen.ms;
+}
 // A server's side, as its id says: 1xxx Elyos, 2xxx Asmodian.
 const sideOf = (serverId) => ({ 1: "elyos", 2: "asmodian" })[String(serverId ?? "")[0]];
 
@@ -689,6 +715,39 @@ function nextWeekly(now) {
   return t;
 }
 
+// Under each character: its server's Shugo Festival and Dimensional
+// Invasion keys (with when the next come) and its own Abyss time per zone.
+// Shugo keys fill to 12, 21 with a membership (ContentsTicket 1).
+function extrasOf(ch, now) {
+  const line = el("div", "extras");
+  const shared = state.servers[ch.serverId ?? ""]?.counts || {};
+  const keys = el("span", "group");
+  let refill = null;
+  for (const name of ["shugo", "invasion"]) {
+    const base = CONTENT.find((x) => x.name === name);
+    const c = name === "shugo" ? { ...base, cap: capFor(ch, now) === CAPS[0] ? 21 : 12 } : base;
+    const n = countNow(c, shared[c.id], now);
+    const item = el("span", `facet keys ${name}${n ? (n.left >= c.cap ? " full" : "") : " unknown"}`);
+    item.append(el("b", null, t.short[name]), el("span", "v", n ? `${n.left}/${c.cap}` : "—"));
+    item.title = `${t.names[name]}: ${n ? t.tipKeys(c.add) : t.tipNotSeen}`;
+    if (n && n.left < c.cap) refill = nextDaily(now);
+    keys.append(item);
+  }
+  // Both come at the daily reset: said once.
+  if (refill) keys.append(el("span", "facet when", t.refillIn(span(refill - now))));
+  const zones = el("span", "group");
+  zones.append(el("b", "groupName", t.short.abyss));
+  for (const z of ABYSS_ZONES) {
+    const ms = zoneNow(z, ch.abyss?.[z.id], now);
+    const item = el("span", `facet zone${ms == null ? " unknown" : ms <= 0 ? " spent" : ""}`);
+    item.append(el("b", null, t.short[z.name]), el("span", "v", ms == null ? "—" : span(ms)));
+    item.title = `${t.zones[z.name]}: ${ms == null ? t.tipNotSeen : t.tipZone(span(z.max), clock(nextWeekly(now)))}`;
+    zones.append(item);
+  }
+  line.append(keys, zones);
+  return line;
+}
+
 function rowOf(r) {
   const { ch, cap: capOf, est, full, playing } = r;
   const now = Date.now();
@@ -796,7 +855,7 @@ ${t.codeNoGenus}`;
   }
   fullIn.dataset.label = t.colFullIn;
 
-  li.append(who, cp, gs, energy, charged, fullIn);
+  li.append(who, cp, gs, energy, charged, fullIn, extrasOf(ch, now));
   return li;
 }
 
@@ -906,24 +965,13 @@ async function showAlert(keys, now) {
   }
 }
 
-// A short two-note chime, made on the spot (as Event Timers' "chime").
-let audio = null;
+// The alert's sound: one of Event Timers' (sounds.js), or none.
+const SOUND_ORDER = ["chime", "bell", "sparkle", "ping", "soft", "gong", "horn", "harp", "alarm", "crystal", "marimba", "kalimba", "epiano", "sonar", "fanfare", "warhorn", "taiko"];
 function chime() {
+  const sound = state.prefs.sound;
+  if (!sound || sound === "off" || typeof playSound !== "function") return;
   try {
-    audio ||= new AudioContext();
-    const at = audio.currentTime + 0.02;
-    for (const [freq, start] of [[880, 0], [1320, 0.16]]) {
-      const osc = audio.createOscillator();
-      const gain = audio.createGain();
-      osc.type = "sine";
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0, at + start);
-      gain.gain.linearRampToValueAtTime(0.25, at + start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, at + start + 0.5);
-      osc.connect(gain).connect(audio.destination);
-      osc.start(at + start);
-      osc.stop(at + start + 0.55);
-    }
+    playSound(sound);
   } catch {}
 }
 
@@ -938,7 +986,7 @@ function checkAlerts() {
   const before = alertShown.size;
   alertShown = new Set([...alertShown].filter((key) => key in alerted));
   for (const key of fire) alertShown.add(key);
-  if (fire.length && state.prefs.chime) chime();
+  if (fire.length) chime();
   if (fire.length || alertShown.size !== before) showAlert([...alertShown], now);
 }
 
@@ -959,8 +1007,9 @@ $(".alertWho").addEventListener("change", (e) => {
   save();
   checkAlerts();
 });
-$(".alertChime").addEventListener("change", (e) => {
-  state.prefs.chime = e.target.checked;
+$(".alertSound").addEventListener("change", (e) => {
+  state.prefs.sound = e.target.value;
+  chime();
   save();
 });
 // What it looks like: the characters over the mark now, else the one played
@@ -970,7 +1019,7 @@ $(".alertTest").addEventListener("click", () => {
   const chars = Object.entries(state.chars).map(([key, ch]) => ({ key, energy: ch.energy, cap: capFor(ch, now), watched: true }));
   const over = alertsDue(chars, state.prefs.alert === "off" ? "waste" : state.prefs.alert, "all", {}, now).fire;
   const sample = over.length ? over : [current in state.chars ? current : Object.keys(state.chars)[0]].filter(Boolean);
-  if (state.prefs.chime) chime();
+  chime();
   if (!canAlert()) return;
   alertShown = new Set(sample);
   showAlert(sample, now);
@@ -989,7 +1038,13 @@ function applyLanguage() {
   for (const o of $(".alertMode").options) o.textContent = t.alertModes[o.value] ?? o.textContent;
   $(".alertForLabel").textContent = t.alertFor;
   for (const o of $(".alertWho").options) o.textContent = t.alertWho[o.value] ?? o.textContent;
-  $(".chimeLabel span").textContent = t.alertChime;
+  $(".soundLabel").textContent = t.alertSound;
+  $(".alertSound").replaceChildren(...[...SOUND_ORDER, "off"].map((v) => {
+    const o = el("option", null, v === "off" ? t.soundNone : t.sounds[v]);
+    o.value = v;
+    return o;
+  }));
+  $(".alertSound").value = state.prefs.sound;
   $(".alertTest").textContent = t.alertTest;
   $(".alertTest").title = t.alertTestTip;
   for (const o of $(".display").options) o.textContent = t.display[o.value];
@@ -1008,6 +1063,9 @@ function applyLanguage() {
   if (chars && typeof chars === "object") state.chars = chars;
   if (servers && typeof servers === "object") state.servers = servers;
   Object.assign(state.prefs, prefs || {});
+  // Before 1.4.19 a Chime box: off stays off, on is the chime.
+  if (prefs?.chime === false && !prefs.sound) state.prefs.sound = "off";
+  delete state.prefs.chime;
   for (const key of ["chars", "prefs", "servers"]) written[key] = JSON.stringify(state[key]);
   // Characters kept with no server (#122): gone where the same name has its
   // server, what they had that it lacks kept with it.
@@ -1029,7 +1087,8 @@ function applyLanguage() {
   if (!state.prefs.alerted || typeof state.prefs.alerted !== "object") state.prefs.alerted = {};
   $(".alertMode").value = state.prefs.alert;
   $(".alertWho").value = state.prefs.alertWho;
-  $(".alertChime").checked = state.prefs.chime !== false;
+  if (state.prefs.sound !== "off" && !SOUND_ORDER.includes(state.prefs.sound)) state.prefs.sound = "chime";
+  $(".alertSound").value = state.prefs.sound;
   document.body.classList.toggle("alertTicked", state.prefs.alertWho === "ticked");
   showTab(state.prefs.tab);
   a2.ready();

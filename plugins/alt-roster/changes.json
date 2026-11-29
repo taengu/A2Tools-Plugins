@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.19",
+    "en": "Under each character: its server's Shugo Festival and Dimensional Invasion keys with when the next come, and its Lower, Middle and Outer Abyss time left. The energy alert can use any of Event Timers' sounds.",
+    "ko": "캐릭터마다 아래에 서버의 슈고 페스타·차원 침공 열쇠와 다음 충전까지 남은 시간, 어비스 하층·중층·표층 남은 이용 시간을 표시합니다. 에너지 알림에 이벤트 타이머의 소리를 모두 쓸 수 있습니다.",
+    "ja": "各キャラクターの下に、サーバーのシューゴ フェスタと次元侵攻の鍵と次の補充まで、アビス下層・中層・表層の残り利用時間を表示します。エネルギー通知にイベントタイマーのサウンドをすべて使えます。",
+    "de": "Unter jedem Charakter: die Shugofesta- und Invasionsschlüssel seines Servers mit dem nächsten Nachschub sowie seine verbleibende Zeit in der unteren, mittleren und äußeren Ebene des Abyss. Der Energiealarm kann alle Töne von Event Timers nutzen.",
+    "fr": "Sous chaque personnage : les clés du Festival des Shugos et de l'Invasion dimensionnelle de son serveur avec la prochaine recharge, et son temps restant dans l'Abysse inférieur, intermédiaire et extérieur. L'alerte d'énergie peut utiliser tous les sons d'Event Timers.",
+    "es": "Bajo cada personaje: las llaves del Festival de Shugo y de la Invasión dimensional de su servidor con la próxima recarga, y su tiempo restante en el Abismo inferior, intermedio y exterior. La alerta de energía puede usar cualquier sonido de Event Timers.",
+    "pt": "Abaixo de cada personagem: as chaves da Shugo Festa e da Invasão Dimensional do seu servidor com a próxima recarga, e o tempo restante no Abismo inferior, intermediário e exterior. O alerta de energia pode usar qualquer som do Event Timers.",
+    "ru": "Под каждым персонажем: ключи Фестиваля шиго и Межпространственного вторжения его сервера со временем пополнения, а также оставшееся время в нижней, средней и внешней Бездне. Для оповещения об энергии можно выбрать любой звук Event Timers.",
+    "zh-Hans": "每个角色下方显示其服务器的树古庆典与次元进攻钥匙及下次补充时间，以及深渊下层、中层、表层的剩余使用时间。能量提醒可使用活动计时器的所有音效。",
+    "zh-Hant": "每個角色下方顯示其伺服器的樹古慶典與次元進攻鑰匙及下次補充時間，以及深淵下層、中層、表層的剩餘使用時間。能量提醒可使用活動計時器的所有音效。"
+  },
+  {
     "version": "1.4.18",
     "en": "Odyle Energy's bars in the content table are blue too.",
     "ko": "콘텐츠 표의 오드 에너지 막대도 파란색입니다.",
@@ -50,18 +63,5 @@
     "ru": "Копируйте код персонажа (характеристики и Знание о видах) для сайтов вроде aion2lab.dev кнопкой рядом с именем. Нужен метр 2.1.7; откройте Знание о видах в игре один раз для каждого персонажа.",
     "zh-Hans": "通过名字旁的按钮复制角色代码（属性与种族理解度），用于 aion2lab.dev 等网站。需要 2.1.7 版计量器；每个角色请在游戏中打开一次种族理解度。",
     "zh-Hant": "透過名字旁的按鈕複製角色代碼（屬性與種族理解度），用於 aion2lab.dev 等網站。需要 2.1.7 版計量器；每個角色請在遊戲中開啟一次種族理解度。"
-  },
-  {
-    "version": "1.4.14",
-    "en": "Abyss Corridors count the right artifacts when the Abyss pairs two servers of the same faction: your server's side in the pairing, not its faction.",
-    "ko": "어비스에서 같은 진영의 서버끼리 매칭되어도 어비스 회랑이 올바른 아티팩트로 집계됩니다: 서버의 진영이 아니라 매칭에서 맡은 쪽을 기준으로 합니다.",
-    "ja": "アビスで同じ種族のサーバー同士がマッチングされても、アビス回廊を正しいアーティファクトで数えます：サーバーの種族ではなく、マッチングでの陣営で判断します。",
-    "de": "Die Abyss-Korridore zählen die richtigen Artefakte, wenn der Abyss zwei Server derselben Fraktion zusammenlegt: nach der Seite deines Servers in der Paarung, nicht nach seiner Fraktion.",
-    "fr": "Les Couloirs abyssaux comptent les bons artefacts quand l'Abysse associe deux serveurs de la même faction : selon le camp de ton serveur dans l'appariement, pas sa faction.",
-    "es": "Los Corredores del Abismo cuentan los artefactos correctos cuando el Abismo empareja dos servidores de la misma facción: según el bando de tu servidor en el emparejamiento, no su facción.",
-    "pt": "Os Corredores do Abismo contam os artefatos certos quando o Abismo pareia dois servidores da mesma facção: pelo lado do seu servidor no pareamento, não pela facção.",
-    "ru": "Коридоры Бездны считают нужные артефакты, когда Бездна сводит два сервера одной расы: по стороне вашего сервера в паре, а не по его расе.",
-    "zh-Hant": "深淵中同陣營伺服器配對時，深淵迴廊也會依正確的神器計算：依伺服器在配對中的陣營，而非其種族。",
-    "zh-Hans": "深渊中同阵营服务器匹配时，深渊回廊也会按正确的神器计算：按服务器在匹配中的阵营，而非其种族。"
   }
 ]

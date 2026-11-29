@@ -50,8 +50,12 @@
           <option value="ticked">Ticked characters</option>
         </select>
       </label>
-      <label class="chimeLabel"><input type="checkbox" class="alertChime" /> <span>Chime</span></label>
-      <button type="button" class="alertTest">Test</button>
+      <span class="soundGroup">
+        <label><span class="soundLabel">Sound</span>
+          <select class="alertSound"></select>
+        </label>
+        <button type="button" class="alertTest">Test</button>
+      </span>
     </div>
     <div class="toolbar">
       <input type="search" class="search" placeholder="Find a character or server" spellcheck="false" />
@@ -77,6 +81,7 @@
       <div class="contentScroll"><table class="contentTable"></table></div>
     </section>
     <script src="/_sdk/a2.js"></script>
+    <script src="sounds.js"></script>
     <script src="servers.js"></script>
     <script src="i18n.js"></script>
     <script src="logic.js"></script>
