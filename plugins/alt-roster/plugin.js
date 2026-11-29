@@ -513,7 +513,30 @@ const CONTENT = [
   { name: "deconBoss", id: 90000004, scope: "char", cap: 7, add: 7, every: "weekly" },
   { name: "chalice", id: 90000005, scope: "char", cap: 4, add: 4, every: "weekly" },
   { name: "chaliceBoss", id: 90000006, scope: "char", cap: 2, add: 2, every: "weekly" },
+  // Each party dungeon's Odyle Energy Cube rewards (ContentsTicket
+  // Party_<dungeon>_Normal / _Easy): Conquest and Exploration, under their
+  // own headings; most Conquest ones +2 a day, the rest a week's worth.
+  { name: "dungeon:KraoCave", id: 60000101, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
+  { name: "dungeon:Urugugu_Canyon", id: 60001201, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
+  { name: "dungeon:Fire_Temple", id: 60002201, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
+  { name: "dungeon:Draupnir", id: 60003201, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
+  { name: "dungeon:DeadDramataNest", id: 60004201, scope: "char", cap: 7, add: 7, every: "weekly", group: "conquest" },
+  { name: "dungeon:BakronIsland", id: 60007201, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
+  { name: "dungeon:HornCave", id: 60009201, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
+  { name: "dungeon:CradleNihility", id: 60012201, scope: "char", cap: 7, add: 7, every: "weekly", group: "conquest" },
+  { name: "dungeon:KraoCave", id: 60000201, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
+  { name: "dungeon:Urugugu_Canyon", id: 60001101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
+  { name: "dungeon:Fire_Temple", id: 60002101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
+  { name: "dungeon:Draupnir", id: 60003101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
+  { name: "dungeon:DeadDramataNest", id: 60004101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
+  { name: "dungeon:BakronIsland", id: 60007101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
+  { name: "dungeon:HornCave", id: 60009101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
+  { name: "dungeon:CradleNihility", id: 60012101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
+  { name: "dungeon:PhantomsHall", id: 60013101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
+  { name: "dungeon:BlueBreathIsle", id: 60014101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
 ];
+// A content row's name: a dungeon's from the game's map names.
+const contentName = (c) => (c.name.startsWith("dungeon:") ? t.dungeons[c.name.slice(8)] : t.names[c.name]);
 // A cycled count's steps: every `hours`, on the hours that meet the 07:00
 // UTC daily reset.
 const cycleTick = (hours, t) => Math.floor((t - 7 * 3_600_000) / (hours * 3_600_000));
@@ -616,24 +639,31 @@ function renderContent() {
 
   const tbody = el("tbody");
   const cols = 2 + visible.length;
-  for (const every of ["daily", "weekly"]) {
-    const at = every === "daily" ? nextDaily(now) : nextWeekly(now);
+  for (const key of ["daily", "weekly", "conquest", "exploration"]) {
+    const rows = list.filter((x) => (x.group || x.every) === key);
+    // A heading's refill: its rows' own when they all share one.
+    const kinds = new Set(rows.map((x) => x.every));
+    const every = kinds.size === 1 ? [...kinds][0] : null;
+    const headAt = every === "daily" ? nextDaily(now) : every === "weekly" ? nextWeekly(now) : null;
     const group = el("tr", "group");
-    const th = el("th", null, every === "daily" ? t.dailyRecharge : t.weeklyRecharge);
+    const th = el("th", null, key === "daily" ? t.dailyRecharge : key === "weekly" ? t.weeklyRecharge : t.dungeonGroups[key]);
     th.colSpan = cols;
-    th.append(el("span", "when", t.in(span(at - now))));
-    th.title = t.yourTime(clock(at));
+    if (headAt) {
+      th.append(el("span", "when", t.in(span(headAt - now))));
+      th.title = t.yourTime(clock(headAt));
+    }
     group.append(th);
     tbody.append(group);
-    const rows = list.filter((x) => x.every === every);
     if (!rows.length) {
       group.remove();
       continue;
     }
     for (const c of rows) {
+      const every = c.every;
+      const at = every === "daily" ? nextDaily(now) : nextWeekly(now);
       const tr = el("tr");
       const name = el("td");
-      name.append(el("div", "cName", t.names[c.name]));
+      name.append(el("div", "cName", contentName(c)));
       const meta = el("div", "cMeta");
       meta.append(el("span", `scope ${c.scope}`, c.scope === "char" ? t.perChar : t.serverWide),
         el("span", null, c.siege ? t.perSiege(c.cap) : c.used ? (every === "weekly" ? t.perWeek(fmt.format(c.cap)) : t.perDay(fmt.format(c.cap)))
@@ -750,6 +780,7 @@ function extrasOf(ch, now) {
   const line = el("div", "extras");
   const shared = state.servers[ch.serverId ?? ""]?.counts || {};
   const keys = el("span", "group");
+  keys.append(el("b", "groupName", t.short.keys));
   let refill = null;
   for (const name of ["shugo", "invasion"]) {
     const base = CONTENT.find((x) => x.name === name);

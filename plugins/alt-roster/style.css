@@ -77,7 +77,7 @@ body.compact .displayFilter { display: none; }
 /* Under each character: the server's keys and its Abyss time (extrasOf). */
 .extras { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 3px 0 0 34px; font-size: 11px; color: var(--dim); }
 .extras .group { display: flex; flex-wrap: wrap; gap: 2px 10px; }
-.extras .groupName { font-weight: 500; color: var(--dim); }
+.extras .groupName { font-weight: 500; color: var(--dim); min-width: 3.4em; }
 .facet { white-space: nowrap; }
 .facet b { font-weight: 500; margin-right: 4px; }
 .facet .v { color: var(--text); font-variant-numeric: tabular-nums; }
@@ -177,18 +177,31 @@ body.alertTicked .bell { display: inline-flex; align-items: center; justify-cont
 /* Narrow: each character a card, the numbers in a row under the name. */
 @media (max-width: 520px) {
   .head { display: none; }
+  /* Name with when it's full; the energy with what's charged; combat power
+     and gear score on one line; the keys and Abyss time under them. */
   .row {
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-areas: "who who who who" "energy energy energy energy" "cp gs charged fullIn";
-    gap: 6px 8px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "who who fullIn" "energy energy charged" "cp gs gs" "extras extras extras";
+    gap: 4px 12px;
   }
   .who { grid-area: who; }
-  .energy { grid-area: energy; }
-  .cp { grid-area: cp; } .gs { grid-area: gs; } .charged { grid-area: charged; } .fullIn { grid-area: fullIn; }
-  .row .num { text-align: left; align-items: flex-start; }
+  .energy { grid-area: energy; align-self: end; }
+  .cp { grid-area: cp; } .gs { grid-area: gs; } .charged { grid-area: charged; } .fullIn { grid-area: fullIn; align-self: start; }
   .row .num::before { content: attr(data-label); display: block; font-size: 10px; color: var(--dim); text-transform: uppercase; }
+  .row .charged, .row .fullIn { text-align: right; align-items: flex-end; }
+  .row .cp, .row .gs { display: flex; align-items: baseline; gap: 5px; text-align: left; font-size: 12px; }
+  .row .cp::before, .row .gs::before { display: inline; }
+  .extras { grid-area: extras; margin-left: 0; flex-direction: column; gap: 2px; }
   .resets { margin-left: 0; }
-  .extras { margin-left: 0; }
+  /* The settings line up: each label as wide as the longest. */
+  .displayFilter > span, .alertBar > label:first-child > span, .alertBar .soundGroup label > span { min-width: 3.4em; }
+  /* The content table: names wrap in a narrower first column. */
+  .contentTable th, .contentTable td { padding: 5px 6px; }
+  .contentTable tbody tr:not(.group) td:first-child { max-width: 120px; min-width: 96px; }
+  .contentTable .cName { white-space: normal; line-height: 1.25; }
+  .contentTable .cMeta { flex-wrap: wrap; white-space: normal; gap: 1px 6px; }
+  .cell { min-width: 66px; }
+  .cell .bar { max-width: 90px; }
 }
 
 /* The fold button: name and energy (basic and charged) only. */
@@ -234,6 +247,10 @@ body.tab-content .list, body.tab-content .empty, body.tab-content .foot { displa
 .scope.char { color: #8fc2ff; border-color: rgba(143, 194, 255, 0.45); }
 .scope.server { color: #b9a2ff; border-color: rgba(185, 162, 255, 0.45); }
 .cell { min-width: 74px; }
+/* The content's name stays in view while the table scrolls sideways. */
+.contentTable thead th:first-child, .contentTable tbody tr:not(.group) td:first-child { position: sticky; left: 0; background: var(--bg); }
+.contentTable thead th:first-child { z-index: 2; }
+.contentTable tbody tr:not(.group) td:first-child { z-index: 1; box-shadow: inset -1px 0 0 var(--line); }
 .cellValue { font-variant-numeric: tabular-nums; }
 .cellValue b { font-size: 15px; }
 .cellValue .of { color: var(--dim); }

@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.20",
+    "en": "The Content tab shows each Conquest and Exploration dungeon's rewards left, and its names stay in view while it scrolls sideways. A narrow window fits more: each character takes less room, and the settings line up.",
+    "ko": "콘텐츠 탭에 정복·탐험 던전마다 남은 보상 횟수를 표시하고, 옆으로 스크롤해도 이름이 보입니다. 창이 좁을 때 캐릭터마다 차지하는 공간이 줄고 설정이 가지런해집니다.",
+    "ja": "コンテンツタブに征服・探険ダンジョンごとの残り報酬回数を表示し、横にスクロールしても名前が見えます。ウィンドウが狭いときはキャラクターごとの場所が小さくなり、設定がそろいます。",
+    "de": "Der Inhalt-Tab zeigt die verbleibenden Belohnungen jedes Eroberungs- und Erkundungs-Dungeons, und die Namen bleiben beim seitlichen Scrollen sichtbar. Ein schmales Fenster zeigt mehr: Charaktere brauchen weniger Platz, die Einstellungen stehen bündig.",
+    "fr": "L'onglet Contenu affiche les récompenses restantes de chaque donjon de conquête et d'exploration, et les noms restent visibles pendant le défilement horizontal. Une fenêtre étroite en montre plus : chaque personnage prend moins de place.",
+    "es": "La pestaña Contenido muestra las recompensas restantes de cada mazmorra de Conquista y Exploración, y los nombres siguen visibles al desplazarse de lado. Una ventana estrecha muestra más: cada personaje ocupa menos espacio.",
+    "pt": "A aba Conteúdo mostra as recompensas restantes de cada masmorra de Conquista e Exploração, e os nomes ficam visíveis ao rolar para o lado. Uma janela estreita mostra mais: cada personagem ocupa menos espaço.",
+    "ru": "Во вкладке «Контент» — оставшиеся награды каждого подземелья завоевания и исследования, а названия остаются на виду при прокрутке вбок. В узком окне помещается больше: персонажи занимают меньше места.",
+    "zh-Hans": "内容页显示每个征服与探险副本的剩余奖励次数，横向滚动时名称保持可见。窗口较窄时，每个角色占用更少空间，设置项也对齐了。",
+    "zh-Hant": "內容頁顯示每個征服與探險副本的剩餘獎勵次數，橫向捲動時名稱保持可見。視窗較窄時，每個角色佔用更少空間，設定項也對齊了。"
+  },
+  {
     "version": "1.4.19",
     "en": "Each character shows its server's Shugo and Invasion keys with the next refill, and its Lower, Middle and Outer Abyss time. The Content tab adds every other limited instance (daily dungeons, Transcendence, Conquest, Subjugation, Ordeal, Sanctuaries). Alerts can use Event Timers' sounds.",
     "ko": "캐릭터마다 서버의 슈고·침공 열쇠와 다음 충전, 어비스 하층·중층·표층 남은 시간을 표시합니다. 콘텐츠 탭에 다른 횟수 제한 인스턴스(일일 던전, 초월, 정복, 토벌전, 시련, 성역)를 추가했습니다. 알림에 이벤트 타이머 소리를 쓸 수 있습니다.",
@@ -50,18 +63,5 @@
     "ru": "Кнопку копирования кода персонажа теперь лучше видно.",
     "zh-Hans": "复制角色代码的按钮更显眼了。",
     "zh-Hant": "複製角色代碼的按鈕更顯眼了。"
-  },
-  {
-    "version": "1.4.15",
-    "en": "Copy a character's code (stats and Genus) for sites such as aion2lab.dev, from the button by its name. Needs meter 2.1.7; open Genus Insight in the game once per character.",
-    "ko": "캐릭터 이름 옆 버튼으로 캐릭터 코드(능력치와 종족 이해도)를 복사해 aion2lab.dev 같은 사이트에서 쓸 수 있습니다. 미터 2.1.7 필요, 캐릭터마다 게임에서 종족 이해도를 한 번 열어 주세요.",
-    "ja": "名前の横のボタンでキャラクターコード (能力値と種族理解度) をコピーし、aion2lab.dev などのサイトで使えます。メーター 2.1.7 が必要です。キャラクターごとにゲームで種族理解度を一度開いてください。",
-    "de": "Kopiere den Code eines Charakters (Werte und Spezieskenntnis) für Seiten wie aion2lab.dev über die Schaltfläche neben seinem Namen. Braucht Meter 2.1.7; öffne die Spezieskenntnis im Spiel einmal pro Charakter.",
-    "fr": "Copiez le code d'un personnage (statistiques et Perception d'espèce) pour des sites comme aion2lab.dev, avec le bouton à côté de son nom. Nécessite le meter 2.1.7 ; ouvrez la Perception d'espèce une fois en jeu par personnage.",
-    "es": "Copia el código de un personaje (atributos y Comprensión de raza) para sitios como aion2lab.dev con el botón junto a su nombre. Requiere el medidor 2.1.7; abre la Comprensión de raza una vez en el juego por personaje.",
-    "pt": "Copie o código de um personagem (atributos e Compreensão do Tipo) para sites como aion2lab.dev pelo botão ao lado do nome. Requer o medidor 2.1.7; abra a Compreensão do Tipo uma vez no jogo por personagem.",
-    "ru": "Копируйте код персонажа (характеристики и Знание о видах) для сайтов вроде aion2lab.dev кнопкой рядом с именем. Нужен метр 2.1.7; откройте Знание о видах в игре один раз для каждого персонажа.",
-    "zh-Hans": "通过名字旁的按钮复制角色代码（属性与种族理解度），用于 aion2lab.dev 等网站。需要 2.1.7 版计量器；每个角色请在游戏中打开一次种族理解度。",
-    "zh-Hant": "透過名字旁的按鈕複製角色代碼（屬性與種族理解度），用於 aion2lab.dev 等網站。需要 2.1.7 版計量器；每個角色請在遊戲中開啟一次種族理解度。"
   }
 ]
