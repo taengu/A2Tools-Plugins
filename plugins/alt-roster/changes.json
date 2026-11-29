@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.17",
+    "en": "Each character shows its class emblem, as on the Discord status, instead of an initial; Odyle energy is in blue.",
+    "ko": "캐릭터마다 첫 글자 대신 디스코드 상태와 같은 직업 문장이 보이고, 오드 에너지는 파란색으로 표시됩니다.",
+    "ja": "各キャラクターに頭文字の代わりに Discord のステータスと同じクラスの紋章が表示され、オードエネルギーは青で表示されます。",
+    "de": "Jeder Charakter zeigt statt eines Anfangsbuchstabens sein Klassenemblem wie im Discord-Status; Odyle-Energie ist blau.",
+    "fr": "Chaque personnage affiche l'emblème de sa classe, comme sur le statut Discord, au lieu d'une initiale ; l'énergie d'Odyle est en bleu.",
+    "es": "Cada personaje muestra el emblema de su clase, como en el estado de Discord, en vez de una inicial; la energía de Odyle va en azul.",
+    "pt": "Cada personagem mostra o emblema da sua classe, como no status do Discord, em vez de uma inicial; a energia de Odyle aparece em azul.",
+    "ru": "У каждого персонажа вместо буквы — эмблема класса, как в статусе Discord; энергия Одила показана синим.",
+    "zh-Hans": "每个角色显示与 Discord 状态相同的职业徽章，而不是首字母；奥德能量改为蓝色。",
+    "zh-Hant": "每個角色顯示與 Discord 狀態相同的職業徽章，而非首字母；奧德能量改為藍色。"
+  },
+  {
     "version": "1.4.16",
     "en": "The button to copy a character's code is easier to see.",
     "ko": "캐릭터 코드 복사 버튼이 더 잘 보입니다.",

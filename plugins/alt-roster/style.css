@@ -10,6 +10,9 @@ body {
   --bg: var(--a2-bg, rgb(20, 24, 34));
   --panel: var(--a2-panel, #1d2230);
   --full: #f2b84b;
+  /* Odyle energy, in Elyos blue whatever the accent. */
+  --odyle: #4a9cff;
+  --odyle-text: #7fbcff;
   display: flex; flex-direction: column; box-sizing: border-box;
   padding: 8px 10px; overflow: hidden;
   color: var(--text);
@@ -47,7 +50,7 @@ button { cursor: pointer; }
 .dial { width: 34px; height: 34px; transform: rotate(-90deg); }
 .dial circle { fill: none; stroke-width: 3.5; }
 .dialTrack { stroke: rgba(255, 255, 255, 0.1); }
-.dialFill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dasharray 0.5s; }
+.dialFill { stroke: var(--odyle); stroke-linecap: round; transition: stroke-dasharray 0.5s; }
 .refillLabel { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.05em; }
 .refillIn { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .resets { margin-left: auto; display: flex; gap: 6px; }
@@ -120,6 +123,8 @@ body.alertTicked .bell { display: inline-flex; align-items: center; justify-cont
   color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent);
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, transparent);
 }
+.badge.emblem { background: none; box-shadow: none; }
+.badge.emblem img { width: 100%; height: 100%; object-fit: contain; }
 .names { min-width: 0; flex: 1; }
 .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .now { margin-left: 6px; font-size: 10.5px; font-weight: 500; color: var(--accent); }
@@ -135,7 +140,7 @@ body.alertTicked .bell { display: inline-flex; align-items: center; justify-cont
 .cp { color: #ff9f7a; }
 .energy { min-width: 0; }
 .energyTop { display: flex; align-items: baseline; gap: 4px; }
-.energyValue { font-weight: 600; font-variant-numeric: tabular-nums; }
+.energyValue { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--odyle-text); }
 .cap { padding: 0 2px; border: 0; background: none; font-size: 11px; color: var(--dim); }
 .cap:hover { color: var(--text); text-decoration: underline; }
 .bar { display: flex; height: 5px; margin-top: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
@@ -144,10 +149,12 @@ body.alertTicked .bell { display: inline-flex; align-items: center; justify-cont
   background: repeating-linear-gradient(135deg, var(--accent) 0 3px, transparent 3px 6px);
   opacity: 0.7;
 }
+.energy .barSeen { background: var(--odyle); }
+.energy .barGrown { background: repeating-linear-gradient(135deg, var(--odyle) 0 3px, transparent 3px 6px); }
 .row.full .barSeen { background: var(--full); }
 .row.full .barGrown { background: repeating-linear-gradient(135deg, var(--full) 0 3px, transparent 3px 6px); }
 .unknown, .num.none { color: var(--dim); }
-.charged { color: #c7a6ff; }
+.charged { color: var(--odyle-text); }
 .fullIn { display: flex; flex-direction: column; align-items: flex-end; }
 .fullWhen { font-size: 10.5px; color: var(--dim); white-space: nowrap; }
 .isFull { color: var(--full); font-weight: 600; }

@@ -15,17 +15,17 @@ let lang = "en";
 let t = UI.en;
 
 // The meter names classes in Korean: each one's place in the words' class
-// list, and its colour.
+// list, its colour, and its emblem (icons/, as on the Discord status).
 const CLASSES = {
-  "검성": [0, "#e0a04a"],
-  "수호성": [1, "#7fa7d9"],
-  "살성": [2, "#c46ad1"],
-  "궁성": [3, "#7cc46a"],
-  "마도성": [4, "#e06a6a"],
-  "정령성": [5, "#6ad1c4"],
-  "치유성": [6, "#f0d36a"],
-  "호법성": [7, "#d18f6a"],
-  "권성": [8, "#a3a3a3"],
+  "검성": [0, "#e0a04a", "gladiator"],
+  "수호성": [1, "#7fa7d9", "templar"],
+  "살성": [2, "#c46ad1", "assassin"],
+  "궁성": [3, "#7cc46a", "ranger"],
+  "마도성": [4, "#e06a6a", "sorcerer"],
+  "정령성": [5, "#6ad1c4", "elementalist"],
+  "치유성": [6, "#f0d36a", "cleric"],
+  "호법성": [7, "#d18f6a", "chanter"],
+  "권성": [8, "#a3a3a3", "fighter"],
 };
 
 // chars: { "<name>@<server>": { name, serverId, class, level, cp, gs,
@@ -694,12 +694,19 @@ function rowOf(r) {
   li.dataset.key = r.key;
   if (playing) li.classList.add("playing");
   if (est?.full) li.classList.add("full");
-  const [classAt, color] = CLASSES[ch.class] || [null, "#8a93a6"];
+  const [classAt, color, icon] = CLASSES[ch.class] || [null, "#8a93a6", null];
   const className = classAt == null ? null : t.classes[classAt];
   li.style.setProperty("--c", color);
 
   const who = el("div", "who");
-  const badge = el("span", "badge", (className || ch.name).slice(0, 1).toUpperCase());
+  // The class emblem; the name's initial while the class isn't known.
+  const badge = el("span", icon ? "badge emblem" : "badge", icon ? "" : ch.name.slice(0, 1).toUpperCase());
+  if (icon) {
+    const img = el("img");
+    img.src = `icons/${icon}.png`;
+    img.alt = "";
+    badge.append(img);
+  }
   badge.title = className || t.classUnknown;
   const names = el("div", "names");
   const nameLine = el("div", "name", ch.name);
