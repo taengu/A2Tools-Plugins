@@ -119,7 +119,7 @@ body.alertTicked .bell { display: inline-flex; align-items: center; justify-cont
 /* The list: a table while there's room, cards when narrow. */
 .head, .row {
   display: grid;
-  grid-template-columns: minmax(150px, 1.4fr) 62px 44px minmax(96px, 1fr) 46px 64px;
+  grid-template-columns: minmax(150px, 1.4fr) 62px 44px minmax(60px, 1fr) 46px 64px;
   gap: 0 8px; align-items: center;
 }
 .head {
@@ -182,15 +182,16 @@ body.alertTicked .bell { display: inline-flex; align-items: center; justify-cont
 /* Narrow: each character a card, the numbers in a row under the name. */
 @media (max-width: 520px) {
   .head { display: none; }
-  /* Name with when it's full; the energy with what's charged; combat power
-     and gear score on one line; the keys and Abyss time under them. */
+  /* Name with when it's full; under it the energy (not the full width),
+     combat power over gear score, and what's charged; then the keys and
+     Abyss time. */
   .row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "who who fullIn" "energy energy charged" "cp gs gs" "extras extras extras";
-    gap: 4px 12px;
+    grid-template-columns: minmax(110px, 190px) minmax(0, 1fr) auto;
+    grid-template-areas: "who who fullIn" "energy cp charged" "energy gs charged" "extras extras extras";
+    gap: 2px 14px;
   }
   .who { grid-area: who; }
-  .energy { grid-area: energy; align-self: end; }
+  .energy { grid-area: energy; align-self: center; }
   .cp { grid-area: cp; } .gs { grid-area: gs; } .charged { grid-area: charged; } .fullIn { grid-area: fullIn; align-self: start; }
   .row .num::before { content: attr(data-label); display: block; font-size: 10px; color: var(--dim); text-transform: uppercase; }
   .row .charged, .row .fullIn { text-align: right; align-items: flex-end; }
@@ -292,3 +293,15 @@ body.tab-content .list, body.tab-content .empty, body.tab-content .foot { displa
   border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
 .corr.todo { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .corr.done { color: #7ee787; border-color: color-mix(in srgb, #7ee787 35%, transparent); }
+
+/* A quiet scrollbar, as Event Timers' and Checklist's: thin, no track,
+   brighter (in the accent) only while in use. */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  min-height: 28px; border: 2px solid transparent; border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.22); background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active {
+  background-color: color-mix(in srgb, var(--accent) 70%, transparent);
+}
