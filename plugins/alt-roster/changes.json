@@ -63,31 +63,5 @@
     "ru": "Коридоры Бездны считают нужные артефакты, когда Бездна сводит два сервера одной расы: по стороне вашего сервера в паре, а не по его расе.",
     "zh-Hant": "深淵中同陣營伺服器配對時，深淵迴廊也會依正確的神器計算：依伺服器在配對中的陣營，而非其種族。",
     "zh-Hans": "深渊中同阵营服务器匹配时，深渊回廊也会按正确的神器计算：按服务器在匹配中的阵营，而非其种族。"
-  },
-  {
-    "version": "1.4.13",
-    "en": "Server names as the game has them: the newest servers' new names in every region (Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir), and server names in Japanese and Russian.",
-    "ko": "서버 이름을 게임과 같게 표시합니다: 모든 지역의 최신 서버 새 이름(Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir), 일본어와 러시아어 서버 이름.",
-    "ja": "サーバー名をゲームと同じ表記に：全地域の最新サーバーの新しい名前（ガウス、ラムアタン、アグニター、アティエル、タッシン、ヒルラドル）と、日本語・ロシア語のサーバー名。",
-    "de": "Servernamen wie im Spiel: die neuen Namen der neuesten Server in jeder Region (Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir) und Servernamen auf Japanisch und Russisch.",
-    "fr": "Noms des serveurs comme dans le jeu : les nouveaux noms des serveurs les plus récents dans chaque région (Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir), et les noms en japonais et en russe.",
-    "es": "Nombres de servidor como en el juego: los nuevos nombres de los servidores más recientes en cada región (Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir) y los nombres en japonés y ruso.",
-    "pt": "Nomes dos servidores como no jogo: os novos nomes dos servidores mais recentes em cada região (Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir) e os nomes em japonês e russo.",
-    "ru": "Названия серверов как в игре: новые названия новейших серверов во всех регионах (Гаус, Ламуатан, Агнита, Атиэль, Тассин, Хеладрир) и названия на японском и русском.",
-    "zh-Hant": "伺服器名稱與遊戲一致：各地區最新伺服器的新名稱（Gauss、Lamuatan、Agnita、Atiel、Tassin、Heladrir），以及日文與俄文伺服器名稱。",
-    "zh-Hans": "服务器名称与游戏一致：各地区最新服务器的新名称（Gauss、Lamuatan、Agnita、Atiel、Tassin、Heladrir），以及日文和俄文服务器名称。"
-  },
-  {
-    "version": "1.4.12",
-    "en": "Each character shows its Abyss Corridors for this siege under its name: done (green), still to run, or ? when you haven't played it since the siege.",
-    "ko": "각 캐릭터 이름 아래에 이번 공성의 어비스 회랑 진행을 표시합니다: 완료(초록), 남음, 공성 이후 접속하지 않았다면 ?.",
-    "ja": "各キャラクターの名前の下に今回の攻城戦のアビス回廊を表示します：完了（緑）、未完了、攻城戦以降プレイしていなければ ?。",
-    "de": "Unter jedem Charakter stehen seine Abyss-Korridore dieser Belagerung: erledigt (grün), noch offen oder ?, wenn du ihn seit der Belagerung nicht gespielt hast.",
-    "fr": "Sous chaque personnage, ses Couloirs abyssaux pour ce siège : faits (vert), à faire, ou ? si tu ne l'as pas joué depuis le siège.",
-    "es": "Bajo cada personaje se ven sus Corredores del Abismo de este asedio: hechos (verde), pendientes, o ? si no lo has jugado desde el asedio.",
-    "pt": "Abaixo de cada personagem aparecem os Corredores do Abismo deste cerco: feitos (verde), pendentes, ou ? se você não jogou com ele desde o cerco.",
-    "ru": "Под каждым персонажем — его Коридоры Бездны в эту осаду: пройдены (зелёным), ещё нет, или ?, если вы не играли им с осады.",
-    "zh-Hant": "每個角色名稱下方顯示本次攻城的深淵迴廊：已完成（綠色）、未完成，若攻城後未登入則顯示 ?。",
-    "zh-Hans": "每个角色名称下方显示本次攻城的深渊回廊：已完成（绿色）、未完成，若攻城后未登录则显示 ?。"
   }
 ]
