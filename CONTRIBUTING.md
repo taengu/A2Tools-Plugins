@@ -5,7 +5,7 @@
 1. Make a folder under `plugins/` named after your plugin's id (lowercase letters, digits, `-`).
 2. In the meter, open **Settings → Plugins** and turn on **Plugin developer mode**.
 3. Choose **Load plugin folder…** and pick your folder, then select **Open**.
-4. After you edit your files, select **Check for updates**. The meter reads the folder again and reloads the plugin's window.
+4. After you edit your files, select **Check for updates**. The meter reads the folder again and reloads the plugin's page.
 
 Developer-mode plugins carry an "Unreviewed plugin" badge.
 
@@ -14,11 +14,14 @@ Developer-mode plugins carry an "Unreviewed plugin" badge.
 ```
 plugins/my-plugin/
   manifest.json   id, name, version, apiVersion, author, description, permissions, decoders, ui
-  index.html      the page, loaded in the plugin's window
+  index.html      the page, shown in the plugin dock or the plugin's own window
+  widget.html     a widget's page, if it has widgets (each opens it with ?name=<name>)
   *.js *.css      its scripts and styles (no inline scripts: script-src 'self')
   *.json *.png …  data and images
   README.md       for reviewers and players (not shipped)
   changes.json    What's new: each recent version's notes (not shipped; goes into the catalog)
+  .unpublished    optional: checked, but kept out of the catalog (a plugin still in the works)
+  .test           optional: published to the test catalog only (meter 2.0.78 on installs it by id)
 ```
 
 Allowed file types: `.html .js .css .json .png .jpg .jpeg .webp .svg .gif .md .txt`. A plugin can be at most 8 MB.
@@ -39,7 +42,7 @@ Allowed file types: `.html .js .css .json .png .jpg .jpeg .webp .svg .gif .md .t
   "id": "my-plugin",
   "name": "My Plugin",
   "version": "1.0.0",
-  "apiVersion": 1,
+  "apiVersion": 2,
   "author": "Your name",
   "description": "One sentence: what it shows the player.",
   "permissions": ["storage"],
@@ -50,30 +53,63 @@ Allowed file types: `.html .js .css .json .png .jpg .jpeg .webp .svg .gif .md .t
 
 ## The API
 
-Load `/_sdk/a2.js` before your own scripts. It provides `a2`:
+Load `/_sdk/a2.js` before your own scripts. It provides `a2`. The full reference, with every field and the meter version each arrived in, is the comment at the top of [`a2.js`](https://github.com/taengu/A2Tools-DPS-Meter/blob/main/src-tauri/src/plugins/a2.js) in the meter's repository. In short, with the permission each needs:
 
 ```js
-a2.on("decoded:<name>", (data) => …)  // your decoder read a packet       (decoder:<name>)
-a2.on("character", (c) => …)          // name, serverId, class, level     (events:character)
-a2.on("language", (code) => …)        // "en", "ko", "zh-Hans", … at start and on change
-a2.on("compact", (on) => …)           // the window's fold button: show only the essentials
-a2.on("theme", (t) => …)              // the Settings colours {bg, panel, accent}, at start and on change (meter 2.0.76)
-await a2.storage.get("key")           // your saved JSON, or null           (storage)
-await a2.storage.set("key", value)
-a2.notify("Text")                     // a short message in your window     (notify)
-await a2.window.show() / hide()       // your window, without taking focus  (window, API 2)
-await a2.watchFps(true)               // the game's FPS as a2.on("fps", ({ fps, state }) => …) about every second; (fps, meter 2.0.78)
-                                      // state "ok", "noGame", "needsAdmin" or "unsupported"; false stops
-await a2.fpsAdmin()                   // Windows: ask the player to restart the meter as administrator, for FPS (fps)
 a2.ready()                            // once your handlers are set: queued events arrive then
-// In a widget's page (widgets permission):
-a2.widget.area({ x, y, width, height })    // the part that takes the mouse; clicks elsewhere go through to the game
-a2.widget.areas([{ x, y, width, height }, …])  // the same as several parts, up to 64 (meter 2.0.77)
+
+// Events: a2.on(name, (data, { character, at }) => …)
+"decoded:<name>"   // your decoder read a packet                                  (decoder:<name>)
+"character"        // name, serverId, class, level, combatPower, gearScore,
+                   // odyleEnergy, contentCounts, contentTimes, contentAdded,
+                   // shopLimits, crafts, kinahToday, abyssPoints, …              (events:character)
+                   //   …and inventory: bag and warehouse stacks (meter 2.1.7)    (+ events:inventory)
+"stats"            // your stats by EStat id, and cooldownReduction               (events:stats)
+"characterSheets"  // every character the meter has seen, with its code           (events:stats)
+"loot"             // items gained or used, gathering, drops, kills               (events:loot)
+"lootRoll"         // Dice Roll loot: open, rolls, passes, winner                 (events:loot-rolls)
+"blackMarket"      // the Black Cloud Merchants' stock when a tab opens           (events:black-market)
+"kda"              // kill, assist, death, Abyss Points, Abyss entered/left       (events:kda)
+"deathRecap"       // who killed you and what they did                            (events:death-recap)
+"bossMap" "bossLive" "abyss"  // field boss timers, Abyss artifacts               (feed:boss-timers)
+"fps"              // after a2.watchFps(true)                                     (fps)
+"widget-message"   // what one of your widgets posted                             (widgets)
+"language" "theme" "compact" "visible" "game" "ping" "clock" "layout"
+"supplyBoards" "pairings" "abyssPairing"                                         // no permission
+
+// Calls
+await a2.storage.get("key") / set("key", value)          // your saved JSON      (storage)
+a2.notify("Text")                                        // a short message      (notify)
+await a2.window.show() / hide() / fit(height)            // see the dock below   (window, API 2)
+await a2.characterSheets()                                                       // (events:stats)
+await a2.bossTimers(serverId) / followBosses(serverId, ids) / abyssSiege(serverId)  // (feed:boss-timers)
+await a2.watchFps(true) / a2.fpsAdmin()                                          // (fps)
+await a2.screenshot({ x, y, width, height })             // part of your page    (screenshot)
+await a2.widgets.open(name, { width, height }) / close / send / lock / locked / where / place  // (widgets)
+a2.now()                                                 // Date.now() corrected to real time
 ```
 
-## Look
+A widget's page (`widget.html`) has `a2.widget.name`, `drag()`, `area(rect)`, `areas([rects])` and `post(data)`, and hears `widget`, `locked` and `layout`.
 
-Report only what you draw with `a2.widget.areas`: the gaps between your icons, and room you keep for more, then let clicks through to the game. On older meters, fall back to one box around them with `a2.widget.area`.
+Use `a2.now()` (or `a2.now?.() ?? Date.now()` for older meters) for anything compared with the game server's times, and `Date.now()` for elapsed time. A link (`<a href="https://…">`) clicked in the page opens in the player's browser.
+
+### Older meters
+
+Players update at their own pace. Feature-test anything newer than your plugin's `apiVersion` needs (`a2.now?.()`, `typeof a2.characterSheets === "function"`), treat fields a meter doesn't send yet as unknown rather than zero, and say in the description when a plugin needs a recent meter.
+
+## The plugin dock
+
+Players see your page in the plugin dock, one window that holds every docked plugin as a tab or stacks them, unless they pop it out to a window of its own. Your page runs the same either way, in its own sandboxed frame, and needs nothing in the manifest for it:
+
+- `a2.window.show()` and `hide()` show or hide your tab (or your own window).
+- `a2.window.fit(height)` is for an alert. Docked, it opens your tab and marks it until `a2.window.fit()` puts it back, while the dock keeps its size. In its own window, the window fits the alert and hides its title bar.
+- `"visible"` says whether your page is on view: docked, only while your tab is the open one (or the plugins are stacked) and the dock isn't folded. The page keeps running when it isn't, so pause costly drawing then, but keep handling events.
+- `"compact"` is your panel's fold button: show only the essentials.
+- `ui.panel` gives the size of your own window. Docked, the page takes the dock's size, so lay it out to fit narrow and wide windows.
+
+Widgets are separate windows and stay up whether your page is docked, popped out or not on view.
+
+## Look
 
 Keep the page background transparent. The window paints the panel at the opacity the player picks. Don't set `color-scheme` on `:root` or `body` either: it makes the page opaque and the opacity slider stops working.
 
@@ -94,7 +130,9 @@ Use the accent for your interface's highlights, with a fallback for older meters
 
 Keep colours that mean something (ready green, low-HP red, rarity gold) as they are.
 
-The meter also styles your page's selects, checkboxes, radio buttons, sliders and scrollbars to match the Settings window. Its rules have no specificity, so any rule of your own wins. If you style a `select` yourself, keep `appearance: none` and draw the chevron, or it falls back to the webview's grey box. The official plugins show one way to do it; it also looks right on older meters.
+The meter also styles your page's selects, checkboxes, radio buttons, sliders and scrollbars to match the Settings window. Its rules have no specificity, so any rule of your own wins. If you style a `select` yourself, keep `appearance: none` and draw the chevron, or it falls back to the webview's grey box.
+
+In a widget, report only what you draw with `a2.widget.areas`: the gaps between your icons, and room you keep for more, then let clicks through to the game. On older meters, fall back to one box around them with `a2.widget.area`.
 
 ## Decoders
 
@@ -105,11 +143,13 @@ A decoder turns one game packet (by its two-byte opcode) into numbers. It reads 
   "fields": [ { "type": "skip:1" }, { "name": "pet", "type": "u32" }, { "name": "amount", "type": "u32" } ] }
 ```
 
-Field types: `u8 u16 u32 u64 i32 varint`, `skip:N`, and `list` (with a `count` of `u8 u16 u32 varint` and its own `fields`). Lists can nest two deep, and a decoder can read at most 32 fields. Each decoder needs the permission `decoder:<name>`.
+Field types: `u8 u16 u32 u64 i32 varint`, `skip:N`, and `list` (with a `count` of `u8 u16 u32 varint` and its own `fields`). Lists can nest two deep, and a decoder can read at most 32 fields. Each decoder needs the permission `decoder:<name>`. Some frames can't be read by any decoder: other players coming into view, and players' movement.
+
+Before writing a decoder, check whether an event already gives you the data: the meter's events are parsed, tested and kept up to date when the game changes, a decoder isn't.
 
 `"self": "<field>"` (plugin API 2) names a number field that holds an entity id: the meter passes the event on only when that entity is the player's own character. Use it to tell "I did this" without ever seeing anyone else.
 
-With `events:character`, a plugin's events reach it half a second after they are read, stamped with the character: at login the game sends some data (the pet list) just before the record saying who is playing. `"immediate": true` on a decoder skips that wait, for records that never come at login, such as a soul picked up; it never overtakes an earlier event of the plugin that is still waiting. Meters up to 2.0.63 ignore it and hold the event as before, so it needs no new `apiVersion`.
+With `events:character`, a plugin's events reach it half a second after they are read, stamped with the character: at login the game sends some data (the pet list) just before the record saying who is playing. `"immediate": true` on a decoder skips that wait, for records that never come at login, such as a soul picked up; it never overtakes an earlier event of the plugin that is still waiting.
 
 ### Monsters' and bosses' data
 
@@ -126,15 +166,31 @@ For accessibility plugins the boundary is what the game itself shows or plays: a
 - `"apiVersion": 1` runs on meter 2.0.60 and later.
 - `"apiVersion": 2` adds a decoder's `"self"` field and the `window` permission, and needs meter 2.0.62. Older meters say the plugin needs a newer meter rather than run it.
 
+Everything added since works with either version: newer events simply don't arrive on older meters, and newer calls are missing there.
+
+## Tests
+
+Put logic worth testing in a plain script without the page (a `logic.js` the page loads, for example) and test it under `tests/<plugin>-<what>.test.mjs` with Node's test runner. CI runs them all:
+
+```bash
+node --test tests/*.test.mjs
+```
+
 ## Submitting
 
-Open a pull request. Before it's merged, review checks that:
+Open a pull request. Raise the plugin's `version` in `manifest.json` and add a note to `changes.json` for anything players get. Before it's merged, review checks that:
 
 - the permissions match what the plugin does;
 - the decoders read only what the description says;
 - nothing tries to leave the sandbox (other frames, the meter, the network);
 - the player's data stays on their computer.
 
-Before opening it, run `python tools/build_catalog.py`. It runs the same checks as CI.
+Before opening it, run the same checks as CI:
+
+```bash
+python tools/build_catalog.py
+for f in $(git ls-files 'plugins/**/*.js'); do node --check "$f"; done
+node --test tests/*.test.mjs
+```
 
 A plugin submitted here is published under this repository's [GPL-3.0](LICENSE) license.
