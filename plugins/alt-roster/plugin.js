@@ -35,9 +35,12 @@ const CLASSES = {
 // prefs.alert / alertWho / sound: the energy alert (checkAlerts);
 // prefs.alerted: { key: mode } the characters alerted for and still over.
 // A character's `watch`: its bell, for "Alert for: Ticked characters".
+// account.memberEnds: when the account's membership ends (unix ms, 0 none),
+// as the game's subscription list last said (meter 2.1.9 on).
 const state = {
   chars: {},
   servers: {},
+  account: {},
   prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", volume: 100, showKeys: true, alerted: {} },
 };
 let current = null; // the key of who is playing now
@@ -48,7 +51,7 @@ const written = {};
 function save() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    for (const key of ["chars", "prefs", "servers"]) {
+    for (const key of ["chars", "prefs", "servers", "account"]) {
       const json = JSON.stringify(state[key]);
       if (written[key] === json) continue;
       written[key] = json;
@@ -130,6 +133,12 @@ a2.on("character", (c) => {
   // Meters before 2.0.78 send none of these: what was seen stays.
   if (num(c.combatPower)) ch.cp = c.combatPower;
   if (num(c.gearScore)) ch.gs = c.gearScore;
+  // The game's word on the membership (meter 2.1.9 on): a new one wins over
+  // caps set by hand, as the energy over 560 does.
+  if (typeof c.membershipEnds === "number" && c.membershipEnds !== state.account.memberEnds) {
+    state.account.memberEnds = c.membershipEnds;
+    for (const other of Object.values(state.chars)) other.capSet = false;
+  }
   const e = c.odyleEnergy;
   if (e && Number.isFinite(e.basic) && Number.isFinite(e.charged)) {
     ch.energy = kept(ch.energy, { basic: e.basic, charged: e.charged, at: Date.now() });
@@ -400,6 +409,11 @@ const memberSince = (ch) => ch.memberAt || (ch.cap === CAPS[0] ? ch.energy?.at |
 function capFor(ch, now) {
   // Set by hand (a click on its cap): the player's word.
   if (ch.capSet) return ch.cap;
+  // The game's subscription list, when the meter sent it: the membership's
+  // end, so an ended one shows 560 again (Catson: 840 two days after it
+  // ended, the energy seen over 560 kept it a month).
+  const ends = state.account.memberEnds;
+  if (typeof ends === "number") return now < ends ? CAPS[0] : CAPS[1];
   const latest = Math.max(0, ...Object.values(state.chars).map(memberSince));
   return latest && now - latest <= MEMBER_KEEP_MS ? CAPS[0] : ch.cap ?? CAPS[1];
 }
@@ -1300,18 +1314,20 @@ function applyLanguage() {
 
 // ── Start ──────────────────────────────────────────────────────────────────
 (async () => {
-  const [chars, prefs, servers] = await Promise.all([
+  const [chars, prefs, servers, account] = await Promise.all([
     a2.storage.get("chars").catch(() => null),
     a2.storage.get("prefs").catch(() => null),
     a2.storage.get("servers").catch(() => null),
+    a2.storage.get("account").catch(() => null),
   ]);
   if (chars && typeof chars === "object") state.chars = chars;
   if (servers && typeof servers === "object") state.servers = servers;
+  if (account && typeof account === "object") state.account = account;
   Object.assign(state.prefs, prefs || {});
   // Before 1.4.19 a Chime box: off stays off, on is the chime.
   if (prefs?.chime === false && !prefs.sound) state.prefs.sound = "off";
   delete state.prefs.chime;
-  for (const key of ["chars", "prefs", "servers"]) written[key] = JSON.stringify(state[key]);
+  for (const key of ["chars", "prefs", "servers", "account"]) written[key] = JSON.stringify(state[key]);
   // Characters kept with no server (#122): gone where the same name has its
   // server, what they had that it lacks kept with it.
   let merged = false;

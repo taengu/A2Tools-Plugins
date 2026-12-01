@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.22",
+    "en": "The Odyle Energy cap (840 or 560) and Shugo keys (21 or 12) follow your membership as the game reports it, so they go back to 560 and 12 once it ends (meter 2.1.9 or later).",
+    "ko": "오드 에너지 최대치(840 또는 560)와 슈고 열쇠(21 또는 12)가 게임이 알려 주는 멤버십을 따르므로, 멤버십이 끝나면 다시 560과 12가 됩니다(미터 2.1.9 이상).",
+    "ja": "オードエネルギーの上限（840 または 560）とシューゴの鍵（21 または 12）がゲームの伝えるメンバーシップに従い、終了すると 560 と 12 に戻ります（メーター 2.1.9 以降）。",
+    "de": "Das Odyle-Energie-Maximum (840 oder 560) und die Shugo-Schlüssel (21 oder 12) folgen deiner Mitgliedschaft, wie das Spiel sie meldet, und fallen nach ihrem Ende auf 560 und 12 zurück (ab Meter 2.1.9).",
+    "fr": "Le maximum d'énergie d'Odyle (840 ou 560) et les clés Shugo (21 ou 12) suivent votre abonnement tel que le jeu l'indique, et reviennent à 560 et 12 à sa fin (meter 2.1.9 ou plus).",
+    "es": "El máximo de energía de Odyle (840 o 560) y las llaves Shugo (21 o 12) siguen tu membresía tal como la indica el juego, y vuelven a 560 y 12 cuando termina (medidor 2.1.9 o posterior).",
+    "pt": "O máximo de energia de Odyle (840 ou 560) e as chaves Shugo (21 ou 12) seguem a sua assinatura como o jogo a informa, e voltam a 560 e 12 quando ela termina (medidor 2.1.9 ou mais recente).",
+    "ru": "Максимум энергии Одила (840 или 560) и ключи шиго (21 или 12) следуют за подпиской, как её сообщает игра, и после её окончания возвращаются к 560 и 12 (метр 2.1.9 и новее).",
+    "zh-Hans": "奥德能量上限（840 或 560）和树古钥匙（21 或 12）按游戏告知的会员状态显示，会员结束后恢复为 560 和 12（计量器 2.1.9 及以上）。",
+    "zh-Hant": "奧德能量上限（840 或 560）和樹古鑰匙（21 或 12）依遊戲告知的會員狀態顯示，會員結束後恢復為 560 和 12（計量器 2.1.9 以上）。"
+  },
+  {
     "version": "1.4.21",
     "en": "Abyss Corridors count the new pity corridor when your side holds no artifact. Combat power in aqua and short, as in the game (113.1K, full number on hover). The Odyle Energy icon beside energy, held Odyle and items ending soon.",
     "ko": "우리 진영이 유물을 하나도 차지하지 못했을 때 열리는 보상 회랑을 어비스 회랑에 셉니다. 전투력을 게임처럼 청록색으로 짧게 표시(113.1K, 마우스를 올리면 전체 숫자). 에너지, 보유한 오드, 곧 만료되는 아이템 옆에 오드 에너지 아이콘.",
@@ -50,18 +63,5 @@
     "ru": "Полоски Энергии Одила в таблице контента тоже синие.",
     "zh-Hans": "内容表中的奥德能量进度条也改为蓝色。",
     "zh-Hant": "內容表中的奧德能量進度條也改為藍色。"
-  },
-  {
-    "version": "1.4.17",
-    "en": "Each character shows its class emblem, as on the Discord status, instead of an initial; Odyle energy is in blue.",
-    "ko": "캐릭터마다 첫 글자 대신 디스코드 상태와 같은 직업 문장이 보이고, 오드 에너지는 파란색으로 표시됩니다.",
-    "ja": "各キャラクターに頭文字の代わりに Discord のステータスと同じクラスの紋章が表示され、オードエネルギーは青で表示されます。",
-    "de": "Jeder Charakter zeigt statt eines Anfangsbuchstabens sein Klassenemblem wie im Discord-Status; Odyle-Energie ist blau.",
-    "fr": "Chaque personnage affiche l'emblème de sa classe, comme sur le statut Discord, au lieu d'une initiale ; l'énergie d'Odyle est en bleu.",
-    "es": "Cada personaje muestra el emblema de su clase, como en el estado de Discord, en vez de una inicial; la energía de Odyle va en azul.",
-    "pt": "Cada personagem mostra o emblema da sua classe, como no status do Discord, em vez de uma inicial; a energia de Odyle aparece em azul.",
-    "ru": "У каждого персонажа вместо буквы — эмблема класса, как в статусе Discord; энергия Одила показана синим.",
-    "zh-Hans": "每个角色显示与 Discord 状态相同的职业徽章，而不是首字母；奥德能量改为蓝色。",
-    "zh-Hant": "每個角色顯示與 Discord 狀態相同的職業徽章，而非首字母；奧德能量改為藍色。"
   }
 ]
