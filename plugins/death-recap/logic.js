@@ -3,6 +3,10 @@
 (() => {
   // Deaths kept, the oldest dropped first.
   const MAX_DEATHS = 2000;
+  // And no more than fits in this many bytes saved: the meter takes at most
+  // 1 MB per key, and 2000 deaths with their assists came to about 1.4 MB,
+  // past which every save would have been refused.
+  const MAX_BYTES = 900 * 1024;
   // Skills kept per death.
   const MAX_SKILLS = 5;
   // Assists kept per death.
@@ -34,7 +38,18 @@
   const add = (history, recap) => {
     const e = entryOf(recap);
     if (history.some((h) => h.at === e.at && h.name === e.name)) return history;
-    return [e, ...history].sort((a, b) => b.at - a.at).slice(0, MAX_DEATHS);
+    return fit([e, ...history].sort((a, b) => b.at - a.at).slice(0, MAX_DEATHS));
+  };
+
+  // The newest deaths that fit in MAX_BYTES (UTF-8, as the meter counts).
+  const bytes = (v) => new TextEncoder().encode(JSON.stringify(v)).length;
+  const fit = (list) => {
+    let total = 2;
+    for (let i = 0; i < list.length; i++) {
+      total += bytes(list[i]) + 1;
+      if (total > MAX_BYTES) return list.slice(0, i);
+    }
+    return list;
   };
 
   // A player is a name on a server: two servers may each have one.
@@ -73,7 +88,7 @@
     return String(n);
   };
 
-  const api = { entryOf, add, tally, timesBy, cpText, MAX_DEATHS };
+  const api = { entryOf, add, fit, tally, timesBy, cpText, MAX_DEATHS, MAX_BYTES };
   if (typeof module !== "undefined") module.exports = api;
   else globalThis.RecapLogic = api;
 })();

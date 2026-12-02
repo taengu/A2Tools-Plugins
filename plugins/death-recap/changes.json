@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.5.1",
+    "en": "Long death histories keep saving: the oldest deaths go first once the history nears the meter's storage limit.",
+    "ko": "긴 사망 기록도 계속 저장됩니다. 기록이 미터의 저장 한도에 가까워지면 가장 오래된 사망부터 지웁니다.",
+    "ja": "長いデス履歴も保存され続けます。履歴がメーターの保存上限に近づくと、古いデスから消えます。",
+    "de": "Lange Todesverläufe werden weiter gespeichert: Nahe der Speichergrenze des Meters fallen die ältesten Tode zuerst weg.",
+    "fr": "Les longs historiques de morts continuent d’être enregistrés : près de la limite de stockage du compteur, les morts les plus anciennes partent en premier.",
+    "es": "Los historiales de muertes largos se siguen guardando: cerca del límite de almacenamiento del medidor, se quitan primero las muertes más antiguas.",
+    "pt": "Históricos de mortes longos continuam sendo salvos: perto do limite de armazenamento do medidor, as mortes mais antigas saem primeiro.",
+    "ru": "Длинная история смертей продолжает сохраняться: у предела хранилища метра первыми удаляются самые старые смерти.",
+    "zh-Hant": "死亡紀錄很長時也能繼續儲存：接近計量器的儲存上限時，最早的死亡紀錄會先被刪除。",
+    "zh-Hans": "死亡记录很长时也能继续保存：接近计量器的存储上限时，最早的死亡记录会先被删除。"
+  },
+  {
     "version": "0.5.0",
     "en": "Your own sounds: choose a sound file for a kill, an assist, a spree and a death in Settings, played instead of the built-in sound. The spree sound plays from the streak you pick.",
     "ko": "내 소리: 설정에서 처치, 어시스트, 연속 처치, 사망에 쓸 소리 파일을 고르면 기본 소리 대신 재생됩니다. 연속 처치 소리는 고른 연속 횟수부터 납니다.",
