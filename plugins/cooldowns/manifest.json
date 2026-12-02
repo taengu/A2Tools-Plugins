@@ -1,7 +1,7 @@
 {
   "id": "cooldowns",
   "name": "Cooldowns",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "apiVersion": 2,
   "author": "A2 Tools",
   "description": "Your skill cooldowns and buffs on bars of your own over the game (square or round icons, or timer bars), with presets per class, crowd control on you as a banner, your HP and mana, and a sound or your skill's name spoken when one is ready.",
@@ -16,7 +16,15 @@
     "decoder:buff-added",
     "decoder:buff-changed",
     "decoder:buff-removed",
-    "decoder:resources"
+    "decoder:resources",
+    "hotkeys"
+  ],
+  "hotkeys": [
+    {
+      "id": "next-preset",
+      "label": { "en": "Next preset", "ko": "다음 프리셋", "ja": "次のプリセット", "de": "Nächste Vorlage", "fr": "Préréglage suivant", "es": "Siguiente ajuste", "pt": "Próxima predefinição", "ru": "Следующий набор", "zh-Hant": "下一個預設組合", "zh-Hans": "下一个预设方案" },
+      "default": ""
+    }
   ],
   "decoders": [
     {

@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.1",
+    "en": "A hotkey for Next preset: set it in Settings → Keybinds, under Plugins (meter 2.1.10 or later).",
+    "ko": "다음 프리셋 단축키: 설정 → 단축키의 플러그인에서 지정하세요 (미터 2.1.10 이상).",
+    "ja": "「次のプリセット」のホットキー：設定 → キー割り当ての「プラグイン」で設定できます（メーター2.1.10以降）。",
+    "de": "Ein Tastenkürzel für „Nächste Vorlage“: festlegen unter Einstellungen → Tastenbelegung, bei Plugins (Meter 2.1.10 oder neuer).",
+    "fr": "Un raccourci pour Préréglage suivant : à choisir dans Paramètres → Raccourcis, sous Plugins (compteur 2.1.10 ou plus récent).",
+    "es": "Un atajo para Siguiente ajuste: asígnalo en Ajustes → Atajos de teclado, en Plugins (medidor 2.1.10 o posterior).",
+    "pt": "Um atalho para Próxima predefinição: defina em Configurações → Atalhos de teclado, em Plugins (medidor 2.1.10 ou mais recente).",
+    "ru": "Горячая клавиша для «Следующий набор»: задайте её в Настройки → Горячие клавиши, в разделе «Плагины» (метр 2.1.10 или новее).",
+    "zh-Hant": "「下一個預設組合」快捷鍵：在「設定 → 快捷鍵」的「外掛程式」中設定（計量器 2.1.10 以上）。",
+    "zh-Hans": "“下一个预设方案”快捷键：在“设置 → 快捷键”的“插件”中设置（计量器 2.1.10 及以上）。"
+  },
+  {
     "version": "0.3.0",
     "en": "Bars of your own, each with its skills and buffs and its look: square or round icons, or timer bars. Buff stacks; a glow while ready. Presets per class with Next preset. Crowd control on you as a banner with the time left. Your HP, mana and flight power as thin bars.",
     "ko": "나만의 바: 바를 추가하고 스킬과 버프를 원하는 바에 놓은 뒤, 바마다 사각·원형 아이콘이나 이름이 있는 타이머 막대로 모양을 정할 수 있습니다. 버프 중첩 수 표시, 준비된 스킬 빛남. 직업별 프리셋과 '다음 프리셋' 버튼. 내게 걸린 상태 이상을 남은 시간과 함께 띠로 표시. 내 HP·MP·비행력을 얇은 막대로, 버프와 함께 표시.",
@@ -50,18 +63,5 @@
     "ru": "Откаты у жрецов и чародеев больше не отображаются короче (сокращение от срабатывания принималось за весь откат), а Молния жреца отслеживается с момента отпускания. Выученные раньше времена переучиваются один раз.",
     "zh-Hant": "治癒星與護法星的冷卻不再顯示得較短（觸發效果縮短的時間被當成整個冷卻），治癒星的雷擊從放開時開始追蹤。先前學到的時間會重新學習一次。",
     "zh-Hans": "治愈星与护法星的冷却不再显示得较短（触发效果缩短的时间被当成整个冷却），治愈星的雷击从松开时开始追踪。之前学到的时间会重新学习一次。"
-  },
-  {
-    "version": "0.2.13",
-    "en": "Long cooldowns no longer show far too short when a few skills have big cooldown reductions of their own.",
-    "ko": "일부 스킬에 자체 재사용 대기시간 감소가 크게 붙어 있어도 긴 재사용 대기시간이 지나치게 짧게 표시되지 않습니다.",
-    "ja": "一部のスキルに個別の大きなクールダウン短縮があっても、長いクールダウンが短すぎる表示にならなくなりました。",
-    "de": "Lange Abklingzeiten werden nicht mehr viel zu kurz angezeigt, wenn einzelne Skills eine große eigene Abklingzeitverkürzung haben.",
-    "fr": "Les longs temps de recharge ne s'affichent plus beaucoup trop courts quand quelques compétences ont leur propre grosse réduction.",
-    "es": "Los enfriamientos largos ya no se muestran demasiado cortos cuando algunas habilidades tienen su propia gran reducción de enfriamiento.",
-    "pt": "Recargas longas não aparecem mais curtas demais quando algumas habilidades têm sua própria grande redução de recarga.",
-    "ru": "Долгая перезарядка больше не показывается слишком короткой, если у отдельных умений есть своё большое сокращение перезарядки.",
-    "zh-Hant": "即使部分技能有各自大幅的冷卻縮減，較長的冷卻時間也不會再顯示得過短。",
-    "zh-Hans": "即使部分技能有各自大幅的冷却缩减，较长的冷却时间也不会再显示得过短。"
   }
 ]

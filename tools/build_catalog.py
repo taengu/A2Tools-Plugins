@@ -45,7 +45,10 @@ SKIP = {"README.md", "changes.json"}
 # Frames no decoder may read (the meter's REFUSED_OPCODES): another player
 # coming into view, and players' movement.
 REFUSED_OPCODES = {"44 36", "45 36", "1E 37", "1F 37", "20 37", "28 37", "29 37", "2A 37"}
-PERMISSIONS = {"storage", "notify", "events:character", "window", "feed:boss-timers", "widgets", "fps", "events:death-recap", "events:loot-rolls", "events:loot", "events:black-market", "events:kda", "events:stats", "events:inventory", "screenshot"}
+# "hotkeys": global hotkeys the manifest declares, set in Settings → Keybinds
+# (a2.on("hotkey"), meter 2.1.10). An older meter installs and runs the plugin
+# and ignores them, listing the permission by its name.
+PERMISSIONS = {"storage", "notify", "events:character", "window", "feed:boss-timers", "widgets", "fps", "events:death-recap", "events:loot-rolls", "events:loot", "events:black-market", "events:kda", "events:stats", "events:inventory", "screenshot", "hotkeys"}
 DECODER_TYPES = {"u8", "u16", "u32", "u64", "i32", "varint", "list"}
 
 
@@ -146,6 +149,69 @@ def unpacked(packed):
     return files
 
 
+# Global hotkeys a plugin declares (permission "hotkeys", meter 2.1.10), as the
+# meter checks them (plugins/hotkeys.rs): an id like a plugin's, once; a label
+# of 1 to 60 characters, or one per language with English; a default the
+# meter can bind ("Ctrl+Alt+N", "F9") or "" for none. At most 8.
+MAX_HOTKEYS = 8
+MAX_HOTKEY_LABEL = 60
+HOTKEY_MODIFIERS = {"ctrl", "control", "alt", "shift", "win", "super"}
+HOTKEY_KEYS = {
+    "BACKSPACE", "TAB", "ENTER", "RETURN", "ESC", "ESCAPE", "SPACE", "PAGEUP", "PAGEDOWN", "END", "HOME",
+    "LEFT", "UP", "RIGHT", "DOWN", "INSERT", "DELETE", "PAUSE", "SCROLLLOCK",
+    "NUMMUL", "NUMADD", "NUMSUB", "NUMDOT", "NUMDIV",
+    *(f"F{n}" for n in range(1, 25)), *(f"NUM{n}" for n in range(10)),
+    *"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ", *";=,-./`[\\]'",
+}
+
+
+def bindable(label):
+    keys = 0
+    for part in label.split("+"):
+        p = part.strip()
+        if p.lower() in HOTKEY_MODIFIERS:
+            continue
+        if p.upper() not in HOTKEY_KEYS:
+            return False
+        keys += 1
+    return keys == 1
+
+
+def check_hotkeys(name, manifest):
+    hotkeys = manifest.get("hotkeys", [])
+    if not hotkeys:
+        return
+    if not isinstance(hotkeys, list):
+        fail(name, "hotkeys: a list")
+    if "hotkeys" not in manifest.get("permissions", []):
+        fail(name, 'hotkeys need the permission "hotkeys"')
+    if len(hotkeys) > MAX_HOTKEYS:
+        fail(name, f"at most {MAX_HOTKEYS} hotkeys")
+    seen = set()
+    for h in hotkeys:
+        hid = h.get("id") if isinstance(h, dict) else None
+        if not isinstance(hid, str) or not ID.match(hid):
+            fail(name, f"hotkey id {hid!r}: lowercase letters, digits and '-' only")
+        if hid in seen:
+            fail(name, f"hotkey {hid!r} is declared twice")
+        seen.add(hid)
+        label = h.get("label")
+        if isinstance(label, dict):
+            if "en" not in label:
+                fail(name, f"hotkey {hid!r}: its label needs English (en)")
+            for lang in label:
+                if lang not in LANGS:
+                    fail(name, f"hotkey {hid!r}: unknown language {lang!r}")
+            texts = list(label.values())
+        else:
+            texts = [label]
+        if any(not isinstance(t, str) or not t.strip() or len(t) > MAX_HOTKEY_LABEL for t in texts):
+            fail(name, f"hotkey {hid!r}: a label of 1 to {MAX_HOTKEY_LABEL} characters")
+        default = h.get("default", "")
+        if not isinstance(default, str) or (default.strip() and not bindable(default)):
+            fail(name, f"hotkey {hid!r}: default {default!r} is not a key the meter can bind")
+
+
 def published_pack(entry):
     """The version's pack as already published, when it is: a published
     version never changes, and the same files gzipped by another zlib (a
@@ -211,6 +277,7 @@ def check(folder):
             numbers = {f.get("name") for f in decoder.get("fields", []) if f.get("type") in {"u16", "u32", "u64", "varint"}}
             if decoder["self"] not in numbers:
                 fail(name, f"decoder {decoder.get('name')}: \"self\" must name one of its number fields")
+    check_hotkeys(name, manifest)
 
     changes = check_changes(name, folder, manifest)
 

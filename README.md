@@ -82,6 +82,7 @@ A plugin runs in a sandboxed frame with no network, no access to the meter, and 
 | `feed:boss-timers` | Read the field boss timers and Abyss siege state players share through a2tools.app |
 | `fps` | Show the game's frame rate (on Windows, the meter asks to run as administrator for it) |
 | `screenshot` | Take screenshots of its own window, to the clipboard and the player's screenshot folder |
+| `hotkeys` | Hear the global hotkeys its manifest declares, once the player sets keys for them in Settings → Keybinds (meter 2.1.10); it is told only of those |
 | `decoder:<name>` | Receive the numbers its own named decoder reads from the game data |
 
 Decoders read numbers only, never text, so no name can be read from game data, and no decoder may read other players coming into view or anyone's movement. A decoder can also ask the meter to pass an event on only when a given entity is the player's own character: the plugin then never sees anyone else's id.

@@ -1458,7 +1458,7 @@ function usePreset(id) {
   renderBuffs();
   placeWidgets();
 }
-// Next preset (what a hotkey would do): the next of the class's, round.
+// Next preset (the button, and its hotkey): the next of the class's, round.
 function nextPreset() {
   const list = presets[mine.cls]?.list || [];
   if (!list.length) return;
@@ -1591,6 +1591,11 @@ a2.on("language", (code) => {
 });
 a2.on("locked", (on) => {
   els.lock.checked = !!on;
+});
+// The Next preset key the player set in Settings → Keybinds (manifest
+// "hotkeys", meter 2.1.10 on; older meters never send it).
+a2.on("hotkey", (d) => {
+  if (d && d.id === "next-preset") nextPreset();
 });
 a2.on("widget-message", ({ name, data }) => {
   if (data && data.room) onRoom(name, data.room, data.asked);

@@ -74,6 +74,7 @@ a2.ready()                            // once your handlers are set: queued even
 "bossMap" "bossLive" "abyss"  // field boss timers, Abyss artifacts               (feed:boss-timers)
 "fps"              // after a2.watchFps(true)                                     (fps)
 "widget-message"   // what one of your widgets posted                             (widgets)
+"hotkey"           // { id }: one of your manifest's "hotkeys" was pressed       (hotkeys, 2.1.10)
 "language" "theme" "compact" "visible" "game" "ping" "clock" "layout"
 "supplyBoards" "pairings" "abyssPairing"                                         // no permission
 
