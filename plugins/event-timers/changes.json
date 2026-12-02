@@ -63,18 +63,5 @@
     "ru": "Обратный отсчёт верен, даже если часы ПК спешат или отстают: с метром 2.1.4 и новее он идёт по реальному времени, и босс больше не появляется до конца отсчёта.",
     "zh-Hant": "即使電腦時鐘不準，倒數也正確：搭配 2.1.4 以上版本的計量器會依照實際時間，首領不會再在倒數結束前出現。",
     "zh-Hans": "即使电脑时钟不准，倒计时也正确：配合 2.1.4 及以上版本的计量器会按照实际时间，首领不会再在倒计时结束前出现。"
-  },
-  {
-    "version": "0.8.1",
-    "en": "The anchor can be dragged again after switching Layout between Icons and List in Settings (one of them stopped taking the mouse).",
-    "ko": "설정에서 배치를 아이콘과 목록 사이에서 바꾼 뒤에도 앵커를 끌 수 있습니다 (한쪽이 마우스에 반응하지 않았음).",
-    "ja": "設定でレイアウトをアイコンとリストで切り替えた後も、アンカーをドラッグできます（片方がマウスに反応しなくなっていました）。",
-    "de": "Der Anker lässt sich nach dem Wechsel der Darstellung zwischen Symbolen und Liste wieder ziehen (eine von beiden reagierte nicht auf die Maus).",
-    "fr": "L'ancre se déplace de nouveau après avoir changé la disposition entre Icônes et Liste dans les réglages (l'une des deux ne réagissait plus à la souris).",
-    "es": "El ancla se puede arrastrar de nuevo tras cambiar el diseño entre Iconos y Lista en los ajustes (uno de los dos dejaba de responder al ratón).",
-    "pt": "A âncora volta a poder ser arrastada depois de trocar o layout entre Ícones e Lista nas configurações (um dos dois deixava de responder ao mouse).",
-    "ru": "Якорь снова можно перетаскивать после переключения вида между значками и списком в настройках (один из них переставал реагировать на мышь).",
-    "zh-Hant": "在設定中將版面在圖示與清單之間切換後，錨點又能拖曳了（其中一種先前不回應滑鼠）。",
-    "zh-Hans": "在设置中将布局在图标与列表之间切换后，锚点又能拖动了（其中一种之前不响应鼠标）。"
   }
 ]

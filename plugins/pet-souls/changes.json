@@ -63,18 +63,5 @@
     "ru": "Фильтры: можно выбрать сразу несколько родов и уровней (например, Дикие и Вириды, уровни 0 и 1). «Все» сбрасывает выбор.",
     "zh-Hant": "篩選：可同時選擇多個種族和等級（例如野性和自然、0 級和 1 級）。「全部」會清除選擇。",
     "zh-Hans": "筛选：可同时选择多个种族和等级（例如野性和自然、0 级和 1 级）。“全部”会清除选择。"
-  },
-  {
-    "version": "0.8.6",
-    "en": "Pets: souls from dungeon monsters are now listed, so 39 pets gain sources, among them Krao Mutant in Krao Cave, and Fire Temple, Draupnir, Urugugu Canyon and other dungeons. Entering these dungeons now shows the monsters you need.",
-    "ko": "펫: 던전 몬스터가 주는 영혼을 표시하여 펫 39마리의 획득처가 늘었습니다. 크라오 동굴의 크라오 변이체, 불의 신전, 드라웁니르, 우루구구 협곡 등의 던전이 포함됩니다. 이 던전에 들어가면 필요한 몬스터가 표시됩니다.",
-    "ja": "ペット：ダンジョンのモンスターが落とす魂を表示し、39体のペットの入手先が増えました。クラオ洞窟のクラオ変異体、炎の神殿、ドラウプニル、ウルググ峡谷などのダンジョンです。これらのダンジョンに入ると必要なモンスターが表示されます。",
-    "de": "Haustiere: Seelen, die Dungeon-Monster fallen lassen, werden aufgeführt. 39 Haustiere erhalten Quellen, darunter Kraomutant in der Kraohöhle sowie Feuertempel, Draupnir, Uruguguschlucht und weitere Dungeons. Beim Betreten dieser Dungeons erscheinen die benötigten Monster.",
-    "fr": "Familiers : les âmes que lâchent les monstres de donjon sont listées, et 39 familiers gagnent des sources, dont Mutant Krao dans la Grotte de Krao, ainsi que le Temple Divin du Feu, Draupnir, le Canyon Urugugu et d'autres donjons. Y entrer montre les monstres utiles.",
-    "es": "Mascotas: se listan las almas que sueltan los monstruos de mazmorra, y 39 mascotas ganan fuentes, entre ellas Mutación de Krao en la Cueva de Krao, además del Templo de Fuego, Draupnir, el Cañón de Urugugu y otras mazmorras. Al entrar se ven los monstruos que necesitas.",
-    "pt": "Mascotes: as almas que monstros de masmorra soltam são listadas, e 39 mascotes ganham fontes, entre elas Aberração de Krao na Caverna de Krao, além do Templo Divino do Fogo, Draupnir, o Desfiladeiro de Urugugu e outras masmorras. Ao entrar, os monstros necessários aparecem.",
-    "ru": "Питомцы: показаны души, которые роняют монстры подземелий, и у 39 питомцев появились источники, среди них мутант крао в пещере крао, а также храм огня, Драупнир, ущелье ауругу и другие подземелья. При входе в них видны нужные монстры.",
-    "zh-Hant": "寵物：列出副本怪物掉落的靈魂，39 隻寵物新增來源，包括克勞洞穴的克勞變異體，以及火之神殿、德拉烏伯尼爾、烏努庫庫峽谷等副本。進入這些副本時會顯示你需要的怪物。",
-    "zh-Hans": "宠物：列出副本怪物掉落的灵魂，39 只宠物新增来源，包括克劳洞穴的克劳变异体，以及火之神殿、德拉乌伯尼尔、乌努库库峡谷等副本。进入这些副本时会显示你需要的怪物。"
   }
 ]

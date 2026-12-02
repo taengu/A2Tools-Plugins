@@ -63,18 +63,5 @@
     "ru": "Откаты учитывают сокращение перезарядки вашего персонажа (метр 2.0.96) и специализации каждого умения (Повелитель бурь 90 с). Иллюзорный двойник: 60 с. Время, замеренное под временным сокращением, больше не укорачивает остальные.",
     "zh-Hant": "冷卻會套用你角色的冷卻縮減（計量器 2.0.96）與各技能的特化（疾風權能 90 秒）。幻影分身為 60 秒。在暫時縮減下測得的時間不再縮短其他技能。",
     "zh-Hans": "冷却会应用你角色的冷却缩减（计量器 2.0.96）与各技能的特化（疾风权能 90 秒）。幻影分身为 60 秒。在暂时缩减下测得的时间不再缩短其他技能。"
-  },
-  {
-    "version": "0.2.14",
-    "en": "Cooldowns no longer run short for Clerics and Chanters (a proc's time cut was taken for the whole cooldown), and a Cleric's Bolt is tracked from its release. Times learnt before are relearnt once.",
-    "ko": "치유성과 호법성의 재사용 대기시간이 더 이상 짧게 표시되지 않으며(발동 효과로 줄어든 시간을 전체 대기시간으로 착각했습니다), 치유성의 번개는 시전을 놓는 순간부터 추적됩니다. 이전에 학습한 시간은 한 번 다시 학습합니다.",
-    "ja": "クレリックとチャンターのクールダウンが短く表示されなくなりました（発動効果で減った時間を全体と取り違えていました）。クレリックのボルトは放った時点から追跡します。以前に学習した時間は一度だけ学び直します。",
-    "de": "Abklingzeiten laufen für Kleriker und Kantoren nicht mehr zu kurz (eine Verkürzung durch einen Proc galt als ganze Abklingzeit), und der Blitz des Klerikers wird ab dem Loslassen verfolgt. Bisher gelernte Zeiten werden einmal neu gelernt.",
-    "fr": "Les temps de recharge ne sont plus trop courts pour les clercs et les aèdes (la réduction d'un effet était prise pour la recharge entière), et l'Éclair du clerc est suivi dès son relâchement. Les temps appris avant sont réappris une fois.",
-    "es": "Los tiempos de reutilización ya no son cortos para clérigos y cantores (la reducción de un efecto se tomaba por la recarga completa), y el Rayo del clérigo se sigue desde que se suelta. Los tiempos aprendidos antes se reaprenden una vez.",
-    "pt": "As recargas não aparecem mais curtas para clérigos e cantores (a redução de um efeito era tomada pela recarga inteira), e o Raio do clérigo é acompanhado a partir do momento em que é solto. Os tempos aprendidos antes são reaprendidos uma vez.",
-    "ru": "Откаты у жрецов и чародеев больше не отображаются короче (сокращение от срабатывания принималось за весь откат), а Молния жреца отслеживается с момента отпускания. Выученные раньше времена переучиваются один раз.",
-    "zh-Hant": "治癒星與護法星的冷卻不再顯示得較短（觸發效果縮短的時間被當成整個冷卻），治癒星的雷擊從放開時開始追蹤。先前學到的時間會重新學習一次。",
-    "zh-Hans": "治愈星与护法星的冷却不再显示得较短（触发效果缩短的时间被当成整个冷却），治愈星的雷击从松开时开始追踪。之前学到的时间会重新学习一次。"
   }
 ]
