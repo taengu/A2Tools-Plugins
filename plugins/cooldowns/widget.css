@@ -118,3 +118,206 @@ body:not(.locked) .slot { cursor: grab; }
 }
 @keyframes flash { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .slot.flash::after { animation-duration: 1ms; } }
+
+/* 0.3.0 ----------------------------------------------------------------- */
+.grid[hidden] { display: none; }
+/* Parts only some styles use. */
+.cring, .tfill, .label { display: none; }
+/* A buff's stacks, top left. */
+.stNum { left: 3px; top: 3px; font-size: calc(var(--s) * 0.26); color: #fff; }
+/* Glow while ready: a skill that can be used keeps a soft halo. */
+.glowReady .slot.ready:not(.idle):not(.charged) {
+  box-shadow: 0 0 0 1px rgba(255, 226, 140, 0.9), 0 0 calc(var(--s) * 0.22) rgba(255, 214, 102, 0.75), 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Round icons: a circle, the cooldown a ring that drains round it. */
+.style-round .slot { border-radius: 50%; }
+.style-round .slot .art,
+.style-round .slot .sweep,
+.style-round .slot .ring,
+.style-round .slot.flash::after { border-radius: 50%; }
+.style-round .slot .sweep { background: rgba(0, 0, 0, 0.45); }
+.style-round .cring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: max(2px, calc(var(--s) * 0.08));
+  background: conic-gradient(#ffd166 var(--p, 0deg), rgba(0, 0, 0, 0.55) 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.style-round .slot.cooling .cring { display: block; }
+.style-round .slot.charged .cring { opacity: 0.55; }
+.style-round .slot .bar { display: none; }
+.style-round .slot.buffing .ring { display: block; }
+.style-round .slot.both .ring { inset: 12%; }
+.style-round .slot.buffing { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8), 0 0 5px rgba(95, 208, 138, 0.55), 0 2px 6px rgba(0, 0, 0, 0.5); }
+.glowReady.style-round .slot.ready:not(.idle):not(.charged) { box-shadow: 0 0 0 2px rgba(255, 226, 140, 0.95), 0 0 calc(var(--s) * 0.3) rgba(255, 214, 102, 0.8); }
+.style-round .stNum { left: 50%; top: 2px; transform: translateX(-50%); }
+.style-round .chNum { right: 1px; bottom: auto; top: calc(var(--s) * 0.64); }
+.style-round .buffNum { left: 50%; transform: translateX(-50%); bottom: 4px; }
+/* The seconds under the icon: the slot is that much taller, the circle on top. */
+.style-round.numUnder .slot {
+  height: calc(var(--s) * 1.34);
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  box-shadow: none;
+}
+.style-round.numUnder .slot > .art,
+.style-round.numUnder .slot > .sweep,
+.style-round.numUnder .slot > .cring,
+.style-round.numUnder .slot > .ring { inset: 0 0 auto 0; height: var(--s); }
+.style-round.numUnder .slot > .art { background-color: #10161f; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8), 0 2px 6px rgba(0, 0, 0, 0.5); }
+.style-round.numUnder .slot.flash::after { inset: 0 0 auto 0; height: var(--s); }
+.style-round.numUnder .cdNum,
+.style-round.numUnder .slot.both .cdNum {
+  inset: var(--s) 0 auto 0;
+  height: calc(var(--s) * 0.34);
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--s) * 0.28);
+}
+.style-round.numUnder .buffNum { bottom: auto; top: calc(var(--s) * 1.04); }
+.style-round.numUnder .slot.cooling .buffNum { display: none; }
+.style-round.numUnder.glowReady .slot.ready:not(.idle):not(.charged) { box-shadow: none; }
+.style-round.numUnder.glowReady .slot.ready:not(.idle):not(.charged) > .art { box-shadow: 0 0 0 2px rgba(255, 226, 140, 0.95), 0 0 calc(var(--s) * 0.3) rgba(255, 214, 102, 0.8); }
+
+/* Timer bars: icon, name and the seconds left on the right, over a fill
+   that drains (or fills) with the time. */
+.grid.style-timer { flex-wrap: nowrap; }
+.grid.style-timer.down { flex-direction: column; }
+.grid.style-timer.up { flex-direction: column-reverse; }
+.style-timer .slot {
+  width: 100%;
+  height: var(--rh);
+  border-radius: 4px;
+  background: rgba(10, 14, 20, 0.82);
+}
+.style-timer .art { inset: 0 auto 0 0; width: var(--rh); }
+.style-timer .tfill {
+  display: block;
+  position: absolute;
+  left: var(--rh);
+  top: 0;
+  bottom: 0;
+  width: calc((100% - var(--rh)) * var(--fn, 1));
+  background: linear-gradient(180deg, rgba(240, 178, 64, 0.85), rgba(168, 108, 22, 0.85));
+}
+.style-timer .slot.buffing:not(.cooling) .tfill { background: linear-gradient(180deg, rgba(95, 208, 138, 0.8), rgba(46, 140, 86, 0.8)); }
+.style-timer .slot.ready:not(.cooling):not(.buffing) .tfill { background: linear-gradient(180deg, rgba(143, 194, 255, 0.4), rgba(80, 130, 200, 0.4)); }
+.style-timer .slot.off .tfill { background: rgba(255, 255, 255, 0.06); }
+.style-timer .label {
+  display: block;
+  position: absolute;
+  left: calc(var(--rh) + 6px);
+  right: calc(var(--rh) * 1.9);
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 600 calc(var(--rh) * 0.5) / var(--rh) "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  text-shadow: 0 0 2px #000, 0 1px 2px #000;
+}
+.style-timer .sweep, .style-timer .ring, .style-timer .bar { display: none !important; }
+.style-timer .cdNum, .style-timer .slot.both .cdNum, .style-timer .buffNum {
+  inset: 0 6px 0 auto;
+  display: grid;
+  place-items: center end;
+  font-size: calc(var(--rh) * 0.56);
+  color: #fff;
+}
+.style-timer .slot.cooling .buffNum { display: none; }
+.style-timer .chNum { left: calc(var(--rh) - 12px); right: auto; bottom: 1px; font-size: calc(var(--rh) * 0.42); }
+.style-timer .stNum { left: 2px; top: 1px; font-size: calc(var(--rh) * 0.42); }
+.style-timer .slot.buffing { box-shadow: 0 0 0 1px rgba(95, 208, 138, 0.8), 0 2px 6px rgba(0, 0, 0, 0.5); }
+.glowReady.style-timer .slot.ready:not(.idle):not(.charged) { box-shadow: 0 0 0 1px rgba(255, 226, 140, 0.9), 0 0 8px rgba(255, 214, 102, 0.6); }
+.style-timer .slot.flash::after { box-shadow: inset 0 0 0 2px #fff6c2, inset 0 0 calc(var(--rh) * 0.6) rgba(255, 236, 140, 0.8); }
+
+/* The crowd control banner: icon, "Stunned", "1.7 seconds", a line that drains. */
+.mode-control, .mode-vitals { display: flex; align-items: center; justify-content: center; }
+.cc {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: calc(10px * var(--k, 1));
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  padding: 6px 12px 9px 7px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(60, 10, 14, 0.92), rgba(24, 8, 12, 0.82));
+  box-shadow: 0 0 0 1px rgba(255, 92, 92, 0.55), 0 4px 14px rgba(0, 0, 0, 0.6);
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+.cc[hidden] { display: none; }
+.cc.sample { opacity: 0.7; outline: 1px dashed rgba(255, 255, 255, 0.5); }
+.ccIcon {
+  flex: none;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: #10161f center / cover no-repeat;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8), 0 0 8px rgba(255, 80, 80, 0.45);
+}
+.ccText { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.ccName {
+  font-size: calc(22px * var(--k, 1));
+  font-weight: 700;
+  font-variation-settings: "wght" 700, "wdth" 87.5;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px #000;
+}
+.ccTime { font-size: calc(14px * var(--k, 1)); color: rgba(255, 220, 220, 0.85); font-variant-numeric: tabular-nums; }
+.ccLine { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, 0.12); }
+.ccLine i { display: block; height: 100%; width: var(--w, 100%); background: #ff5c5c; box-shadow: 0 0 6px rgba(255, 92, 92, 0.9); }
+
+/* Your HP and mana: thin bars, then your buffs as small icons. */
+.vit { box-sizing: border-box; width: calc(100% - 12px); display: grid; gap: 3px; font-family: "Bahnschrift", "Segoe UI", sans-serif; }
+.vbar {
+  position: relative;
+  height: 8px;
+  border-radius: 3px;
+  background: rgba(8, 10, 14, 0.82);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+.vbar[hidden] { display: none; }
+.vbar.hp { height: 12px; }
+.vbar.fp { height: 6px; }
+.vbar i { position: absolute; inset: 0 auto 0 0; width: var(--f, 0%); transition: width 0.15s linear; }
+.vbar.hp i { background: linear-gradient(180deg, #ff7b6b, #c8322a); }
+.vbar.mp i { background: linear-gradient(180deg, #6fb6ff, #2b64c8); }
+.vbar.fp i { background: linear-gradient(180deg, #b9f2ff, #4fb3d0); }
+.vbar.unknown i { width: 0; }
+.vbar b, .vbar span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  align-items: center;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 2px #000, 0 0 2px #000;
+}
+.vbar b { left: 4px; }
+.vbar span { right: 4px; font-variant-numeric: tabular-nums; }
+.vbar.mp b, .vbar.mp span { font-size: 7px; }
+.vbar.fp b, .vbar.fp span { display: none; }
+.vbuffs { display: flex; gap: 3px; height: 30px; margin-top: 1px; }
+.vbuffs[hidden] { display: none; }
+.vb { position: relative; width: 24px; height: 30px; flex: none; }
+.vb i { position: absolute; inset: 0 0 auto 0; height: 24px; border-radius: 3px; background: #10161f center / cover no-repeat; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85); }
+.vb::after { content: ""; position: absolute; left: 0; top: 25px; height: 2px; width: var(--w, 100%); background: #5fd08a; }
+.vb .t { position: absolute; left: 0; right: 0; bottom: 7px; text-align: center; font-size: 9px; font-weight: 600; color: #9ff0b8; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.vb .st { position: absolute; right: 1px; top: 0; font-size: 9px; font-weight: 700; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; }

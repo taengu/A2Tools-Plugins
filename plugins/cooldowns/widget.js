@@ -1,9 +1,14 @@
-// A bar of icons: what the plugin's page sends it ({ look, slots }), timed
-// here against the clock, dragged unless locked; a double-click opens the
-// settings.
+// A widget: a bar of icons (what the plugin's page sends it: { look, slots }),
+// the crowd control banner ({ kind: "control" }) or your HP and mana
+// ({ kind: "vitals" }). Timed here against the clock, dragged unless locked;
+// a double-click opens the settings.
 const grid = document.querySelector(".grid");
 let locked = false;
-let look = { size: 42, direction: "right", opacity: 1, numbers: true, readyGlow: true, ring: false, show: "cooling" };
+// The meter's Edit layout: placed as if unlocked.
+let editing = false;
+const held = () => locked && !editing;
+let mode = "bar";
+let look = { size: 42, direction: "right", opacity: 1, numbers: true, readyGlow: true, ring: false, show: "cooling", style: "square" };
 let slots = [];
 const nodes = new Map(); // key -> { el, slot, wasCooling }
 
@@ -14,14 +19,21 @@ const fmt = (ms) => {
   return s.toFixed(1);
 };
 
+// The parts of an icon: the picture, the cooldown's sweep and ring, the
+// buff's ring and bar, a timer bar's fill and name, and the numbers.
+const PARTS = ["art", "sweep", "cring", "ring", "bar", "tfill", "label", "num cdNum", "num buffNum", "num chNum", "num stNum"];
+
 function build() {
+  if (mode !== "bar") return;
   document.documentElement.style.setProperty("--s", `${look.size}px`);
   document.documentElement.style.setProperty("--gap", `${Math.round(look.size * 0.08) + 2}px`);
-  grid.className = `grid ${look.direction}`;
+  document.documentElement.style.setProperty("--rh", `${Math.max(20, Math.round(look.size * 0.6))}px`);
+  const style = look.style || "square";
+  grid.className = `grid ${look.direction} style-${style}${style === "round" && look.numberAt === "under" ? " numUnder" : ""}${look.timerFill === "fill" ? " fillUp" : ""}${look.glow ? " glowReady" : ""}`;
   document.body.classList.toggle("noNumbers", !look.numbers);
   document.body.classList.toggle("ringMode", !!look.ring);
   // Out of combat the icons fade, unless they are unlocked to be placed.
-  grid.style.opacity = look.away && locked ? "0" : String(look.opacity ?? 1);
+  grid.style.opacity = look.away && held() ? "0" : String(look.opacity ?? 1);
   const keep = new Set(slots.map((s) => s.key));
   for (const [key, n] of nodes) {
     if (!keep.has(key)) {
@@ -34,8 +46,8 @@ function build() {
     if (!n) {
       const el = document.createElement("div");
       el.className = "slot";
-      for (const c of ["art", "sweep", "ring", "bar", "num cdNum", "num buffNum", "num chNum"]) {
-        const part = document.createElement(c.startsWith("num") ? "span" : "div");
+      for (const c of PARTS) {
+        const part = document.createElement(c.startsWith("num") || c === "label" ? "span" : "div");
         part.className = c;
         el.append(part);
       }
@@ -46,13 +58,18 @@ function build() {
     // From icons.js: on Linux a file path set from a script shows nothing.
     const url = s.icon && window.COOLDOWN_ICONS?.[s.icon];
     n.art.style.backgroundImage = url ? `url("${url}")` : "";
+    const label = n.el.querySelector(".label");
+    if (label && label.textContent !== (s.name || "")) label.textContent = s.name || "";
     grid.append(n.el);
   }
   tick();
 }
 
 function tick() {
+  if (mode === "control") return tickControl();
+  if (mode === "vitals") return tickVitals();
   const now = Date.now();
+  const fillUp = look.timerFill === "fill";
   for (const n of nodes.values()) {
     const s = n.slot;
     const el = n.el;
@@ -70,25 +87,34 @@ function tick() {
     el.classList.toggle("cooling", timing);
     el.classList.toggle("buffing", buffing);
     el.classList.toggle("both", timing && buffing);
+    // A skill that can be used: glows, with Glow while ready.
+    el.classList.toggle("ready", !s.buff && !cooling);
     // Still usable (a charge left): a lighter sweep, so it doesn't look
     // like a skill on cooldown.
     el.classList.toggle("charged", !cooling && recharging);
     const chNum = el.querySelector(".chNum");
     const chText = s.chMax && charges ? String(charges) : "";
     if (chNum.textContent !== chText) chNum.textContent = chText;
+    // A buff's stacks, from two.
+    const stNum = el.querySelector(".stNum");
+    const stText = buffing && s.stacks >= 2 ? String(s.stacks) : "";
+    if (stNum && stNum.textContent !== stText) stNum.textContent = stText;
     const active = cooling || buffing || recharging || s.always;
     // Settings' Show skill icons: while on cooldown (as a buff, while on
     // you), when ready (a charge left counts; its place kept while it
     // cools, so the others don't move with each cast), or always.
-    const mode = s.buff ? "cooling" : look.show;
-    const shown = mode === "always" || (mode === "ready" ? !cooling : active);
-    el.hidden = !shown && locked && mode !== "ready";
-    el.classList.toggle("vanish", !shown && locked && mode === "ready");
+    const when = s.buff ? "cooling" : look.show;
+    const shown = when === "always" || (when === "ready" ? !cooling : active);
+    el.hidden = !shown && held() && when !== "ready";
+    el.classList.toggle("vanish", !shown && held() && when === "ready");
     // Ready, in "when ready", is the point: not dimmed.
-    el.classList.toggle("idle", !active && mode !== "ready");
+    el.classList.toggle("idle", !active && when !== "ready");
     const cdNum = el.querySelector(".cdNum");
+    // How much of the cooldown is left, 0-1 (a timer bar's fill).
+    let fill = 1;
     if (timing) {
       const total = Math.max(1, end - start);
+      fill = Math.max(0, Math.min(1, (end - now) / total));
       el.style.setProperty("--p", `${Math.min(360, ((end - now) / total) * 360)}deg`);
       cdNum.textContent = fmt(end - now);
     } else {
@@ -103,10 +129,17 @@ function tick() {
       el.style.setProperty("--w", `${left * 100}%`);
       el.style.setProperty("--r", `${left * 360}deg`);
       el.querySelector(".buffNum").textContent = fmt(s.buffEnd - now);
+      if (!timing) fill = left;
     }
+    // A timer bar: what is left drains (or what has passed fills); a ready
+    // skill's is full.
+    const f = timing || buffing ? (fillUp ? 1 - fill : fill) : 1;
+    el.style.setProperty("--f", `${(f * 100).toFixed(1)}%`);
+    el.style.setProperty("--fn", f.toFixed(3));
     // A buff kept on screen while it isn't on you: near black. With the
     // ring, a buff's own icon dims and greys as it runs out.
-    const off = s.buff && !buffing;
+    // (A boolean: toggle() with undefined flips the class at every tick.)
+    const off = !!s.buff && !buffing;
     el.classList.toggle("off", off);
     const fade = 1 - left;
     const filter = off
@@ -130,15 +163,123 @@ function tick() {
 }
 setInterval(tick, 100);
 
+// ---- The crowd control banner ------------------------------------------------
+
+let control = null; // what the plugin last sent
+let ccEl = null;
+function controlEl() {
+  if (ccEl) return ccEl;
+  ccEl = document.createElement("div");
+  ccEl.className = "cc";
+  ccEl.innerHTML = '<div class="ccIcon"></div><div class="ccText"><div class="ccName"></div><div class="ccTime"></div></div><div class="ccLine"><i></i></div>';
+  document.body.append(ccEl);
+  return ccEl;
+}
+// "1.7 seconds", in the meter's language (its decimal comma too).
+function secondsText(ms) {
+  const s = Math.max(0, ms) / 1000;
+  let n;
+  try {
+    n = s.toLocaleString(control?.lang || "en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  } catch {
+    n = s.toFixed(1);
+  }
+  return String(control?.secs || "{s} seconds").replace("{s}", n);
+}
+function tickControl() {
+  if (!control) return;
+  const el = controlEl();
+  const now = Date.now();
+  el.style.setProperty("--k", String(control.scale || 1));
+  const cc = control.cc && control.cc.end > now ? control.cc : null;
+  // Unlocked, a stand-in shows where it goes.
+  const shown = cc || (!held() && control.sample);
+  el.hidden = !shown;
+  el.classList.toggle("sample", !cc);
+  if (shown) {
+    const it = cc || control.sample;
+    const icon = el.querySelector(".ccIcon");
+    const url = it.icon ? `url("${it.icon}")` : "";
+    if (icon.style.backgroundImage !== url) icon.style.backgroundImage = url;
+    const name = el.querySelector(".ccName");
+    if (name.textContent !== it.label) name.textContent = it.label;
+    const left = cc ? cc.end - now : 1700;
+    el.querySelector(".ccTime").textContent = secondsText(left);
+    const total = cc ? Math.max(1, cc.end - cc.start) : 2500;
+    el.style.setProperty("--w", `${Math.max(0, Math.min(1, left / total)) * 100}%`);
+  }
+  reportArea();
+}
+
+// ---- Your HP and mana ----------------------------------------------------------
+
+let vit = null;
+let vitEl = null;
+function vitalsEl() {
+  if (vitEl) return vitEl;
+  vitEl = document.createElement("div");
+  vitEl.className = "vit";
+  vitEl.innerHTML = ["hp", "mp", "fp"].map((k) => `<div class="vbar ${k}"><i></i><b></b><span></span></div>`).join("") + '<div class="vbuffs"></div>';
+  document.body.append(vitEl);
+  return vitEl;
+}
+function tickVitals() {
+  if (!vit) return;
+  const el = vitalsEl();
+  const now = Date.now();
+  for (const key of ["hp", "mp", "fp"]) {
+    const row = el.querySelector(`.vbar.${key}`);
+    row.hidden = key === "fp" && vit.look?.third !== "fp";
+    const r = vit.res?.[key];
+    const p = r && r.max > 0 ? Math.max(0, Math.min(1, r.v / r.max)) : null;
+    row.style.setProperty("--f", `${p == null ? 0 : (p * 100).toFixed(1)}%`);
+    row.classList.toggle("unknown", p == null);
+    row.querySelector("b").textContent = vit.words?.[key] || key.toUpperCase();
+    row.querySelector("span").textContent = vit.look?.numbers && p != null ? `${Math.round(p * 100)}%` : "";
+  }
+  const box = el.querySelector(".vbuffs");
+  box.hidden = !vit.look?.showBuffs;
+  const buffs = (vit.buffs || []).filter((b) => b.end > now);
+  while (box.children.length > buffs.length) box.lastChild.remove();
+  while (box.children.length < buffs.length) {
+    const b = document.createElement("div");
+    b.className = "vb";
+    b.innerHTML = "<i></i><span class=\"t\"></span><span class=\"st\"></span>";
+    box.append(b);
+  }
+  buffs.forEach((b, i) => {
+    const node = box.children[i];
+    const url = b.icon && window.COOLDOWN_ICONS?.[b.icon];
+    const bg = url ? `url("${url}")` : "";
+    const art = node.querySelector("i");
+    if (art.style.backgroundImage !== bg) art.style.backgroundImage = bg;
+    node.querySelector(".t").textContent = fmt(b.end - now);
+    node.querySelector(".st").textContent = b.stacks >= 2 ? String(b.stacks) : "";
+    node.style.setProperty("--w", `${Math.max(0, Math.min(1, (b.end - now) / Math.max(1, b.end - b.start))) * 100}%`);
+  });
+  reportArea();
+}
+
 a2.on("widget", (d) => {
   if (!d) return;
-  look = { ...look, ...(d.look || {}) };
-  slots = d.slots || [];
+  if (d.kind === "control" || d.kind === "vitals") {
+    if (mode !== d.kind) {
+      mode = d.kind;
+      document.body.classList.add(`mode-${mode}`);
+      grid.hidden = true;
+    }
+    if (mode === "control") control = d;
+    else vit = d;
+  } else {
+    look = { ...look, ...(d.look || {}) };
+    slots = d.slots || [];
+  }
   if (d.asked && JSON.stringify(d.asked) !== JSON.stringify(asked)) {
     asked = d.asked;
     roomSoon();
   }
-  build();
+  if (mode === "bar") build();
+  else tick();
 });
 
 // Tells the plugin how much room the page really has given the window size (see fits in plugin.js)
@@ -159,19 +300,29 @@ function reportRoom() {
   a2.widget.post({ room, asked }).catch(() => {});
 }
 window.addEventListener?.("resize", roomSoon);
-a2.on("locked", (on) => {
-  locked = !!on;
-  document.body.classList.toggle("locked", locked);
+const relock = () => {
+  document.body.classList.toggle("locked", held());
   build();
   tick();
+};
+a2.on("locked", (on) => {
+  locked = !!on;
+  relock();
+});
+a2.on("layout", (d) => {
+  editing = !!d?.editing;
+  relock();
 });
 
-// Only the icons take the mouse; clicks beside them go through to the game
+// Only what shows takes the mouse; clicks beside it go through to the game
 // (meter 2.0.70 on, Linux).
 let lastArea = "";
 function reportArea() {
   if (typeof a2.widget.area !== "function") return;
-  const rs = [...nodes.values()].filter((n) => !n.el.hidden && !n.el.classList.contains("vanish")).map((n) => n.el.getBoundingClientRect());
+  let rs;
+  if (mode === "control") rs = ccEl && !ccEl.hidden ? [ccEl.getBoundingClientRect()] : [];
+  else if (mode === "vitals") rs = vitEl ? [vitEl.getBoundingClientRect()] : [];
+  else rs = [...nodes.values()].filter((n) => !n.el.hidden && !n.el.classList.contains("vanish")).map((n) => n.el.getBoundingClientRect());
   let area = { x: 0, y: 0, width: 1, height: 1 };
   if (rs.length) {
     const x = Math.max(0, Math.floor(Math.min(...rs.map((r) => r.left))));
@@ -190,8 +341,8 @@ const DRAG_PX = 4;
 const DOUBLE_MS = 400;
 let press = null;
 let lastClick = 0;
-grid.addEventListener("mousedown", (e) => {
-  if (e.button !== 0 || locked || !e.target.closest(".slot")) return;
+document.addEventListener("mousedown", (e) => {
+  if (e.button !== 0 || held() || !e.target.closest?.(".slot, .cc, .vit")) return;
   e.preventDefault();
   press = { x: e.screenX, y: e.screenY };
 });

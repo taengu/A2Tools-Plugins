@@ -98,7 +98,7 @@ body { padding: 10px 12px 14px; }
 }
 .empty[hidden] { display: none; }
 .inline { display: inline-flex; gap: 6px; align-items: center; }
-input[type="number"], input[type="search"] {
+input[type="number"], input[type="search"], input[type="text"] {
   font: inherit;
   color: inherit;
   background: rgba(0, 0, 0, 0.35);
@@ -144,3 +144,21 @@ input[type="checkbox"] { color-scheme: dark; width: 16px; height: 16px; margin: 
 input[type="range"] { accent-color: var(--a2-accent, #5fbf87); width: 140px; }
 /* The voices' names are long: the list takes what the row leaves. */
 .voiceName { min-width: 0; max-width: 62%; text-overflow: ellipsis; }
+/* 0.3.0: the Bars and On you tabs. */
+.sub {
+  margin: 14px 0 4px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+.pane > .sub:first-child { margin-top: 2px; padding-top: 0; border-top: 0; }
+.label { margin: 6px 0 2px; color: rgba(233, 240, 248, 0.85); }
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; padding: 2px 0 4px; }
+.barSel, .presetSel { min-width: 0; flex: 1; }
+.barName, .presetName { min-width: 0; flex: 1; max-width: 60%; }
+.presetName { max-width: none; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.opt select { min-height: 22px; padding-top: 1px; padding-bottom: 1px; font-size: 12px; }
+.opt[hidden] { display: none; }

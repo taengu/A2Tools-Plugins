@@ -17,7 +17,8 @@
     <nav class="tabs" role="tablist">
       <button type="button" class="tab isActive" data-tab="skills" data-t="skills">Skills</button>
       <button type="button" class="tab" data-tab="buffs" data-t="buffs">Buffs</button>
-      <button type="button" class="tab" data-tab="look" data-t="look">Look</button>
+      <button type="button" class="tab" data-tab="look" data-t="bars">Bars</button>
+      <button type="button" class="tab" data-tab="onyou" data-t="onYou">On you</button>
       <button type="button" class="tab" data-tab="alerts" data-t="alerts">Alerts</button>
     </nav>
 
@@ -37,14 +38,23 @@
     </section>
 
     <section class="pane" data-pane="look" hidden>
-      <label class="row"><span data-t="layout">Layout</span>
-        <select class="layout">
-          <option value="combined" data-t="combined">One bar</option>
-          <option value="split" data-t="split">Skills and buffs apart</option>
+      <div class="row">
+        <select class="barSel" aria-label="Bar"></select>
+        <span class="inline">
+          <button type="button" class="btn addBar" data-t="addBar">Add bar</button>
+          <button type="button" class="btn removeBar" data-t="removeBar">Remove</button>
+        </span>
+      </div>
+      <label class="row"><span data-t="barName">Name</span><input type="text" class="barName" data-bl="name" maxlength="24" /></label>
+      <label class="row"><span data-t="style">Style</span>
+        <select data-bl="style">
+          <option value="square" data-t="styleSquare">Square icons</option>
+          <option value="round" data-t="styleRound">Round icons</option>
+          <option value="timer" data-t="styleTimer">Timer bars</option>
         </select>
       </label>
       <label class="row"><span data-t="size">Icon size</span>
-        <select class="size">
+        <select data-bl="size">
           <option value="32" data-t="small">Small</option>
           <option value="42" data-t="medium">Medium</option>
           <option value="54" data-t="large">Large</option>
@@ -52,7 +62,7 @@
         </select>
       </label>
       <label class="row"><span data-t="direction">Grows</span>
-        <select class="direction">
+        <select data-bl="direction">
           <option value="right" data-t="right">Right</option>
           <option value="left" data-t="left">Left</option>
           <option value="center" data-t="center">Centered</option>
@@ -60,27 +70,87 @@
           <option value="up" data-t="up">Up</option>
         </select>
       </label>
-      <label class="row"><span data-t="perLine">Icons per line</span><input type="number" class="perLine" min="1" max="20" step="1" /></label>
-      <label class="row"><span data-t="opacity">Opacity</span><input type="range" class="opacity" min="30" max="100" step="5" /></label>
-      <label class="row"><span data-t="buffStyle">A buff's time left</span>
-        <select class="buffStyle">
+      <label class="row" data-for="square round"><span data-t="perLine">Icons per line</span><input type="number" data-bl="perLine" min="1" max="20" step="1" /></label>
+      <label class="row" data-for="round"><span data-t="numberAt">Seconds</span>
+        <select data-bl="numberAt">
+          <option value="in" data-t="numberIn">In the icon</option>
+          <option value="under" data-t="numberUnder">Under the icon</option>
+        </select>
+      </label>
+      <label class="row" data-for="timer"><span data-t="timerWidth">Bar length</span><span class="num"><input type="number" data-bl="timerWidth" min="120" max="600" step="10" /> px</span></label>
+      <label class="row" data-for="timer"><span data-t="timerFill">Timer bars</span>
+        <select data-bl="timerFill">
+          <option value="drain" data-t="fillDrain">Drain</option>
+          <option value="fill" data-t="fillGrow">Fill</option>
+        </select>
+      </label>
+      <label class="row"><span data-t="opacity">Opacity</span><input type="range" data-bl="opacity" min="30" max="100" step="5" /></label>
+      <label class="row" data-for="square"><span data-t="buffStyle">A buff's time left</span>
+        <select data-bl="buffStyle">
           <option value="bar" data-t="styleBar">Green bar</option>
           <option value="ring" data-t="styleRing">Ring, icon dims</option>
         </select>
       </label>
       <label class="row"><span data-t="skillsShow">Show skill icons</span>
-        <select class="skillsShow">
+        <select data-bl="skillsShow">
           <option value="cooling" data-t="showCooling">While on cooldown</option>
           <option value="ready" data-t="showReady">When ready</option>
           <option value="always" data-t="showAlways">Always</option>
         </select>
       </label>
-      <label class="switch"><span data-t="numbers">Show seconds</span><input type="checkbox" class="numbers" /></label>
-      <label class="switch"><span data-t="readyGlow">Flash when ready</span><input type="checkbox" class="readyGlow" /></label>
+      <label class="switch"><span data-t="numbers">Show seconds</span><input type="checkbox" data-bl="numbers" /></label>
+      <label class="switch"><span data-t="readyGlow">Flash when ready</span><input type="checkbox" data-bl="readyGlow" /></label>
+      <label class="switch"><span data-t="glow">Glow while ready</span><input type="checkbox" data-bl="glow" /></label>
+      <p class="note" data-t="barsNote">Each bar is a widget of its own: drag it where you want it. Pick each skill's and buff's bar on its tab.</p>
+      <label class="row"><span data-t="skillBar">New skills go on</span><select class="skillBar"></select></label>
+      <label class="row"><span data-t="buffBar">New buffs go on</span><select class="buffBar"></select></label>
       <label class="switch"><span data-t="combatOnly">Hide outside combat</span><input type="checkbox" class="combatOnly" aria-describedby="combatLockNote" /></label>
       <label class="row combatAfterRow"><span data-t="combatAfter">after no skill for</span><span class="num"><input type="number" class="combatAfter" min="3" max="120" step="1" aria-describedby="combatLockNote" /> s</span></label>
       <p class="note" id="combatLockNote" data-t="combatLockNote">Applies when locked. Unlocked widgets stay visible for positioning.</p>
       <p class="note" data-t="help">Drag the icons anywhere. Double-click them to open this window.</p>
+
+      <h3 class="sub" data-t="presets">Presets</h3>
+      <div class="row">
+        <select class="presetSel" aria-label="Preset"></select>
+        <span class="inline">
+          <button type="button" class="btn presetNext" data-t="presetNext">Next preset</button>
+          <button type="button" class="btn presetDelete" data-t="presetDelete">Delete</button>
+        </span>
+      </div>
+      <div class="row">
+        <input type="text" class="presetName" data-tp="presetName" placeholder="New preset name" maxlength="32" />
+        <button type="button" class="btn presetSave" data-t="presetSaveNew">Save as new</button>
+      </div>
+      <p class="note" data-t="presetsNote">A preset keeps which skills and buffs are on which bar, for your class.</p>
+      <p class="note" data-t="hotkeyNote">A hotkey for Next preset needs a meter that gives plugins hotkeys; until then, use the button.</p>
+    </section>
+
+    <section class="pane" data-pane="onyou" hidden>
+      <h3 class="sub" data-t="ccTitle">Crowd control on you</h3>
+      <label class="switch"><span data-t="ccShow">Show crowd control</span><input type="checkbox" class="ccShow" /></label>
+      <label class="row"><span data-t="ccSize">Size</span>
+        <select class="ccSize">
+          <option value="small" data-t="small">Small</option>
+          <option value="medium" data-t="medium">Medium</option>
+          <option value="large" data-t="large">Large</option>
+        </select>
+      </label>
+      <p class="label" data-t="ccKinds">Show these</p>
+      <div class="kinds ccKinds"></div>
+      <p class="note" data-t="ccNote">A banner with the effect and the time left. Unlock the widgets to place it above your character.</p>
+
+      <h3 class="sub" data-t="vitalsTitle">Your HP and mana</h3>
+      <label class="switch"><span data-t="vitalsShow">Show HP and mana bars</span><input type="checkbox" class="vitals" /></label>
+      <label class="row"><span data-t="vitalsWidth">Width</span><span class="num"><input type="number" class="vitalsWidth" min="120" max="600" step="10" /> px</span></label>
+      <label class="row"><span data-t="third">Third bar</span>
+        <select class="vitalsThird">
+          <option value="off" data-t="thirdOff">None</option>
+          <option value="fp" data-t="thirdFp">Flight power</option>
+        </select>
+      </label>
+      <label class="switch"><span data-t="vitalsNumbers">Show percent</span><input type="checkbox" class="vitalsNumbers" /></label>
+      <label class="switch"><span data-t="vitalsBuffs">Your buffs under them</span><input type="checkbox" class="vitalsBuffs" /></label>
+      <p class="note" data-t="vitalsNote">The full values come at login.</p>
     </section>
 
     <section class="pane" data-pane="alerts" hidden>
@@ -107,6 +177,7 @@
     <script src="skills.js"></script>
     <script src="selfbuffs.js"></script>
     <script src="icons.js"></script>
+    <script src="controls.js"></script>
     <script src="i18n.js"></script>
     <script src="plugin.js"></script>
   </body>

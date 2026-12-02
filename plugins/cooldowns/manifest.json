@@ -1,10 +1,10 @@
 {
   "id": "cooldowns",
   "name": "Cooldowns",
-  "version": "0.2.16",
+  "version": "0.3.0",
   "apiVersion": 2,
   "author": "A2 Tools",
-  "description": "Your skill cooldowns and buffs as icons you place anywhere over the game, with a sound or your skill's name spoken when one is ready.",
+  "description": "Your skill cooldowns and buffs on bars of your own over the game (square or round icons, or timer bars), with presets per class, crowd control on you as a banner, your HP and mana, and a sound or your skill's name spoken when one is ready.",
   "permissions": [
     "storage",
     "window",
@@ -15,7 +15,8 @@
     "decoder:cooldowns",
     "decoder:buff-added",
     "decoder:buff-changed",
-    "decoder:buff-removed"
+    "decoder:buff-removed",
+    "decoder:resources"
   ],
   "decoders": [
     {
@@ -69,6 +70,16 @@
       "fields": [
         { "name": "entity", "type": "varint" }, { "name": "count", "type": "u8" },
         { "name": "kind", "type": "u8" }, { "name": "instance", "type": "varint" }
+      ]
+    },
+    {
+      "name": "resources",
+      "opcode": "00 8D",
+      "self": "entity",
+      "immediate": true,
+      "fields": [
+        { "name": "entity", "type": "varint" }, { "name": "head", "type": "u8" },
+        { "name": "values", "type": "list", "count": "u8", "fields": [ { "name": "type", "type": "u8" }, { "name": "value", "type": "u32" } ] }
       ]
     }
   ],
