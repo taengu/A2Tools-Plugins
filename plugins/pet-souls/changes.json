@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.11",
+    "en": "The Black Market window no longer keeps reopening after you leave the shop: each tab's stock opens it once.",
+    "ko": "상점을 나간 뒤 암시장 창이 계속 다시 열리지 않습니다. 탭별 상품마다 한 번만 열립니다.",
+    "ja": "ショップを出た後にブラックマーケットのウィンドウが何度も開かなくなりました。各タブの品揃えごとに一度だけ開きます。",
+    "de": "Das Schwarzmarkt-Fenster öffnet sich nach dem Verlassen des Ladens nicht mehr immer wieder: Das Angebot jedes Reiters öffnet es einmal.",
+    "fr": "La fenêtre du Marché noir ne se rouvre plus sans cesse après avoir quitté la boutique : le stock de chaque onglet l’ouvre une fois.",
+    "es": "La ventana del Mercado negro ya no se vuelve a abrir una y otra vez al salir de la tienda: el surtido de cada pestaña la abre una vez.",
+    "pt": "A janela do Mercado Negro não reabre mais sem parar depois que você sai da loja: o estoque de cada aba a abre uma vez.",
+    "ru": "Окно чёрного рынка больше не открывается снова и снова после выхода из лавки: товары каждой вкладки открывают его один раз.",
+    "zh-Hant": "離開商店後，黑市視窗不再一直重新開啟：每個分頁的商品只會開啟一次。",
+    "zh-Hans": "离开商店后，黑市窗口不再一直重新打开：每个分页的商品只会打开一次。"
+  },
+  {
     "version": "0.8.10",
     "en": "Gathering: the materials you got beside the gathers, each node's chance of each quality as a gather starts (how often Odyle starts Fine or Pure), and Plentiful Harvest doubling gathers of more than one. Rates per hour count only time spent gathering.",
     "ko": "채집: 채집 횟수와 함께 얻은 재료 수, 채집물마다 채집이 시작될 때 각 품질이 나올 확률(예: 오드가 고급이나 순수로 시작하는 빈도), 2개 이상 채집에서 풍요로운 수확이 두 배로 주는 양. 시간과 시간당 수치는 채집한 시간만 셉니다.",

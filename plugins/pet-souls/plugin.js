@@ -858,9 +858,14 @@ a2.on("blackMarket", (m, meta) => queued(async () => {
   // Up once per stock: the game sends the same stock again without the shop
   // being opened (twice in 10 minutes, 2026-11-10), and the window came back
   // each time, closed or not.
-  const first = marketPopped[k] !== refreshAt;
+  // Per character and tab: each tab's stock comes on its own with its own
+  // refresh time, so kept per character two tabs took turns being "new"
+  // and the window came back after the Black Market was left, until the
+  // app was closed (#206).
+  const popKey = `${k}#${tab}`;
+  const first = marketPopped[popKey] !== refreshAt;
   if (live && first && prefs.marketPopup !== false && goods.some((g) => SHOP_PETS[g.itemId] || SHOP_ITEMS[g.itemId])) {
-    marketPopped = { [k]: refreshAt, ...Object.fromEntries(Object.entries(marketPopped).filter(([c, at]) => c !== k && at > now)) };
+    marketPopped = { [popKey]: refreshAt, ...Object.fromEntries(Object.entries(marketPopped).filter(([c, at]) => c !== popKey && at > now)) };
     await a2.storage.set(POPPED_KEY, marketPopped).catch(() => {});
     showMarket();
     if (win && typeof win.show === "function") win.show().catch(() => {});
