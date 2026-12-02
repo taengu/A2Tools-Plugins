@@ -2759,7 +2759,7 @@ a2.on("compact", (on) => document.body.classList.toggle("compact", !!on));
   // state after a zone change) stopped the tick there every second, and
   // the countdowns and icons froze until the plugins were reloaded (#185).
   let lastTick = Date.now();
-  setInterval(() => {
+  const tick = () => {
     const now = serverNow();
     // The once-a-second tick that didn't come for a while: the page was paused
     // (its window hidden, the web engine slowing it). Noted, so a report
@@ -2770,7 +2770,26 @@ a2.on("compact", (on) => document.body.classList.toggle("compact", !!on));
     tickStep("alerts", () => checkAlerts(now), () => { lastCheck = now; });
     tickStep("list", () => render());
     if (typeof updatePins === "function") tickStep("icons", () => updatePins(now));
-  }, 1000);
+  };
+  let ticker = setInterval(tick, 1000);
+  // Shown again, focused, or the meter says it's visible: a clock that
+  // stopped is started again at once. On Linux the web engine suspends a
+  // hidden window's timers, and after alt-tab, a move between monitors or
+  // a character change they stayed stopped: the countdowns froze until the
+  // plugins were reloaded (#205, Bazzite).
+  const wake = (why) => {
+    if (Date.now() - lastTick < 2500) return;
+    noteError("tick", `stopped ${Math.round((Date.now() - lastTick) / 1000)} s, started again (${why})`);
+    clearInterval(ticker);
+    tick();
+    ticker = setInterval(tick, 1000);
+  };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake("shown"); });
+  window.addEventListener("focus", () => wake("focus"));
+  window.addEventListener("pageshow", () => wake("page shown"));
+  a2.on("visible", (shown) => { if (shown !== false) wake("visible"); });
+  a2.on("character", () => wake("character"));
+  a2.on("game", () => wake("game"));
   if (!windowApi()) {
     els.pop.disabled = true;
     els.pop.parentElement.title = "Needs a newer meter";
