@@ -1123,8 +1123,10 @@ function checkAlerts() {
 }
 setInterval(checkAlerts, 250);
 // Back in view or focused: a check at once, not at the slowed timer's next.
-document.addEventListener("visibilitychange", () => { if (!document.hidden) checkAlerts(); });
-window.addEventListener("focus", checkAlerts);
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkAlerts(); });
+}
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") window.addEventListener("focus", checkAlerts);
 
 // ---- The page ----------------------------------------------------------
 
