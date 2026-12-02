@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.2",
+    "en": "Ready sounds and spoken names play during play on Linux too: a check delayed while the game is in front no longer skips them.",
+    "ko": "Linux에서도 플레이 중에 준비 소리와 음성 이름이 재생됩니다. 게임이 앞에 있는 동안 확인이 늦어져도 더 이상 건너뛰지 않습니다.",
+    "ja": "Linux でもプレイ中にスキル準備の音と読み上げが鳴るようになりました。ゲームが前面にある間に確認が遅れても飛ばされません。",
+    "de": "Bereit-Sounds und gesprochene Namen spielen auch unter Linux während des Spiels: Eine verzögerte Prüfung, während das Spiel vorne ist, überspringt sie nicht mehr.",
+    "fr": "Les sons de disponibilité et les noms lus se jouent aussi en jeu sous Linux : une vérification retardée pendant que le jeu est au premier plan ne les saute plus.",
+    "es": "Los sonidos de listo y los nombres hablados suenan también durante la partida en Linux: una comprobación retrasada con el juego en primer plano ya no los omite.",
+    "pt": "Os sons de pronto e os nomes falados tocam também durante o jogo no Linux: uma verificação atrasada com o jogo em primeiro plano não os pula mais.",
+    "ru": "Звуки готовности и озвучка названий теперь звучат во время игры и в Linux: задержанная проверка, пока игра на переднем плане, больше их не пропускает.",
+    "zh-Hant": "在 Linux 上遊玩時也會播放技能就緒音效與名稱語音：遊戲在前景時延遲的檢查不再略過它們。",
+    "zh-Hans": "在 Linux 上游玩时也会播放技能就绪音效与名称语音：游戏在前台时延迟的检查不再跳过它们。"
+  },
+  {
     "version": "0.3.1",
     "en": "A hotkey for Next preset: set it in Settings → Keybinds, under Plugins (meter 2.1.10 or later).",
     "ko": "다음 프리셋 단축키: 설정 → 단축키의 플러그인에서 지정하세요 (미터 2.1.10 이상).",

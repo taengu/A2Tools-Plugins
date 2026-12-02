@@ -1078,14 +1078,23 @@ const sampleEn = () => {
 
 // What has alerted, so each alerts once: "g:<end>", "b:<instance>:<end>".
 const alerted = new Map();
-setInterval(() => {
+// A skill that came ready since the last check alerts, up to this late. The
+// check is every 250 ms, but on Linux the web engine slows a window that
+// isn't in view (the game focused) to a check every few seconds or more:
+// with a 3-second limit the alerts were missed during play, and only Test
+// played (#188). Event Timers, which catches up the same way, was heard.
+const READY_LATE_MS = 60_000;
+let lastAlertCheck = Date.now();
+function checkAlerts() {
   const now = Date.now();
+  const since = Math.min(lastAlertCheck, now - 3000);
+  lastAlertCheck = now;
   let any = false;
   for (const [g, c] of live.cd) {
-    if (c.end > now || now - c.end > 3000) continue;
+    if (c.end > now || c.end <= since - 250 || now - c.end > READY_LATE_MS) continue;
     const key = `g:${g}:${c.end}`;
     if (alerted.has(key)) continue;
-    alerted.set(key, c.end + 3000);
+    alerted.set(key, c.end + READY_LATE_MS);
     any = true;
     const o = mine.skills[g];
     if (o?.sound) ding();
@@ -1111,7 +1120,11 @@ setInterval(() => {
   checkAway();
   // Icons that just ran out go (or turn ready).
   if (any) changed();
-}, 250);
+}
+setInterval(checkAlerts, 250);
+// Back in view or focused: a check at once, not at the slowed timer's next.
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkAlerts(); });
+window.addEventListener("focus", checkAlerts);
 
 // ---- The page ----------------------------------------------------------
 
