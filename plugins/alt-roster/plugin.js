@@ -239,6 +239,7 @@ a2.on("character", (c) => {
   // doesn't write storage again.
   if (key !== current || Date.now() - (ch.seen || 0) > 300_000) ch.seen = Date.now();
   current = key;
+  if (achvHeld && key !== achvHeld.was) fileHeld(key);
   save();
   render();
   checkCubes();
@@ -1314,9 +1315,34 @@ function achvOwner(meta) {
   }
   return current;
 }
+// A login's whole list (83 56) comes some seconds before the game names the
+// character (its self record, ~4 s after, 2026-12-05), so the meter can't say
+// whose it is yet, or names the one played before a switch: it was dropped.
+// It waits for the next character named who isn't the one playing when it
+// came, else ACHV_HOLD and then goes to whoever plays by then. Changes that
+// come meanwhile (84 56) follow it.
+const ACHV_HOLD = 10_000;
+let achvHeld = null; // { lists: [[records, full], ...], was: current, timer }
+function fileHeld(key) {
+  const held = achvHeld;
+  if (!held) return;
+  achvHeld = null;
+  clearTimeout(held.timer);
+  for (const [records, full] of held.lists) fileAchievements(key, records, full);
+}
 function takeAchievements(records, full, meta) {
-  const key = achvOwner(meta);
-  const ch = state.chars[key];
+  if (achvHeld) {
+    achvHeld.lists.push([records, full]);
+    return;
+  }
+  if (full) {
+    achvHeld = { lists: [[records, full]], was: current, timer: setTimeout(() => fileHeld(current), ACHV_HOLD) };
+    return;
+  }
+  fileAchievements(achvOwner(meta), records, full);
+}
+function fileAchievements(key, records, full) {
+  const ch = key ? state.chars[key] : null;
   if (!ch) return;
   const next = achvMerge(ch.achv?.v, records, full, achvKnown);
   if (!next) return;
