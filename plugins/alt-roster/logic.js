@@ -143,8 +143,82 @@
   const REWARD_GOALS = { 600001: 14, 600032: 14, 600072: 21, 600022: 28, 600033: 28, 600073: 28, 600031: 14, 600002: 1, 600011: 1, 600021: 1 };
   const rewardGoal = (id) => REWARD_GOALS[id] ?? null;
 
+
+  // ── Achievements ──────────────────────────────────────────────────────────
+  // The game's Achievements window (achievements.js): each achievement counts
+  // one number, and a step is reached at its count. The game keeps, beside
+  // the count, how many steps' rewards were taken: a step reached and not
+  // taken shows as a reward waiting. A count can go down again (Daevanion
+  // nodes reset), the steps taken don't: those count as reached.
+  // def: [group, order, step counts, name, goal, flags] (achievements.js);
+  // seen: [count, steps taken], or nothing for one the game hasn't counted.
+  function achvState(def, seen) {
+    const counts = def?.[2] || [];
+    const steps = counts.length;
+    const count = Math.max(0, Number(seen?.[0]) || 0);
+    const taken = Math.min(steps, Math.max(0, Number(seen?.[1]) || 0));
+    const byCount = counts.filter((c) => count >= c).length;
+    const reached = Math.max(byCount, taken);
+    const done = steps > 0 && reached >= steps;
+    // The step worked on now (0-based), the last one once all are done.
+    const step = Math.min(reached, steps - 1);
+    const target = counts[step] ?? 0;
+    const from = step > 0 ? counts[step - 1] : 0;
+    // How far through it: the whole bar once done.
+    const part = done ? 1 : target > 0 ? Math.max(0, Math.min(1, count / target)) : 0;
+    return { steps, count, taken, reached, done, step, target, from, part, waiting: reached > taken };
+  }
+
+  // A login's list (full) replaces a character's; an update's records join
+  // it. Only achievements the window lists (known) are kept. A record is
+  // { id, n (count), s (steps taken) }. Returns the new map, or null when
+  // nothing changed.
+  function achvMerge(prev, records, full, known) {
+    const next = full ? {} : { ...(prev || {}) };
+    for (const r of Array.isArray(records) ? records : []) {
+      const id = String(r?.id ?? "");
+      if (!id || (known && !known(id))) continue;
+      next[id] = [Math.max(0, Number(r.n) || 0), Math.max(0, Number(r.s) || 0)];
+    }
+    const before = JSON.stringify(prev || {});
+    return JSON.stringify(next) === before ? null : next;
+  }
+
+  // The tracked list with one achievement switched on or off; at most `max`.
+  function achvToggle(list, id, max = 10) {
+    const ids = (Array.isArray(list) ? list : []).map(String);
+    const key = String(id);
+    if (ids.includes(key)) return ids.filter((x) => x !== key);
+    return ids.length >= max ? ids : [...ids, key];
+  }
+
+  // A goal text for one step (achievements.js): one line per step where they
+  // differ, an empty line the same as the one before; {n} the step's count.
+  function achvGoal(text, step, n) {
+    const lines = String(text || "").split("\n");
+    let line = "";
+    for (let i = Math.min(step, lines.length - 1); i >= 0; i--) {
+      if (lines[i]) {
+        line = lines[i];
+        break;
+      }
+    }
+    return line.replace("{n}", n);
+  }
+
+  // Which of an achievement's states a filter keeps.
+  function achvShown(filter, st, tracked) {
+    if (filter === "progress") return !st.done && st.count > 0;
+    if (filter === "todo") return !st.done;
+    if (filter === "done") return st.done;
+    if (filter === "waiting") return st.waiting;
+    if (filter === "tracked") return tracked;
+    return true;
+  }
+
   globalThis.RosterLogic = {
     STEP, EVERY, CAPS, ALERT_MODES, nextRefill, refillsBetween, estimate, fullAt, wastesNext, alertMark, alertsDue,
     abyssSide, corridorsOpen, shortPower, cubesDue, dungeonOf, rewardGoal,
+    achvState, achvMerge, achvToggle, achvGoal, achvShown,
   };
 })();

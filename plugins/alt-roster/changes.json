@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.24",
+    "en": "New Duty tab: each Daily Duty offer's rewards and chances, taken or handed in, added up per character; mark rewards you want. New Achievements tab: each character's achievements with progress, steps and rewards to claim; star up to 10 to track them in a small window over the game.",
+    "ko": "새 사명 탭: 사명 임무마다 보상과 확률, 수락·완료 여부, 캐릭터별 보상 합계를 보여 주고 원하는 보상을 표시할 수 있습니다. 새 업적 탭: 캐릭터마다 업적의 진행도, 단계, 받을 보상을 보여 주며, 별표로 최대 10개를 추적하면 게임 위 작은 창에 표시됩니다.",
+    "ja": "新しい使命タブ：使命の依頼ごとの報酬と確率、受注・完了、キャラクター別の報酬合計を表示し、欲しい報酬に印を付けられます。新しい実績タブ：キャラクターごとの実績の進行度・段階・受け取れる報酬を表示し、星で最大10件を追跡するとゲーム上の小さなウィンドウに表示されます。",
+    "de": "Neuer Pflichten-Tab: Belohnungen und Chancen aller Angebote, angenommen oder abgegeben, je Charakter zusammengezählt; Wunschbelohnungen markieren. Neuer Tab Erfolge: Fortschritt, Stufen und abholbare Belohnungen je Charakter; bis zu 10 per Stern in einem kleinen Fenster über dem Spiel verfolgen.",
+    "fr": "Nouvel onglet Vocations : récompenses et chances de chaque offre, acceptée ou rendue, additionnées par personnage ; marquez celles voulues. Nouvel onglet Exploits : progression, étapes et récompenses à recevoir par personnage ; suivez-en jusqu'à 10 dans une petite fenêtre sur le jeu.",
+    "es": "Nueva pestaña Campañas: recompensas y probabilidades de cada oferta, aceptada o entregada, sumadas por personaje; marca las que quieres. Nueva pestaña Logros: progreso, etapas y recompensas por recibir de cada personaje; sigue hasta 10 en una ventana pequeña sobre el juego.",
+    "pt": "Nova aba Dever: recompensas e chances de cada oferta, aceita ou entregue, somadas por personagem; marque as que quer. Nova aba Conquistas: progresso, etapas e recompensas a receber de cada personagem; acompanhe até 10 numa janela pequena sobre o jogo.",
+    "ru": "Новая вкладка «Призвание»: награды и шансы заданий, взятые и сданные, сумма по персонажу; отмечайте нужные награды. Новая вкладка «Достижения»: прогресс, этапы и ждущие награды каждого персонажа; до 10 можно отслеживать в маленьком окне поверх игры.",
+    "zh-Hant": "新增使命分頁：每個使命任務的獎勵與機率、接受或完成狀態，並按角色合計獎勵；可標記想要的獎勵。新增成就分頁：每個角色的成就進度、階段與可領取獎勵；用星號追蹤最多 10 個，顯示在遊戲上方的小視窗中。",
+    "zh-Hans": "新增使命分页：每个使命任务的奖励与概率、接受或完成状态，并按角色合计奖励；可标记想要的奖励。新增成就分页：每个角色的成就进度、阶段与可领取奖励；用星标追踪最多 10 个，显示在游戏上方的小窗口中。"
+  },
+  {
     "version": "1.4.23",
     "en": "Dungeons show each one's Guaranteed Reward progress from the Expedition window, in place of the old entry ticket counts. A server's unobtained cubes, with a warning when 1 is left. Hide any row or section; the energy alert no longer comes up empty.",
     "ko": "던전마다 원정 창의 확정 보상 진행도를 예전 입장권 수 대신 보여 줍니다. 서버의 미획득 큐브를 표시하고 1회 남으면 알려 줍니다. 원하는 행이나 구역을 숨길 수 있고, 에너지 알림이 빈 창으로 뜨지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Энергия Одила и билеты в сумке и хранилище входят в итог каждого персонажа, с предупреждением до истечения (метр 2.1.7). Камни разлома и добавленное время Бездны, каждое подземелье, громкость, переключатель ключей, удобнее в узком окне.",
     "zh-Hans": "背包与仓库中的奥德能量和入场券计入每个角色的总计，到期前会提醒（计量器 2.1.7）。裂缝石与追加的深渊时间、每个征服与探险副本、音量调节、钥匙显示开关，窄窗口也更整齐。",
     "zh-Hant": "背包與倉庫中的奧德能量和入場券計入每個角色的總計，到期前會提醒（計量器 2.1.7）。裂縫石與追加的深淵時間、每個征服與探險副本、音量調整、鑰匙顯示開關，窄視窗也更整齊。"
-  },
-  {
-    "version": "1.4.19",
-    "en": "Each character shows its server's Shugo and Invasion keys with the next refill, and its Lower, Middle and Outer Abyss time. The Content tab adds every other limited instance (daily dungeons, Transcendence, Conquest, Subjugation, Ordeal, Sanctuaries). Alerts can use Event Timers' sounds.",
-    "ko": "캐릭터마다 서버의 슈고·침공 열쇠와 다음 충전, 어비스 하층·중층·표층 남은 시간을 표시합니다. 콘텐츠 탭에 다른 횟수 제한 인스턴스(일일 던전, 초월, 정복, 토벌전, 시련, 성역)를 추가했습니다. 알림에 이벤트 타이머 소리를 쓸 수 있습니다.",
-    "ja": "各キャラクターにサーバーのシューゴ・侵攻の鍵と次の補充、アビス下層・中層・表層の残り時間を表示。コンテンツタブに他の回数制限インスタンス (デイリーダンジョン、超越、征服、討伐戦、試練、聖域) を追加。通知にイベントタイマーのサウンドを使えます。",
-    "de": "Jeder Charakter zeigt die Shugo- und Invasionsschlüssel seines Servers mit dem nächsten Nachschub und seine Abyss-Zeit (unten, Mitte, außen). Der Inhalt-Tab zeigt alle übrigen begrenzten Instanzen. Der Alarm kann die Töne von Event Timers nutzen.",
-    "fr": "Chaque personnage affiche les clés Shugo et Invasion de son serveur avec la prochaine recharge, et son temps dans l'Abysse inférieur, intermédiaire et extérieur. L'onglet Contenu ajoute les autres instances limitées. L'alerte peut utiliser les sons d'Event Timers.",
-    "es": "Cada personaje muestra las llaves de Shugo e Invasión de su servidor con la próxima recarga, y su tiempo en el Abismo inferior, intermedio y exterior. La pestaña Contenido añade el resto de instancias limitadas. La alerta puede usar los sonidos de Event Timers.",
-    "pt": "Cada personagem mostra as chaves de Shugo e Invasão do servidor com a próxima recarga e o tempo no Abismo inferior, intermediário e exterior. A aba Conteúdo inclui as demais instâncias limitadas. O alerta pode usar os sons do Event Timers.",
-    "ru": "У каждого персонажа — ключи шиго и вторжения его сервера с пополнением и время в нижней, средней и внешней Бездне. Во вкладке «Контент» — остальные ограниченные инстансы. Для оповещения доступны звуки Event Timers.",
-    "zh-Hans": "每个角色显示其服务器的树古与进攻钥匙及下次补充，以及深渊下层、中层、表层的剩余时间。内容页新增其他限次副本（每日副本、超越、征服、讨伐战、试炼、圣域）。提醒可使用活动计时器的音效。",
-    "zh-Hant": "每個角色顯示其伺服器的樹古與進攻鑰匙及下次補充，以及深淵下層、中層、表層的剩餘時間。內容頁新增其他限次副本（每日副本、超越、征服、討伐戰、試煉、聖域）。提醒可使用活動計時器的音效。"
   }
 ]

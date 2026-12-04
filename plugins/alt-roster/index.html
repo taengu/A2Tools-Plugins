@@ -9,7 +9,9 @@
     <nav class="tabs" role="tablist">
       <button type="button" role="tab" data-tab="roster">Roster</button>
       <button type="button" role="tab" data-tab="content">Content</button>
+      <button type="button" role="tab" data-tab="duty">Duty</button>
       <button type="button" role="tab" data-tab="other">Other</button>
+      <button type="button" role="tab" data-tab="achv">Achievements</button>
     </nav>
     <header class="top">
       <div class="refill">
@@ -88,12 +90,75 @@
       <button type="button" class="showHidden" aria-pressed="false" hidden></button>
       <div class="contentScroll"><table class="contentTable"></table></div>
     </section>
+    <!-- The Duty tab (duty.js). -->
+    <section class="dutyView" hidden>
+      <header class="dutyTop">
+        <select class="dutyChar" title="Character"></select>
+        <span class="dutyReset"></span>
+      </header>
+      <p class="dutySummary"></p>
+      <p class="dutyServer"></p>
+      <p class="dutyNote dutyLimit" data-dt="limitReached" hidden></p>
+      <p class="dutyNote dutyStale" data-dt="stale" hidden></p>
+      <p class="dutyEmpty" data-dt="empty" hidden></p>
+      <div class="dutyBoard" hidden>
+        <nav class="dutyFilters" role="tablist">
+          <button type="button" role="tab" data-filter="all" data-dt="filterAll">All</button>
+          <button type="button" role="tab" data-filter="taken" data-dt="filterTaken">Taken</button>
+          <button type="button" role="tab" data-filter="open" data-dt="filterOpen">Open</button>
+        </nav>
+        <details class="dutyWanted" open>
+          <summary><span class="dutyWantedTitle" data-dt="wanted">Rewards I want</span><span class="dutyChosen"></span></summary>
+          <div class="dutySections"></div>
+        </details>
+        <div class="dutyWantedBar">
+          <label class="dutyOnlyThese" hidden><input type="checkbox" class="dutyOnlyWanted" /> <span data-dt="onlyThese">Only these</span></label>
+          <button type="button" class="dutyClear" data-dt="clear" hidden>Clear</button>
+          <span class="dutyWantCount"></span>
+        </div>
+        <details class="dutyTotals" open>
+          <summary data-dt="totals">Rewards added up</summary>
+          <table>
+            <thead>
+              <tr><th data-dt="item">Reward</th><th class="num" data-dt="guaranteed">Sure</th><th class="num" data-dt="upTo">Up to</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="dutyNote" data-dt="pickItem"></p>
+        </details>
+        <p class="dutyNote dutyFixedAll"></p>
+        <ol class="dutyOffers"></ol>
+      </div>
+    </section>
+    <section class="achvView" hidden>
+      <div class="achvBar">
+        <label class="achvWhoLabel"><span>Character</span> <select class="achvWho"></select></label>
+        <input type="search" class="achvSearch" placeholder="Find an achievement" spellcheck="false" />
+        <select class="achvFilter">
+          <option value="all">All</option>
+          <option value="todo">Not completed</option>
+          <option value="progress">In progress</option>
+          <option value="done">Completed</option>
+          <option value="waiting">Reward to claim</option>
+          <option value="tracked">Tracked</option>
+        </select>
+        <label class="achvOverlay"><input type="checkbox" class="achvOverlayOn" /> <span>Tracked on screen</span></label>
+      </div>
+      <div class="achvSummary"></div>
+      <div class="achvScroll"><div class="achvList"></div></div>
+      <p class="achvEmpty" hidden></p>
+    </section>
     <script src="/_sdk/a2.js"></script>
     <script src="sounds.js"></script>
     <script src="servers.js"></script>
     <script src="i18n.js"></script>
     <script src="items.js"></script>
+    <script src="achievements.js"></script>
     <script src="logic.js"></script>
+    <script src="duty-data.js"></script>
+    <script src="duty-icons.js"></script>
+    <script src="duty-logic.js"></script>
+    <script src="duty.js"></script>
     <script src="plugin.js"></script>
   </body>
 </html>

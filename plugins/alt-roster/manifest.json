@@ -1,10 +1,10 @@
 {
   "id": "alt-roster",
   "name": "Roster / Content Overview",
-  "version": "1.4.23",
+  "version": "1.4.24",
   "apiVersion": 1,
   "author": "Nullception",
-  "description": "Every character you play in one window: class, level, combat power, gear score and Odyle energy, with when each one's basic energy is full again; what each has left of Nightmare, Ascension Trial, Daily Dungeon, Shugo Festival, Invasion and the Abyss Corridors, and the Daily Duties completed; and the week's Odyle Energy crafts and shop limits, the Kinah gained today and the week's Abyss Points; and each character's code (stats and Genus) to copy for sites such as aion2lab.dev.",
+  "description": "Every character you play in one window: class, level, combat power, gear score and Odyle energy, with when each one's basic energy is full again; what each has left of Nightmare, Ascension Trial, Daily Dungeon, Shugo Festival, Invasion and the Abyss Corridors, and the Daily Duties completed, with every Duty offer's rewards and chances added up; and the week's Odyle Energy crafts and shop limits, the Kinah gained today and the week's Abyss Points; each character's code (stats and Genus) to copy for sites such as aion2lab.dev; and each character's Achievements, with the ones you pick tracked in a small window over the game.",
   "permissions": [
     "storage",
     "events:character",
@@ -12,7 +12,12 @@
     "events:inventory",
     "feed:boss-timers",
     "widgets",
-    "decoder:dungeon-rewards"
+    "decoder:dungeon-rewards",
+    "decoder:duty-board",
+    "decoder:duty-taken",
+    "decoder:duty-given-up",
+    "decoder:achievements",
+    "decoder:achievement"
   ],
   "ui": {
     "panel": {
@@ -40,6 +45,185 @@
             },
             {
               "name": "claimed",
+              "type": "u8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "duty-board",
+      "opcode": "1C 8D",
+      "fields": [
+        {
+          "name": "rerolls",
+          "type": "u8"
+        },
+        {
+          "type": "skip:7"
+        },
+        {
+          "name": "offers",
+          "type": "list",
+          "count": "varint",
+          "fields": [
+            {
+              "name": "offer",
+              "type": "u32"
+            },
+            {
+              "name": "quest",
+              "type": "u32"
+            },
+            {
+              "name": "number",
+              "type": "u32"
+            },
+            {
+              "type": "skip:4"
+            },
+            {
+              "name": "state",
+              "type": "u8"
+            },
+            {
+              "name": "rewards",
+              "type": "list",
+              "count": "u8",
+              "fields": [
+                {
+                  "name": "item",
+                  "type": "u32"
+                },
+                {
+                  "name": "amount",
+                  "type": "varint"
+                },
+                {
+                  "type": "skip:1"
+                },
+                {
+                  "name": "chance",
+                  "type": "u32"
+                },
+                {
+                  "type": "skip:4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "reset",
+          "type": "u64"
+        },
+        {
+          "name": "handedIn",
+          "type": "list",
+          "count": "u8",
+          "fields": [
+            {
+              "name": "number",
+              "type": "u32"
+            }
+          ]
+        },
+        {
+          "name": "resetAgain",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "duty-taken",
+      "opcode": "20 8D",
+      "fields": [
+        {
+          "name": "flag",
+          "type": "u8"
+        },
+        {
+          "name": "zero",
+          "type": "u16"
+        },
+        {
+          "name": "offer",
+          "type": "u32"
+        },
+        {
+          "name": "quest",
+          "type": "u32"
+        },
+        {
+          "name": "number",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "duty-given-up",
+      "opcode": "0D 8D",
+      "fields": [
+        {
+          "name": "zero",
+          "type": "u16"
+        },
+        {
+          "name": "number",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "achievements",
+      "opcode": "83 56",
+      "fields": [
+        {
+          "name": "list",
+          "type": "list",
+          "count": "varint",
+          "fields": [
+            {
+              "name": "id",
+              "type": "u32"
+            },
+            {
+              "name": "n",
+              "type": "u32"
+            },
+            {
+              "type": "skip:8"
+            },
+            {
+              "name": "s",
+              "type": "u8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "achievement",
+      "opcode": "84 56",
+      "fields": [
+        {
+          "name": "list",
+          "type": "list",
+          "count": "varint",
+          "fields": [
+            {
+              "name": "id",
+              "type": "u32"
+            },
+            {
+              "name": "n",
+              "type": "u32"
+            },
+            {
+              "type": "skip:8"
+            },
+            {
+              "name": "s",
               "type": "u8"
             }
           ]

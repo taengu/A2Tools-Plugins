@@ -2,7 +2,8 @@
 // them (class, level, combat power, gear score, Odyle energy), kept between
 // sessions. Basic energy refills while you are away, so it is shown as it
 // likely is now (≈), until the game says again.
-const { CAPS, STEP, ALERT_MODES, nextRefill, estimate, fullAt, EVERY, wastesNext, alertsDue, abyssSide: sideIn, corridorsOpen, shortPower, cubesDue, dungeonOf, rewardGoal } =
+const { CAPS, STEP, ALERT_MODES, nextRefill, estimate, fullAt, EVERY, wastesNext, alertsDue, abyssSide: sideIn, corridorsOpen, shortPower, cubesDue, dungeonOf, rewardGoal,
+  achvState, achvMerge, achvToggle, achvGoal, achvShown } =
   globalThis.RosterLogic;
 const SERVERS = globalThis.ROSTER_SERVERS || {};
 const UI = globalThis.ROSTER_UI;
@@ -241,6 +242,7 @@ a2.on("character", (c) => {
   save();
   render();
   checkCubes();
+  sendTracked();
 });
 // The Expedition window's Guaranteed Reward progress (decoder 12 57, at
 // login): each party dungeon with progress, its count and whether the reward
@@ -375,6 +377,7 @@ a2.on("language", (code) => {
   fmt = new Intl.NumberFormat(lang);
   applyLanguage();
   render();
+  sendTracked();
 });
 
 // ── Drawing ────────────────────────────────────────────────────────────────
@@ -485,6 +488,12 @@ function visibleCharacter({ key, ch }) {
 }
 
 function render() {
+  // The Duty tab draws itself (duty.js).
+  if (state.prefs.tab === "duty") return;
+  if (state.prefs.tab === "achv") {
+    renderAchv();
+    return;
+  }
   if (state.prefs.tab !== "roster") {
     renderContent();
     return;
@@ -927,10 +936,17 @@ ${t.tipSaid(ago(seen.at, now), 0)}` : t.tipCubes;
 }
 
 function showTab(tab) {
-  state.prefs.tab = ["content", "other"].includes(tab) ? tab : "roster";
-  const table = state.prefs.tab !== "roster";
+  state.prefs.tab = ["content", "other", "duty", "achv"].includes(tab) ? tab : "roster";
+  const duty = state.prefs.tab === "duty";
+  const achv = state.prefs.tab === "achv";
+  const table = state.prefs.tab !== "roster" && !achv;
   document.body.classList.toggle("tab-content", table);
-  $(".contentView").hidden = !table;
+  document.body.classList.toggle("tab-duty", duty);
+  document.body.classList.toggle("tab-achv", achv);
+  $(".contentView").hidden = !table || duty;
+  $(".achvView").hidden = !achv;
+  achvKey = "";
+  globalThis.RosterDuty?.show(duty);
   for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.tab === state.prefs.tab));
   render();
 }
@@ -1272,6 +1288,275 @@ $(".showKeys").addEventListener("change", (e) => {
   save();
 });
 
+// ── Achievements ───────────────────────────────────────────────────────────
+// The game's Achievements window per character (achievements.js: the
+// window's list, steps, names and goals), from the list the game sends at
+// each login (83 56) and each change after (84 56). Each achievement is
+// kept as [count, steps whose reward was taken] (logic.js achvState). Up to
+// ACHV_MAX picked ("tracked") per character show in a window over the game
+// (the "achievements" widget), live as the counts change.
+const ACHV = globalThis.ROSTER_ACHIEVEMENTS || { sets: [], groups: {}, list: {}, texts: { en: [] } };
+const ACHV_WIDGET = "achievements";
+const ACHV_MAX = 10;
+const achvKnown = (id) => Object.prototype.hasOwnProperty.call(ACHV.list, id);
+const achvText = (i) => (i == null ? "" : ACHV.texts[lang]?.[i] || ACHV.texts.en?.[i] || "");
+// Sets open in the list (closed ones are remembered for the run).
+const achvClosed = new Set();
+let achvKey = "";
+
+// Whose events: the character the meter stamps it with, else who plays now.
+function achvOwner(meta) {
+  const c = meta?.character;
+  if (c?.name && c?.serverId) {
+    const key = `${c.name}@${c.serverId}`;
+    state.chars[key] ||= { name: c.name, serverId: c.serverId, cap: CAPS[1] };
+    return key;
+  }
+  return current;
+}
+function takeAchievements(records, full, meta) {
+  const key = achvOwner(meta);
+  const ch = state.chars[key];
+  if (!ch) return;
+  const next = achvMerge(ch.achv?.v, records, full, achvKnown);
+  if (!next) return;
+  ch.achv = { at: Date.now(), v: next };
+  save();
+  if (state.prefs.tab === "achv") render();
+  sendTracked();
+}
+a2.on("decoded:achievements", (d, meta) => takeAchievements(d?.list, true, meta));
+a2.on("decoded:achievement", (d, meta) => takeAchievements(d?.list, false, meta));
+
+// The character the tab shows: the one picked, else who plays, else the
+// first with achievements.
+function achvWho() {
+  const withData = Object.keys(state.chars).filter((k) => state.chars[k]?.achv);
+  const picked = state.prefs.achvWho;
+  if (picked && state.chars[picked]) return picked;
+  if (current && state.chars[current]) return current;
+  return withData[0] || Object.keys(state.chars)[0] || null;
+}
+// The faction an achievement list is for: the character's server, else
+// what the game listed (Elyos ids 3xx, Asmodian 4xx).
+function achvSide(ch) {
+  const side = sideOf(ch?.serverId);
+  if (side) return side === "elyos" ? 1 : 2;
+  const any = Object.keys(ch?.achv?.v || {})[0];
+  return any?.[0] === "4" ? 2 : 1;
+}
+const achvNum = (def, n) => (def[5] & 1 ? t.achvHours(fmt.format(Math.floor(n / 60))) : fmt.format(n));
+// One achievement as shown: its name, the goal of the step worked on, the
+// numbers and how far.
+function achvItem(id, ch) {
+  const def = ACHV.list[id];
+  const st = achvState(def, ch?.achv?.v?.[id]);
+  const n = def[5] & 1 ? Math.floor(st.target / 60) : st.target;
+  return {
+    id,
+    def,
+    st,
+    name: achvText(def[3]),
+    goal: achvGoal(achvText(def[4]), st.step, fmt.format(n)),
+    nums: st.done ? achvNum(def, Math.max(st.count, st.target)) : `${achvNum(def, st.count)} / ${achvNum(def, st.target)}`,
+    stepText: st.done ? t.achvDone : t.achvStep(st.reached + 1, st.steps),
+  };
+}
+
+const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+
+function renderAchv() {
+  const who = achvWho();
+  const ch = state.chars[who];
+  // The character picker: everyone, those with achievements known first.
+  const keys = Object.keys(state.chars).sort((a, b) => !!state.chars[b].achv - !!state.chars[a].achv || state.chars[a].name.localeCompare(state.chars[b].name));
+  const pick = $(".achvWho");
+  const opts = keys.map((k) => [k, `${state.chars[k].name} · ${serverName(state.chars[k].serverId)}`]);
+  const optKey = JSON.stringify(opts) + lang;
+  if (pick.dataset.key !== optKey) {
+    pick.dataset.key = optKey;
+    pick.replaceChildren(...(opts.length ? opts : [["", t.achvNoChars]]).map(([v, label]) => {
+      const o = el("option", null, label);
+      o.value = v;
+      return o;
+    }));
+  }
+  pick.value = who || "";
+  $(".achvOverlayOn").checked = state.prefs.achvOverlay !== false;
+
+  const q = $(".achvSearch").value.trim().toLowerCase();
+  const filter = state.prefs.achvFilter || "all";
+  const tracked = new Set(ch?.achvTracked || []);
+  // Rebuilt only when something shown changed (the page redraws every 30 s).
+  const key = JSON.stringify([who, lang, q, filter, ch?.achv?.at, [...tracked], [...achvClosed]]);
+  if (key === achvKey) return;
+  achvKey = key;
+
+  const empty = $(".achvEmpty");
+  const list = $(".achvList");
+  if (!ch?.achv) {
+    list.replaceChildren();
+    $(".achvSummary").replaceChildren();
+    empty.hidden = false;
+    empty.textContent = t.achvEmpty;
+    return;
+  }
+  const side = achvSide(ch);
+  const ids = Object.keys(ACHV.list)
+    .filter((id) => ACHV.sets[ACHV.groups[ACHV.list[id][0]]?.[0]]?.[0] === side)
+    .sort((a, b) => ACHV.list[a][1] - ACHV.list[b][1]);
+  const items = ids.map((id) => achvItem(id, ch));
+  const doneAll = items.filter((x) => x.st.done).length;
+  $(".achvSummary").replaceChildren(
+    el("strong", null, t.achvSummary(fmt.format(doneAll), fmt.format(items.length))),
+    el("span", "achvAsOf", t.achvAsOf(ago(ch.achv.at, Date.now()))),
+  );
+
+  // Sets in the window's order, groups in theirs.
+  const bySet = new Map();
+  for (const x of items) {
+    if (!achvShown(filter, x.st, tracked.has(x.id))) continue;
+    if (q && !`${x.name} ${x.goal}`.toLowerCase().includes(q)) continue;
+    const g = String(x.def[0]);
+    const s = ACHV.groups[g][0];
+    if (!bySet.has(s)) bySet.set(s, new Map());
+    const groups = bySet.get(s);
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(x);
+  }
+  const totals = (g) => {
+    const all = items.filter((x) => String(x.def[0]) === g);
+    return `${all.filter((x) => x.st.done).length}/${all.length}`;
+  };
+  const sections = [...bySet.keys()].sort((a, b) => a - b).map((s) => {
+    const box = el("details", "achvSet");
+    // Searching opens every set with a match.
+    box.open = !!q || !achvClosed.has(s);
+    box.dataset.set = s;
+    const setItems = [...bySet.get(s).values()].flat();
+    const sum = el("summary", null);
+    sum.append(el("span", "achvSetName", achvText(ACHV.sets[s][1])), el("span", "achvSetCount", `${setItems.filter((x) => x.st.done).length}/${setItems.length}`));
+    box.append(sum);
+    for (const [g, xs] of bySet.get(s)) {
+      const head = el("div", "achvGroupHead");
+      head.append(el("span", null, achvText(ACHV.groups[g][1])), el("span", "achvGroupCount", totals(g)));
+      box.append(head, ...xs.map((x) => achvRow(x, tracked.has(x.id))));
+    }
+    return box;
+  });
+  list.replaceChildren(...sections);
+  empty.hidden = sections.length > 0;
+  empty.textContent = t.achvNoMatch;
+}
+
+function achvRow(x, isTracked) {
+  const row = el("div", `achvRow${x.st.done ? " done" : ""}${isTracked ? " tracked" : ""}`);
+  const star = el("button", "achvTrack");
+  star.type = "button";
+  star.innerHTML = STAR_SVG;
+  star.dataset.id = x.id;
+  star.setAttribute("aria-pressed", String(isTracked));
+  star.title = isTracked ? t.achvUntrack : t.achvTrack;
+  const main = el("div", "achvMain");
+  const name = el("div", "achvName", x.name);
+  if (x.st.waiting) {
+    const w = el("span", "achvWaiting", t.achvWaiting);
+    w.title = t.achvWaitingTip;
+    name.append(w);
+  }
+  main.append(name, el("div", "achvGoal", x.goal));
+  const prog = el("div", "achvProg");
+  const nums = el("div", "achvNums");
+  nums.append(el("span", "achvStep", x.stepText), el("span", "achvCount", x.nums));
+  const bar = el("div", "achvBarTrack");
+  const fill = el("i");
+  fill.style.width = `${Math.round(x.st.part * 100)}%`;
+  bar.append(fill);
+  prog.append(nums, bar);
+  row.append(star, main, prog);
+  return row;
+}
+
+$(".achvList").addEventListener("click", (e) => {
+  const b = e.target.closest(".achvTrack");
+  if (!b) return;
+  const ch = state.chars[achvWho()];
+  if (!ch) return;
+  const before = ch.achvTracked || [];
+  const next = achvToggle(before, b.dataset.id, ACHV_MAX);
+  if (next.length === before.length) {
+    b.title = t.achvTrackFull(ACHV_MAX);
+    b.classList.add("refused");
+    setTimeout(() => b.classList.remove("refused"), 600);
+    return;
+  }
+  ch.achvTracked = next;
+  save();
+  render();
+  sendTracked();
+});
+$(".achvList").addEventListener("toggle", (e) => {
+  const box = e.target;
+  if (!(box instanceof HTMLDetailsElement) || $(".achvSearch").value.trim()) return;
+  const s = Number(box.dataset.set);
+  if (box.open) achvClosed.delete(s);
+  else achvClosed.add(s);
+  achvKey = "";
+}, true);
+$(".achvWho").addEventListener("change", (e) => {
+  state.prefs.achvWho = e.target.value === current ? "" : e.target.value;
+  save();
+  render();
+});
+$(".achvSearch").addEventListener("input", () => render());
+$(".achvFilter").addEventListener("change", (e) => {
+  state.prefs.achvFilter = e.target.value;
+  save();
+  render();
+});
+$(".achvOverlayOn").addEventListener("change", (e) => {
+  state.prefs.achvOverlay = e.target.checked;
+  save();
+  sendTracked();
+});
+
+// The window over the game: who plays (else the last who did), their
+// tracked achievements in the order picked. Closed with none tracked, or
+// with "Tracked on screen" off.
+let achvOpen = false;
+let achvSentKey = "";
+async function sendTracked() {
+  if (!canAlert()) return;
+  const who = current && state.chars[current] ? current : state.prefs.achvLast;
+  const ch = state.chars[who];
+  if (current && current !== state.prefs.achvLast && state.chars[current]) {
+    state.prefs.achvLast = current;
+    save();
+  }
+  const ids = (ch?.achvTracked || []).filter(achvKnown);
+  if (state.prefs.achvOverlay === false || !ids.length) {
+    achvSentKey = "";
+    if (achvOpen) {
+      achvOpen = false;
+      await a2.widgets.close(ACHV_WIDGET).catch(() => {});
+    }
+    return;
+  }
+  const items = ids.map((id) => {
+    const x = achvItem(id, ch);
+    return { name: x.name, goal: x.goal, nums: x.nums, step: x.stepText, part: x.st.part, done: x.st.done, waiting: x.st.waiting ? t.achvWaiting : "" };
+  });
+  const data = { kind: "achv", title: `${t.achvWidgetTitle} · ${ch.name}`, items };
+  const key = JSON.stringify(data);
+  if (key === achvSentKey && achvOpen) return;
+  achvSentKey = key;
+  const size = { width: 300, height: 34 + items.length * 46 };
+  if (await a2.widgets.open(ACHV_WIDGET, size).then(() => true, () => false)) {
+    achvOpen = true;
+    sendWidget(ACHV_WIDGET, data);
+  }
+}
+
 // ── The energy alert ───────────────────────────────────────────────────────
 // A pop-up over the game (a widget) naming each character over the mark the
 // Alert setting picks, with a chime: once each time one goes over (logic.js
@@ -1439,9 +1724,15 @@ $(".alertTest").addEventListener("click", () => {
 // The page's fixed words (index.html), in the meter's language.
 function applyLanguage() {
   document.documentElement.lang = lang;
-  const tabs = { roster: t.tabRoster, content: t.tabContent, other: t.tabOther };
+  const tabs = { roster: t.tabRoster, content: t.tabContent, other: t.tabOther, duty: t.duty?.tab ?? UI.en.duty.tab, achv: t.tabAchv };
   for (const b of document.querySelectorAll(".tabs button")) b.textContent = tabs[b.dataset.tab];
   $(".refillLabel").textContent = t.nextRefill;
+  $(".achvWhoLabel span").textContent = t.achvWho;
+  $(".achvSearch").placeholder = t.achvSearch;
+  for (const o of $(".achvFilter").options) o.textContent = t.achvFilter[o.value] ?? o.textContent;
+  $(".achvOverlay span").textContent = t.achvOverlay;
+  $(".achvOverlay").title = t.achvOverlayTip;
+  achvKey = "";
   $(".search").placeholder = t.search;
   $(".sort").title = t.order;
   $(".displayFilter span").textContent = t.show;
@@ -1507,6 +1798,8 @@ function applyLanguage() {
   if (!Array.isArray(state.prefs.hidden)) state.prefs.hidden = [];
   if (!state.prefs.cubesWarned || typeof state.prefs.cubesWarned !== "object") state.prefs.cubesWarned = {};
   state.prefs.showHidden = !!state.prefs.showHidden;
+  if (!["all", "todo", "progress", "done", "waiting", "tracked"].includes(state.prefs.achvFilter)) state.prefs.achvFilter = "all";
+  $(".achvFilter").value = state.prefs.achvFilter;
   $(".alertMode").value = state.prefs.alert;
   $(".alertWho").value = state.prefs.alertWho;
   if (state.prefs.sound !== "off" && !SOUND_ORDER.includes(state.prefs.sound)) state.prefs.sound = "chime";
@@ -1543,4 +1836,5 @@ function applyLanguage() {
   }, 30_000);
   checkAlerts();
   checkCubes();
+  sendTracked();
 })();

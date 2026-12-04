@@ -59,6 +59,14 @@ move it to a second monitor: it never hides by itself.
   each login, the Kinah gained today (1,000,000 a day) and the week's Abyss
   Points with the limit the game sends.
 
+- **Achievements** tab: the game's Achievements window for each character
+  (pick one; the one playing by default), by section and group as in the
+  game, with each achievement's step, count and goal, a reward still to
+  claim marked, and search and filters. A star tracks it (up to 10 per
+  character): "Tracked on screen" shows the playing character's tracked
+  ones in a small window over the game, updated as the counts change.
+  Dragged like the other windows; locked, clicks go through it.
+
 **Show** limits the displayed characters to the current faction, server or
 character. All characters remain visible by default, and until the current
 identity is known. Content and Other still use the current or last-played
@@ -67,7 +75,12 @@ full-energy warnings are unchanged. The choice is saved between launches.
 
 ## What it reads
 
-No decoders. The meter's `character` event (`events:character`): name,
+Decoders: `12 57` (dungeon rewards), and the achievements: `83 56`, the
+list each login sends (every achievement: u32 id, u32 count, 8 bytes of
+when it last changed, u8 steps whose reward was taken), and `84 56`, each
+change after (the same records). Names, steps and goals come from the
+game's tables (`achievements.js`, built by
+`tools/alt-roster/build_achievements.py`). The meter's `character` event (`events:character`): name,
 server, class and level, and from meter 2.0.78 on combat power, gear score
 and Odyle energy (basic and charged). On older meters the roster shows the
 characters without those. The Content counts (`contentCounts`) come from
