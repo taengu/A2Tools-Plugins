@@ -1,6 +1,6 @@
 // A widget: a bar of icons (what the plugin's page sends it: { look, slots }),
 // the crowd control banner ({ kind: "control" }) or your HP and mana
-// ({ kind: "vitals" }). Timed here against the clock, dragged unless locked;
+// ({ kind: "vitals" }) or one pinned buff ({ kind: "pin" }). Timed here against the clock, dragged unless locked;
 // a double-click opens the settings.
 const grid = document.querySelector(".grid");
 let locked = false;
@@ -68,6 +68,7 @@ function build() {
 function tick() {
   if (mode === "control") return tickControl();
   if (mode === "vitals") return tickVitals();
+  if (mode === "pin") return tickPin();
   const now = Date.now();
   const fillUp = look.timerFill === "fill";
   for (const n of nodes.values()) {
@@ -239,6 +240,12 @@ function tickVitals() {
   }
   const box = el.querySelector(".vbuffs");
   box.hidden = !vit.look?.showBuffs;
+  // Their way (left, right, down, up) and the room kept for them.
+  const dir = ["left", "right", "down", "up"].includes(vit.look?.buffsDir) ? vit.look.buffsDir : "left";
+  const cls = `vbuffs dir-${dir}`;
+  if (box.className !== cls) box.className = cls;
+  const h = vit.look?.buffsHeight > 0 ? `${vit.look.buffsHeight}px` : "";
+  if (box.style.height !== h) box.style.height = h;
   const buffs = (vit.buffs || []).filter((b) => b.end > now);
   while (box.children.length > buffs.length) box.lastChild.remove();
   while (box.children.length < buffs.length) {
@@ -260,15 +267,49 @@ function tickVitals() {
   reportArea();
 }
 
+// ---- A pinned buff -------------------------------------------------------------
+
+let pin = null;
+let pinEl = null;
+function pinNode() {
+  if (pinEl) return pinEl;
+  pinEl = document.createElement("div");
+  pinEl.className = "pin";
+  pinEl.innerHTML = '<i></i><span class="st"></span><span class="t"></span>';
+  document.body.append(pinEl);
+  return pinEl;
+}
+// Shown while the buff is on you; greyed while it isn't, if it keeps
+// showing; and while unlocked, so it can be placed.
+function tickPin() {
+  if (!pin) return;
+  const el = pinNode();
+  const now = Date.now();
+  const on = pin.end > now;
+  const url = pin.icon && window.COOLDOWN_ICONS?.[pin.icon];
+  const bg = url ? `url("${url}")` : "";
+  const art = el.querySelector("i");
+  if (art.style.backgroundImage !== bg) art.style.backgroundImage = bg;
+  el.title = pin.name || "";
+  el.hidden = !on && !pin.always && held();
+  el.classList.toggle("off", !on);
+  el.style.opacity = pin.away && held() ? "0" : "";
+  el.querySelector(".t").textContent = on ? fmt(pin.end - now) : "";
+  el.querySelector(".st").textContent = on && pin.stacks >= 2 ? String(pin.stacks) : "";
+  el.style.setProperty("--w", on ? `${Math.max(0, Math.min(1, (pin.end - now) / Math.max(1, pin.end - pin.start))) * 100}%` : "0%");
+  reportArea();
+}
+
 a2.on("widget", (d) => {
   if (!d) return;
-  if (d.kind === "control" || d.kind === "vitals") {
+  if (d.kind === "control" || d.kind === "vitals" || d.kind === "pin") {
     if (mode !== d.kind) {
       mode = d.kind;
       document.body.classList.add(`mode-${mode}`);
       grid.hidden = true;
     }
     if (mode === "control") control = d;
+    else if (mode === "pin") pin = d;
     else vit = d;
   } else {
     look = { ...look, ...(d.look || {}) };
@@ -322,6 +363,7 @@ function reportArea() {
   let rs;
   if (mode === "control") rs = ccEl && !ccEl.hidden ? [ccEl.getBoundingClientRect()] : [];
   else if (mode === "vitals") rs = vitEl ? [vitEl.getBoundingClientRect()] : [];
+  else if (mode === "pin") rs = pinEl && !pinEl.hidden ? [pinEl.getBoundingClientRect()] : [];
   else rs = [...nodes.values()].filter((n) => !n.el.hidden && !n.el.classList.contains("vanish")).map((n) => n.el.getBoundingClientRect());
   let area = { x: 0, y: 0, width: 1, height: 1 };
   if (rs.length) {
@@ -342,7 +384,7 @@ const DOUBLE_MS = 400;
 let press = null;
 let lastClick = 0;
 document.addEventListener("mousedown", (e) => {
-  if (e.button !== 0 || held() || !e.target.closest?.(".slot, .cc, .vit")) return;
+  if (e.button !== 0 || held() || !e.target.closest?.(".slot, .cc, .vit, .pin")) return;
   e.preventDefault();
   press = { x: e.screenX, y: e.screenY };
 });
@@ -372,7 +414,7 @@ document.addEventListener("mouseup", (e) => {
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 
 a2.ready();
-// Ready for its icons: a widget just opened (a layout change) missed what
-// was sent while its page loaded, and stayed empty until the next cooldown
-// or buff changed (#130).
-a2.widget.post({ ready: true }).catch(() => {});
+// What to show, again: a widget just opened missed what was sent while its
+// page loaded (meters before 2.1.12), and stayed empty until the next
+// cooldown or buff changed (#130).
+a2.widget.post({ hello: true }).catch(() => {});

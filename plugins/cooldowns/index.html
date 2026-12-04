@@ -35,6 +35,7 @@
       <input type="search" class="filter buffFilter" data-tp="filter" placeholder="Filter" />
       <ul class="list buffList"></ul>
       <p class="empty buffEmpty" data-t="buffsNone">Buffs you get show here.</p>
+      <p class="note" data-t="buffsSameNote">One name can be several buffs: the same effect from different skills, items or places, each with its own id. The skill that gives it shows on the right, else its id.</p>
     </section>
 
     <section class="pane" data-pane="look" hidden>
@@ -150,6 +151,15 @@
       </label>
       <label class="switch"><span data-t="vitalsNumbers">Show percent</span><input type="checkbox" class="vitalsNumbers" /></label>
       <label class="switch"><span data-t="vitalsBuffs">Your buffs under them</span><input type="checkbox" class="vitalsBuffs" /></label>
+      <label class="row"><span data-t="vitalsBuffsDir">Buff icons go</span>
+        <select class="vitalsBuffsDir">
+          <option value="left" data-t="vbLeft">From the left</option>
+          <option value="right" data-t="vbRight">From the right</option>
+          <option value="down" data-t="vbDown">Down, under the bars</option>
+          <option value="up" data-t="vbUp">Up, above the bars</option>
+        </select>
+      </label>
+      <label class="row"><span data-t="vitalsBuffsMax">Most shown at once</span><span class="num"><input type="number" class="vitalsBuffsMax" min="1" max="30" step="1" /></span></label>
       <p class="note" data-t="vitalsNote">The full values come at login.</p>
     </section>
 

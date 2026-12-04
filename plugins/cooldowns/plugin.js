@@ -126,6 +126,10 @@ const DEFAULTS = {
   bars: null, skillBar: null, buffBar: null,
   ccShow: true, ccSize: "medium", ccOff: ["slow", "blind"],
   vitals: false, vitalsWidth: 220, vitalsThird: "off", vitalsNumbers: true, vitalsBuffs: true,
+  // 0.3.3: the way the buffs under the HP bars go ("left": a row from the
+  // left edge, as before; "right": from the right edge; "down": a column
+  // under the bars; "up": a column above them) and how many show at once.
+  vitalsBuffsDir: "left", vitalsBuffsMax: 12,
 };
 let prefs = { ...DEFAULTS };
 // Before 0.3.0 the look was one for all (layout "combined": one bar; "split":
@@ -662,7 +666,7 @@ const stacksOf = (counts, raw) => {
 // one in use (active) follows the changes made, and a character of the
 // class that doesn't have it takes it (mine.preset: the one it has).
 let presets = {};
-const PRESET_KEYS = ["show", "bar", "always", "sound", "voice"];
+const PRESET_KEYS = ["show", "bar", "always", "sound", "voice", "pin"];
 const savePresets = () => a2.storage.set("presets", presets).catch(() => {});
 function pick(o) {
   const out = {};
@@ -825,8 +829,56 @@ function vitalsSize() {
   const width = Math.max(120, Math.min(600, Number(prefs.vitalsWidth) || 220));
   let height = 12 + 3 + 8;
   if (prefs.vitalsThird === "fp") height += 3 + 6;
-  if (prefs.vitalsBuffs) height += 4 + 30;
+  if (prefs.vitalsBuffs) height += 4 + vitalsBuffBox(width).height;
   return { width: width + 12, height: height + 12 };
+}
+// The buffs under (or above) the HP bars: each 24 x 30 with 3 between, a row
+// that wraps onto more lines (left, right) or a column (down, up), room kept
+// for as many as show at once.
+const VB_W = 24;
+const VB_H = 30;
+const VB_GAP = 3;
+const VITALS_DIRS = ["left", "right", "down", "up"];
+const vitalsDir = () => (VITALS_DIRS.includes(prefs.vitalsBuffsDir) ? prefs.vitalsBuffsDir : "left");
+const vitalsMax = () => Math.max(1, Math.min(30, Math.round(Number(prefs.vitalsBuffsMax)) || DEFAULTS.vitalsBuffsMax));
+function vitalsBuffBox(width) {
+  const max = vitalsMax();
+  const vertical = vitalsDir() === "down" || vitalsDir() === "up";
+  const per = vertical ? 1 : Math.max(1, Math.floor((width + VB_GAP) / (VB_W + VB_GAP)));
+  const lines = Math.ceil(max / per);
+  return { per, lines, height: lines * VB_H + (lines - 1) * VB_GAP };
+}
+
+// Pinned buffs: each its own small widget (pin-<buff>), placed on its own.
+// The meter opens at most MAX_WIDGETS per plugin: the bars, the banner and
+// the HP bars come first, pins get the room left.
+const MAX_WIDGETS = 16;
+const PIN_PREFIX = "pin-";
+const PIN_SIZE = 42;
+const pinRoom = () => Math.max(0, MAX_WIDGETS - barList().length - 2);
+// The buffs pinned, in the order they were first seen (or ticked).
+const pinnedBuffs = () => Object.keys(mine.buffs).map(Number)
+  .filter((a) => mine.buffs[a].pin && DATA.buffs?.[a])
+  .sort((x, y) => buffOrder(x) - buffOrder(y) || x - y);
+const pinSize = () => ({ width: PIN_SIZE + 16, height: PIN_SIZE + 16 + 14 });
+const pinOf = (name) => (String(name).startsWith(PIN_PREFIX) ? Number(String(name).slice(PIN_PREFIX.length)) : null);
+
+// The Buffs tab lists a buff under each id it comes in that the game names
+// alike: one buff from several sources (a class skill, another class's, an
+// item, a place), each with its own id, icon and effect. Rows sharing a name
+// say where theirs comes from: the skill when known, else its id.
+function sameNames(ids) {
+  const by = new Map();
+  for (const a of ids) {
+    const t = DATA.buffs?.[a]?.t;
+    by.set(t, (by.get(t) || 0) + 1);
+  }
+  return new Set(ids.filter((a) => by.get(DATA.buffs?.[a]?.t) > 1));
+}
+function buffNote(a, shared) {
+  const skill = mine.buffs[a]?.skill || SELF_SKILL.get(a);
+  if (skill) return skillName(skill);
+  return shared.has(a) ? `#${a}` : "";
 }
 
 // Window size with the Text size correction (see fits). A bar whose window
@@ -835,7 +887,7 @@ function fitted(name, count, bar = barById(name) || barList()[0]) {
   const fit = fits.get(name) || { x: 1, y: 1 };
   if (count == null) {
     // A widget of a fixed size (the banner, the HP bars).
-    const size = name === "control" ? ccSize() : vitalsSize();
+    const size = name === "control" ? ccSize() : name === "vitals" ? vitalsSize() : pinSize();
     return { width: Math.min(800, Math.ceil(size.width * fit.x)), height: Math.min(800, Math.ceil(size.height * fit.y)) };
   }
   for (let per = Number(bar.perLine); ; per--) {
@@ -907,6 +959,7 @@ async function reconcileWidgets() {
     for (const bar of barList()) {
       if (counts.get(bar.id)) want.set(bar.id, fitted(bar.id, counts.get(bar.id), bar));
     }
+    for (const a of pinnedBuffs().slice(0, pinRoom())) want.set(`${PIN_PREFIX}${a}`, fitted(`${PIN_PREFIX}${a}`));
   }
   // The crowd control banner and the HP bars, while the game is open.
   if (gameOpen && prefs.ccShow) want.set("control", fitted("control"));
@@ -925,7 +978,8 @@ async function reconcileWidgets() {
     if (placeAgain) return;
     const old = openNow.get(name);
     if (old?.width === size.width && old.height === size.height) continue;
-    const grows = growsOf(barById(name));
+    // The buffs above the HP bars grow up: the bars stay where they are.
+    const grows = name === "vitals" ? (prefs.vitalsBuffs && vitalsDir() === "up" ? "up" : null) : growsOf(barById(name));
     const moves = old && (grows === "up" ? old.height !== size.height
       : grows === "center" && old.width !== size.width);
     const anchor = moves
@@ -974,6 +1028,19 @@ function onRoom(name, room, size) {
   return placeWidgets();
 }
 
+// What each widget was last sent, for one whose page says hello once it
+// listens: sent straight after opening, the first message was lost and the
+// widget came up empty (meters before 2.1.12).
+const widgetSent = new Map();
+function sendWidget(name, data) {
+  widgetSent.set(name, data);
+  return a2.widgets.send(name, data).catch(() => {});
+}
+function onWidgetHello(name) {
+  if (widgetSent.has(name)) a2.widgets.send(name, widgetSent.get(name)).catch(() => {});
+  else send();
+}
+
 function send() {
   if (!openNow.size) return;
   const { skills, buffs } = slots();
@@ -985,10 +1052,33 @@ function send() {
       numbers: !!bar.numbers, readyGlow: !!bar.readyGlow, glow: !!bar.glow, ring: bar.buffStyle === "ring", show: bar.skillsShow,
       style: bar.style || "square", numberAt: bar.numberAt, timerFill: bar.timerFill, away,
     };
-    a2.widgets.send(bar.id, { look, slots: all.filter((slot) => slot.bar === bar.id), asked: asked.get(bar.id) }).catch(() => {});
+    sendWidget(bar.id, { look, slots: all.filter((slot) => slot.bar === bar.id), asked: asked.get(bar.id) });
   }
   sendControl();
   sendVitals();
+  sendPins();
+}
+
+// A pinned buff: its icon, time left and stacks while it is on you; greyed
+// while it isn't, if it keeps showing.
+function pinData(a, now = Date.now()) {
+  let best = null;
+  for (const b of live.buffs.values()) {
+    if (b.a === a && b.end > now && (!best || best.end < b.end)) best = b;
+  }
+  const o = mine.buffs[a] || {};
+  return {
+    kind: "pin", icon: buffIcon(a), name: buffName(a), always: !!o.always, away,
+    start: best?.start || 0, end: best?.end || 0, stacks: best ? stacksOf(stackCounts(now), best.raw) : 0,
+    asked: asked.get(`${PIN_PREFIX}${a}`),
+  };
+}
+function sendPins() {
+  const now = Date.now();
+  for (const name of openNow.keys()) {
+    const a = pinOf(name);
+    if (a != null) sendWidget(name, pinData(a, now));
+  }
 }
 
 // The banner: the crowd control on you now, or nothing.
@@ -998,12 +1088,12 @@ function sendControl() {
   const label = (kind) => words.cc?.[kind] || UI.en.cc?.[kind] || kind;
   const icon = (name) => (name && CONTROLS.icons[name]) || "";
   const sample = CONTROLS.cc[100] ? icon(CONTROLS.cc[100][1]) : "";
-  a2.widgets.send("control", {
+  sendWidget("control", {
     kind: "control", lang, secs: words.secondsLeft || UI.en.secondsLeft, scale: CC_SCALE[prefs.ccSize] || 1,
     cc: cc && { label: label(cc.kind), icon: icon(cc.icon), start: cc.start, end: cc.end },
     sample: { label: label("stun"), icon: sample },
     asked: asked.get("control"),
-  }).catch(() => {});
+  });
 }
 
 // The HP bars: the values and your buffs (the ones the game shows, timed).
@@ -1019,16 +1109,19 @@ function sendVitals() {
       const had = best.get(b.a);
       if (!had || had.end < b.end) best.set(b.a, b);
     }
-    for (const b of [...best.values()].sort((x, y) => x.end - y.end).slice(0, 12)) {
+    for (const b of [...best.values()].sort((x, y) => x.end - y.end).slice(0, vitalsMax())) {
       buffs.push({ icon: buffIcon(b.a), start: b.start, end: b.end, stacks: stacksOf(counts, b.raw) });
     }
   }
-  a2.widgets.send("vitals", {
+  sendWidget("vitals", {
     kind: "vitals", res: vitals(), buffs,
-    look: { third: prefs.vitalsThird, numbers: !!prefs.vitalsNumbers, showBuffs: !!prefs.vitalsBuffs },
+    look: {
+      third: prefs.vitalsThird, numbers: !!prefs.vitalsNumbers, showBuffs: !!prefs.vitalsBuffs,
+      buffsDir: vitalsDir(), buffsHeight: vitalsBuffBox(Math.max(120, Math.min(600, Number(prefs.vitalsWidth) || 220))).height,
+    },
     words: { hp: words.hp || "HP", mp: words.mp || "MP", fp: words.fp || "FP" },
     asked: asked.get("vitals"),
-  }).catch(() => {});
+  });
 }
 // Resources change often (HP each hit, FP ten times a second in the air):
 // the HP bars only, at most every 100 ms.
@@ -1142,6 +1235,7 @@ const els = {
   ccShow: $(".ccShow"), ccSize: $(".ccSize"),
   vitals: $(".vitals"), vitalsWidth: $(".vitalsWidth"), vitalsThird: $(".vitalsThird"),
   vitalsNumbers: $(".vitalsNumbers"), vitalsBuffs: $(".vitalsBuffs"),
+  vitalsBuffsDir: $(".vitalsBuffsDir"), vitalsBuffsMax: $(".vitalsBuffsMax"),
 };
 // The bar picked on the Bars tab, and its look's controls (data-bl).
 let barPicked = null;
@@ -1206,7 +1300,7 @@ function check(text, on, change) {
 
 // One skill or buff: its icon, name and time, a show switch; a click opens its
 // options under it.
-function row({ id, icon, name, time, timeTitle, shown, onShow, options }) {
+function row({ id, icon, name, nameTitle, time, timeTitle, shown, onShow, options }) {
   const li = document.createElement("li");
   li.className = "item";
   if (openRow === id) li.classList.add("isOpen");
@@ -1215,7 +1309,7 @@ function row({ id, icon, name, time, timeTitle, shown, onShow, options }) {
   const label = document.createElement("span");
   label.className = "name";
   label.textContent = name;
-  label.title = name;
+  label.title = nameTitle || name;
   const t = document.createElement("span");
   t.className = "time";
   t.textContent = time || "";
@@ -1316,6 +1410,8 @@ function renderBuffs() {
   ]
     .filter((a) => DATA.buffs?.[a])
     .filter((a) => !filter || buffName(a).toLowerCase().includes(filter));
+  const shared = sameNames(ids);
+  const pins = pinnedBuffs();
   list.replaceChildren(
     ...ids.map((a) => {
       const o = mine.buffs[a] || {};
@@ -1326,14 +1422,23 @@ function renderBuffs() {
         mine.buffs[a] = { ...was, [key]: value };
         saveMine();
         syncPreset();
-        if (key === "show" || key === "bar") placeWidgets();
+        if (key === "show" || key === "bar" || key === "pin") placeWidgets();
         else changed();
+        if (key === "pin") renderBuffs();
       };
+      // A pin while there is room for its widget (pinRoom).
+      const pin = check(words.optBuffPin || UI.en.optBuffPin, o.pin, (v) => set("pin", v));
+      if (!o.pin && pins.length >= pinRoom()) {
+        pin.querySelector("input").disabled = true;
+        pin.title = words.pinFull || UI.en.pinFull;
+      }
       return row({
-        id: `b${a}`, icon: buffIcon(a), name: buffName(a), time: skill ? skillName(skill) : "",
+        id: `b${a}`, icon: buffIcon(a), name: buffName(a), time: buffNote(a, shared),
+        nameTitle: `${buffName(a)} (#${a})`, timeTitle: `${skill ? `${skillName(skill)} · ` : ""}#${a}`,
         shown: o.show, onShow: (on) => set("show", on),
         options: [
           barChoice(buffBarId(o), (v) => set("bar", v)),
+          pin,
           check(words.optBuffAlways, o.always, (v) => set("always", v)),
           check(words.optBuffSound, o.sound, (v) => set("sound", v)),
           check(words.optBuffVoice, o.voice, (v) => set("voice", v)),
@@ -1376,7 +1481,7 @@ function renderBars() {
   barOptions(els.skillBar, skillBarId(null));
   barOptions(els.buffBar, buffBarId(null));
   $(".removeBar").disabled = barList().length < 2;
-  $(".addBar").disabled = barList().length >= MAX_BARS;
+  $(".addBar").disabled = barList().length >= MAX_BARS || barList().length + 2 + pinnedBuffs().length >= MAX_WIDGETS;
   for (const [key, el] of Object.entries(barEls)) {
     const v = bar[key] ?? BAR_LOOK[key] ?? "";
     if (el.type === "checkbox") el.checked = !!v;
@@ -1418,7 +1523,7 @@ $(".barSel").addEventListener("change", (e) => {
 });
 // A new bar: the look of the one picked, on a widget of its own.
 $(".addBar").addEventListener("click", () => {
-  if (barList().length >= MAX_BARS) return;
+  if (barList().length >= MAX_BARS || barList().length + 2 + pinnedBuffs().length >= MAX_WIDGETS) return;
   let n = 2;
   while (barById(`bar-${n}`)) n++;
   const from = curBar();
@@ -1534,11 +1639,12 @@ for (const [key, el] of Object.entries(els)) {
     if (key === "lead") v = Math.max(1, Math.min(30, Math.round(Number(v)) || DEFAULTS.lead));
     if (key === "combatAfter") v = Math.max(3, Math.min(120, Math.round(Number(v)) || DEFAULTS.combatAfter));
     if (key === "vitalsWidth") v = Math.max(120, Math.min(600, Math.round(Number(v)) || DEFAULTS.vitalsWidth));
+    if (key === "vitalsBuffsMax") v = Math.max(1, Math.min(30, Math.round(Number(v)) || DEFAULTS.vitalsBuffsMax));
     if (key === "volume" || key === "voiceRate") v = Number(v);
     prefs[key] = v;
     if (el.type === "number") el.value = v;
     save();
-    if (["show", "skillBar", "buffBar", "ccShow", "ccSize", "vitals", "vitalsWidth", "vitalsThird", "vitalsBuffs"].includes(key)) placeWidgets();
+    if (["show", "skillBar", "buffBar", "ccShow", "ccSize", "vitals", "vitalsWidth", "vitalsThird", "vitalsBuffs", "vitalsBuffsDir", "vitalsBuffsMax"].includes(key)) placeWidgets();
     else if (["ownBuffs", "vitalsNumbers"].includes(key)) send();
     if (key === "volume") setSoundVolume(v);
     // A voice of the other type gives way to the first of this one.
@@ -1615,8 +1721,9 @@ a2.on("hotkey", (d) => {
 a2.on("widget-message", ({ name, data }) => {
   if (data && data.room) onRoom(name, data.room, data.asked);
   if (data && data.open) a2.window?.show?.();
-  // A widget's page has loaded: send it its icons (widget.js).
-  if (data && data.ready) send();
+  // A widget's page has loaded: send it what it shows (widget.js; "ready"
+  // from widgets of 0.3.2 and before).
+  if (data && (data.hello || data.ready)) onWidgetHello(name);
 });
 
 (async () => {

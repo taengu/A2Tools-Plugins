@@ -238,7 +238,7 @@ body:not(.locked) .slot { cursor: grab; }
 .style-timer .slot.flash::after { box-shadow: inset 0 0 0 2px #fff6c2, inset 0 0 calc(var(--rh) * 0.6) rgba(255, 236, 140, 0.8); }
 
 /* The crowd control banner: icon, "Stunned", "1.7 seconds", a line that drains. */
-.mode-control, .mode-vitals { display: flex; align-items: center; justify-content: center; }
+.mode-control, .mode-vitals, .mode-pin { display: flex; align-items: center; justify-content: center; }
 .cc {
   position: relative;
   box-sizing: border-box;
@@ -314,10 +314,25 @@ body:not(.locked) .slot { cursor: grab; }
 .vbar span { right: 4px; font-variant-numeric: tabular-nums; }
 .vbar.mp b, .vbar.mp span { font-size: 7px; }
 .vbar.fp b, .vbar.fp span { display: none; }
-.vbuffs { display: flex; gap: 3px; height: 30px; margin-top: 1px; }
+.vbuffs { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 3px; height: 30px; margin-top: 1px; overflow: hidden; }
+/* 0.3.3: their way. Right: a row from the right edge; down: a column under
+   the bars; up: a column above them, the first nearest the bars. */
+.vbuffs.dir-right { flex-direction: row-reverse; }
+.vbuffs.dir-down { flex-direction: column; flex-wrap: nowrap; }
+.vbuffs.dir-up { flex-direction: column-reverse; flex-wrap: nowrap; order: -1; margin: 0 0 1px; }
 .vbuffs[hidden] { display: none; }
 .vb { position: relative; width: 24px; height: 30px; flex: none; }
 .vb i { position: absolute; inset: 0 0 auto 0; height: 24px; border-radius: 3px; background: #10161f center / cover no-repeat; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85); }
 .vb::after { content: ""; position: absolute; left: 0; top: 25px; height: 2px; width: var(--w, 100%); background: #5fd08a; }
 .vb .t { position: absolute; left: 0; right: 0; bottom: 7px; text-align: center; font-size: 9px; font-weight: 600; color: #9ff0b8; text-shadow: 0 0 2px #000, 0 0 2px #000; }
 .vb .st { position: absolute; right: 1px; top: 0; font-size: 9px; font-weight: 700; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+
+/* A pinned buff: its icon, the stacks, the seconds left under it and a green
+   line that drains. Greyed while it isn't on you. */
+.pin { position: relative; width: 42px; height: 58px; font-family: "Bahnschrift", "Segoe UI", sans-serif; }
+.pin[hidden] { display: none; }
+.pin i { position: absolute; inset: 0 0 auto 0; height: 42px; border-radius: 4px; background: #10161f center / cover no-repeat; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85); }
+.pin::after { content: ""; position: absolute; left: 0; top: 44px; height: 3px; width: var(--w, 100%); background: #5fd08a; }
+.pin .t { position: absolute; left: 0; right: 0; top: 47px; text-align: center; font-size: 11px; font-weight: 600; line-height: 11px; color: #9ff0b8; text-shadow: 0 0 2px #000, 0 0 2px #000; font-variant-numeric: tabular-nums; }
+.pin .st { position: absolute; right: 2px; top: 1px; font-size: 11px; font-weight: 700; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.pin.off i { filter: grayscale(1) brightness(0.45); }

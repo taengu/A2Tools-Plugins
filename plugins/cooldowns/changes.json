@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.3",
+    "en": "Pin any buff as its own widget to place anywhere. The buffs under your HP bars can go left, right, up or down, with a limit on how many show. Buffs sharing a name show the skill that gives them, or their id. New widgets no longer open empty on older meters.",
+    "ko": "버프를 각각 따로 고정해 원하는 곳에 둘 수 있습니다. HP 바 아래 버프는 왼쪽, 오른쪽, 위, 아래로 놓을 수 있고 표시 수를 제한할 수 있습니다. 이름이 같은 버프에는 주는 스킬이나 ID가 표시됩니다. 이전 미터에서 새 위젯이 비어 열리지 않습니다.",
+    "ja": "バフを個別にウィジェットとして固定し、好きな場所に置けるようになりました。HPバー下のバフは左・右・上・下に並べられ、表示数を制限できます。同じ名前のバフには付与するスキルかIDが表示されます。古いメーターで新しいウィジェットが空で開かなくなりました。",
+    "de": "Jeder Buff lässt sich einzeln als Widget anheften und frei platzieren. Die Buffs unter den HP-Balken gehen nach links, rechts, oben oder unten, mit einer Höchstzahl. Gleichnamige Buffs zeigen die Fertigkeit, die sie gibt, oder ihre ID. Neue Widgets öffnen auf älteren Metern nicht mehr leer.",
+    "fr": "Épinglez un buff comme widget à part, à placer où vous voulez. Les buffs sous les barres de PV vont à gauche, à droite, en haut ou en bas, avec un maximum. Les buffs de même nom montrent la compétence qui les donne, ou leur id. Les nouveaux widgets ne s'ouvrent plus vides sur les anciens meters.",
+    "es": "Fija cualquier mejora como widget propio, donde quieras. Las mejoras bajo las barras de PV van a la izquierda, derecha, arriba o abajo, con un máximo. Las mejoras con el mismo nombre muestran la habilidad que las da, o su id. Los widgets nuevos ya no se abren vacíos en medidores antiguos.",
+    "pt": "Fixe qualquer buff como widget próprio e coloque-o onde quiser. Os buffs sob as barras de HP vão para a esquerda, direita, cima ou baixo, com um máximo a mostrar. Buffs de mesmo nome mostram a habilidade que os dá, ou o id. Widgets novos não abrem mais vazios em medidores antigos.",
+    "ru": "Любой бафф можно закрепить отдельным виджетом в любом месте. Баффы под полосами HP идут влево, вправо, вверх или вниз, с ограничением их числа. У баффов с одинаковым именем видно умение, которое их даёт, или их id. Новые виджеты больше не открываются пустыми в старых версиях метра.",
+    "zh-Hant": "任何增益都能單獨固定成小工具，放在任何位置。HP 條下方的增益可向左、右、上、下排列，並限制顯示數量。同名增益會顯示給予它的技能或其 ID。舊版計量器上新開的小工具不再是空的。",
+    "zh-Hans": "任何增益都能单独固定成小部件，放在任意位置。HP 条下方的增益可向左、右、上、下排列，并限制显示数量。同名增益会显示给予它的技能或其 ID。旧版计量器上新开的小部件不再是空的。"
+  },
+  {
     "version": "0.3.2",
     "en": "Ready sounds and spoken names play during play on Linux too: a check delayed while the game is in front no longer skips them.",
     "ko": "Linux에서도 플레이 중에 준비 소리와 음성 이름이 재생됩니다. 게임이 앞에 있는 동안 확인이 늦어져도 더 이상 건너뛰지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Значки больше не пропадают при крупном тексте Windows. «Растёт»: новый вариант «От центра». Исправлены значки Целителя. Быстрая смена персонажа больше не загружает чужие настройки. Значки возвращаются, если виджет не открылся. Каждое оповещение звучит один раз.",
     "zh-Hant": "Windows 文字大小較大時圖示不再消失。「延伸方向」新增「置中」。修正多個治癒聖圖示。快速切換角色時不再載入錯誤的設定。小工具開啟失敗後圖示會重新出現。每個提醒只響一次。",
     "zh-Hans": "Windows 文本大小较大时图标不再消失。“延伸方向”新增“居中”。修正多个治愈圣图标。快速切换角色时不再加载错误的设置。小组件打开失败后图标会重新出现。每个提醒只响一次。"
-  },
-  {
-    "version": "0.2.15",
-    "en": "Cooldowns use your character's own cooldown reduction (meter 2.0.96) and each skill's specialisations (Power of the Storm 90 s). Illusive Clone is 60 s. Times read under a passing reduction no longer shorten the others.",
-    "ko": "캐릭터의 재사용 대기시간 감소(미터 2.0.96)와 각 스킬의 특화를 반영합니다(질풍의 권능 90초). 환영 분신은 60초입니다. 일시적인 감소 중에 잰 시간이 다른 스킬을 짧게 만들지 않습니다.",
-    "ja": "キャラクター自身のクールタイム短縮（メーター2.0.96）と各スキルの特化を反映します（疾風の権能 90秒）。幻影分身は60秒です。一時的な短縮中に測った時間で他のスキルが短くならなくなりました。",
-    "de": "Abklingzeiten nutzen die Abklingzeitverkürzung deines Charakters (Meter 2.0.96) und die Spezialisierungen jeder Fertigkeit (Hoheit des Sturmwinds 90 s). Illusion: 60 s. Unter vorübergehender Verkürzung gemessene Zeiten verkürzen die anderen nicht mehr.",
-    "fr": "Les recharges utilisent la réduction de recharge de votre personnage (meter 2.0.96) et les spécialisations de chaque compétence (Pouvoir de la tempête 90 s). Clone illusoire : 60 s. Un temps mesuré sous une réduction passagère ne raccourcit plus les autres.",
-    "es": "Los tiempos usan la reducción de reutilización de tu personaje (medidor 2.0.96) y las especializaciones de cada habilidad (Poder de vendaval 90 s). Clon ilusorio: 60 s. Un tiempo medido bajo una reducción pasajera ya no acorta los demás.",
-    "pt": "Os tempos usam a redução de recarga do seu personagem (medidor 2.0.96) e as especializações de cada habilidade (Soberania do Vendaval 90 s). Clone Ilusório: 60 s. Um tempo medido sob uma redução passageira não encurta mais os outros.",
-    "ru": "Откаты учитывают сокращение перезарядки вашего персонажа (метр 2.0.96) и специализации каждого умения (Повелитель бурь 90 с). Иллюзорный двойник: 60 с. Время, замеренное под временным сокращением, больше не укорачивает остальные.",
-    "zh-Hant": "冷卻會套用你角色的冷卻縮減（計量器 2.0.96）與各技能的特化（疾風權能 90 秒）。幻影分身為 60 秒。在暫時縮減下測得的時間不再縮短其他技能。",
-    "zh-Hans": "冷却会应用你角色的冷却缩减（计量器 2.0.96）与各技能的特化（疾风权能 90 秒）。幻影分身为 60 秒。在暂时缩减下测得的时间不再缩短其他技能。"
   }
 ]
