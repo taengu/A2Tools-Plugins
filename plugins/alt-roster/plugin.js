@@ -2,7 +2,7 @@
 // them (class, level, combat power, gear score, Odyle energy), kept between
 // sessions. Basic energy refills while you are away, so it is shown as it
 // likely is now (≈), until the game says again.
-const { CAPS, STEP, ALERT_MODES, nextRefill, estimate, fullAt, EVERY, wastesNext, alertsDue, abyssSide: sideIn, corridorsOpen, shortPower } =
+const { CAPS, STEP, ALERT_MODES, nextRefill, estimate, fullAt, EVERY, wastesNext, alertsDue, abyssSide: sideIn, corridorsOpen, shortPower, cubesDue, dungeonOf, rewardGoal } =
   globalThis.RosterLogic;
 const SERVERS = globalThis.ROSTER_SERVERS || {};
 const UI = globalThis.ROSTER_UI;
@@ -41,7 +41,7 @@ const state = {
   chars: {},
   servers: {},
   account: {},
-  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", volume: 100, showKeys: true, alerted: {} },
+  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", volume: 100, showKeys: true, alerted: {}, hidden: [], showHidden: false, cubesWarned: {} },
 };
 let current = null; // the key of who is playing now
 let gameRunning = true; // meters before 2.0.65 don't say
@@ -240,7 +240,24 @@ a2.on("character", (c) => {
   current = key;
   save();
   render();
+  checkCubes();
 });
+// The Expedition window's Guaranteed Reward progress (decoder 12 57, at
+// login): each party dungeon with progress, its count and whether the reward
+// was taken. One missing has none yet. Kept whole, as the game said it.
+a2.on("decoded:dungeon-rewards", (d) => {
+  const ch = state.chars[current];
+  if (!ch || !Array.isArray(d?.list)) return;
+  const v = {};
+  for (const r of d.list) {
+    if (!dungeonOf(r?.dungeon)) continue;
+    v[r.dungeon] = [Number(r.progress) || 0, r.claimed ? 1 : 0];
+  }
+  ch.rewards = { at: Date.now(), v };
+  save();
+  render();
+});
+
 // The Abyss Artifact Siege (permission "feed:boss-timers"): who holds each
 // corridor's artifact, and when the holding resets. From the game as you
 // enter the Abyss or open its map (a2.on("abyss")), else the site's copy
@@ -571,27 +588,13 @@ const CONTENT = [
   { name: "deconBoss", id: 90000004, scope: "char", cap: 7, add: 7, every: "weekly" },
   { name: "chalice", id: 90000005, scope: "char", cap: 4, add: 4, every: "weekly" },
   { name: "chaliceBoss", id: 90000006, scope: "char", cap: 2, add: 2, every: "weekly" },
-  // Each party dungeon's Odyle Energy Cube rewards (ContentsTicket
-  // Party_<dungeon>_Normal / _Easy): Conquest and Exploration, under their
-  // own headings; most Conquest ones +2 a day, the rest a week's worth.
-  { name: "dungeon:KraoCave", id: 60000101, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
-  { name: "dungeon:Urugugu_Canyon", id: 60001201, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
-  { name: "dungeon:Fire_Temple", id: 60002201, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
-  { name: "dungeon:Draupnir", id: 60003201, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
-  { name: "dungeon:DeadDramataNest", id: 60004201, scope: "char", cap: 7, add: 7, every: "weekly", group: "conquest" },
-  { name: "dungeon:BakronIsland", id: 60007201, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
-  { name: "dungeon:HornCave", id: 60009201, scope: "char", cap: 14, add: 2, every: "daily", group: "conquest" },
-  { name: "dungeon:CradleNihility", id: 60012201, scope: "char", cap: 7, add: 7, every: "weekly", group: "conquest" },
-  { name: "dungeon:KraoCave", id: 60000201, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
-  { name: "dungeon:Urugugu_Canyon", id: 60001101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
-  { name: "dungeon:Fire_Temple", id: 60002101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
-  { name: "dungeon:Draupnir", id: 60003101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
-  { name: "dungeon:DeadDramataNest", id: 60004101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
-  { name: "dungeon:BakronIsland", id: 60007101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
-  { name: "dungeon:HornCave", id: 60009101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
-  { name: "dungeon:CradleNihility", id: 60012101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
-  { name: "dungeon:PhantomsHall", id: 60013101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
-  { name: "dungeon:BlueBreathIsle", id: 60014101, scope: "char", cap: 7, add: 7, every: "weekly", group: "exploration" },
+  // The game's Remaining Unobtained Cube Count (ContentsTicket 60000009),
+  // shared by a server's characters: one goes each time a dungeon's final
+  // boss falls and its final Odyle cube is left unopened (against carrying
+  // others through for nothing). 10 as the Expedition window showed on every
+  // Conquest dungeon (2026-12-04). It isn't refilled by a reset that we know
+  // of, so nothing is estimated: the game's word only.
+  { name: "cubes", id: 60000009, scope: "server", cap: 10, add: 0, every: "weekly", group: "conquest", cubes: true },
 ];
 // A content row's name: a dungeon's from the game's map names.
 const contentName = (c) => (c.name.startsWith("dungeon:") ? t.dungeons[c.name.slice(8)] : t.names[c.name]);
@@ -702,10 +705,28 @@ function renderContent() {
 
   const tbody = el("tbody");
   const cols = 2 + visible.length;
+  const hidden = new Set(state.prefs.hidden);
+  const showHidden = !!state.prefs.showHidden;
+  let hiddenHere = 0;
+  const rewardIds = other ? [] : [...new Set(mine.flatMap((m) => Object.keys(m.ch.rewards?.v || {})))]
+    .map((id) => ({ id: Number(id), d: dungeonOf(id) }))
+    .filter((r) => r.d)
+    .sort((a, b) => a.d.order - b.d.order);
   for (const key of ["daily", "weekly", "conquest", "exploration"]) {
     const rows = list.filter((x) => (x.group || x.every) === key);
+    if (key === "conquest" || key === "exploration") {
+      for (const r of rewardIds) {
+        if ((r.d.mode === "exploration") === (key === "exploration")) rows.push({ reward: true, id: `reward:${r.id}`, dungeon: r.id, d: r.d, scope: "char", every: "none" });
+      }
+    }
+    // A section hidden whole, or rows hidden one by one (prefs.hidden):
+    // left out, or shown dimmed with "Show hidden" on.
+    const groupKey = `group:${other ? "other:" : ""}${key}`;
+    const groupHidden = rows.length > 0 && hidden.has(groupKey);
+    if (groupHidden) hiddenHere++;
+    if (groupHidden && !showHidden) continue;
     // A heading's refill: its rows' own when they all share one.
-    const kinds = new Set(rows.map((x) => x.every));
+    const kinds = new Set(rows.filter((x) => !x.reward && !x.cubes).map((x) => x.every));
     const every = kinds.size === 1 ? [...kinds][0] : null;
     const headAt = every === "daily" ? nextDaily(now) : every === "weekly" ? nextWeekly(now) : null;
     const group = el("tr", "group");
@@ -715,23 +736,34 @@ function renderContent() {
       th.append(el("span", "when", t.in(span(headAt - now))));
       th.title = t.yourTime(clock(headAt));
     }
+    th.append(hideButton(groupKey, groupHidden));
     group.append(th);
+    if (groupHidden) group.classList.add("isHidden");
     tbody.append(group);
     if (!rows.length) {
       group.remove();
       continue;
     }
     for (const c of rows) {
+      const rowKey = String(c.id);
+      const rowHidden = hidden.has(rowKey);
+      if (rowHidden && !groupHidden) hiddenHere++;
+      if (rowHidden && !showHidden) continue;
       const every = c.every;
       const at = every === "daily" ? nextDaily(now) : nextWeekly(now);
-      const tr = el("tr");
+      if (c.reward) {
+        tbody.append(rewardRow(c, visible, rowKey, rowHidden, groupHidden));
+        continue;
+      }
+      const tr = el("tr", rowHidden || groupHidden ? "isHidden" : null);
       const name = el("td");
       const cName = el("div", "cName", contentName(c));
+      cName.append(hideButton(rowKey, rowHidden));
       if (c.name === "odyleCraft" || c.name === "buyOdyle") cName.prepend(odyleIcon());
       name.append(cName);
       const meta = el("div", "cMeta");
       meta.append(el("span", `scope ${c.scope}`, c.scope === "char" ? t.perChar : t.serverWide),
-        el("span", null, c.siege ? t.perSiege(c.cap) : c.used ? (every === "weekly" ? t.perWeek(fmt.format(c.cap)) : t.perDay(fmt.format(c.cap)))
+        el("span", null, c.cubes ? t.cubesMeta(c.cap) : c.siege ? t.perSiege(c.cap) : c.used ? (every === "weekly" ? t.perWeek(fmt.format(c.cap)) : t.perDay(fmt.format(c.cap)))
           : c.cycle ? t.capCycle(c.cap, c.add, c.cycle) : t.capLine(c.cap, c.add, every === "weekly")));
       name.append(meta);
       tr.append(name);
@@ -746,11 +778,75 @@ function renderContent() {
     }
   }
   table.replaceChildren(thead, tbody);
+  // "Show hidden": there only while something is hidden here (or it's on).
+  const toggle = $(".showHidden");
+  toggle.hidden = !hiddenHere && !showHidden;
+  toggle.textContent = showHidden ? t.hideHiddenAgain : t.showHidden(hiddenHere);
+  toggle.setAttribute("aria-pressed", String(showHidden));
   // Meters before 2.0.78 send no counts: say so rather than only "?".
   const ids = new Set(list.map((x) => String(x.id)));
   const has = (counts) => counts && Object.keys(counts).some((id) => ids.has(id));
   const any = chars.some(({ ch }) => has(ch.counts)) || Object.values(state.servers).some((s) => has(s.counts));
   $(".placeholder").textContent = other ? (any ? t.otherNote : t.otherNone) : any ? t.placeholder : t.placeholderNone;
+}
+
+// A Guaranteed Reward row: the dungeon and mode, then each character's
+// progress to the goal (where the window has shown it) as the game last said
+// at that character's login, or "?" for one not logged in since.
+function rewardRow(c, visible, rowKey, rowHidden, groupHidden) {
+  const now = Date.now();
+  const goal = rewardGoal(c.dungeon);
+  const tr = el("tr", rowHidden || groupHidden ? "isHidden" : null);
+  const name = el("td");
+  const cName = el("div", "cName", c.d.key ? t.dungeons[c.d.key] || t.dungeonN(c.d.base) : t.dungeonN(c.d.base));
+  cName.append(hideButton(rowKey, rowHidden));
+  name.append(cName);
+  const meta = el("div", "cMeta");
+  meta.append(el("span", "scope char", t.perChar), el("span", null, [t.guaranteed, t.modes[c.d.mode]].filter(Boolean).join(" · ")));
+  name.append(meta);
+  tr.append(name, el("td", "serverCol na"));
+  for (const m of visible) {
+    const rec = m.ch.rewards;
+    const td = el("td", "cell");
+    if (!rec) {
+      td.append(el("div", "cellValue unknownValue", "?"), el("div", "bar"), el("div", "cellNote", ""));
+      td.title = t.guaranteedNone;
+      tr.append(td);
+      continue;
+    }
+    const [n, claimed] = rec.v[c.dungeon] || [0, 0];
+    const value = el("div", "cellValue");
+    value.append(el("b", null, fmt.format(n)));
+    if (goal) value.append(el("span", "of", ` / ${fmt.format(goal)}`));
+    const bar = el("div", "bar");
+    const fill = el("span", "barSeen");
+    fill.style.width = `${goal ? Math.min(100, (claimed ? 1 : n / goal) * 100) : 0}%`;
+    bar.append(fill);
+    td.append(value, bar, el("div", "cellNote", claimed ? t.claimed : ""));
+    if (claimed) td.classList.add("claimed");
+    td.title = `${t.tipGuaranteed}
+${t.tipSaid(ago(rec.at, now), 0)}`;
+    tr.append(td);
+  }
+  return tr;
+}
+
+// A row's or section's hide button (prefs.hidden holds the keys): "Hide",
+// or "Show" on one hidden and shown with "Show hidden" on.
+function hideButton(key, isHidden) {
+  const b = el("button", "hideRow", isHidden ? t.unhide : t.hide);
+  b.type = "button";
+  b.title = isHidden ? t.unhideTip : t.hideTip;
+  b.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const list = new Set(state.prefs.hidden);
+    if (list.has(key)) list.delete(key);
+    else list.add(key);
+    state.prefs.hidden = [...list];
+    save();
+    render();
+  });
+  return b;
 }
 
 // A content cell with the tickets held for it under its note.
@@ -816,6 +912,17 @@ function cellOf(c, seen, at, now, cls = "") {
       : t.tipSaid(ago(seen.at, now), est.extra);
   if (seen?.pity) td.title = `${t.tipPity}
 ${td.title}`.trim();
+  // Unobtained cubes: all left is the usual state, not a refill going to
+  // waste; low is the warning (cubesDue).
+  if (c.cubes) {
+    td.classList.remove("full");
+    const low = est && est.left <= CUBES_MARK;
+    td.classList.toggle("low", !!low);
+    td.querySelector(".cellNote").replaceChildren(est ? (low ? t.cubesLow(est.left) : "") : "");
+    td.querySelector(".cellNote").className = `cellNote${low ? " isLow" : ""}`;
+    td.title = est ? `${t.tipCubes}
+${t.tipSaid(ago(seen.at, now), 0)}` : t.tipCubes;
+  }
   return td;
 }
 
@@ -1204,7 +1311,7 @@ async function showAlert(keys, now) {
   if (lines.length > shown.length) shown.push({ name: "", energy: "", note: t.alertMore(lines.length - shown.length) });
   const size = { width: 320, height: 46 + shown.length * 21 };
   if (await a2.widgets.open(ALERT, size).then(() => true, () => false)) {
-    a2.widgets.send(ALERT, { title: t.alertTitle, lines: shown, hint: t.alertHint }).catch(() => {});
+    sendWidget(ALERT, { title: t.alertTitle, lines: shown, hint: t.alertHint });
   }
 }
 
@@ -1233,12 +1340,63 @@ function checkAlerts() {
   if (fire.length || alertShown.size !== before) showAlert([...alertShown], now);
 }
 
+// What each pop-up was last sent, for one that asks once its page listens:
+// sent straight after opening, a new pop-up's first message was lost and it
+// came up empty, with its chime (meters before 2.1.12).
+const widgetSent = {};
+function sendWidget(name, data) {
+  widgetSent[name] = data;
+  a2.widgets.send(name, data).catch(() => {});
+}
+
 a2.on("widget-message", (msg) => {
+  if (msg?.data?.hello) {
+    if (widgetSent[msg.name]) a2.widgets.send(msg.name, widgetSent[msg.name]).catch(() => {});
+    return;
+  }
   if (!msg?.data?.dismiss) return;
+  if (msg.name === CUBES_ALERT) {
+    a2.widgets?.close?.(CUBES_ALERT).catch(() => {});
+    return;
+  }
   alertShown.clear();
   a2.widgets?.close?.(ALERT).catch(() => {});
 });
 
+// ── The unobtained cubes warning ───────────────────────────────────────────
+// A pop-up over the game (as the energy alert, on its own) once a server's
+// Remaining Unobtained Cube Count gets to CUBES_MARK or below, and again if
+// it falls further: leaving a dungeon with its final cube unopened takes one,
+// and none left means none to obtain. Always on: it comes rarely.
+const CUBES_ALERT = "cubes";
+const CUBES_MARK = 1;
+const CUBES_ID = 60000009;
+
+function checkCubes() {
+  const left = {};
+  for (const [id, server] of Object.entries(state.servers)) {
+    const seen = server?.counts?.[CUBES_ID];
+    if (id && Array.isArray(seen?.v)) left[id] = Number(seen.v[0]);
+  }
+  const { fire, warned } = cubesDue(left, state.prefs.cubesWarned, CUBES_MARK);
+  if (JSON.stringify(warned) !== JSON.stringify(state.prefs.cubesWarned)) {
+    state.prefs.cubesWarned = warned;
+    save();
+  }
+  if (!fire.length || !canAlert()) return;
+  const lines = fire.map((id) => ({ name: serverName(id), energy: `${fmt.format(left[id])} / 10`, note: t.cubesAlertNote(left[id]), full: true }));
+  chime();
+  a2.widgets.open(CUBES_ALERT, { width: 360, height: 46 + lines.length * 21 }).then(
+    () => sendWidget(CUBES_ALERT, { title: t.cubesAlertTitle, lines, hint: t.alertHint }),
+    () => {},
+  );
+}
+
+$(".showHidden").addEventListener("click", () => {
+  state.prefs.showHidden = !state.prefs.showHidden;
+  save();
+  render();
+});
 $(".alertMode").addEventListener("change", (e) => {
   state.prefs.alert = e.target.value;
   save();
@@ -1346,6 +1504,9 @@ function applyLanguage() {
   if (!ALERT_MODES.includes(state.prefs.alert)) state.prefs.alert = "waste";
   if (!["all", "ticked"].includes(state.prefs.alertWho)) state.prefs.alertWho = "all";
   if (!state.prefs.alerted || typeof state.prefs.alerted !== "object") state.prefs.alerted = {};
+  if (!Array.isArray(state.prefs.hidden)) state.prefs.hidden = [];
+  if (!state.prefs.cubesWarned || typeof state.prefs.cubesWarned !== "object") state.prefs.cubesWarned = {};
+  state.prefs.showHidden = !!state.prefs.showHidden;
   $(".alertMode").value = state.prefs.alert;
   $(".alertWho").value = state.prefs.alertWho;
   if (state.prefs.sound !== "off" && !SOUND_ORDER.includes(state.prefs.sound)) state.prefs.sound = "chime";
@@ -1381,4 +1542,5 @@ function applyLanguage() {
     checkAlerts();
   }, 30_000);
   checkAlerts();
+  checkCubes();
 })();

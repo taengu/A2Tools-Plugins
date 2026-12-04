@@ -1,7 +1,7 @@
 {
   "id": "alt-roster",
   "name": "Roster / Content Overview",
-  "version": "1.4.22",
+  "version": "1.4.23",
   "apiVersion": 1,
   "author": "Nullception",
   "description": "Every character you play in one window: class, level, combat power, gear score and Odyle energy, with when each one's basic energy is full again; what each has left of Nightmare, Ascension Trial, Daily Dungeon, Shugo Festival, Invasion and the Abyss Corridors, and the Daily Duties completed; and the week's Odyle Energy crafts and shop limits, the Kinah gained today and the week's Abyss Points; and each character's code (stats and Genus) to copy for sites such as aion2lab.dev.",
@@ -11,12 +11,40 @@
     "events:stats",
     "events:inventory",
     "feed:boss-timers",
-    "widgets"
+    "widgets",
+    "decoder:dungeon-rewards"
   ],
   "ui": {
     "panel": {
       "width": 620,
       "height": 420
     }
-  }
+  },
+  "decoders": [
+    {
+      "name": "dungeon-rewards",
+      "opcode": "12 57",
+      "fields": [
+        {
+          "name": "list",
+          "type": "list",
+          "count": "u8",
+          "fields": [
+            {
+              "name": "dungeon",
+              "type": "u32"
+            },
+            {
+              "name": "progress",
+              "type": "u8"
+            },
+            {
+              "name": "claimed",
+              "type": "u8"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

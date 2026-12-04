@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.23",
+    "en": "Dungeons show each one's Guaranteed Reward progress from the Expedition window, in place of the old entry ticket counts. A server's unobtained cubes, with a warning when 1 is left. Hide any row or section; the energy alert no longer comes up empty.",
+    "ko": "던전마다 원정 창의 확정 보상 진행도를 예전 입장권 수 대신 보여 줍니다. 서버의 미획득 큐브를 표시하고 1회 남으면 알려 줍니다. 원하는 행이나 구역을 숨길 수 있고, 에너지 알림이 빈 창으로 뜨지 않습니다.",
+    "ja": "ダンジョンごとに遠征ウィンドウの確定報酬の進行度を、以前の入場券の数の代わりに表示します。サーバーの未獲得キューブを表示し、残り1で通知します。行や区分を隠せるようになり、エネルギー通知が空で表示されなくなりました。",
+    "de": "Dungeons zeigen den Fortschritt ihrer garantierten Belohnung aus dem Expeditionsfenster statt der alten Eintrittskarten. Die nicht erhaltenen Würfel eines Servers, mit Warnung bei 1 übrig. Zeilen und Abschnitte lassen sich ausblenden; der Energiealarm erscheint nicht mehr leer.",
+    "fr": "Les donjons affichent la progression de leur récompense garantie de la fenêtre d'expédition, à la place des anciens tickets d'entrée. Les cubes non obtenus du serveur, avec une alerte quand il en reste 1. Masquez lignes et sections ; l'alerte d'énergie ne s'affiche plus vide.",
+    "es": "Las mazmorras muestran el progreso de su recompensa garantizada de la ventana de expedición, en lugar de los antiguos tickets de entrada. Los cubos no obtenidos del servidor, con aviso cuando queda 1. Oculta filas o secciones; la alerta de energía ya no aparece vacía.",
+    "pt": "As masmorras mostram o progresso da recompensa garantida da janela de expedição, no lugar dos antigos tickets de entrada. Os cubos não obtidos do servidor, com aviso quando resta 1. Oculte linhas ou seções; o alerta de energia não aparece mais vazio.",
+    "ru": "Подземелья показывают прогресс гарантированной награды из окна экспедиции вместо старых входных билетов. Неполученные кубы сервера с предупреждением, когда остаётся 1. Строки и разделы можно скрыть; оповещение об энергии больше не бывает пустым.",
+    "zh-Hans": "副本显示远征窗口中各自的保底奖励进度，取代旧的入场券数量。显示服务器的未获得立方体，剩余 1 次时提醒。可隐藏任意行或分区；能量提醒不再显示为空白。",
+    "zh-Hant": "副本顯示遠征視窗中各自的保底獎勵進度，取代舊的入場券數量。顯示伺服器的未獲得立方體，剩餘 1 次時提醒。可隱藏任意列或區塊；能量提醒不再顯示為空白。"
+  },
+  {
     "version": "1.4.22",
     "en": "The Odyle Energy cap (840 or 560) and Shugo keys (21 or 12) follow your membership as the game reports it, so they go back to 560 and 12 once it ends (meter 2.1.9 or later).",
     "ko": "오드 에너지 최대치(840 또는 560)와 슈고 열쇠(21 또는 12)가 게임이 알려 주는 멤버십을 따르므로, 멤버십이 끝나면 다시 560과 12가 됩니다(미터 2.1.9 이상).",
@@ -50,18 +63,5 @@
     "ru": "У каждого персонажа — ключи шиго и вторжения его сервера с пополнением и время в нижней, средней и внешней Бездне. Во вкладке «Контент» — остальные ограниченные инстансы. Для оповещения доступны звуки Event Timers.",
     "zh-Hans": "每个角色显示其服务器的树古与进攻钥匙及下次补充，以及深渊下层、中层、表层的剩余时间。内容页新增其他限次副本（每日副本、超越、征服、讨伐战、试炼、圣域）。提醒可使用活动计时器的音效。",
     "zh-Hant": "每個角色顯示其伺服器的樹古與進攻鑰匙及下次補充，以及深淵下層、中層、表層的剩餘時間。內容頁新增其他限次副本（每日副本、超越、征服、討伐戰、試煉、聖域）。提醒可使用活動計時器的音效。"
-  },
-  {
-    "version": "1.4.18",
-    "en": "Odyle Energy's bars in the content table are blue too.",
-    "ko": "콘텐츠 표의 오드 에너지 막대도 파란색입니다.",
-    "ja": "コンテンツ表のオードエネルギーのバーも青になりました。",
-    "de": "Die Odyle-Energie-Balken in der Inhaltstabelle sind jetzt auch blau.",
-    "fr": "Les barres d'Énergie d'Odyle du tableau des contenus sont aussi en bleu.",
-    "es": "Las barras de Energía de Odyle de la tabla de contenido también son azules.",
-    "pt": "As barras de Energia de Odyle na tabela de conteúdo também ficam azuis.",
-    "ru": "Полоски Энергии Одила в таблице контента тоже синие.",
-    "zh-Hans": "内容表中的奥德能量进度条也改为蓝色。",
-    "zh-Hant": "內容表中的奧德能量進度條也改為藍色。"
   }
 ]

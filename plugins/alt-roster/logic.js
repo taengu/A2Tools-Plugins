@@ -100,8 +100,51 @@
     return one.format(Math.floor(n));
   }
 
+  // The servers to warn about their unobtained cubes (the game's Remaining
+  // Unobtained Cube Count, shared by a server's characters): each at `mark`
+  // left or fewer, once as it gets there and again if it falls further.
+  // left: { serverId: count }; warned: { serverId: count warned at }. One
+  // back over the mark is forgotten, to warn again next time.
+  function cubesDue(left, warned, mark = 1) {
+    const fire = [];
+    const next = {};
+    for (const [id, n] of Object.entries(left || {})) {
+      if (!Number.isFinite(n) || n > mark) continue;
+      next[id] = n;
+      const was = warned?.[id];
+      if (!Number.isFinite(was) || n < was) fire.push(id);
+    }
+    return { fire, warned: next };
+  }
+
+  // A party dungeon by its id in the Expedition window's records (12 57):
+  // its name's key (the words' dungeons) and mode. The dungeon is the id
+  // without its last digit (as the old entry tickets, id x 100 + 1, had it);
+  // the last is the mode: 1 Exploration, 2 Normal, 3 Hard, as the window
+  // showed them on 2026-12-04, except Krao Cave, the first: 1 Normal,
+  // 2 Exploration (4 Hard, from the game's map names).
+  const DUNGEONS = {
+    60000: "KraoCave", 60001: "Urugugu_Canyon", 60002: "Fire_Temple", 60003: "Draupnir", 60004: "DeadDramataNest",
+    60007: "BakronIsland", 60009: "HornCave", 60012: "CradleNihility", 60013: "PhantomsHall", 60014: "BlueBreathIsle",
+  };
+  const DUNGEON_ORDER = Object.keys(DUNGEONS).map(Number);
+  function dungeonOf(id) {
+    const n = Number(id);
+    if (!Number.isInteger(n) || n < 600000 || n > 609999) return null;
+    const base = Math.floor(n / 10);
+    const digit = n % 10;
+    const mode = (base === 60000 ? { 1: "normal", 2: "exploration", 4: "hard" } : { 1: "exploration", 2: "normal", 3: "hard" })[digit] || null;
+    const at = DUNGEON_ORDER.indexOf(base);
+    return { base, key: DUNGEONS[base] || null, mode, order: (at < 0 ? 1000 + base : at) * 10 + ({ normal: 1, hard: 2, exploration: 3 }[mode] || 9) };
+  }
+  // Each Guaranteed Reward's goal, where the window has shown it (2026-12-04):
+  // Krao and Draupnir Normal 14, Vakron Normal 21, Hard 28, Fire Temple
+  // Normal 28; Exploration Draupnir 14, the other Exploration ones 1.
+  const REWARD_GOALS = { 600001: 14, 600032: 14, 600072: 21, 600022: 28, 600033: 28, 600073: 28, 600031: 14, 600002: 1, 600011: 1, 600021: 1 };
+  const rewardGoal = (id) => REWARD_GOALS[id] ?? null;
+
   globalThis.RosterLogic = {
     STEP, EVERY, CAPS, ALERT_MODES, nextRefill, refillsBetween, estimate, fullAt, wastesNext, alertMark, alertsDue,
-    abyssSide, corridorsOpen, shortPower,
+    abyssSide, corridorsOpen, shortPower, cubesDue, dungeonOf, rewardGoal,
   };
 })();

@@ -56,3 +56,6 @@ document.addEventListener("mouseup", (e) => {
 });
 
 a2.ready();
+// What to show, again: the plugin's first message can come before this page
+// listens (on meters before 2.1.12), which left the pop-up empty.
+a2.widget.post({ hello: true }).catch(() => {});

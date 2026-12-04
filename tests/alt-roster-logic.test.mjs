@@ -95,3 +95,31 @@ test("combat power shortens as the game shows it", () => {
   assert.equal(L.shortPower(1_254_300), "1.2M");
   assert.equal(L.shortPower(113_170, "de"), "113,1K", "the language's decimal mark");
 });
+
+test("unobtained cubes warn once at 1 left, again lower, and again after going back up", () => {
+  let r = L.cubesDue({ 2001: 10, 2002: 1 }, {});
+  assert.deepEqual([...r.fire], ["2002"]);
+  r = L.cubesDue({ 2001: 10, 2002: 1 }, r.warned);
+  assert.deepEqual([...r.fire], [], "not twice at the same count");
+  r = L.cubesDue({ 2002: 0 }, r.warned);
+  assert.deepEqual([...r.fire], ["2002"], "again at 0");
+  r = L.cubesDue({ 2002: 10 }, r.warned);
+  assert.deepEqual({ ...r.warned }, {}, "forgotten once back over");
+  assert.deepEqual([...L.cubesDue({ 2002: 1 }, r.warned).fire], ["2002"]);
+  assert.deepEqual([...L.cubesDue({ 2002: 2 }, {}).fire], [], "2 left is no warning");
+});
+
+test("dungeon ids name the dungeon and mode as the Expedition window showed them", () => {
+  const of = (id) => { const d = L.dungeonOf(id); return d && [d.key, d.mode]; };
+  assert.deepEqual(of(600001), ["KraoCave", "normal"]);
+  assert.deepEqual(of(600002), ["KraoCave", "exploration"]);
+  assert.deepEqual(of(600011), ["Urugugu_Canyon", "exploration"]);
+  assert.deepEqual(of(600032), ["Draupnir", "normal"]);
+  assert.deepEqual(of(600031), ["Draupnir", "exploration"]);
+  assert.deepEqual(of(600072), ["BakronIsland", "normal"]);
+  assert.deepEqual(of(600073), ["BakronIsland", "hard"]);
+  assert.equal(of(60001201), null, "an old ticket id isn't a dungeon");
+  assert.equal(L.rewardGoal(600072), 21);
+  assert.equal(L.rewardGoal(600091), null);
+  assert.ok(L.dungeonOf(600001).order < L.dungeonOf(600004).order && L.dungeonOf(600004).order < L.dungeonOf(600002).order);
+});
