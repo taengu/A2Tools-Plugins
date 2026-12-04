@@ -722,6 +722,7 @@ globalThis.ROSTER_UI = {
 (() => {
   const duty = {
   en: {
+    notOffered: "Not offered on this board",
     // A grade's gear, in the game's words for both (DUTY_WORDS).
     gearGroup: (g, gear) => `${g} ${gear}`,
     duties: (n, max) => `Duties today on this server: ${n} / ${max}`,
@@ -747,6 +748,7 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} of ${all} offers give a reward you want`,
   },
   ko: {
+    notOffered: "이 목록에는 없음",
     // A grade's gear, in the game's words for both (DUTY_WORDS).
     gearGroup: (g, gear) => `${g} ${gear}`,
     duties: (n, max) => `이 서버의 오늘 사명: ${n} / ${max}`,
@@ -772,6 +774,7 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `임무 ${all}개 중 ${n}개가 원하는 보상을 줍니다`,
   },
   ja: {
+    notOffered: "この一覧にはありません",
     // A grade's gear, in the game's words for both (DUTY_WORDS).
     gearGroup: (g, gear) => `${g}${gear}`,
     duties: (n, max) => `このサーバーの本日の使命：${n} / ${max}`,
@@ -797,6 +800,7 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${all}件中${n}件の依頼で欲しい報酬がもらえます`,
   },
   de: {
+    notOffered: "Auf dieser Tafel nicht angeboten",
     // A grade's gear, in the game's words for both (DUTY_WORDS).
     gearGroup: (g, gear) => `${gear} (${g})`,
     duties: (n, max) => `Pflichten heute auf diesem Server: ${n} / ${max}`,
@@ -822,6 +826,7 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} von ${all} Angeboten geben eine gewünschte Belohnung`,
   },
   fr: {
+    notOffered: "Pas proposé sur ce tableau",
     // A grade's gear, in the game's words for both (DUTY_WORDS).
     gearGroup: (g, gear) => `${gear} (${g})`,
     duties: (n, max) => `Vocations aujourd'hui sur ce serveur : ${n} / ${max}`,
@@ -847,6 +852,7 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} offres sur ${all} donnent une récompense voulue`,
   },
   es: {
+    notOffered: "No se ofrece en este tablón",
     // A grade's gear, in the game's words for both (DUTY_WORDS).
     gearGroup: (g, gear) => `${gear} (${g})`,
     duties: (n, max) => `Campañas hoy en este servidor: ${n} / ${max}`,
@@ -872,6 +878,7 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} de ${all} ofertas dan una recompensa que quieres`,
   },
   pt: {
+    notOffered: "Não oferecido neste quadro",
     // A grade's gear, in the game's words for both (DUTY_WORDS).
     gearGroup: (g, gear) => `${gear} (${g})`,
     duties: (n, max) => `Deveres hoje neste servidor: ${n} / ${max}`,
@@ -897,6 +904,7 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} de ${all} ofertas dão uma recompensa que você quer`,
   },
   ru: {
+    notOffered: "Нет в этом списке",
     // A grade's gear, in the game's words for both (DUTY_WORDS).
     gearGroup: (g, gear) => `${gear} (${g})`,
     duties: (n, max) => `Заданий призвания сегодня на сервере: ${n} / ${max}`,
@@ -922,6 +930,7 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} из ${all} заданий дают нужную награду`,
   },
   "zh-Hant": {
+    notOffered: "此列表中沒有",
     // A grade's gear, in the game's words for both (DUTY_WORDS).
     gearGroup: (g, gear) => `${g}${gear}`,
     duties: (n, max) => `本伺服器今日使命：${n} / ${max}`,
@@ -947,6 +956,7 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${all} 個任務中有 ${n} 個給予想要的獎勵`,
   },
   "zh-Hans": {
+    notOffered: "此列表中没有",
     // A grade's gear, in the game's words for both (DUTY_WORDS).
     gearGroup: (g, gear) => `${g}${gear}`,
     duties: (n, max) => `本服务器今日使命：${n} / ${max}`,

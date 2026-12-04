@@ -118,15 +118,40 @@
     r.textContent = words.resetsIn(words.dur(Math.floor(mins / 60), mins % 60));
   }
 
+  // The game's item icons (duty-icons.js), and for a grade's gear the first
+  // piece of that grade that has one.
+  const ICONS = globalThis.DUTY_ICONS || [];
+  const ITEM_ICONS = globalThis.DUTY_ITEM_ICONS || {};
+  const gearIcon = {};
+  for (const id of DUTY_REWARDS) {
+    const it = DUTY_ITEMS[id];
+    if (it?.[2] === L.KIND.gear && gearIcon[it[0]] == null && ITEM_ICONS[id] != null) gearIcon[it[0]] = ITEM_ICONS[id];
+  }
+  const short = (n) => new Intl.NumberFormat(lang, { notation: "compact", maximumFractionDigits: 1 }).format(n);
+  // A reward's icon on its quality's square, as the game's slots show it,
+  // with the count in the corner.
+  function iconEl(key, color, count) {
+    const box = el("span", "dutyIcon");
+    box.style.setProperty("--g", color);
+    const i = isGroup(key) ? gearIcon[Number(key.slice(5))] : ITEM_ICONS[String(key)];
+    if (i != null && ICONS[i]) {
+      const img = el("img");
+      img.src = ICONS[i];
+      img.alt = "";
+      img.draggable = false;
+      box.append(img);
+    }
+    if (count > 1) box.append(el("span", "dutyIconN", short(count)));
+    return box;
+  }
+
   function rewardChip(item, amount, chance) {
     const it = itemOf(item);
     const chip = el("li", `dutyRw${chance >= L.SURE ? " sure" : ""}${prefs.wanted.includes(rewardKeyOf(item)) ? " hit" : ""}`);
-    chip.title = words.chanceTip(L.percent(chance));
+    chip.title = `${it.name}${amount > 1 ? ` ${num(amount)}` : ""}\n${words.chanceTip(L.percent(chance))}`;
     const name = el("span", "dutyRwName", it.name);
     name.style.setProperty("--g", it.color);
-    chip.append(name);
-    if (amount > 1) chip.append(el("span", "dutyAmt", num(amount)));
-    chip.append(el("span", "dutyPct", `${L.percent(chance)}%`));
+    chip.append(iconEl(item, it.color, amount), name, el("span", "dutyPct", `${L.percent(chance)}%`));
     return chip;
   }
 
@@ -176,20 +201,25 @@
       const up = el("td", "num", num(t.upTo));
       up.title = words.average(num(t.expected));
       tr.append(el("td", "dutyName"), el("td", t.sure ? "num sure" : "num", t.sure ? num(t.sure) : "–"), up);
+      name.prepend(iconEl(t.key, it.color));
       tr.firstChild.append(name);
       body.append(tr);
     }
 
-    // The rewards wanted: the board's rewards and the ones wanted, under
-    // Currency, Materials and Gear (by grade), each sorted by grade then
-    // name. Folded, only the wanted ones show.
-    const keys = new Set([...L.groupedTotals(b.offers, fixedOf, rewardKeyOf).map((t) => t.key), ...prefs.wanted]);
+    // The rewards wanted: every reward Duty can give (DUTY_REWARDS, from the
+    // game's tables) and the ones wanted, under Currency, Materials and Gear
+    // (by grade), each sorted by grade then name; the ones not on this board
+    // dimmed. Folded, only the wanted ones show.
+    const onBoard = new Set(L.groupedTotals(b.offers, fixedOf, rewardKeyOf).map((t) => t.key));
+    const keys = new Set([...DUTY_REWARDS.map(rewardKeyOf), ...onBoard, ...prefs.wanted]);
     const entries = [...keys].map((key) => ({ key, label: labelOf(key) })).sort(byGradeThenName);
     const chip = ({ key, label }) => {
       const on = prefs.wanted.includes(key);
-      const c = el("button", `dutyChip${on ? " on" : ""}`, label.name);
+      const absent = !onBoard.has(key);
+      const c = el("button", `dutyChip${on ? " on" : ""}${absent ? " absent" : ""}`);
+      c.append(iconEl(key, label.color), el("span", "dutyChipName", label.name));
       c.type = "button";
-      c.title = label.name;
+      c.title = absent ? `${label.name}\n${words.notOffered}` : label.name;
       c.style.setProperty("--g", label.color);
       c.setAttribute("aria-pressed", String(on));
       c.addEventListener("click", (e) => {

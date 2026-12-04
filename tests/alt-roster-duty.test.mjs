@@ -360,3 +360,33 @@ test("the game's words for grades, gear, currency and materials, in every langua
   }
   assert.equal(context.ROSTER_UI.en.duty.gearGroup(W.grades[3].en, W.gear.en), "Unique Gear");
 });
+
+test("every reward Duty can give is listed, from the game's tables", () => {
+  const R = context.DUTY_REWARDS;
+  assert.ok(R.length >= 400);
+  assert.deepEqual(plain(R.slice().sort((a, b) => a - b)), plain(R));
+  // Each is named, and every item on a captured board is among them.
+  for (const id of R) assert.ok(context.DUTY_ITEMS[id]?.[1]?.en, `item ${id}`);
+  for (const h of [AFTER_RESET, REROLLED, REROLLED_TWICE]) {
+    for (const o of L.board(decodeBoard(h), 1).offers) for (const [item] of o.rewards) assert.ok(R.includes(item), `item ${item}`);
+  }
+  // Gear of every grade a slot can roll: Common, Rare, Legend and Unique.
+  const keyOf = (item) => L.rewardKey(item, context.DUTY_ITEMS);
+  assert.deepEqual(plain([...new Set(R.map(keyOf).filter((k) => typeof k === "string"))].sort()), ["gear:0", "gear:1", "gear:2", "gear:3"]);
+});
+
+test("the rewards' icons: the game's own, small, nearly every reward has one", () => {
+  vm.runInContext(read("../plugins/alt-roster/duty-icons.js"), context);
+  const icons = context.DUTY_ICONS;
+  const of = context.DUTY_ITEM_ICONS;
+  for (const url of icons) assert.match(url, /^data:image\/webp;base64,/);
+  for (const [id, i] of Object.entries(of)) {
+    assert.ok(context.DUTY_REWARDS.includes(Number(id)), id);
+    assert.ok(Number.isInteger(i) && i >= 0 && i < icons.length, id);
+  }
+  // Only 4 gathered foods have no icon the textures name (2026-11-28).
+  assert.ok(Object.keys(of).length >= context.DUTY_REWARDS.length - 4);
+  const byName = (en) => Object.keys(context.DUTY_ITEMS).find((id) => context.DUTY_ITEMS[id][1].en === en);
+  for (const en of ["Kina (Bound)", "Enhance Stone", "Wisdom Pauldrons", "Key: Hidden Cube (Bound)"]) assert.ok(of[byName(en)] != null, en);
+  assert.ok(read("../plugins/alt-roster/duty-icons.js").length < 400_000);
+});

@@ -23,8 +23,22 @@ converted from it with OpenCC (t2s). Without it, Chinese shows English.
   the quest's RandomReward package (PKG_DUTYQUEST_*: DUTYMISSION_SLOT1..5,
   each with its chance); the board (1C 8D) carries what was rolled. Every item
   those slots can hold is named here.
+
+With --icons (the extractor's UI/Resource/Texture/Item folder, from a run
+with TextureInclude "AION2/Content/UI/Resource/Texture/Item"), it also writes
+duty-icons.js: each reward's icon at 32 x 32 as a webp data: URL (a file path
+set from a script shows nothing on Linux, as in Cooldowns). Item.IconRes
+names the icon, but the textures were renamed since; the table mapping them
+isn't extracted, so icon_files() tries the renamings seen, each checked to be
+a file: Icon_GM_x -> Icon_Equip_AR_L_x (armour), Icon_WP_x ->
+Icon_Equip_WP_L_x (weapons), Icon_Item_[Usable_]x -> Icon_x or
+Icon_BMShop_x, Icon_goldbinding -> Icon_Currency_Coin_GoldBinding (Kina).
+Rewards none of them find (4 gathered foods on 2026-11-28) get no icon.
 """
 import argparse
+import base64
+import io
+import re
 import json
 from pathlib import Path
 
@@ -37,6 +51,36 @@ KINDS = {"EItemType::Equip": 1, "EItemType::Currency": 2}
 GRADE_KEYS = [f"String_Tooltip_Grade_{g}_body" for g in GRADES]
 WORD_KEYS = {"gear": "InventoryFilter_equip_desc", "currency": "String_UI_ITEMFILTERTYPE_INVENTORY_CURRENCY_body",
              "materials": "String_UI_COIN_SHOP_CATEGORY_CRAFTMISC_body"}
+ICON_SIZE = 32
+ICONS_OUT = "duty-icons.js"
+
+
+def icon_candidates(name):
+    yield name
+    for pattern, repl in ((r"Icon_GM_(.*)", r"Icon_Equip_AR_L_\1"), (r"Icon_WP_(.*)", r"Icon_Equip_WP_L_\1")):
+        if re.fullmatch(pattern, name):
+            yield re.sub(pattern, repl, name)
+    m = re.fullmatch(r"Icon_Item_(?:Usable_)?(.*)", name)
+    if m:
+        yield "Icon_" + m.group(1)
+        yield "Icon_BMShop_" + m.group(1)
+    if name == "Icon_goldbinding":
+        yield "Icon_Currency_Coin_GoldBinding"
+
+
+def icon_files(root):
+    return {p.stem.lower(): p for p in root.rglob("*.png")}
+
+
+def icon_url(path):
+    from PIL import Image
+
+    im = Image.open(path).convert("RGBA").resize((ICON_SIZE, ICON_SIZE), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "WEBP", quality=76, method=6)
+    return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
 OUT = Path(__file__).resolve().parents[2] / "plugins/alt-roster/duty-data.js"
 
 
@@ -76,6 +120,7 @@ def main():
     ap.add_argument("--tables", required=True, type=Path)
     ap.add_argument("--tw-tables", type=Path)
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--icons", type=Path)
     a = ap.parse_args()
 
     lang_strings = {code: strings(a.tables, folder) for code, folder in LANG_DIRS.items()}
@@ -89,12 +134,15 @@ def main():
 
     items = rows(a.tables / "Item.json")
     by_name = {x["Name"]: x for x in items}
+    by_id = {x["ID"]["Value"]: x for x in items}
     quest_strings = {r["Name"]: r for r in rows(a.tables / "QuestString.json")}
     quest_rewards = {r["Group"]: r for r in rows(a.tables / "QuestReward.json")}
     packages = {r["Name"]: r for r in rows(a.tables / "RewardPackage.json")}
     package_items = {r["PackageName"]: r["Items"] for r in rows(a.tables / "RewardPackageItem.json")}
 
     wanted = set()
+    # The items a board's slots can roll (every DUTYMISSION_SLOT package).
+    rolled = set()
     quests = {}
     for q in rows(a.tables / "Quest.json"):
         if q.get("Type") != "EQuestType::DutyMission":
@@ -113,6 +161,7 @@ def main():
         for slot in (pkg or {}).get("PackageItems") or []:
             for x in package_items.get(slot["Item"], []):
                 wanted.add(x["ItemName"])
+                rolled.add(x["ItemName"])
         quests[str(qid)] = [grade(q.get("Grade")), n or {}, fixed]
 
     item_names = {}
@@ -131,6 +180,13 @@ def main():
                 entry.append(kind)
             item_names[str(it["ID"]["Value"])] = entry
 
+    # Every reward a Duty offer can give: what any quest's slots can roll and
+    # its fixed rewards, the named ones (all, so far).
+    rewards = sorted(int(k) for k in item_names)
+    unnamed = sorted(n for n in wanted if n not in by_name or str(by_name[n]["ID"]["Value"]) not in item_names)
+    if unnamed:
+        print(f"{len(unnamed)} rewards without a name left out: {unnamed[:10]}")
+
     def every(key):
         out = {}
         for code, entries in lang_strings.items():
@@ -147,16 +203,44 @@ def main():
         f.write("// DUTY_QUESTS: quest id -> [grade, names, fixed rewards [[item id, count]]].\n")
         f.write("// DUTY_ITEMS: item id -> [grade, names, kind?]. Grades index DUTY_GRADES; names are\n")
         f.write("// English and the languages that differ from it; kind 1 is gear, 2 currency, none an item.\n")
+        f.write("// DUTY_REWARDS: every item id a Duty offer can give (any quest's slot packages and fixed rewards).\n")
         f.write("// DUTY_WORDS: the game's words for the grades (by DUTY_GRADES), gear, currency, materials.\n")
         f.write("globalThis.DUTY_GRADES = " + json.dumps(GRADES) + ";\n")
         f.write("globalThis.DUTY_QUESTS = ")
         json.dump(quests, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         f.write(";\nglobalThis.DUTY_ITEMS = ")
         json.dump(item_names, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        f.write(";\nglobalThis.DUTY_REWARDS = ")
+        json.dump(rewards, f, separators=(",", ":"))
         f.write(";\nglobalThis.DUTY_WORDS = ")
         json.dump(words, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         f.write(";\n")
+    if a.icons:
+        files = icon_files(a.icons)
+        urls, of_item, none = [], {}, []
+        index = {}
+        for item_id in rewards:
+            res = by_id[item_id].get("IconRes") or ""
+            path = next((files[c.lower()] for c in icon_candidates(res) if c.lower() in files), None)
+            if not path:
+                none.append(f"{item_id} {res}")
+                continue
+            if path not in index:
+                index[path] = len(urls)
+                urls.append(icon_url(path))
+            of_item[str(item_id)] = index[path]
+        out = a.out.parent / ICONS_OUT
+        with open(out, "w", encoding="utf-8", newline="\n") as f:
+            f.write("// Generated by tools/daily-duty/build_data.py from the game's item icons: do not edit.\n")
+            f.write(f"// DUTY_ICONS: {ICON_SIZE} x {ICON_SIZE} webp data: URLs; DUTY_ITEM_ICONS: item id -> its index.\n")
+            f.write("globalThis.DUTY_ICONS = ")
+            json.dump(urls, f, separators=(",", ":"))
+            f.write(";\nglobalThis.DUTY_ITEM_ICONS = ")
+            json.dump(of_item, f, separators=(",", ":"), sort_keys=True)
+            f.write(";\n")
+        print(f"{len(of_item)} of {len(rewards)} rewards with an icon ({len(urls)} icons) -> {out} ({out.stat().st_size // 1024} KB); none for {none}")
     named = sum(1 for q in quests.values() if q[1])
+    print(f"{len(rolled)} items rolled in slots, {len(wanted)} rewards in all")
     print(f"{len(quests)} quests ({named} named), {len(item_names)} items -> {a.out} ({a.out.stat().st_size // 1024} KB)")
 
 
