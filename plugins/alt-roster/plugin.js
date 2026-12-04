@@ -1558,7 +1558,10 @@ $(".achvLockOn").addEventListener("change", (e) => {
 // The window over the game: who plays (else the last who did), their
 // tracked achievements in the order picked. Closed with none tracked, or
 // with "Tracked on screen" off.
-let achvOpen = false;
+// Whether the tracker is open: not known (null) until Roster opens or closes
+// it, since the meter brings back a widget left open, and a reload of Roster
+// leaves it up: unticking "Tracked on screen" then left an empty window.
+let achvOpen = null;
 let achvSentKey = "";
 async function sendTracked() {
   if (!canAlert()) return;
@@ -1571,7 +1574,7 @@ async function sendTracked() {
   const ids = (ch?.achvTracked || []).filter(achvKnown);
   if (state.prefs.achvOverlay === false || !ids.length) {
     achvSentKey = "";
-    if (achvOpen) {
+    if (achvOpen !== false) {
       achvOpen = false;
       await a2.widgets.close(ACHV_WIDGET).catch(() => {});
     }
@@ -1671,6 +1674,13 @@ function sendWidget(name, data) {
 
 a2.on("widget-message", (msg) => {
   if (msg?.data?.hello) {
+    // A tracker Roster didn't open this run: filled, or closed if not wanted.
+    if (msg.name === ACHV_WIDGET && !widgetSent[msg.name]) {
+      achvOpen = null;
+      achvSentKey = "";
+      sendTracked();
+      return;
+    }
     if (widgetSent[msg.name]) a2.widgets.send(msg.name, widgetSent[msg.name]).catch(() => {});
     return;
   }

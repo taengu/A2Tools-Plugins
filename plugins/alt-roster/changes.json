@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.26",
+    "en": "Unticking Tracked on screen closes the achievements tracker, also one left open from before; it no longer stays up empty.",
+    "ko": "추적 업적 화면 표시를 끄면 이전부터 열려 있던 창까지 업적 추적 창이 닫힙니다. 더 이상 빈 창으로 남지 않습니다.",
+    "ja": "「追跡中の実績を画面に表示」をオフにすると、以前から開いていたものも含め追跡ウィンドウが閉じます。空のまま残らなくなりました。",
+    "de": "„Verfolgte im Spiel zeigen“ ausgeschaltet schließt den Erfolgs-Tracker, auch einen noch offenen von vorher; er bleibt nicht mehr leer stehen.",
+    "fr": "Décocher « Suivis à l'écran » ferme le suivi des exploits, même resté ouvert d'avant ; il ne reste plus vide à l'écran.",
+    "es": "Desmarcar «Seguidos en pantalla» cierra el seguimiento de logros, también uno abierto de antes; ya no queda vacío.",
+    "pt": "Desmarcar “Acompanhadas na tela” fecha o acompanhamento de conquistas, mesmo um aberto de antes; ele não fica mais vazio.",
+    "ru": "Если снять «Отслеживаемые на экране», трекер достижений закрывается, даже оставшийся открытым ранее; пустым он больше не висит.",
+    "zh-Hant": "取消「在畫面上顯示追蹤的成就」會關閉成就追蹤視窗，包括先前留下的；不再留下空白視窗。",
+    "zh-Hans": "取消“在画面上显示追踪的成就”会关闭成就追踪窗口，包括之前留下的；不再留下空白窗口。"
+  },
+  {
     "version": "1.4.25",
     "en": "Duty tab: Show icons and Show labels, and Show only rewards I want, which leaves just those in each offer's rewards. Achievements show again after a login: the game's list came before it named the character, and was lost. Lock tracker lets clicks through the achievements tracker.",
     "ko": "사명 탭: 아이콘 표시와 이름 표시, 그리고 각 임무의 보상에서 원하는 보상만 남기는 '원하는 보상만 표시'. 로그인 후 업적이 다시 표시됩니다. 게임이 캐릭터를 알리기 전에 목록을 보내 누락되던 문제입니다. 추적 창 잠금으로 클릭이 업적 추적 창을 통과합니다.",
@@ -50,18 +63,5 @@
     "ru": "Максимум энергии Одила (840 или 560) и ключи шиго (21 или 12) следуют за подпиской, как её сообщает игра, и после её окончания возвращаются к 560 и 12 (метр 2.1.9 и новее).",
     "zh-Hans": "奥德能量上限（840 或 560）和树古钥匙（21 或 12）按游戏告知的会员状态显示，会员结束后恢复为 560 和 12（计量器 2.1.9 及以上）。",
     "zh-Hant": "奧德能量上限（840 或 560）和樹古鑰匙（21 或 12）依遊戲告知的會員狀態顯示，會員結束後恢復為 560 和 12（計量器 2.1.9 以上）。"
-  },
-  {
-    "version": "1.4.21",
-    "en": "Abyss Corridors count the new pity corridor when your side holds no artifact. Combat power in aqua and short, as in the game (113.1K, full number on hover). The Odyle Energy icon beside energy, held Odyle and items ending soon.",
-    "ko": "우리 진영이 유물을 하나도 차지하지 못했을 때 열리는 보상 회랑을 어비스 회랑에 셉니다. 전투력을 게임처럼 청록색으로 짧게 표시(113.1K, 마우스를 올리면 전체 숫자). 에너지, 보유한 오드, 곧 만료되는 아이템 옆에 오드 에너지 아이콘.",
-    "ja": "自陣営がアーティファクトを一つも持たないときの救済回廊をアビス回廊に数えます。戦闘力をゲームと同じく水色で短く表示 (113.1K、カーソルで全体の数値)。エネルギー、所持オード、期限間近の横にオードエネルギーのアイコン。",
-    "de": "Abyss-Korridore zählen den neuen Trostkorridor, wenn deine Seite kein Artefakt hält. Kampfkraft in Türkis und kurz wie im Spiel (113,1K, volle Zahl beim Darüberfahren). Das Odyle-Energie-Symbol bei Energie, gehaltener Odyle und bald Ablaufendem.",
-    "fr": "Les couloirs des Abysses comptent le nouveau couloir de consolation quand ton camp ne tient aucun artefact. Puissance en turquoise et abrégée comme en jeu (113,1K, nombre complet au survol). L'icône d'énergie d'Odyle près de l'énergie et des objets.",
-    "es": "Los corredores del Abismo cuentan el nuevo corredor de consuelo cuando tu bando no tiene artefactos. Poder de combate en aguamarina y abreviado como en el juego (113,1K, número completo al pasar el ratón). Icono de energía de Odyle junto a la energía.",
-    "pt": "Os corredores do Abismo contam o novo corredor de consolo quando seu lado não tem artefatos. Poder de combate em água-marinha e abreviado como no jogo (113,1K, número completo ao passar o mouse). Ícone de energia de Odyle junto à energia.",
-    "ru": "Коридоры Бездны учитывают новый утешительный коридор, когда у вашей стороны нет артефактов. Боевая мощь бирюзовым и кратко, как в игре (113,1K, полное число при наведении). Значок энергии Одила рядом с энергией и предметами.",
-    "zh-Hans": "阵营未持有任何神器时，深渊回廊会计入新的补偿回廊。战斗力像游戏中一样以青色简写显示（113.1K，悬停显示完整数字）。能量、持有的奥德和即将到期的物品旁显示奥德能量图标。",
-    "zh-Hant": "陣營未持有任何神器時，深淵迴廊會計入新的補償迴廊。戰鬥力像遊戲中一樣以青色簡寫顯示（113.1K，游標停留顯示完整數字）。能量、持有的奧德和即將到期的物品旁顯示奧德能量圖示。"
   }
 ]
