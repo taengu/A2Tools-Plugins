@@ -107,14 +107,14 @@
           <button type="button" role="tab" data-filter="taken" data-dt="filterTaken">Taken</button>
           <button type="button" role="tab" data-filter="open" data-dt="filterOpen">Open</button>
         </nav>
-        <div class="dutyWanted">
-          <div class="dutyWantedHead">
-            <span class="dutyWantedTitle" data-dt="wanted">Rewards I want</span>
-            <label class="dutyOnlyThese" hidden><input type="checkbox" class="dutyOnlyWanted" /> <span data-dt="onlyThese">Only these</span></label>
-            <button type="button" class="dutyClear" data-dt="clear" hidden>Clear</button>
-            <span class="dutyWantCount"></span>
-          </div>
-          <div class="dutyChips"></div>
+        <details class="dutyWanted" open>
+          <summary><span class="dutyWantedTitle" data-dt="wanted">Rewards I want</span><span class="dutyChosen"></span></summary>
+          <div class="dutySections"></div>
+        </details>
+        <div class="dutyWantedBar">
+          <label class="dutyOnlyThese" hidden><input type="checkbox" class="dutyOnlyWanted" /> <span data-dt="onlyThese">Only these</span></label>
+          <button type="button" class="dutyClear" data-dt="clear" hidden>Clear</button>
+          <span class="dutyWantCount"></span>
         </div>
         <details class="dutyTotals" open>
           <summary data-dt="totals">Rewards added up</summary>

@@ -304,3 +304,59 @@ test("rewards wanted: the offers giving them, rolled or fixed", () => {
   assert.deepEqual(plain(L.toggleWanted(w, 630900003)), [930100023]);
   assert.deepEqual(plain(L.toggleWanted(undefined, 5)), [5]);
 });
+
+test("gear counts by grade: any weapon, armour or accessory of it", () => {
+  const items = context.DUTY_ITEMS;
+  const keyOf = (item) => L.rewardKey(item, items);
+  const byName = (en) => Number(Object.keys(items).find((id) => items[id][1].en === en));
+  // From the game's ItemType: Equip is gear, Currency is currency.
+  assert.equal(keyOf(byName("Wisdom Pauldrons")), "gear:3");
+  assert.equal(keyOf(byName("Wisdom Greatsword")), "gear:3");
+  assert.equal(keyOf(byName("Elder Greatsword")), "gear:2");
+  assert.equal(keyOf(byName("Rainy Forest Greatsword")), "gear:1");
+  assert.equal(keyOf(byName("Forgotten Greatsword")), "gear:0");
+  for (const en of ["Kina (Bound)", "Abyss Points", "Enhance Stone"]) assert.equal(items[byName(en)][2], L.KIND.currency, en);
+  for (const en of ["Key: Hidden Cube (Bound)", "Special Soul Crystal (Bound)", "Yggdrasil Log"]) assert.equal(keyOf(byName(en)), byName(en), en);
+  // Every gear item is a weapon, armour or accessory piece the game calls Equip.
+  assert.ok(Object.values(items).filter((it) => it[2] === L.KIND.gear).length > 300);
+
+  // The real board after the second reroll: gear rows summed by grade.
+  const board = L.board(decodeBoard(REROLLED_TWICE), 1);
+  const real = (q) => context.DUTY_QUESTS[String(q)]?.[2] || [];
+  const grouped = L.groupedTotals(board.offers, real, keyOf);
+  const single = L.totals(board.offers, real);
+  for (const g of grouped.filter((x) => typeof x.key === "string")) {
+    const pieces = single.filter((t) => keyOf(t.item) === g.key);
+    assert.deepEqual(plain(g.items.slice().sort()), plain(pieces.map((t) => t.item).sort()));
+    assert.equal(g.upTo, pieces.reduce((n, t) => n + t.upTo, 0));
+  }
+  assert.ok(grouped.length < single.length);
+  assert.equal(grouped.reduce((n, g) => n + g.upTo, 0), single.reduce((n, t) => n + t.upTo, 0));
+  // Wanting Unique gear marks every offer with any Unique piece.
+  const unique = board.offers.filter((o) => L.wantedOf(o, ["gear:3"], real, keyOf).length);
+  assert.deepEqual(plain(unique.map((o) => o.offer)), plain(board.offers.filter((o) => o.rewards.some(([item]) => keyOf(item) === "gear:3")).map((o) => o.offer)));
+});
+
+test("single gear items wanted before move to their grade's group", () => {
+  const items = context.DUTY_ITEMS;
+  const keyOf = (item) => L.rewardKey(item, items);
+  const byName = (en) => Number(Object.keys(items).find((id) => items[id][1].en === en));
+  const kina = byName("Kina (Bound)");
+  assert.deepEqual(plain(L.migrateWanted([byName("Wisdom Pauldrons"), byName("Wisdom Greatsword"), kina, "gear:2"], keyOf)), ["gear:3", kina, "gear:2"]);
+  assert.deepEqual(plain(L.migrateWanted(undefined, keyOf)), []);
+});
+
+test("the game's words for grades, gear, currency and materials, in every language", () => {
+  const W = context.DUTY_WORDS;
+  assert.equal(W.grades.length, context.DUTY_GRADES.length);
+  // The English client calls Legend "Epic".
+  assert.equal(W.grades[2].en, "Epic");
+  assert.equal(W.grades[3].en, "Unique");
+  for (const lang of Object.keys(context.ROSTER_UI)) {
+    for (const g of W.grades) assert.ok(g[lang], `${lang} grade`);
+    for (const w of ["gear", "currency", "materials"]) assert.ok(W[w][lang], `${lang} ${w}`);
+    const name = context.ROSTER_UI[lang].duty.gearGroup(W.grades[3][lang], W.gear[lang]);
+    assert.ok(name.includes(W.grades[3][lang]) && name.includes(W.gear[lang]), lang);
+  }
+  assert.equal(context.ROSTER_UI.en.duty.gearGroup(W.grades[3].en, W.gear.en), "Unique Gear");
+});

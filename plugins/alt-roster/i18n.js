@@ -722,6 +722,8 @@ globalThis.ROSTER_UI = {
 (() => {
   const duty = {
   en: {
+    // A grade's gear, in the game's words for both (DUTY_WORDS).
+    gearGroup: (g, gear) => `${g} ${gear}`,
     duties: (n, max) => `Duties today on this server: ${n} / ${max}`,
     limitReached: "Daily limit reached on this server: the open offers can't be taken until the reset.",
     tab: "Duty",
@@ -745,6 +747,8 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} of ${all} offers give a reward you want`,
   },
   ko: {
+    // A grade's gear, in the game's words for both (DUTY_WORDS).
+    gearGroup: (g, gear) => `${g} ${gear}`,
     duties: (n, max) => `이 서버의 오늘 사명: ${n} / ${max}`,
     limitReached: "이 서버의 일일 한도에 도달했습니다. 초기화 전까지 남은 임무는 수락할 수 없습니다.",
     tab: "사명",
@@ -768,6 +772,8 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `임무 ${all}개 중 ${n}개가 원하는 보상을 줍니다`,
   },
   ja: {
+    // A grade's gear, in the game's words for both (DUTY_WORDS).
+    gearGroup: (g, gear) => `${g}${gear}`,
     duties: (n, max) => `このサーバーの本日の使命：${n} / ${max}`,
     limitReached: "このサーバーの1日の上限に達しました。リセットまで残りの依頼は受注できません。",
     tab: "使命",
@@ -791,6 +797,8 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${all}件中${n}件の依頼で欲しい報酬がもらえます`,
   },
   de: {
+    // A grade's gear, in the game's words for both (DUTY_WORDS).
+    gearGroup: (g, gear) => `${gear} (${g})`,
     duties: (n, max) => `Pflichten heute auf diesem Server: ${n} / ${max}`,
     limitReached: "Tageslimit auf diesem Server erreicht: Die offenen Angebote lassen sich bis zum Zurücksetzen nicht annehmen.",
     tab: "Pflichten",
@@ -814,6 +822,8 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} von ${all} Angeboten geben eine gewünschte Belohnung`,
   },
   fr: {
+    // A grade's gear, in the game's words for both (DUTY_WORDS).
+    gearGroup: (g, gear) => `${gear} (${g})`,
     duties: (n, max) => `Vocations aujourd'hui sur ce serveur : ${n} / ${max}`,
     limitReached: "Limite quotidienne atteinte sur ce serveur : les offres restantes ne peuvent pas être acceptées avant la réinitialisation.",
     tab: "Vocations",
@@ -837,6 +847,8 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} offres sur ${all} donnent une récompense voulue`,
   },
   es: {
+    // A grade's gear, in the game's words for both (DUTY_WORDS).
+    gearGroup: (g, gear) => `${gear} (${g})`,
     duties: (n, max) => `Campañas hoy en este servidor: ${n} / ${max}`,
     limitReached: "Límite diario alcanzado en este servidor: las ofertas abiertas no se pueden aceptar hasta el reinicio.",
     tab: "Campañas",
@@ -860,6 +872,8 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} de ${all} ofertas dan una recompensa que quieres`,
   },
   pt: {
+    // A grade's gear, in the game's words for both (DUTY_WORDS).
+    gearGroup: (g, gear) => `${gear} (${g})`,
     duties: (n, max) => `Deveres hoje neste servidor: ${n} / ${max}`,
     limitReached: "Limite diário atingido neste servidor: as ofertas abertas não podem ser aceitas até o reinício.",
     tab: "Dever",
@@ -883,6 +897,8 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} de ${all} ofertas dão uma recompensa que você quer`,
   },
   ru: {
+    // A grade's gear, in the game's words for both (DUTY_WORDS).
+    gearGroup: (g, gear) => `${gear} (${g})`,
     duties: (n, max) => `Заданий призвания сегодня на сервере: ${n} / ${max}`,
     limitReached: "Дневной лимит на этом сервере исчерпан: оставшиеся задания нельзя взять до сброса.",
     tab: "Призвание",
@@ -906,6 +922,8 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${n} из ${all} заданий дают нужную награду`,
   },
   "zh-Hant": {
+    // A grade's gear, in the game's words for both (DUTY_WORDS).
+    gearGroup: (g, gear) => `${g}${gear}`,
     duties: (n, max) => `本伺服器今日使命：${n} / ${max}`,
     limitReached: "本伺服器已達每日上限：重置前無法接受剩下的任務。",
     tab: "使命",
@@ -929,6 +947,8 @@ globalThis.ROSTER_UI = {
     wantCount: (n, all) => `${all} 個任務中有 ${n} 個給予想要的獎勵`,
   },
   "zh-Hans": {
+    // A grade's gear, in the game's words for both (DUTY_WORDS).
+    gearGroup: (g, gear) => `${g}${gear}`,
     duties: (n, max) => `本服务器今日使命：${n} / ${max}`,
     limitReached: "本服务器已达每日上限：重置前无法接受剩下的任务。",
     tab: "使命",

@@ -434,18 +434,33 @@ body.compact .dutyTotals, body.compact .dutyFixedAll { display: none; }
 .dutyServer.full { color: var(--full); font-weight: 600; }
 .dutyLimit { color: var(--full); }
 .dutyView.limitReached .dutyOffer.st1 { opacity: 0.45; }
-/* The rewards wanted: chips on or off, the offers giving them marked. */
-.dutyWanted { margin-bottom: 8px; }
-.dutyWantedHead { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 4px; }
+/* The rewards wanted: a picker under Currency, Materials and Gear, chips of
+   one width in each, folding to the chosen ones; the offers giving them marked. */
+.dutyWanted { border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; margin-bottom: 4px; }
+.dutyWanted summary { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; cursor: pointer; list-style: none; }
+.dutyWanted summary::-webkit-details-marker { display: none; }
+.dutyWanted summary::before { content: "▸"; color: var(--dim); font-size: 10px; }
+.dutyWanted[open] summary::before { content: "▾"; }
 .dutyWantedTitle { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.05em; }
+.dutyChosen { display: flex; flex-wrap: wrap; gap: 3px; }
+.dutyWanted[open] .dutyChosen { display: none; }
+.dutySections { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 2px; }
+.dutySection { display: grid; grid-template-columns: 74px 1fr; gap: 6px; align-items: start; }
+.dutySectionName { font-size: 11px; color: var(--dim); padding-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dutyChips { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 3px; }
+.dutyChip {
+  min-width: 0; padding: 1px 8px; border-radius: 4px; font-size: 11.5px; text-align: left;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--g, var(--text)); background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line);
+}
+.dutyChosen .dutyChip { max-width: 160px; }
+.dutyChip:hover { border-color: rgba(255, 255, 255, 0.3); }
+.dutyChip.on { border-color: var(--g, var(--accent)); background: color-mix(in srgb, var(--g, var(--accent)) 16%, transparent); font-weight: 600; }
+.dutyWantedBar { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 8px; min-height: 0; }
 .dutyOnlyThese { display: flex; align-items: center; gap: 4px; font-size: 12px; cursor: pointer; }
 .dutyOnlyThese input { margin: 0; accent-color: var(--accent); }
 .dutyClear { padding: 0 8px; font-size: 11.5px; }
 .dutyWantCount { margin-left: auto; font-size: 11.5px; color: var(--accent); }
-.dutyChips { display: flex; flex-wrap: wrap; gap: 3px; }
-.dutyChip { padding: 1px 8px; border-radius: 10px; font-size: 11.5px; color: var(--g, var(--text)); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
-.dutyChip:hover { border-color: rgba(255, 255, 255, 0.3); }
-.dutyChip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 600; }
 .dutyOffer.want { box-shadow: inset 3px 0 0 var(--accent); padding-left: 8px; background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .dutyRw.hit .dutyRwName { font-weight: 700; }
 /* Achievements: the game's Achievements window for one character, by

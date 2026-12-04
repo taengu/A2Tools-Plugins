@@ -111,14 +111,32 @@
     return n;
   }
 
-  // The rewards a player wants (item ids, kept across boards and characters)
-  // that an offer gives: rolled for it, or fixed by its quest.
-  function wantedOf(o, wanted, fixedOf) {
+  // An item's kind (DUTY_ITEMS' third field, from the game's ItemType).
+  const KIND = { item: 0, gear: 1, currency: 2 };
+
+  // What a reward counts under: a piece of gear its grade's group ("gear:3",
+  // any Unique weapon, armour or accessory: each is a random piece of that
+  // grade), anything else the item itself.
+  const rewardKey = (item, items) => {
+    const it = items?.[String(item)];
+    return it && it[2] === KIND.gear ? `gear:${it[0]}` : item;
+  };
+
+  // The rewards a player wants (rewardKey keys, kept across boards and
+  // characters) that an offer gives: rolled for it, or fixed by its quest.
+  function wantedOf(o, wanted, fixedOf, keyOf = (item) => item) {
     const set = new Set(wanted || []);
     const out = [];
-    for (const [item] of [...o.rewards, ...((fixedOf && fixedOf(o.quest)) || [])]) if (set.has(item) && !out.includes(item)) out.push(item);
+    for (const [item] of [...o.rewards, ...((fixedOf && fixedOf(o.quest)) || [])]) {
+      const key = keyOf(item);
+      if (set.has(key) && !out.includes(key)) out.push(key);
+    }
     return out;
   }
+
+  // Rewards wanted as kept by older versions (single gear items) as today's
+  // keys: each piece of gear its grade's group, once.
+  const migrateWanted = (wanted, keyOf) => [...new Set((wanted || []).map((w) => (typeof w === "number" ? keyOf(w) : w)))];
 
   // A reward wanted, or no longer.
   const toggleWanted = (wanted, item) => ((wanted || []).includes(item) ? wanted.filter((x) => x !== item) : [...(wanted || []), item]);
@@ -145,6 +163,22 @@
       for (const [item, amount, chance] of o.rewards) add(item, amount, chance);
     }
     return [...by.values()].sort((a, b) => b.sure - a.sure || b.upTo - a.upTo || a.item - b.item);
+  }
+
+  // totals() by rewardKey: { key, items (the item ids under it), sure, upTo,
+  // expected }, most sure first, then most possible.
+  function groupedTotals(offers, fixedOf, keyOf) {
+    const by = new Map();
+    for (const t of totals(offers, fixedOf)) {
+      const key = keyOf(t.item);
+      const g = by.get(key) || { key, items: [], sure: 0, upTo: 0, expected: 0 };
+      g.items.push(t.item);
+      g.sure += t.sure;
+      g.upTo += t.upTo;
+      g.expected += t.expected;
+      by.set(key, g);
+    }
+    return [...by.values()].sort((a, b) => b.sure - a.sure || b.upTo - a.upTo || String(a.key).localeCompare(String(b.key)));
   }
 
   // The fixed rewards every offer shares, or null when they differ.
@@ -176,5 +210,5 @@
     return next;
   }
 
-  globalThis.DutyLogic = { SURE, STATE, KEEP, REROLLS_PER_DAY, rerollsToday, DUTIES_PER_SERVER, serverDuties, wantedOf, toggleWanted, board, stale, taken, givenUp, keeps, totals, sharedFixed, percent, charKey, keep };
+  globalThis.DutyLogic = { SURE, STATE, KEEP, REROLLS_PER_DAY, rerollsToday, DUTIES_PER_SERVER, serverDuties, KIND, rewardKey, wantedOf, migrateWanted, groupedTotals, toggleWanted, board, stale, taken, givenUp, keeps, totals, sharedFixed, percent, charKey, keep };
 })();

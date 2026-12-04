@@ -15,9 +15,13 @@
   };
   const L = globalThis.DutyLogic;
   const UI = globalThis.ROSTER_UI;
-  // The game's grade colours, by DUTY_GRADES: Common, Rare, Legend, Unique,
-  // Epic, Special.
-  const GRADE_COLORS = ["#e8edf3", "#7ee08a", "#6fb6ff", "#f5cf6b", "#ff9f5a", "#e59bff"];
+  // The game's grade colours, by DUTY_GRADES (Common, Rare, Legend, Unique,
+  // Epic, Special), as its reward slots show them: grey, green, blue, gold,
+  // orange, and teal for Special (soul crystals, keys, tickets, Odyle
+  // energy). Legend shows as "Epic" in the English client.
+  const GRADE_COLORS = ["#d6dce4", "#7ee08a", "#6fb6ff", "#f5cf6b", "#ff9f5a", "#45d6c9"];
+  // The picker's sections, in order: rewardKey keys sort into them by kind.
+  const SECTIONS = ["currency", "materials", "gear"];
   const STATE_WORDS = { 1: "stOpen", 2: "stTaken", 3: "stReady", 4: "stDone" };
   // A board read before the meter knew who is playing: at login the game
   // sends it several seconds before the record naming the character (22:44:31
@@ -31,7 +35,8 @@
   let boards = {};
   // wanted: the rewards (item ids) the player wants, a preference kept across
   // boards and characters; onlyWanted: the other offers hidden.
-  let prefs = { filter: "all", totals: true, wanted: [], onlyWanted: false };
+  // pickerOpen: the reward picker unfolded.
+  let prefs = { filter: "all", totals: true, wanted: [], onlyWanted: false, pickerOpen: true };
   let current = null; // the character playing: { key, name, serverId }
   let shown = null; // the character whose board is on view
   let unfiled = null;
@@ -55,6 +60,21 @@
     return { name: (q && (q[1][lang] || q[1].en)) || words.offerN(i + 1), color: GRADE_COLORS[q ? q[0] : 0] };
   };
   const fixedOf = (quest) => DUTY_QUESTS[String(quest)]?.[2] || [];
+  // What a reward counts under: gear by grade, anything else itself.
+  const rewardKeyOf = (item) => L.rewardKey(item, DUTY_ITEMS);
+  const gameWord = (w) => w?.[lang] || w?.en || "";
+  const isGroup = (key) => typeof key === "string" && key.startsWith("gear:");
+  // A reward key's name, colour, grade and picker section.
+  const labelOf = (key) => {
+    if (isGroup(key)) {
+      const g = Number(key.slice(5));
+      return { name: words.gearGroup(gameWord(DUTY_WORDS.grades[g]), gameWord(DUTY_WORDS.gear)), color: GRADE_COLORS[g] || GRADE_COLORS[0], grade: g, section: "gear" };
+    }
+    const it = DUTY_ITEMS[String(key)];
+    return { ...itemOf(key), grade: it ? it[0] : 0, section: it?.[2] === L.KIND.currency ? "currency" : "materials" };
+  };
+  // Grade (highest first), then name.
+  const byGradeThenName = (a, b) => b.label.grade - a.label.grade || a.label.name.localeCompare(b.label.name, lang);
   const amountText = (item, amount) => `${itemOf(item).name}${amount > 1 ? ` ${num(amount)}` : ""}`;
   const listText = (pairs) => {
     const parts = pairs.map(([item, count]) => `${num(count)} ${itemOf(item).name}`);
@@ -100,7 +120,7 @@
 
   function rewardChip(item, amount, chance) {
     const it = itemOf(item);
-    const chip = el("li", `dutyRw${chance >= L.SURE ? " sure" : ""}${prefs.wanted.includes(item) ? " hit" : ""}`);
+    const chip = el("li", `dutyRw${chance >= L.SURE ? " sure" : ""}${prefs.wanted.includes(rewardKeyOf(item)) ? " hit" : ""}`);
     chip.title = words.chanceTip(L.percent(chance));
     const name = el("span", "dutyRwName", it.name);
     name.style.setProperty("--g", it.color);
@@ -142,14 +162,17 @@
     // The totals of the offers the filter keeps.
     const body = $(".dutyTotals tbody");
     body.replaceChildren();
-    for (const t of L.totals(offers.map(({ o }) => o), fixedOf)) {
-      const it = itemOf(t.item);
-      const tr = el("tr", prefs.wanted.includes(t.item) ? "hit" : null);
+    for (const t of L.groupedTotals(offers.map(({ o }) => o), fixedOf, rewardKeyOf)) {
+      const it = labelOf(t.key);
+      const on = prefs.wanted.includes(t.key);
+      const tr = el("tr", on ? "hit" : null);
       const name = el("button", "dutyPick", it.name);
       name.type = "button";
       name.style.setProperty("--g", it.color);
-      name.setAttribute("aria-pressed", String(prefs.wanted.includes(t.item)));
-      name.addEventListener("click", () => toggleWanted(t.item));
+      name.setAttribute("aria-pressed", String(on));
+      // A grade's gear: its pieces on the board.
+      if (isGroup(t.key)) name.title = t.items.map((item) => itemOf(item).name).sort((a, b) => a.localeCompare(b, lang)).join("\n");
+      name.addEventListener("click", () => toggleWanted(t.key));
       const up = el("td", "num", num(t.upTo));
       up.title = words.average(num(t.expected));
       tr.append(el("td", "dutyName"), el("td", t.sure ? "num sure" : "num", t.sure ? num(t.sure) : "–"), up);
@@ -157,24 +180,44 @@
       body.append(tr);
     }
 
-    // The rewards wanted: a chip for each of the board's, on or off.
-    const chips = $(".dutyChips");
-    chips.replaceChildren();
-    for (const t of L.totals(b.offers, fixedOf)) {
-      const it = itemOf(t.item);
-      const on = prefs.wanted.includes(t.item);
-      const chip = el("button", `dutyChip${on ? " on" : ""}`, it.name);
-      chip.type = "button";
-      chip.style.setProperty("--g", it.color);
-      chip.setAttribute("aria-pressed", String(on));
-      chip.addEventListener("click", () => toggleWanted(t.item));
-      chips.append(chip);
+    // The rewards wanted: the board's rewards and the ones wanted, under
+    // Currency, Materials and Gear (by grade), each sorted by grade then
+    // name. Folded, only the wanted ones show.
+    const keys = new Set([...L.groupedTotals(b.offers, fixedOf, rewardKeyOf).map((t) => t.key), ...prefs.wanted]);
+    const entries = [...keys].map((key) => ({ key, label: labelOf(key) })).sort(byGradeThenName);
+    const chip = ({ key, label }) => {
+      const on = prefs.wanted.includes(key);
+      const c = el("button", `dutyChip${on ? " on" : ""}`, label.name);
+      c.type = "button";
+      c.title = label.name;
+      c.style.setProperty("--g", label.color);
+      c.setAttribute("aria-pressed", String(on));
+      c.addEventListener("click", (e) => {
+        e.preventDefault();
+        toggleWanted(key);
+      });
+      return c;
+    };
+    const sections = $(".dutySections");
+    sections.replaceChildren();
+    for (const s of SECTIONS) {
+      const mine = entries.filter((e) => e.label.section === s);
+      if (!mine.length) continue;
+      const row = el("div", "dutySection");
+      row.append(el("span", "dutySectionName", gameWord(DUTY_WORDS[s])));
+      const grid = el("div", "dutyChips");
+      grid.append(...mine.map(chip));
+      row.append(grid);
+      sections.append(row);
     }
+    const chosen = $(".dutyChosen");
+    chosen.replaceChildren(...entries.filter((e) => prefs.wanted.includes(e.key)).map(chip));
+    $(".dutyWanted").open = prefs.pickerOpen;
     const anyWanted = prefs.wanted.length > 0;
     $(".dutyOnlyThese").hidden = !anyWanted;
     $(".dutyClear").hidden = !anyWanted;
     $(".dutyOnlyWanted").checked = prefs.onlyWanted;
-    const giving = offers.filter(({ o }) => L.wantedOf(o, prefs.wanted, fixedOf).length).length;
+    const giving = offers.filter(({ o }) => L.wantedOf(o, prefs.wanted, fixedOf, rewardKeyOf).length).length;
     $(".dutyWantCount").textContent = anyWanted ? words.wantCount(giving, offers.length) : "";
 
     // The quests' fixed rewards: once when every offer gives the same.
@@ -184,11 +227,11 @@
 
     const list = $(".dutyOffers");
     list.replaceChildren();
-    const kept = offers.filter(({ o }) => !anyWanted || !prefs.onlyWanted || L.wantedOf(o, prefs.wanted, fixedOf).length);
+    const kept = offers.filter(({ o }) => !anyWanted || !prefs.onlyWanted || L.wantedOf(o, prefs.wanted, fixedOf, rewardKeyOf).length);
     if (!kept.length) list.append(el("li", "dutyNone", words.noOffers));
     for (const { o, i } of kept) {
       const q = questOf(o, i);
-      const li = el("li", `dutyOffer st${o.state}${anyWanted && L.wantedOf(o, prefs.wanted, fixedOf).length ? " want" : ""}`);
+      const li = el("li", `dutyOffer st${o.state}${anyWanted && L.wantedOf(o, prefs.wanted, fixedOf, rewardKeyOf).length ? " want" : ""}`);
       const head = el("div", "dutyHead");
       const grade = el("span", "dutyGrade");
       grade.style.setProperty("--g", q.color);
@@ -297,6 +340,11 @@
     savePrefs();
     render();
   }
+  $(".dutyWanted").addEventListener("toggle", () => {
+    if (prefs.pickerOpen === $(".dutyWanted").open) return;
+    prefs.pickerOpen = $(".dutyWanted").open;
+    savePrefs();
+  });
   $(".dutyOnlyWanted").addEventListener("change", () => {
     prefs.onlyWanted = $(".dutyOnlyWanted").checked;
     savePrefs();
@@ -329,7 +377,9 @@
     const p = await a2.storage.get("dutyPrefs").catch(() => null);
     if (p && typeof p === "object" && ["all", "taken", "open"].includes(p.filter)) prefs = { ...prefs, filter: p.filter };
     if (p && p.totals === false) prefs.totals = false;
-    if (Array.isArray(p?.wanted)) prefs.wanted = p.wanted.filter((x) => Number.isSafeInteger(x) && x > 0).slice(0, 200);
+    // Single gear items wanted (before gear was grouped) become their grade's.
+    if (Array.isArray(p?.wanted)) prefs.wanted = L.migrateWanted(p.wanted.filter((x) => (Number.isSafeInteger(x) && x > 0) || (typeof x === "string" && /^gear:\d$/.test(x))), rewardKeyOf).slice(0, 200);
+    if (p?.pickerOpen === false) prefs.pickerOpen = false;
     prefs.onlyWanted = p?.onlyWanted === true;
     $(".dutyTotals").open = prefs.totals;
     if (!shown) shown = Object.keys(boards).sort((a, b) => (boards[b].at ?? 0) - (boards[a].at ?? 0))[0] ?? null;
