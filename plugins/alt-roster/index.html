@@ -11,6 +11,7 @@
       <button type="button" role="tab" data-tab="content">Content</button>
       <button type="button" role="tab" data-tab="duty">Duty</button>
       <button type="button" role="tab" data-tab="other">Other</button>
+      <button type="button" role="tab" data-tab="achv">Achievements</button>
     </nav>
     <header class="top">
       <div class="refill">
@@ -129,11 +130,30 @@
         <ol class="dutyOffers"></ol>
       </div>
     </section>
+    <section class="achvView" hidden>
+      <div class="achvBar">
+        <label class="achvWhoLabel"><span>Character</span> <select class="achvWho"></select></label>
+        <input type="search" class="achvSearch" placeholder="Find an achievement" spellcheck="false" />
+        <select class="achvFilter">
+          <option value="all">All</option>
+          <option value="todo">Not completed</option>
+          <option value="progress">In progress</option>
+          <option value="done">Completed</option>
+          <option value="waiting">Reward to claim</option>
+          <option value="tracked">Tracked</option>
+        </select>
+        <label class="achvOverlay"><input type="checkbox" class="achvOverlayOn" /> <span>Tracked on screen</span></label>
+      </div>
+      <div class="achvSummary"></div>
+      <div class="achvScroll"><div class="achvList"></div></div>
+      <p class="achvEmpty" hidden></p>
+    </section>
     <script src="/_sdk/a2.js"></script>
     <script src="sounds.js"></script>
     <script src="servers.js"></script>
     <script src="i18n.js"></script>
     <script src="items.js"></script>
+    <script src="achievements.js"></script>
     <script src="logic.js"></script>
     <script src="duty-data.js"></script>
     <script src="duty-logic.js"></script>

@@ -43,3 +43,28 @@ body {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: none; }
 }
+
+/* The tracked achievements: the same card, the accent for progress. */
+body.achvBody { cursor: grab; }
+body.achvBody.locked { cursor: default; }
+.achv {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 7px 10px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(94, 200, 242, 0.45);
+  background: rgba(16, 19, 27, 0.88);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.achv .title { color: #5ec8f2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.achvItems { list-style: none; margin: 0; padding: 0; }
+.achvItems li { padding: 3px 0 4px; }
+.achvItems .top { display: flex; gap: 8px; align-items: baseline; }
+.achvItems .name { flex: 1; min-width: 0; max-width: none; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.achvItems .nums { font-variant-numeric: tabular-nums; font-size: 12px; color: rgba(255, 255, 255, 0.85); }
+.achvItems .goal { font-size: 11px; color: rgba(255, 255, 255, 0.55); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.achvItems .bar { height: 4px; margin-top: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.achvItems .bar i { display: block; height: 100%; border-radius: 2px; background: #5ec8f2; transition: width 300ms ease; }
+.achvItems li.done .bar i { background: #5fcf8a; }
+.achvItems li.done .nums { color: #5fcf8a; }

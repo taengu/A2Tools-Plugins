@@ -1,10 +1,17 @@
 // The energy alert over the game (plugin.js sends it what to show): each
 // character near or at the Odyle cap. Dragged with the mouse, a click (no
 // drag) dismisses it.
+// The "achievements" widget is the tracked achievements instead (below):
+// dragged unless the widgets are locked, never dismissed by a click.
 const box = document.querySelector(".alert");
+const isAchv = a2.widget?.name === "achievements";
 
 a2.on("widget", (d) => {
   if (!d) return;
+  if (isAchv) {
+    showAchv(d);
+    return;
+  }
   document.querySelector(".title").textContent = d.title || "";
   document.querySelector(".hint").textContent = d.hint || "";
   document.querySelector(".lines").replaceChildren(
@@ -34,6 +41,7 @@ const DRAG_PX = 4;
 let press = null;
 document.addEventListener("mousedown", (e) => {
   if (e.button !== 0) return;
+  if (isAchv && held()) return;
   e.preventDefault();
   press = { x: e.screenX, y: e.screenY };
 });
@@ -51,8 +59,77 @@ document.addEventListener("mousemove", (e) => {
 document.addEventListener("mouseup", (e) => {
   if (e.button !== 0 || !press) return;
   press = null;
+  if (isAchv) return;
   box.classList.add("leaving");
   a2.widget.post({ dismiss: true }).catch(() => {});
+});
+
+// ── Tracked achievements ───────────────────────────────────────────────────
+// { title, items: [{ name, goal, nums, step, part (0-1), done, waiting }] }.
+let locked = false;
+let editing = false;
+// Locked (and the layout not being edited), clicks go through to the game.
+const held = () => locked && !editing;
+let card = null;
+if (isAchv) {
+  box.hidden = true;
+  card = document.createElement("div");
+  card.className = "achv";
+  document.body.append(card);
+  document.body.classList.add("achvBody");
+}
+function showAchv(d) {
+  const title = document.createElement("div");
+  title.className = "title";
+  title.textContent = d.title || "";
+  const list = document.createElement("ul");
+  list.className = "achvItems";
+  for (const x of d.items || []) {
+    const li = document.createElement("li");
+    if (x.done) li.className = "done";
+    const top = document.createElement("div");
+    top.className = "top";
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = x.name || "";
+    const nums = document.createElement("span");
+    nums.className = "nums";
+    nums.textContent = x.nums || "";
+    top.append(name, nums);
+    const goal = document.createElement("div");
+    goal.className = "goal";
+    goal.textContent = [x.step, x.waiting, x.goal].filter(Boolean).join(" · ");
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const fill = document.createElement("i");
+    fill.style.width = `${Math.round(Math.max(0, Math.min(1, Number(x.part) || 0)) * 100)}%`;
+    bar.append(fill);
+    li.append(top, goal, bar);
+    list.append(li);
+  }
+  card.replaceChildren(title, list);
+  document.title = d.title || "Achievements";
+  reportArea();
+}
+let lastArea = "";
+function reportArea() {
+  if (!isAchv || typeof a2.widget.areas !== "function") return;
+  const r = card.getBoundingClientRect();
+  const areas = held() ? [] : [{ x: Math.floor(r.left), y: Math.floor(r.top), width: Math.ceil(r.width), height: Math.ceil(r.height) }];
+  const key = JSON.stringify(areas);
+  if (key === lastArea) return;
+  lastArea = key;
+  a2.widget.areas(areas).catch(() => {});
+}
+a2.on("locked", (on) => {
+  locked = !!on;
+  document.body.classList.toggle("locked", held());
+  reportArea();
+});
+a2.on("layout", (d) => {
+  editing = !!d?.editing;
+  document.body.classList.toggle("locked", held());
+  reportArea();
 });
 
 a2.ready();
