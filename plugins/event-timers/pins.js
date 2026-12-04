@@ -187,7 +187,9 @@ function iconPins() {
   // The enemy bosses shown for a Spacetime Rift (any free one, or the ones
   // picked), while it is near or open (plugin.js).
   if (typeof riftPins === "function") riftPins(out, cfg);
-  return out;
+  // The excluded bosses (exclude.js) go, whatever brought them in: their own
+  // alert, All world bosses, the train or the rift.
+  return typeof dropExcluded === "function" ? dropExcluded(out) : out;
 }
 
 // The game's own icon for a timer (icons/, from the game files): Shugo Festa,
@@ -313,6 +315,7 @@ function fieldAlertKey(id) {
 function foughtWatched() {
   if (!prefs.fought) return [];
   return fieldBosses().map((b) => `field:${b.id}`).filter((id) => {
+    if (typeof isExcluded === "function" && isExcluded(id)) return false;
     const key = fieldAlertKey(id);
     return key && prefs.fought[key];
   });
@@ -593,6 +596,15 @@ a2.on("bossHp", (m) => {
 });
 
 // The open widgets, by widget name: the timer each shows and its height.
+// What each icon was last sent, for one that asks once its page listens:
+// sent straight after opening, a new icon's first message was lost (meters
+// before 2.1.12), which left the Test Alert's sample icon empty.
+const widgetSent = new Map();
+function sendWidget(name, data) {
+  widgetSent.set(name, data);
+  a2.widgets.send(name, data).catch(() => {});
+}
+
 const openPins = new Map();
 let pinsBusy = false;
 // When the update now running began: one held longer than this is taken as
@@ -676,6 +688,7 @@ async function updatePins(now) {
     for (const name of [...openPins.keys()]) {
       if (!wanted.has(name)) {
         openPins.delete(name);
+        widgetSent.delete(name);
         await answered(a2.widgets.close(name), "close an icon").catch((e) => noteError("icons", e));
       }
     }
@@ -690,7 +703,7 @@ async function updatePins(now) {
         if (!ok) continue;
         openPins.set(name, { id, height: size.height });
       }
-      a2.widgets.send(name, data).catch(() => {});
+      sendWidget(name, data);
     }
   } finally {
     pinsBusy = false;
@@ -699,6 +712,10 @@ async function updatePins(now) {
 
 // A double-click on an unlocked icon opens this window.
 a2.on("widget-message", (msg) => {
+  if (msg?.data?.hello) {
+    if (widgetSent.has(msg.name)) a2.widgets.send(msg.name, widgetSent.get(msg.name)).catch(() => {});
+    return;
+  }
   // A right-click on an icon: its sound stops.
   if (msg?.data?.mute) {
     stopSound();
@@ -860,7 +877,7 @@ function testIcon() {
   const show = prefs.iconName ?? true;
   const data = { name, showName: show || !pinBadge(), badge: pinBadge(), tp: prefs.iconTp ? "3" : "", opacity: pinOpacity(), countdown: span(5 * 60_000), sub: "", hp: null, running: false, due: true,
     effect: prefs.iconEffect ?? "shake", kind: "event", icon: ev ? pinIcon(ev.id, "event") : "shugo" };
-  a2.widgets.open("test", pinSize(show)).then(() => a2.widgets.send("test", data)).catch(() => {});
+  a2.widgets.open("test", pinSize(show)).then(() => sendWidget("test", data)).catch(() => {});
   soundAlert(null);
   clearTimeout(testTimer);
   testTimer = setTimeout(() => a2.widgets.close("test").catch(() => {}), 10_000);

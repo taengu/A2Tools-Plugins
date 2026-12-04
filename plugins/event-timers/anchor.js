@@ -355,8 +355,8 @@ async function anchorShow(wanted) {
       }
       frameSize = { ...size, grip: layout.grip };
     }
-    a2.widgets.send(ANCHOR, { kind: listOn() ? "list" : "grid", label: anchorUi().anchor, ...layout, cells, setup: placing(),
-      icons: prefs.listIcons !== false }).catch(() => {});
+    sendWidget(ANCHOR, { kind: listOn() ? "list" : "grid", label: anchorUi().anchor, ...layout, cells, setup: placing(),
+      icons: prefs.listIcons !== false });
     return true;
   } finally {
     frameBusy = false;
