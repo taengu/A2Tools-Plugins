@@ -1,16 +1,16 @@
 [
   {
     "version": "1.4.25",
-    "en": "Duty tab: Show icons and Show labels, and Show only rewards I want, which leaves just those in each offer's rewards. Achievements show again after a login: the game's list came before it named the character, and was lost.",
-    "ko": "사명 탭: 아이콘 표시와 이름 표시, 그리고 각 임무의 보상에서 원하는 보상만 남기는 '원하는 보상만 표시'. 로그인 후 업적이 다시 표시됩니다. 게임이 캐릭터를 알리기 전에 목록을 보내 누락되던 문제입니다.",
-    "ja": "使命タブ：アイコンの表示・名前の表示と、各依頼の報酬を欲しいものだけにする「欲しい報酬だけ表示」。 ログイン後に実績が表示されるようになりました。キャラクターが判明する前に一覧が届き、失われていました。",
-    "de": "Pflichten-Tab: Symbole zeigen und Namen zeigen, dazu „Nur gewünschte Belohnungen zeigen“, das in jedem Angebot nur diese lässt. Erfolge erscheinen nach dem Einloggen wieder: Die Liste kam, bevor das Spiel den Charakter nannte, und ging verloren.",
-    "fr": "Onglet Vocations : afficher les icônes et les noms, et « Seulement les récompenses voulues », qui ne garde qu'elles dans chaque offre. Les exploits s'affichent de nouveau après la connexion : la liste arrivait avant que le jeu nomme le personnage et se perdait.",
-    "es": "Pestaña Campañas: mostrar iconos y nombres, y «Solo las recompensas que quiero», que deja solo esas en cada oferta. Los logros vuelven a mostrarse al iniciar sesión: la lista llegaba antes de que el juego nombrara al personaje y se perdía.",
-    "pt": "Aba Dever: mostrar ícones e nomes, e “Só as recompensas que quero”, que deixa só essas em cada oferta. As conquistas voltam a aparecer após o login: a lista chegava antes de o jogo nomear o personagem e se perdia.",
-    "ru": "Вкладка «Призвание»: показ значков и названий, и «Только нужные награды», оставляющее в каждом задании лишь их. Достижения снова видны после входа: список приходил раньше, чем игра называла персонажа, и терялся.",
-    "zh-Hant": "使命分頁：顯示圖示與名稱，以及「只顯示想要的獎勵」，讓每個任務只列出想要的獎勵。 登入後成就會正常顯示：遊戲在告知角色前就送出清單，導致遺失。",
-    "zh-Hans": "使命分页：显示图标与名称，以及“只显示想要的奖励”，让每个任务只列出想要的奖励。 登录后成就会正常显示：游戏在告知角色前就发送清单，导致丢失。"
+    "en": "Duty tab: Show icons and Show labels, and Show only rewards I want, which leaves just those in each offer's rewards. Achievements show again after a login: the game's list came before it named the character, and was lost. Lock tracker lets clicks through the achievements tracker.",
+    "ko": "사명 탭: 아이콘 표시와 이름 표시, 그리고 각 임무의 보상에서 원하는 보상만 남기는 '원하는 보상만 표시'. 로그인 후 업적이 다시 표시됩니다. 게임이 캐릭터를 알리기 전에 목록을 보내 누락되던 문제입니다. 추적 창 잠금으로 클릭이 업적 추적 창을 통과합니다.",
+    "ja": "使命タブ：アイコンの表示・名前の表示と、各依頼の報酬を欲しいものだけにする「欲しい報酬だけ表示」。 ログイン後に実績が表示されるようになりました。キャラクターが判明する前に一覧が届き、失われていました。 追跡ウィンドウを固定すると、クリックが通り抜けます。",
+    "de": "Pflichten-Tab: Symbole zeigen und Namen zeigen, dazu „Nur gewünschte Belohnungen zeigen“, das in jedem Angebot nur diese lässt. Erfolge erscheinen nach dem Einloggen wieder: Die Liste kam, bevor das Spiel den Charakter nannte, und ging verloren. „Tracker sperren“: Klicks gehen durch.",
+    "fr": "Onglet Vocations : afficher les icônes et les noms, et « Seulement les récompenses voulues », qui ne garde qu'elles dans chaque offre. Les exploits s'affichent de nouveau après la connexion : la liste arrivait avant que le jeu nomme le personnage et se perdait. Verrou du suivi : clics traversants.",
+    "es": "Pestaña Campañas: mostrar iconos y nombres, y «Solo las recompensas que quiero», que deja solo esas en cada oferta. Los logros vuelven a mostrarse al iniciar sesión: la lista llegaba antes de que el juego nombrara al personaje y se perdía. «Bloquear seguimiento»: los clics pasan.",
+    "pt": "Aba Dever: mostrar ícones e nomes, e “Só as recompensas que quero”, que deixa só essas em cada oferta. As conquistas voltam a aparecer após o login: a lista chegava antes de o jogo nomear o personagem e se perdia. “Travar acompanhamento”: cliques passam.",
+    "ru": "Вкладка «Призвание»: показ значков и названий, и «Только нужные награды», оставляющее в каждом задании лишь их. Достижения снова видны после входа: список приходил раньше, чем игра называла персонажа, и терялся. «Закрепить трекер»: щелчки проходят.",
+    "zh-Hant": "使命分頁：顯示圖示與名稱，以及「只顯示想要的獎勵」，讓每個任務只列出想要的獎勵。 登入後成就會正常顯示：遊戲在告知角色前就送出清單，導致遺失。 鎖定追蹤視窗後，點擊可穿透。",
+    "zh-Hans": "使命分页：显示图标与名称，以及“只显示想要的奖励”，让每个任务只列出想要的奖励。 登录后成就会正常显示：游戏在告知角色前就发送清单，导致丢失。 锁定追踪窗口后，点击可穿透。"
   },
   {
     "version": "1.4.24",

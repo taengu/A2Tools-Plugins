@@ -1409,6 +1409,8 @@ function renderAchv() {
   }
   pick.value = who || "";
   $(".achvOverlayOn").checked = state.prefs.achvOverlay !== false;
+  $(".achvLockOn").checked = state.prefs.achvLock === true;
+  $(".achvLockOn").disabled = state.prefs.achvOverlay === false;
 
   const q = $(".achvSearch").value.trim().toLowerCase();
   const filter = state.prefs.achvFilter || "all";
@@ -1545,6 +1547,13 @@ $(".achvOverlayOn").addEventListener("change", (e) => {
   save();
   sendTracked();
 });
+// Locked, the tracker lets every click through to the game (widget.js), the
+// other widgets as they were; the meter's Edit layout still moves it.
+$(".achvLockOn").addEventListener("change", (e) => {
+  state.prefs.achvLock = e.target.checked;
+  save();
+  sendTracked();
+});
 
 // The window over the game: who plays (else the last who did), their
 // tracked achievements in the order picked. Closed with none tracked, or
@@ -1572,7 +1581,7 @@ async function sendTracked() {
     const x = achvItem(id, ch);
     return { name: x.name, goal: x.goal, nums: x.nums, step: x.stepText, part: x.st.part, done: x.st.done, waiting: x.st.waiting ? t.achvWaiting : "" };
   });
-  const data = { kind: "achv", title: `${t.achvWidgetTitle} · ${ch.name}`, items };
+  const data = { kind: "achv", title: `${t.achvWidgetTitle} · ${ch.name}`, items, lock: state.prefs.achvLock === true };
   const key = JSON.stringify(data);
   if (key === achvSentKey && achvOpen) return;
   achvSentKey = key;
@@ -1758,6 +1767,8 @@ function applyLanguage() {
   for (const o of $(".achvFilter").options) o.textContent = t.achvFilter[o.value] ?? o.textContent;
   $(".achvOverlay span").textContent = t.achvOverlay;
   $(".achvOverlay").title = t.achvOverlayTip;
+  $(".achvLock span").textContent = t.achvLock;
+  $(".achvLock").title = t.achvLockTip;
   achvKey = "";
   $(".search").placeholder = t.search;
   $(".sort").title = t.order;
