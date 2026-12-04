@@ -1,16 +1,16 @@
 [
   {
     "version": "1.4.27",
-    "en": "Duty tab: with Show labels off, Rewards I want shows just the icons too (names in the tooltips).",
-    "ko": "사명 탭: 이름 표시를 끄면 원하는 보상 목록도 아이콘만 보여 줍니다(이름은 툴팁에).",
-    "ja": "使命タブ：名前を非表示にすると、欲しい報酬の一覧もアイコンだけになります（名前はツールチップに）。",
-    "de": "Pflichten-Tab: Mit „Namen zeigen“ aus zeigen auch die gewünschten Belohnungen nur Symbole (Namen im Tooltip).",
-    "fr": "Onglet Vocations : noms masqués, les récompenses voulues n'affichent aussi que les icônes (noms en infobulle).",
-    "es": "Pestaña Campañas: sin nombres, las recompensas que quiero muestran solo iconos (nombres en la ayuda emergente).",
-    "pt": "Aba Dever: sem nomes, as recompensas que quero mostram só ícones (nomes na dica).",
-    "ru": "Вкладка «Призвание»: без названий список нужных наград тоже показывает только значки (названия в подсказке).",
-    "zh-Hant": "使命分頁：關閉顯示名稱時，想要的獎勵也只顯示圖示（名稱在提示中）。",
-    "zh-Hans": "使命分页：关闭显示名称时，想要的奖励也只显示图标（名称在提示中）。"
+    "en": "Duty tab: with Show labels off, the folded Rewards I want shows just their icons (names in the tooltips); open, it still names them all.",
+    "ko": "사명 탭: 이름 표시를 끄면 접힌 원하는 보상 목록이 아이콘만 보여 줍니다(이름은 툴팁에). 펼치면 모두 이름과 함께 표시됩니다.",
+    "ja": "使命タブ：名前を非表示にすると、たたんだ「欲しい報酬」はアイコンだけになります（名前はツールチップに）。開くと名前も表示されます。",
+    "de": "Pflichten-Tab: Mit „Namen zeigen“ aus zeigt die eingeklappte Liste gewünschter Belohnungen nur Symbole (Namen im Tooltip); aufgeklappt mit Namen.",
+    "fr": "Onglet Vocations : noms masqués, les récompenses voulues repliées n'affichent que leurs icônes (noms en infobulle) ; dépliées, avec les noms.",
+    "es": "Pestaña Campañas: sin nombres, las recompensas que quiero plegadas muestran solo iconos (nombres en la ayuda); desplegadas, con nombres.",
+    "pt": "Aba Dever: sem nomes, as recompensas que quero recolhidas mostram só ícones (nomes na dica); abertas, com os nomes.",
+    "ru": "Вкладка «Призвание»: без названий свёрнутый список нужных наград показывает только значки (названия в подсказке); развёрнутый — с названиями.",
+    "zh-Hant": "使命分頁：關閉顯示名稱時，收合的想要的獎勵只顯示圖示（名稱在提示中）；展開時仍顯示名稱。",
+    "zh-Hans": "使命分页：关闭显示名称时，收起的想要的奖励只显示图标（名称在提示中）；展开时仍显示名称。"
   },
   {
     "version": "1.4.26",
