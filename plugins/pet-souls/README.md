@@ -10,6 +10,8 @@ The game counts the Kinah each character gains in a day, up to 1,000,000, and re
 - **Your characters today**: each character with Kinah today, on this server or all, with how long it took (or **running**, or **stopped** after 15 minutes without Kinah) and its Unique drops.
 - **Last 7 days** of one character (pick it in the menu): a bar per day for the time to the limit, shorter being faster, and a row per day.
 - **Unique drops today**: the Unique and Heroic items picked up, the ones during the run marked.
+- **This session**: Kinah and Abyss Points gained since the meter started, per hour of play on this character and over the last hour. Kinah is the count toward the daily 1,000,000, Abyss Points the count toward the week's limit; a reset or a character switch is not counted as a gain.
+- **Spending**: each time Kinah, Abyss Points or another currency goes down, how much, when, what was gained or used up in the same moment (an item bought, materials used by crafting, gear dismantled) and the map you were on. The game doesn't say which shop or NPC took it. The last 300 per character are kept, for 60 days.
 
 "Took" runs from the day's first Kinah to the limit; time away from the game counts. A meter started after a character's first Kinah of the day starts the day where it first saw it (marked ≥). Unique drops are the items of Unique grade or above that the game lists from monsters, dungeons or gathering. Days are kept for 30 days.
 
@@ -104,6 +106,7 @@ Every name in a pet's sources (monsters, zones, maps, Kibelisks, chests) shows i
 
 - `decoder:pet-list`, `decoder:soul-gained`, `decoder:level-up`: read your own pets' levels and soul gains.
 - `events:character`: keep a separate list per server.
+- `events:loot`, `events:inventory`: your items and currencies as they change (drop rates, gathering, the spending log), and your bag at login (each currency's count before it first changes).
 - `window`: show the window when you pick up a soul for a pet you are farming, fitted to that list, and hide it again (only with **Pop up while farming** on).
 - `decoder:npc-spawn`, `decoder:npc-gone`: the monsters coming into and leaving your range, for the map.
 - `decoder:map-load`, `decoder:teleport`: the map you're on and where it or a teleport puts you.

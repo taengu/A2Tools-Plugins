@@ -1326,6 +1326,13 @@ body.compact .tabs { display: none; }
 .kLog li { display: flex; gap: 6px; padding: 3px 0; font-size: 12px; border-bottom: 1px solid var(--line); }
 .kAt { color: rgba(255, 255, 255, 0.4); flex: none; min-width: 42px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kWhere { margin-left: auto; color: rgba(255, 255, 255, 0.45); font-size: 11px; }
+.kSpent { margin: 0 0 4px; font-size: 12px; color: rgba(255, 255, 255, 0.6); }
+.kSpent b { color: #fff; font-variant-numeric: tabular-nums; }
+.kSpend li { align-items: baseline; }
+.kWhat { min-width: 0; }
+.kMinus { color: #ff8a7a; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kDetail { display: block; color: rgba(255, 255, 255, 0.5); font-size: 11px; overflow-wrap: anywhere; }
+.kSpend .kWhere { flex: none; max-width: 40%; text-align: right; }
 
 .sSearch { width: 100%; margin: 8px 0; }
 .sRow { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
