@@ -225,12 +225,14 @@ a2.on("character", (c) => {
   // The items in the bag and personal warehouse that add to content
   // (items.js: Odyle energy, entry tickets, Rift Stones, the selection
   // chests), from each login's list and each change (meter 2.1.7 on, the
-  // "events:inventory" permission). Only those are kept.
+  // "events:inventory" permission). Only those are kept. The Server Storage
+  // ("server", meter 2.1.12 on) is every character's on the server at once:
+  // counted with each, it would be counted as many times, so it isn't.
   if (Array.isArray(c.inventory)) {
     ch.items = {
       at: Date.now(),
       stacks: c.inventory
-        .filter((s) => ROSTER_ITEMS.adds[s?.item] || ROSTER_ITEMS.chests[s?.item])
+        .filter((s) => s?.place !== "server" && (ROSTER_ITEMS.adds[s?.item] || ROSTER_ITEMS.chests[s?.item]))
         .map((s) => ({ item: s.item, count: Number(s.count) || 0, place: s.place, expires: Number(s.expires) || null })),
     };
   }

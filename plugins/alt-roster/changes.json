@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.28",
+    "en": "Items kept in the Server Storage, which meter 2.1.12 also reports, aren't added to each character's counts.",
+    "ko": "미터 2.1.12부터 함께 전달되는 서버 창고의 아이템은 캐릭터별 수치에 더하지 않습니다.",
+    "ja": "メーター2.1.12から届くサーバー倉庫のアイテムは、キャラクターごとの数に加えません。",
+    "de": "Gegenstände im Serverlager, das Meter 2.1.12 mitmeldet, werden nicht zu jedem Charakter gezählt.",
+    "fr": "Les objets de l'entrepôt du serveur, que le compteur 2.1.12 transmet aussi, ne s'ajoutent pas à chaque personnage.",
+    "es": "Los objetos del almacén del servidor, que el medidor 2.1.12 también envía, no se suman a cada personaje.",
+    "pt": "Os itens do armazém do servidor, que o medidor 2.1.12 também envia, não somam a cada personagem.",
+    "ru": "Предметы из серверного хранилища, которое передаёт и метр 2.1.12, не добавляются к каждому персонажу.",
+    "zh-Hant": "計量器 2.1.12 起一併傳來的伺服器倉庫物品，不會計入每個角色。",
+    "zh-Hans": "计量器 2.1.12 起一并传来的服务器仓库物品，不会计入每个角色。"
+  },
+  {
     "version": "1.4.27",
     "en": "Duty tab: with Show labels off, the folded Rewards I want shows just their icons (names in the tooltips); open, it still names them all.",
     "ko": "사명 탭: 이름 표시를 끄면 접힌 원하는 보상 목록이 아이콘만 보여 줍니다(이름은 툴팁에). 펼치면 모두 이름과 함께 표시됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Новая вкладка «Призвание»: награды и шансы заданий, взятые и сданные, сумма по персонажу; отмечайте нужные награды. Новая вкладка «Достижения»: прогресс, этапы и ждущие награды каждого персонажа; до 10 можно отслеживать в маленьком окне поверх игры.",
     "zh-Hant": "新增使命分頁：每個使命任務的獎勵與機率、接受或完成狀態，並按角色合計獎勵；可標記想要的獎勵。新增成就分頁：每個角色的成就進度、階段與可領取獎勵；用星號追蹤最多 10 個，顯示在遊戲上方的小視窗中。",
     "zh-Hans": "新增使命分页：每个使命任务的奖励与概率、接受或完成状态，并按角色合计奖励；可标记想要的奖励。新增成就分页：每个角色的成就进度、阶段与可领取奖励；用星标追踪最多 10 个，显示在游戏上方的小窗口中。"
-  },
-  {
-    "version": "1.4.23",
-    "en": "Dungeons show each one's Guaranteed Reward progress from the Expedition window, in place of the old entry ticket counts. A server's unobtained cubes, with a warning when 1 is left. Hide any row or section; the energy alert no longer comes up empty.",
-    "ko": "던전마다 원정 창의 확정 보상 진행도를 예전 입장권 수 대신 보여 줍니다. 서버의 미획득 큐브를 표시하고 1회 남으면 알려 줍니다. 원하는 행이나 구역을 숨길 수 있고, 에너지 알림이 빈 창으로 뜨지 않습니다.",
-    "ja": "ダンジョンごとに遠征ウィンドウの確定報酬の進行度を、以前の入場券の数の代わりに表示します。サーバーの未獲得キューブを表示し、残り1で通知します。行や区分を隠せるようになり、エネルギー通知が空で表示されなくなりました。",
-    "de": "Dungeons zeigen den Fortschritt ihrer garantierten Belohnung aus dem Expeditionsfenster statt der alten Eintrittskarten. Die nicht erhaltenen Würfel eines Servers, mit Warnung bei 1 übrig. Zeilen und Abschnitte lassen sich ausblenden; der Energiealarm erscheint nicht mehr leer.",
-    "fr": "Les donjons affichent la progression de leur récompense garantie de la fenêtre d'expédition, à la place des anciens tickets d'entrée. Les cubes non obtenus du serveur, avec une alerte quand il en reste 1. Masquez lignes et sections ; l'alerte d'énergie ne s'affiche plus vide.",
-    "es": "Las mazmorras muestran el progreso de su recompensa garantizada de la ventana de expedición, en lugar de los antiguos tickets de entrada. Los cubos no obtenidos del servidor, con aviso cuando queda 1. Oculta filas o secciones; la alerta de energía ya no aparece vacía.",
-    "pt": "As masmorras mostram o progresso da recompensa garantida da janela de expedição, no lugar dos antigos tickets de entrada. Os cubos não obtidos do servidor, com aviso quando resta 1. Oculte linhas ou seções; o alerta de energia não aparece mais vazio.",
-    "ru": "Подземелья показывают прогресс гарантированной награды из окна экспедиции вместо старых входных билетов. Неполученные кубы сервера с предупреждением, когда остаётся 1. Строки и разделы можно скрыть; оповещение об энергии больше не бывает пустым.",
-    "zh-Hans": "副本显示远征窗口中各自的保底奖励进度，取代旧的入场券数量。显示服务器的未获得立方体，剩余 1 次时提醒。可隐藏任意行或分区；能量提醒不再显示为空白。",
-    "zh-Hant": "副本顯示遠征視窗中各自的保底獎勵進度，取代舊的入場券數量。顯示伺服器的未獲得立方體，剩餘 1 次時提醒。可隱藏任意列或區塊；能量提醒不再顯示為空白。"
   }
 ]
