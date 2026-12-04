@@ -1,12 +1,12 @@
 # Daily Duty
 
-Every Daily Duty offer's rewards at a glance. In game each offer has to be opened on its own to see what it gives; the board the game sends when Duty opens holds them all, so this lists them together.
+Every Daily Duty offer's rewards at a glance. In game each offer has to be opened on its own to see what it gives; the board the game sends holds them all, so this lists them together.
 
 - **Offers:** each offer on today's board in the game's order, with its name, whether it's open, taken, ready to hand in or handed in, and the rewards rolled for it with each one's chance (one sure reward, then 50%, 33%, 25% and 10%). The Abyss Points and Kina every offer gives on top are shown once.
 - **Rewards added up:** for all offers, the ones taken or the ones still open: how much of each reward is sure and how much it could come to (hover for the average). Click a reward to see only the offers that give it.
 - **Each character:** the last board of every character is kept, so it shows before the game sends it again; pick another character at the top. After the daily reset the old board is marked until Duty is opened again.
 
-It updates whenever the game sends the board: opening Duty in game, logging in, changing channel or server, and handing an offer in. Taking or giving up an offer updates it at once.
+It updates whenever the game sends the board: logging in, changing channel or server, and handing an offer in (opening Duty in game doesn't send it again). Taking or giving up an offer updates it at once.
 
 ## Data
 

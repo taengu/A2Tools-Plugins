@@ -1,7 +1,8 @@
 // Daily Duty's bookkeeping, apart from the page so it can be tested.
 //
-// The board (decoder "duty-board", 1C 8D) comes when the Daily Duty window
-// opens, at login, at a transfer and after a turn-in. Read as:
+// The board (decoder "duty-board", 1C 8D) comes at login, at a transfer and
+// after a turn-in; opening the Daily Duty window doesn't send it again
+// (2026-12-04: none in the capture after it opened). Read as:
 //   <8 bytes> <offers varint> then each offer:
 //     offer u32, quest u32, number u32 (the taken quest's own number, 0 when
 //     open), 4 bytes, state u8 (1 open, 2 taken, 3 ready to hand in,
@@ -52,8 +53,8 @@
     return { at: at ?? null, reset, offers };
   }
 
-  // The board's day is over: the game sends the new one when its window
-  // opens (or at the next login, transfer or turn-in).
+  // The board's day is over: the game sends the new one at the next login,
+  // transfer or turn-in.
   const stale = (b, now) => !!b && now >= b.reset;
 
   // An offer taken (20 8D). Other quests come the same way: only one of the

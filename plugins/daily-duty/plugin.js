@@ -177,6 +177,12 @@ function store(who, b) {
   save();
 }
 
+// A board read before the meter knew who is playing: at login the game sends
+// it several seconds before the record naming the character (22:44:31 board,
+// 22:44:37 name, 2026-12-04). Filed under the character named next, if soon.
+let unfiled = null;
+const UNFILED_FOR = 60_000;
+
 a2.on("character", (c) => {
   const who = keyOf(c);
   if (!who) return;
@@ -186,13 +192,20 @@ a2.on("character", (c) => {
     shown = who.key;
     onlyItem = null;
   }
+  if (unfiled && Date.now() - unfiled.seen <= UNFILED_FOR) store(who, unfiled.board);
+  unfiled = null;
   render();
 });
 
 a2.on("decoded:duty-board", (d, meta) => {
   const who = whoOf(meta);
   const b = L.board(d, meta?.at ?? Date.now());
-  if (!who || !b) return;
+  if (!b) return;
+  if (!who) {
+    unfiled = { board: b, seen: Date.now() };
+    return;
+  }
+  unfiled = null;
   store(who, b);
   if (!shown || shown === who.key || who.key === current?.key) shown = who.key;
   render();

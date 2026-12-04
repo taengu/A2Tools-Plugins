@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "apiVersion": 2,
   "author": "A2 Tools",
-  "description": "Every Daily Duty offer's rewards at a glance: what each offer gives and at what chance, which you've taken or handed in, and the rewards added up. Updates whenever the game sends the board (opening Daily Duty in game sends it), and keeps each character's last board.",
+  "description": "Every Daily Duty offer's rewards at a glance: what each offer gives and at what chance, which you've taken or handed in, and the rewards added up. Updates whenever the game sends the board (at login, a server change or a hand-in), and keeps each character's last board.",
   "permissions": [
     "storage",
     "events:character",
