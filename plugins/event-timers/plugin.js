@@ -100,6 +100,7 @@ const els = {
   riftBoardBtn: $(".riftBoardBtn"),
   riftListNote: $(".riftListNote"),
   riftList: $(".riftList"),
+  bossExcluded: $(".bossExcluded"),
   alsoAtStart: $(".alsoAtStart"),
   alsoAtStartLabel: $(".alsoAtStartLabel"),
   popNote: $(".popNote"),
@@ -1072,8 +1073,30 @@ function rowActions(id) {
   gear.title = state ? r.settings : r.settingsOff;
   gear.setAttribute("aria-label", gear.title);
   gear.innerHTML = GEAR_ICON;
-  box.append(bell, gear);
+  box.append(bell, gear, excludeButton(id));
   return box;
+}
+
+// The button that excludes a boss from the timers (exclude.js): on each
+// boss's row, the rift's enemy ones' too.
+const BAN_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" '
+  + 'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>';
+function excludeButton(id) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "rowBtn excludeBtn";
+  btn.dataset.act = "exclude";
+  btn.dataset.id = id;
+  btn.title = xui().exclude;
+  btn.setAttribute("aria-label", btn.title);
+  btn.innerHTML = BAN_ICON;
+  return btn;
+}
+// Excludes a boss, or includes it again, and draws everything it touches.
+function toggleExcluded(id, on) {
+  if (!setExcluded(id, on)) return;
+  renderAlerts();
+  render();
 }
 
 function toggleBossAlert(id) {
@@ -1087,7 +1110,7 @@ function toggleBossAlert(id) {
 
 // The Bosses tab's buttons, on the lists (their rows are drawn anew every
 // second). A click is taken here and goes no further than its button.
-for (const list of [els.scheduled, els.field]) {
+for (const list of [els.scheduled, els.field, els.riftList]) {
   list.addEventListener("click", (e) => {
     const btn = e.target.closest?.(".rowBtn");
     if (!btn || !list.contains(btn)) return;
@@ -1095,6 +1118,7 @@ for (const list of [els.scheduled, els.field]) {
     e.stopPropagation();
     const id = btn.dataset.id;
     if (btn.dataset.act === "alert") toggleBossAlert(id);
+    else if (btn.dataset.act === "exclude") toggleExcluded(id, true);
     else if (btn.dataset.act === "settings") {
       const { key } = bossAlert(id);
       if (key) openAlert(key);
@@ -1105,7 +1129,7 @@ for (const list of [els.scheduled, els.field]) {
 // release land on two drawings of the row would be lost.
 let rowPress = false;
 const endPress = () => { rowPress = false; };
-for (const list of [els.scheduled, els.field]) {
+for (const list of [els.scheduled, els.field, els.riftList]) {
   list.addEventListener("pointerdown", (e) => {
     if (e.target.closest?.(".rowBtn")) rowPress = true;
   });
@@ -1205,7 +1229,7 @@ for (const btn of document.querySelectorAll(".foldBtn")) {
 // One countdown row: name (and a bell when its alert is on), where, and when;
 // an up boss's countdown leads with an up arrow. A boss's row has its alert's
 // buttons (rowActions) in place of the bell.
-function row({ id, name, where, countdown, at, running, up, soon, hide, actions }) {
+function row({ id, name, where, countdown, at, running, up, soon, hide, actions, exclude }) {
   const li = document.createElement("li");
   li.dataset.id = id;
   li.classList.toggle("running", !!running);
@@ -1242,6 +1266,12 @@ function row({ id, name, where, countdown, at, running, up, soon, hide, actions 
   li.append(n, when);
   if (hide) li.append(hide);
   if (actions) li.append(rowActions(id));
+  else if (exclude) {
+    const box = document.createElement("span");
+    box.className = "rowActions";
+    box.append(excludeButton(id));
+    li.append(box);
+  }
   li.append(w);
   return li;
 }
@@ -1357,7 +1387,7 @@ function riftBosses(now, win) {
   if (!server || enemyFeed?.server !== server) return null;
   const picks = prefs.riftShow === "picked" ? riftPicks() : null;
   return riftCandidates()
-    .filter(({ id }) => !picks || picks.has(id))
+    .filter(({ id }) => (!picks || picks.has(id)) && !isExcluded(`field:${id}`))
     .map(({ id, b }) => {
       const t = enemyFeed.bosses[id];
       if (!t) return null;
@@ -1534,7 +1564,7 @@ function renderRift(now) {
     const name = text(b.name) + (b.level ? ` · Lv ${b.level}` : "") + (onBossBoard(id, board) ? ` ${words.boardTag}` : "");
     const countdown = up ? u.up : u.in(span(back - now));
     const at = up ? (t.hp != null && t.hpAt ? u.hpLeft(t.hp) : u.up) : time(back);
-    return row({ id: `rift:${id}`, name, where: text(b.where), countdown, at, up, soon: !up && back - now <= SOON_MS, actions: false });
+    return row({ id: `rift:${id}`, name, where: text(b.where), countdown, at, up, soon: !up && back - now <= SOON_MS, actions: false, exclude: true });
   }));
   if (!rows.length) {
     els.riftListNote.hidden = false;
@@ -1563,7 +1593,7 @@ function renderField(now) {
 function fieldItems(bosses, now, withHeads) {
   const words = ui();
   const fmt = clock();
-  const rows = bosses.map((b) => {
+  const rows = bosses.filter((b) => !isExcluded(`field:${b.id}`)).map((b) => {
     const t = fieldTimer(b.id);
     const next = t?.state === "dead" && t.nextSpawn ? t.nextSpawn * 1000 : null;
     const group = t?.state === "up" ? "up" : !next ? "unknown"
@@ -1612,6 +1642,7 @@ function fieldItems(bosses, now, withHeads) {
   return items;
 }
 
+let shownExcluded = null;
 function render() {
   const now = serverNow();
   renderHeader(now);
@@ -1622,6 +1653,13 @@ function render() {
   const refocus = focused && { act: focused.dataset.act, id: focused.dataset.id };
   els.scheduled.replaceChildren(...fieldItems(fieldBosses().filter(isAbyssBoss), now, false));
   renderField(now);
+  // The excluded bosses (exclude.js), drawn again only when they change: a
+  // button redrawn under the pointer loses its click.
+  const excludedNow = `${language}|${excludedIds().join(",")}`;
+  if (excludedNow !== shownExcluded) {
+    shownExcluded = excludedNow;
+    els.bossExcluded.replaceChildren(...[excludedBlock({ note: true, after: () => { renderAlerts(); render(); } })].filter(Boolean));
+  }
   // Rows move as timers change: the teleport tooltip follows its row.
   if (tpRow) placeTip();
   if (refocus) {
@@ -1884,6 +1922,15 @@ function renderAlerts() {
   pickBox.append(chips);
   parts.push(pickBox);
 
+  // The excluded bosses (exclude.js): none of the picks, nor their own
+  // alerts, bring them back; a click does.
+  const excludedBox = excludedBlock({ note: true, after: changed });
+  if (excludedBox) {
+    const li = el("li", "excludedAlerts");
+    li.append(excludedBox);
+    parts.push(li);
+  }
+
   // Your alerts: those on, one line each.
   const mine = Object.keys(prefs.alerts).sort((x, y) => nameOf(x).localeCompare(nameOf(y)));
   const yours = el("li", "yours");
@@ -1938,6 +1985,11 @@ function renderAlerts() {
     toggle.setAttribute("aria-expanded", String(open));
     const words2 = el("span", "mineText");
     words2.append(el("span", "mineName", nameOf(id)), el("span", "mineWhen", [whereOf(id), summary(id)].filter(Boolean).join(" · ")));
+    // Kept, but silent while the boss is excluded.
+    if (isExcluded(id)) {
+      li.classList.add("excluded");
+      words2.querySelector(".mineName").prepend(el("span", "excludedTag", xui().tag));
+    }
     toggle.title = [nameOf(id), whereOf(id)].filter(Boolean).join(" · ");
     toggle.append(words2, el("span", "chev", "›"));
     toggle.addEventListener("click", () => { alertView.open = open ? null : id; renderAlerts(); });
@@ -2029,6 +2081,22 @@ function renderAlerts() {
         });
         li.append(name);
         if (it.sub) li.append(el("span", "addSub", it.sub));
+        // A boss: excluded or not (exclude.js), beside its alert.
+        if (excludeKey(it.id)) {
+          const out = isExcluded(it.id);
+          li.classList.toggle("excluded", out);
+          const x = el("button", `addExclude${out ? " on" : ""}`, out ? xui().tag : "");
+          x.type = "button";
+          if (!out) x.innerHTML = BAN_ICON;
+          x.title = out ? xui().include : xui().exclude;
+          x.setAttribute("aria-pressed", String(out));
+          x.setAttribute("aria-label", `${x.title}: ${it.label}`);
+          x.addEventListener("click", () => {
+            setExcluded(it.id, !out);
+            changed();
+          });
+          li.append(x);
+        }
         li.append(btn);
         rows.append(li);
       }
@@ -2301,6 +2369,8 @@ function checkAlerts(now) {
     const id = `field:${b.id}`;
     const own = id in prefs.alerts;
     if (!own && !(ALL_FIELD in prefs.alerts)) continue;
+    // Excluded (exclude.js): no alert, whatever turned it on.
+    if (isExcluded(id)) continue;
     // The feed's own entry: its respawn time, which fieldTimer counts as up
     // once reached (the "is back" alert is at that time). A scheduled one's
     // comes from its schedule, the showing next once the lead is counted.

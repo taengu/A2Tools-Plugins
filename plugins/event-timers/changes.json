@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.5",
+    "en": "Exclude a boss with the new button on its row (Bosses tab) or in Add alerts: it stays off the timers, icons and alerts, even with World Boss Train, a quick pick or its own alert. Excluded bosses are listed to bring back with a click.",
+    "ko": "보스 행(보스 탭)이나 알림 추가의 새 버튼으로 보스를 제외할 수 있습니다. 월드 보스 트레인, 빠른 선택, 개별 알림이 있어도 타이머·아이콘·알림에 나오지 않습니다. 제외한 보스는 목록에서 클릭 한 번으로 되돌립니다.",
+    "ja": "ボスの行（ボスタブ）や通知を追加の新しいボタンでボスを除外できます。ワールドボストレイン、まとめて選ぶ、個別の通知があってもタイマー・アイコン・通知に出ません。除外したボスは一覧からクリックで戻せます。",
+    "de": "Einen Boss mit dem neuen Knopf in seiner Zeile (Bosse) oder unter Alarme hinzufügen ausschließen: Er bleibt aus Timern, Symbolen und Alarmen, auch mit Weltboss-Train, Schnellauswahl oder eigenem Alarm. Ausgeschlossene Bosse sind aufgelistet und mit einem Klick zurückzuholen.",
+    "fr": "Excluez un boss avec le nouveau bouton de sa ligne (onglet Boss) ou dans Ajouter des alertes : il reste hors des minuteurs, icônes et alertes, même avec le Train de boss mondiaux, un choix rapide ou sa propre alerte. Les boss exclus sont listés, un clic les réintègre.",
+    "es": "Excluye un jefe con el nuevo botón de su fila (pestaña Jefes) o en Añadir alertas: queda fuera de temporizadores, iconos y alertas, incluso con el Tren de jefes mundiales, una selección rápida o su propia alerta. Los excluidos se listan y vuelven con un clic.",
+    "pt": "Exclua um chefe com o novo botão na linha dele (aba Chefes) ou em Adicionar alertas: ele fica fora dos timers, ícones e alertas, mesmo com o Trem de chefes mundiais, uma escolha rápida ou um alerta próprio. Os excluídos ficam listados e voltam com um clique.",
+    "ru": "Босса можно исключить новой кнопкой в его строке (вкладка Боссы) или в «Добавить оповещения»: его нет в таймерах, значках и оповещениях, даже с трейном мировых боссов, быстрым выбором или собственным оповещением. Исключённые перечислены и возвращаются одним нажатием.",
+    "zh-Hant": "可用首領列（首領分頁）或新增提醒中的新按鈕排除首領：即使開啟世界首領車隊、快速選擇或它自己的提醒，也不會出現在計時、圖示和提醒中。已排除的首領會列出，點擊即可重新加入。",
+    "zh-Hans": "可用首领行（首领分页）或添加提醒中的新按钮排除首领：即使开启世界首领车队、快速选择或它自己的提醒，也不会出现在计时、图标和提醒中。已排除的首领会列出，点击即可重新加入。"
+  },
+  {
     "version": "0.9.4",
     "en": "Timers no longer freeze after alt-tab, moving the window to another monitor or changing characters on Linux: the clock starts again as soon as the window shows.",
     "ko": "Linux에서 Alt+Tab, 다른 모니터로 창 이동, 캐릭터 변경 후 타이머가 멈추지 않습니다. 창이 다시 보이면 바로 시계가 다시 움직입니다.",
@@ -50,18 +63,5 @@
     "ru": "Межпространственное вторжение показано как шанс в :30, ведь игра открывает его случайно. Объявленное игрой, оно показано открытым, и оповещение говорит об этом; пропущенный раз показан как Не открылось. Оповещение заранее по желанию (выкл.).",
     "zh-Hant": "次元進攻改以 30 分的可能機會顯示，因為遊戲會隨機開啟。遊戲宣布開啟時會顯示為已開啟，提醒也會告知；跳過的時段會顯示未開啟。可能開啟前的提醒可選擇開啟（預設關閉）。",
     "zh-Hans": "次元进攻改以 30 分的可能机会显示，因为游戏会随机开启。游戏宣布开启时会显示为已开启，提醒也会告知；跳过的时段会显示未开启。可能开启前的提醒可选择开启（默认关闭）。"
-  },
-  {
-    "version": "0.9.0",
-    "en": "Countdowns are right even when your PC's clock is off: with meter 2.1.4 or newer they follow real time, so a boss no longer spawns before its countdown ends.",
-    "ko": "PC 시계가 맞지 않아도 카운트다운이 정확합니다: 미터 2.1.4 이상에서는 실제 시간을 따르므로, 보스가 카운트다운이 끝나기 전에 나타나지 않습니다.",
-    "ja": "PCの時計がずれていてもカウントダウンが正確になりました。メーター2.1.4以降では実際の時刻に合わせるため、カウントダウンが終わる前にボスが出現することはなくなります。",
-    "de": "Countdowns stimmen auch, wenn die Uhr deines PCs falsch geht: Ab Meter 2.1.4 folgen sie der echten Zeit, ein Boss erscheint also nicht mehr vor dem Ende seines Countdowns.",
-    "fr": "Les comptes à rebours sont justes même si l'horloge de ton PC est décalée : avec le meter 2.1.4 ou plus récent, ils suivent l'heure réelle, et un boss n'apparaît plus avant la fin de son compte à rebours.",
-    "es": "Las cuentas atrás son correctas aunque el reloj de tu PC vaya mal: con el medidor 2.1.4 o posterior siguen la hora real, así que un jefe ya no aparece antes de que termine su cuenta atrás.",
-    "pt": "As contagens regressivas ficam certas mesmo com o relógio do PC errado: com o medidor 2.1.4 ou mais recente elas seguem a hora real, e um chefe não aparece mais antes do fim da contagem.",
-    "ru": "Обратный отсчёт верен, даже если часы ПК спешат или отстают: с метром 2.1.4 и новее он идёт по реальному времени, и босс больше не появляется до конца отсчёта.",
-    "zh-Hant": "即使電腦時鐘不準，倒數也正確：搭配 2.1.4 以上版本的計量器會依照實際時間，首領不會再在倒數結束前出現。",
-    "zh-Hans": "即使电脑时钟不准，倒计时也正确：配合 2.1.4 及以上版本的计量器会按照实际时间，首领不会再在倒计时结束前出现。"
   }
 ]
