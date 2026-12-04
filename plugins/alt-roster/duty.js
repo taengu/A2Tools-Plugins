@@ -36,7 +36,7 @@
   // wanted: the rewards (item ids) the player wants, a preference kept across
   // boards and characters; onlyWanted: the other offers hidden.
   // pickerOpen: the reward picker unfolded.
-  let prefs = { filter: "all", totals: true, wanted: [], onlyWanted: false, pickerOpen: true };
+  let prefs = { filter: "all", totals: true, wanted: [], onlyWanted: false, pickerOpen: true, icons: true, labels: true, onlyWantedRewards: false };
   let current = null; // the character playing: { key, name, serverId }
   let shown = null; // the character whose board is on view
   let unfiled = null;
@@ -149,7 +149,7 @@
     const it = itemOf(item);
     const chip = el("li", `dutyRw${chance >= L.SURE ? " sure" : ""}${prefs.wanted.includes(rewardKeyOf(item)) ? " hit" : ""}`);
     chip.title = `${it.name}${amount > 1 ? ` ${num(amount)}` : ""}\n${words.chanceTip(L.percent(chance))}`;
-    const name = el("span", "dutyRwName", it.name);
+    const name = el("span", "dutyRwName dutyLabel", it.name);
     name.style.setProperty("--g", it.color);
     chip.append(iconEl(item, it.color, amount), name, el("span", "dutyPct", `${L.percent(chance)}%`));
     return chip;
@@ -191,7 +191,9 @@
       const it = labelOf(t.key);
       const on = prefs.wanted.includes(t.key);
       const tr = el("tr", on ? "hit" : null);
-      const name = el("button", "dutyPick", it.name);
+      const name = el("button", "dutyPick");
+      name.append(el("span", "dutyLabel", it.name));
+      name.title = it.name;
       name.type = "button";
       name.style.setProperty("--g", it.color);
       name.setAttribute("aria-pressed", String(on));
@@ -247,6 +249,16 @@
     $(".dutyOnlyThese").hidden = !anyWanted;
     $(".dutyClear").hidden = !anyWanted;
     $(".dutyOnlyWanted").checked = prefs.onlyWanted;
+    // Icons, labels, and each offer's rewards narrowed to the wanted ones.
+    const board = $(".dutyBoard");
+    board.classList.toggle("noIcons", !prefs.icons);
+    board.classList.toggle("noLabels", !prefs.labels);
+    $(".dutyShowIcons").checked = prefs.icons;
+    $(".dutyShowLabels").checked = prefs.labels;
+    $(".dutyShowWanted").checked = prefs.onlyWantedRewards;
+    $(".dutyShowWanted").disabled = !anyWanted;
+    $(".dutyShowWantedOpt").classList.toggle("off", !anyWanted);
+    const onlyWantedRewards = anyWanted && prefs.onlyWantedRewards;
     const giving = offers.filter(({ o }) => L.wantedOf(o, prefs.wanted, fixedOf, rewardKeyOf).length).length;
     $(".dutyWantCount").textContent = anyWanted ? words.wantCount(giving, offers.length) : "";
 
@@ -269,7 +281,9 @@
       name.style.setProperty("--g", q.color);
       head.append(grade, name, el("span", `dutyPill st${o.state}`, words[STATE_WORDS[o.state]] || ""));
       const rewards = el("ul", "dutyRewards");
-      for (const [item, amount, chance] of o.rewards) rewards.append(rewardChip(item, amount, chance));
+      const listed = onlyWantedRewards ? o.rewards.filter(([item]) => prefs.wanted.includes(rewardKeyOf(item))) : o.rewards;
+      for (const [item, amount, chance] of listed) rewards.append(rewardChip(item, amount, chance));
+      if (!listed.length) rewards.append(el("li", "dutyRwNone", words.noneWanted));
       li.append(head, rewards);
       const fixed = fixedOf(o.quest);
       if (!shared && fixed.length) li.append(el("div", "dutyFixed", `${words.fixed}: ${fixed.map(([item, count]) => amountText(item, count)).join(" · ")}`));
@@ -380,6 +394,20 @@
     savePrefs();
     render();
   });
+  // Icons or labels, never neither: a reward would be a blank otherwise.
+  function showPart(part, on) {
+    prefs[part] = on;
+    if (!on) prefs[part === "icons" ? "labels" : "icons"] = true;
+    savePrefs();
+    render();
+  }
+  $(".dutyShowIcons").addEventListener("change", () => showPart("icons", $(".dutyShowIcons").checked));
+  $(".dutyShowLabels").addEventListener("change", () => showPart("labels", $(".dutyShowLabels").checked));
+  $(".dutyShowWanted").addEventListener("change", () => {
+    prefs.onlyWantedRewards = $(".dutyShowWanted").checked;
+    savePrefs();
+    render();
+  });
   $(".dutyClear").addEventListener("click", () => {
     prefs.wanted = [];
     prefs.onlyWanted = false;
@@ -411,6 +439,9 @@
     if (Array.isArray(p?.wanted)) prefs.wanted = L.migrateWanted(p.wanted.filter((x) => (Number.isSafeInteger(x) && x > 0) || (typeof x === "string" && /^gear:\d$/.test(x))), rewardKeyOf).slice(0, 200);
     if (p?.pickerOpen === false) prefs.pickerOpen = false;
     prefs.onlyWanted = p?.onlyWanted === true;
+    prefs.icons = p?.icons !== false;
+    prefs.labels = p?.labels !== false || !prefs.icons;
+    prefs.onlyWantedRewards = p?.onlyWantedRewards === true;
     $(".dutyTotals").open = prefs.totals;
     if (!shown) shown = Object.keys(boards).sort((a, b) => (boards[b].at ?? 0) - (boards[a].at ?? 0))[0] ?? null;
     loaded = true;

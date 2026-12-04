@@ -107,6 +107,11 @@
           <button type="button" role="tab" data-filter="taken" data-dt="filterTaken">Taken</button>
           <button type="button" role="tab" data-filter="open" data-dt="filterOpen">Open</button>
         </nav>
+        <div class="dutyShow">
+          <label><input type="checkbox" class="dutyShowIcons" checked /> <span data-dt="showIcons">Show icons</span></label>
+          <label><input type="checkbox" class="dutyShowLabels" checked /> <span data-dt="showLabels">Show labels</span></label>
+          <label class="dutyShowWantedOpt"><input type="checkbox" class="dutyShowWanted" /> <span data-dt="showWanted">Show only rewards I want</span></label>
+        </div>
         <details class="dutyWanted" open>
           <summary><span class="dutyWantedTitle" data-dt="wanted">Rewards I want</span><span class="dutyChosen"></span></summary>
           <div class="dutySections"></div>

@@ -745,6 +745,7 @@ globalThis.ROSTER_UI = {
     offerN: (n) => `Offer ${n}`, itemN: (id) => `Item #${id}`,
     pickItem: "Click a reward (here or in the table) to mark it as one you want: the offers that give it stand out.",
     wanted: "Rewards I want", onlyThese: "Only these", clear: "Clear",
+    showIcons: "Show icons", showLabels: "Show labels", showWanted: "Show only rewards I want", noneWanted: "None you want",
     wantCount: (n, all) => `${n} of ${all} offers give a reward you want`,
   },
   ko: {
@@ -771,6 +772,7 @@ globalThis.ROSTER_UI = {
     offerN: (n) => `임무 ${n}`, itemN: (id) => `아이템 #${id}`,
     pickItem: "보상을 클릭(여기나 표에서)하면 원하는 보상으로 표시되고, 그 보상을 주는 임무가 강조됩니다.",
     wanted: "원하는 보상", onlyThese: "이것만", clear: "지우기",
+    showIcons: "아이콘 표시", showLabels: "이름 표시", showWanted: "원하는 보상만 표시", noneWanted: "원하는 보상 없음",
     wantCount: (n, all) => `임무 ${all}개 중 ${n}개가 원하는 보상을 줍니다`,
   },
   ja: {
@@ -797,6 +799,7 @@ globalThis.ROSTER_UI = {
     offerN: (n) => `依頼 ${n}`, itemN: (id) => `アイテム #${id}`,
     pickItem: "報酬をクリック（ここか表で）すると欲しい報酬として印が付き、それがもらえる依頼が目立ちます。",
     wanted: "欲しい報酬", onlyThese: "これだけ", clear: "クリア",
+    showIcons: "アイコンを表示", showLabels: "名前を表示", showWanted: "欲しい報酬だけ表示", noneWanted: "欲しい報酬なし",
     wantCount: (n, all) => `${all}件中${n}件の依頼で欲しい報酬がもらえます`,
   },
   de: {
@@ -823,6 +826,7 @@ globalThis.ROSTER_UI = {
     offerN: (n) => `Angebot ${n}`, itemN: (id) => `Gegenstand #${id}`,
     pickItem: "Klicke auf eine Belohnung (hier oder in der Tabelle), um sie als gewünscht zu markieren: Die Angebote, die sie geben, werden hervorgehoben.",
     wanted: "Gewünschte Belohnungen", onlyThese: "Nur diese", clear: "Leeren",
+    showIcons: "Symbole zeigen", showLabels: "Namen zeigen", showWanted: "Nur gewünschte Belohnungen zeigen", noneWanted: "Keine gewünschte",
     wantCount: (n, all) => `${n} von ${all} Angeboten geben eine gewünschte Belohnung`,
   },
   fr: {
@@ -849,6 +853,7 @@ globalThis.ROSTER_UI = {
     offerN: (n) => `Offre ${n}`, itemN: (id) => `Objet n° ${id}`,
     pickItem: "Cliquez sur une récompense (ici ou dans le tableau) pour la marquer comme voulue : les offres qui la donnent ressortent.",
     wanted: "Récompenses voulues", onlyThese: "Seulement celles-ci", clear: "Effacer",
+    showIcons: "Afficher les icônes", showLabels: "Afficher les noms", showWanted: "Seulement les récompenses voulues", noneWanted: "Aucune voulue",
     wantCount: (n, all) => `${n} offres sur ${all} donnent une récompense voulue`,
   },
   es: {
@@ -875,6 +880,7 @@ globalThis.ROSTER_UI = {
     offerN: (n) => `Oferta ${n}`, itemN: (id) => `Objeto n.º ${id}`,
     pickItem: "Haz clic en una recompensa (aquí o en la tabla) para marcarla como deseada: las ofertas que la dan destacan.",
     wanted: "Recompensas que quiero", onlyThese: "Solo estas", clear: "Borrar",
+    showIcons: "Mostrar iconos", showLabels: "Mostrar nombres", showWanted: "Solo las recompensas que quiero", noneWanted: "Ninguna que quieras",
     wantCount: (n, all) => `${n} de ${all} ofertas dan una recompensa que quieres`,
   },
   pt: {
@@ -901,6 +907,7 @@ globalThis.ROSTER_UI = {
     offerN: (n) => `Oferta ${n}`, itemN: (id) => `Item nº ${id}`,
     pickItem: "Clique numa recompensa (aqui ou na tabela) para marcá-la como desejada: as ofertas que a dão se destacam.",
     wanted: "Recompensas que quero", onlyThese: "Só estas", clear: "Limpar",
+    showIcons: "Mostrar ícones", showLabels: "Mostrar nomes", showWanted: "Só as recompensas que quero", noneWanted: "Nenhuma que você quer",
     wantCount: (n, all) => `${n} de ${all} ofertas dão uma recompensa que você quer`,
   },
   ru: {
@@ -927,6 +934,7 @@ globalThis.ROSTER_UI = {
     offerN: (n) => `Задание ${n}`, itemN: (id) => `Предмет №${id}`,
     pickItem: "Нажмите на награду (здесь или в таблице), чтобы отметить её как нужную: задания с ней будут выделены.",
     wanted: "Нужные награды", onlyThese: "Только эти", clear: "Очистить",
+    showIcons: "Показывать значки", showLabels: "Показывать названия", showWanted: "Только нужные награды", noneWanted: "Нужных нет",
     wantCount: (n, all) => `${n} из ${all} заданий дают нужную награду`,
   },
   "zh-Hant": {
@@ -953,6 +961,7 @@ globalThis.ROSTER_UI = {
     offerN: (n) => `任務 ${n}`, itemN: (id) => `物品 #${id}`,
     pickItem: "點擊獎勵（這裡或表格中）即可標記為想要，給予該獎勵的任務會被突顯。",
     wanted: "想要的獎勵", onlyThese: "只看這些", clear: "清除",
+    showIcons: "顯示圖示", showLabels: "顯示名稱", showWanted: "只顯示想要的獎勵", noneWanted: "沒有想要的",
     wantCount: (n, all) => `${all} 個任務中有 ${n} 個給予想要的獎勵`,
   },
   "zh-Hans": {
@@ -979,6 +988,7 @@ globalThis.ROSTER_UI = {
     offerN: (n) => `任务 ${n}`, itemN: (id) => `物品 #${id}`,
     pickItem: "点击奖励（这里或表格中）即可标记为想要，给予该奖励的任务会被突出显示。",
     wanted: "想要的奖励", onlyThese: "只看这些", clear: "清除",
+    showIcons: "显示图标", showLabels: "显示名称", showWanted: "只显示想要的奖励", noneWanted: "没有想要的",
     wantCount: (n, all) => `${all} 个任务中有 ${n} 个给予想要的奖励`,
   },
 };

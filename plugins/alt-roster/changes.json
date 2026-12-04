@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.25",
+    "en": "Duty tab: Show icons and Show labels, and Show only rewards I want, which leaves just those in each offer's rewards.",
+    "ko": "사명 탭: 아이콘 표시와 이름 표시, 그리고 각 임무의 보상에서 원하는 보상만 남기는 '원하는 보상만 표시'.",
+    "ja": "使命タブ：アイコンの表示・名前の表示と、各依頼の報酬を欲しいものだけにする「欲しい報酬だけ表示」。",
+    "de": "Pflichten-Tab: Symbole zeigen und Namen zeigen, dazu „Nur gewünschte Belohnungen zeigen“, das in jedem Angebot nur diese lässt.",
+    "fr": "Onglet Vocations : afficher les icônes et les noms, et « Seulement les récompenses voulues », qui ne garde qu'elles dans chaque offre.",
+    "es": "Pestaña Campañas: mostrar iconos y nombres, y «Solo las recompensas que quiero», que deja solo esas en cada oferta.",
+    "pt": "Aba Dever: mostrar ícones e nomes, e “Só as recompensas que quero”, que deixa só essas em cada oferta.",
+    "ru": "Вкладка «Призвание»: показ значков и названий, и «Только нужные награды», оставляющее в каждом задании лишь их.",
+    "zh-Hant": "使命分頁：顯示圖示與名稱，以及「只顯示想要的獎勵」，讓每個任務只列出想要的獎勵。",
+    "zh-Hans": "使命分页：显示图标与名称，以及“只显示想要的奖励”，让每个任务只列出想要的奖励。"
+  },
+  {
     "version": "1.4.24",
     "en": "New Duty tab: each Daily Duty offer's rewards and chances, taken or handed in, added up per character; mark rewards you want. New Achievements tab: each character's achievements with progress, steps and rewards to claim; star up to 10 to track them in a small window over the game.",
     "ko": "새 사명 탭: 사명 임무마다 보상과 확률, 수락·완료 여부, 캐릭터별 보상 합계를 보여 주고 원하는 보상을 표시할 수 있습니다. 새 업적 탭: 캐릭터마다 업적의 진행도, 단계, 받을 보상을 보여 주며, 별표로 최대 10개를 추적하면 게임 위 작은 창에 표시됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Коридоры Бездны учитывают новый утешительный коридор, когда у вашей стороны нет артефактов. Боевая мощь бирюзовым и кратко, как в игре (113,1K, полное число при наведении). Значок энергии Одила рядом с энергией и предметами.",
     "zh-Hans": "阵营未持有任何神器时，深渊回廊会计入新的补偿回廊。战斗力像游戏中一样以青色简写显示（113.1K，悬停显示完整数字）。能量、持有的奥德和即将到期的物品旁显示奥德能量图标。",
     "zh-Hant": "陣營未持有任何神器時，深淵迴廊會計入新的補償迴廊。戰鬥力像遊戲中一樣以青色簡寫顯示（113.1K，游標停留顯示完整數字）。能量、持有的奧德和即將到期的物品旁顯示奧德能量圖示。"
-  },
-  {
-    "version": "1.4.20",
-    "en": "Odyle energy and entry tickets in your bag and warehouse count toward each character's total, with a warning before they expire (meter 2.1.7). Rift Stones and added Abyss time, each Conquest and Exploration dungeon, a volume slider, a Keys switch and a tidier narrow window.",
-    "ko": "가방과 창고의 오드 에너지와 입장권을 캐릭터마다 합계에 더하고, 만료 전에 알려 줍니다(미터 2.1.7). 균열석과 추가된 어비스 시간, 정복·탐험 던전별 횟수, 음량 조절, 열쇠 표시 스위치, 더 깔끔한 좁은 창.",
-    "ja": "かばんと倉庫のオードエネルギーと入場券をキャラクターごとの合計に加え、期限前に知らせます (メーター 2.1.7)。亀裂石と追加されたアビス時間、征服・探険ダンジョンごとの回数、音量調整、鍵の表示切替、狭いウィンドウの見やすさ。",
-    "de": "Odyle-Energie und Eintrittstickets in Inventar und Lager zählen zur Summe jedes Charakters, mit Warnung vor dem Ablauf (Meter 2.1.7). Rissteine und zusätzliche Abyss-Zeit, jeder Dungeon, ein Lautstärkeregler, ein Schlüssel-Schalter, ein aufgeräumtes schmales Fenster.",
-    "fr": "L'énergie d'Odyle et les tickets du sac et de l'entrepôt comptent dans le total de chaque personnage, avec une alerte avant expiration (meter 2.1.7). Pierres de faille et temps d'Abysse ajouté, chaque donjon, un réglage du volume, un interrupteur Clés.",
-    "es": "La energía de Odyle y los tickets de la bolsa y el almacén cuentan en el total de cada personaje, con aviso antes de caducar (medidor 2.1.7). Piedras de grieta y tiempo de Abismo añadido, cada mazmorra, control de volumen, interruptor de Llaves.",
-    "pt": "A energia de Odyle e os bilhetes da bolsa e do armazém contam no total de cada personagem, com aviso antes de expirar (medidor 2.1.7). Pedras da Fenda e tempo de Abismo adicionado, cada masmorra, controle de volume, opção de Chaves.",
-    "ru": "Энергия Одила и билеты в сумке и хранилище входят в итог каждого персонажа, с предупреждением до истечения (метр 2.1.7). Камни разлома и добавленное время Бездны, каждое подземелье, громкость, переключатель ключей, удобнее в узком окне.",
-    "zh-Hans": "背包与仓库中的奥德能量和入场券计入每个角色的总计，到期前会提醒（计量器 2.1.7）。裂缝石与追加的深渊时间、每个征服与探险副本、音量调节、钥匙显示开关，窄窗口也更整齐。",
-    "zh-Hant": "背包與倉庫中的奧德能量和入場券計入每個角色的總計，到期前會提醒（計量器 2.1.7）。裂縫石與追加的深淵時間、每個征服與探險副本、音量調整、鑰匙顯示開關，窄視窗也更整齊。"
   }
 ]
