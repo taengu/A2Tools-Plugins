@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.6.0",
+    "en": "Rankings in the PvP tab: your place and points in the Abyss, Arena of Solitude and Arena of Cooperation rankings, with the points gained since the reset, as the game's Ranking window last showed them.",
+    "ko": "PvP 탭의 랭킹: 어비스, 고독의 투기장, 협력의 투기장 랭킹에서 내 순위와 점수, 초기화 후 얻은 점수를 게임의 랭킹 창에 마지막으로 표시된 대로 보여 줍니다.",
+    "ja": "PvPタブにランキング：アビス、孤独の闘技場、協力の闘技場のランキングでの順位とポイント、リセット後に得たポイントを、ゲームのランキング画面に最後に表示された値で表示します。",
+    "de": "Ranglisten im PvP-Tab: dein Platz und deine Punkte in den Ranglisten von Abyss, Arena der Stille und Arena der Kooperation, mit den seit dem Zurücksetzen gewonnenen Punkten, so wie das Ranglisten-Fenster des Spiels sie zuletzt zeigte.",
+    "fr": "Classements dans l’onglet PvP : votre rang et vos points dans les classements des Abysses, de l’Arène de solitude et de l’Arène de coopération, avec les points gagnés depuis la réinitialisation, tels que la fenêtre Classement du jeu les a affichés en dernier.",
+    "es": "Clasificaciones en la pestaña PvP: tu puesto y tus puntos en las clasificaciones del Abismo, la Arena de Soledad y la Arena de Cooperación, con los puntos ganados desde el reinicio, tal como los mostró por última vez la ventana de Clasificación del juego.",
+    "pt": "Rankings na aba PvP: sua posição e seus pontos nos rankings do Abismo, da Arena da Solidão e da Arena da Cooperação, com os pontos ganhos desde o reinício, como a janela de Ranking do jogo os mostrou pela última vez.",
+    "ru": "Рейтинги во вкладке PvP: ваше место и очки в рейтингах Бездны, Арены одиночества и Арены сотрудничества и очки, набранные после сброса, как их в последний раз показало окно рейтинга в игре.",
+    "zh-Hant": "PvP 分頁新增排名：你在深淵、孤獨競技場與協力競技場排名中的名次與分數，以及重設後獲得的分數，依遊戲排名視窗最後一次顯示的數值。",
+    "zh-Hans": "PvP 页新增排名：你在深渊、孤独竞技场与协力竞技场排名中的名次与分数，以及重置后获得的分数，依游戏排名窗口最后一次显示的数值。"
+  },
+  {
     "version": "0.5.1",
     "en": "Long death histories keep saving: the oldest deaths go first once the history nears the meter's storage limit.",
     "ko": "긴 사망 기록도 계속 저장됩니다. 기록이 미터의 저장 한도에 가까워지면 가장 오래된 사망부터 지웁니다.",
@@ -50,18 +63,5 @@
     "ru": "Ранг Бездны того, кто вас убил, его помощников и каждого игрока, которого вы убили или помогли убить, — во всплывающем окне, на вкладке «Последняя смерть» и в записях (метр 2.1.0 или новее).",
     "zh-Hant": "在彈出視窗、最近一次死亡分頁與紀錄中，顯示擊殺你的玩家、協助者，以及你擊殺或協助擊殺的每位玩家的深淵階級（需計量器 2.1.0 或更新版本）。",
     "zh-Hans": "在弹出窗口、最近一次死亡分页与记录中，显示击杀你的玩家、协助者，以及你击杀或协助击杀的每位玩家的深渊阶级（需计量器 2.1.0 或更新版本）。"
-  },
-  {
-    "version": "0.3.0",
-    "en": "A list of the players you killed or helped kill, with the Abyss Points each earned; the week's Abyss Points against their cap. Assists count only on enemies (meter 2.0.98).",
-    "ko": "처치하거나 처치를 도운 플레이어 목록과 각각 얻은 어비스 포인트, 이번 주 어비스 포인트와 한도를 보여 줍니다. 어시스트는 적에게만 셉니다 (미터 2.0.98).",
-    "ja": "キル・アシストした相手の一覧とそれぞれで得たアビスポイント、今週のアビスポイントと上限を表示します。アシストは敵にだけ数えます（メーター 2.0.98）。",
-    "de": "Eine Liste der Spieler, die du getötet oder mitgetötet hast, mit den Abyss-Punkten je Kill; die Abyss-Punkte der Woche gegen ihr Limit. Assists zählen nur bei Gegnern (Meter 2.0.98).",
-    "fr": "La liste des joueurs que tu as éliminés ou aidé à éliminer, avec les Points d'Abysse de chacun ; ceux de la semaine face au plafond. Les assistances ne comptent que sur des ennemis (meter 2.0.98).",
-    "es": "Una lista de los jugadores que mataste o ayudaste a matar, con los Puntos del Abismo de cada uno; los de la semana frente a su límite. Las asistencias solo cuentan con enemigos (meter 2.0.98).",
-    "pt": "Uma lista dos jogadores que você abateu ou ajudou a abater, com os Pontos do Abismo de cada um; os da semana frente ao limite. Assistências só contam em inimigos (meter 2.0.98).",
-    "ru": "Список игроков, которых вы убили или помогли убить, с очками Бездны за каждого; очки Бездны за неделю против лимита. Помощь считается только по врагам (meter 2.0.98).",
-    "zh-Hant": "列出你擊殺或協助擊殺的玩家與各自帶來的深淵點數，並顯示本週深淵點數與上限。助攻只計算敵人（計量器 2.0.98）。",
-    "zh-Hans": "列出你击杀或协助击杀的玩家与各自带来的深渊点数，并显示本周深渊点数与上限。助攻只计算敌人（计量器 2.0.98）。"
   }
 ]

@@ -425,7 +425,7 @@ $(".clear").addEventListener("click", async () => {
 
 // ----- The PvP tab: kills, deaths and assists (Nullception's K/D/A Counter) -----
 
-const { apply: kdaApply, notes: kdaNotes, fresh: kdaFresh, kda: kdaRatio, clock: kdaClock, logVictim: kdaLogVictim, freshVictims: kdaFreshVictims, apEach: kdaApEach, MAX_STREAK } = globalThis.KdaLogic;
+const { apply: kdaApply, notes: kdaNotes, fresh: kdaFresh, kda: kdaRatio, clock: kdaClock, logVictim: kdaLogVictim, freshVictims: kdaFreshVictims, apEach: kdaApEach, freshRanked: kdaFreshRanked, applyRanking: kdaApplyRanking, rebaseRanked: kdaRebaseRanked, rankedRows: kdaRankedRows, MAX_STREAK } = globalThis.KdaLogic;
 const K = (s) => document.querySelector(s);
 let kdaWords = globalThis.KDA_UI.en;
 // An event older than this is the meter's replay of what came before the
@@ -438,10 +438,13 @@ let kdaState = kdaFresh();
 // Kept apart from the counts: the reset clears those, not this.
 let kdaVictims = kdaFreshVictims();
 let kdaHeard = false;
+// Your rows of the game's PvP rankings: kept apart, the reset only rebases them.
+let kdaRanked = kdaFreshRanked();
 let audio = null;
 const kdaSave = () => {
   a2.storage.set("kdaState", kdaState).catch(() => {});
   a2.storage.set("kdaVictims", kdaVictims).catch(() => {});
+  a2.storage.set("kdaRanked", kdaRanked).catch(() => {});
 };
 const kdaSavePrefs = () => a2.storage.set("kdaPrefs", kdaPrefs).catch(() => {});
 
@@ -499,7 +502,33 @@ function kdaDraw() {
     each.kill != null ? kdaWords.apPerKill(each.kill.toLocaleString(lang)) : "",
     each.assist != null ? kdaWords.apPerAssist(each.assist.toLocaleString(lang)) : "",
   ].filter(Boolean).join(" · ");
+  kdaDrawRanked();
   kdaDrawVictims();
+}
+
+// Your place and points in the Abyss and Arena rankings, and what changed
+// since the reset.
+function kdaDrawRanked() {
+  const rows = kdaRankedRows(kdaRanked);
+  K(".kdaRanked").hidden = !rows.length;
+  const names = { 1: kdaWords.rankAbyss, 5: kdaWords.rankSolo, 6: kdaWords.rankCoop };
+  const signed = (n) => `${n > 0 ? "+" : "−"}${Math.abs(n).toLocaleString(lang)}`;
+  K(".kdaRankedList").replaceChildren(
+    ...rows.map((r) => {
+      const row = el("li");
+      const left = el("div", "rk");
+      left.append(
+        el("div", "rkName", names[r.type]),
+        el("div", "rkSub", [kdaWords.place(r.place.toLocaleString(lang)), rankName(r.grade, lang), r.was ? kdaWords.placeWas(r.was.toLocaleString(lang)) : "", when(r.at)].filter(Boolean).join(" · ")),
+      );
+      const right = el("div", "rkPts");
+      const pts = el("div");
+      pts.append(el("b", "", r.points.toLocaleString(lang)), ` ${kdaWords.points}`);
+      right.append(pts, el("div", `rkGain${r.gained > 0 ? " up" : ""}`, r.gained ? kdaWords.sinceReset(signed(r.gained)) : ""));
+      row.append(left, right);
+      return row;
+    }),
+  );
 }
 
 // Who you killed or helped kill, newest first.
@@ -557,11 +586,20 @@ a2.on("kda", (e, meta) => {
   kdaSave();
 });
 
+// Your own row of a ranking table, sent as its tab opens in the game's
+// Ranking window (decoder "own-ranking", 57 8D).
+a2.on("decoded:own-ranking", (row, meta) => {
+  if (!kdaApplyRanking(kdaRanked, row, meta?.at)) return;
+  kdaDrawRanked();
+  a2.storage.set("kdaRanked", kdaRanked).catch(() => {});
+});
+
 K(".kdaReset").addEventListener("click", () => {
   // Keeps the events already counted, so a replay can't count them again,
   // and the week's points, which are the game's and no reset of ours.
   const { seen, inAbyss, week, limit, weekAt } = kdaState;
   kdaState = { ...kdaFresh(), seen, inAbyss, week, limit, weekAt };
+  kdaRebaseRanked(kdaRanked);
   kdaDraw();
   kdaTick();
   kdaSave();
@@ -745,6 +783,15 @@ K(".kdaSpreeAt").addEventListener("change", (e) => {
   if (ks && typeof ks.kills === "number") kdaState = { ...kdaFresh(), ...ks };
   const kv = await a2.storage.get("kdaVictims").catch(() => null);
   if (kv && Array.isArray(kv.items)) kdaVictims = { ...kdaFreshVictims(), ...kv };
+  const kr = await a2.storage.get("kdaRanked").catch(() => null);
+  // Rows read before the storage came keep the stored base of the same character.
+  if (kr && typeof kr === "object") {
+    for (const [type, stored] of Object.entries(kr)) {
+      const live = kdaRanked[type];
+      if (!live) kdaRanked[type] = stored;
+      else if (live.who === stored?.who && stored.base) live.base = stored.base;
+    }
+  }
   K(".kdaVolume").value = kdaPrefs.volume;
   K(".kdaAssistSound").checked = kdaPrefs.assistSound;
   K(".kdaDeathSound").checked = kdaPrefs.deathSound;
