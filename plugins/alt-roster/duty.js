@@ -29,10 +29,11 @@
   let words = UI.en.duty;
   // boards: { "<name>@<server>": { name, serverId, at, reset, offers } }
   let boards = {};
-  let prefs = { filter: "all", totals: true };
+  // wanted: the rewards (item ids) the player wants, a preference kept across
+  // boards and characters; onlyWanted: the other offers hidden.
+  let prefs = { filter: "all", totals: true, wanted: [], onlyWanted: false };
   let current = null; // the character playing: { key, name, serverId }
   let shown = null; // the character whose board is on view
-  let onlyItem = null; // the reward the offers are narrowed to
   let unfiled = null;
   // The meter's word on each character's duties today: key -> { serverId,
   // taken, at } (content count 0, [handed in, taken]).
@@ -99,7 +100,7 @@
 
   function rewardChip(item, amount, chance) {
     const it = itemOf(item);
-    const chip = el("li", `dutyRw${chance >= L.SURE ? " sure" : ""}${onlyItem === item ? " hit" : ""}`);
+    const chip = el("li", `dutyRw${chance >= L.SURE ? " sure" : ""}${prefs.wanted.includes(item) ? " hit" : ""}`);
     chip.title = words.chanceTip(L.percent(chance));
     const name = el("span", "dutyRwName", it.name);
     name.style.setProperty("--g", it.color);
@@ -143,14 +144,12 @@
     body.replaceChildren();
     for (const t of L.totals(offers.map(({ o }) => o), fixedOf)) {
       const it = itemOf(t.item);
-      const tr = el("tr", onlyItem === t.item ? "hit" : null);
+      const tr = el("tr", prefs.wanted.includes(t.item) ? "hit" : null);
       const name = el("button", "dutyPick", it.name);
       name.type = "button";
       name.style.setProperty("--g", it.color);
-      name.addEventListener("click", () => {
-        onlyItem = onlyItem === t.item ? null : t.item;
-        render();
-      });
+      name.setAttribute("aria-pressed", String(prefs.wanted.includes(t.item)));
+      name.addEventListener("click", () => toggleWanted(t.item));
       const up = el("td", "num", num(t.upTo));
       up.title = words.average(num(t.expected));
       tr.append(el("td", "dutyName"), el("td", t.sure ? "num sure" : "num", t.sure ? num(t.sure) : "–"), up);
@@ -158,9 +157,25 @@
       body.append(tr);
     }
 
-    const only = $(".dutyOnly");
-    only.hidden = onlyItem == null;
-    if (onlyItem != null) $(".dutyOnlyText").textContent = words.only(itemOf(onlyItem).name);
+    // The rewards wanted: a chip for each of the board's, on or off.
+    const chips = $(".dutyChips");
+    chips.replaceChildren();
+    for (const t of L.totals(b.offers, fixedOf)) {
+      const it = itemOf(t.item);
+      const on = prefs.wanted.includes(t.item);
+      const chip = el("button", `dutyChip${on ? " on" : ""}`, it.name);
+      chip.type = "button";
+      chip.style.setProperty("--g", it.color);
+      chip.setAttribute("aria-pressed", String(on));
+      chip.addEventListener("click", () => toggleWanted(t.item));
+      chips.append(chip);
+    }
+    const anyWanted = prefs.wanted.length > 0;
+    $(".dutyOnlyThese").hidden = !anyWanted;
+    $(".dutyClear").hidden = !anyWanted;
+    $(".dutyOnlyWanted").checked = prefs.onlyWanted;
+    const giving = offers.filter(({ o }) => L.wantedOf(o, prefs.wanted, fixedOf).length).length;
+    $(".dutyWantCount").textContent = anyWanted ? words.wantCount(giving, offers.length) : "";
 
     // The quests' fixed rewards: once when every offer gives the same.
     const shared = L.sharedFixed(b.offers, fixedOf);
@@ -169,11 +184,11 @@
 
     const list = $(".dutyOffers");
     list.replaceChildren();
-    const kept = offers.filter(({ o }) => onlyItem == null || o.rewards.some(([item]) => item === onlyItem) || fixedOf(o.quest).some(([item]) => item === onlyItem));
+    const kept = offers.filter(({ o }) => !anyWanted || !prefs.onlyWanted || L.wantedOf(o, prefs.wanted, fixedOf).length);
     if (!kept.length) list.append(el("li", "dutyNone", words.noOffers));
     for (const { o, i } of kept) {
       const q = questOf(o, i);
-      const li = el("li", `dutyOffer st${o.state}`);
+      const li = el("li", `dutyOffer st${o.state}${anyWanted && L.wantedOf(o, prefs.wanted, fixedOf).length ? " want" : ""}`);
       const head = el("div", "dutyHead");
       const grade = el("span", "dutyGrade");
       grade.style.setProperty("--g", q.color);
@@ -215,10 +230,7 @@
     }
     const changed = current?.key !== who.key;
     current = who;
-    if (changed) {
-      shown = who.key;
-      onlyItem = null;
-    }
+    if (changed) shown = who.key;
     if (unfiled && Date.now() - unfiled.seen <= UNFILED_FOR) store(who, unfiled.board);
     unfiled = null;
     render();
@@ -266,7 +278,6 @@
 
   $(".dutyChar").addEventListener("change", () => {
     shown = $(".dutyChar").value;
-    onlyItem = null;
     render();
   });
   for (const f of document.querySelectorAll(".dutyFilters [data-filter]")) {
@@ -281,8 +292,20 @@
     prefs.totals = $(".dutyTotals").open;
     savePrefs();
   });
-  $(".dutyShowAll").addEventListener("click", () => {
-    onlyItem = null;
+  function toggleWanted(item) {
+    prefs.wanted = L.toggleWanted(prefs.wanted, item);
+    savePrefs();
+    render();
+  }
+  $(".dutyOnlyWanted").addEventListener("change", () => {
+    prefs.onlyWanted = $(".dutyOnlyWanted").checked;
+    savePrefs();
+    render();
+  });
+  $(".dutyClear").addEventListener("click", () => {
+    prefs.wanted = [];
+    prefs.onlyWanted = false;
+    savePrefs();
     render();
   });
 
@@ -306,6 +329,8 @@
     const p = await a2.storage.get("dutyPrefs").catch(() => null);
     if (p && typeof p === "object" && ["all", "taken", "open"].includes(p.filter)) prefs = { ...prefs, filter: p.filter };
     if (p && p.totals === false) prefs.totals = false;
+    if (Array.isArray(p?.wanted)) prefs.wanted = p.wanted.filter((x) => Number.isSafeInteger(x) && x > 0).slice(0, 200);
+    prefs.onlyWanted = p?.onlyWanted === true;
     $(".dutyTotals").open = prefs.totals;
     if (!shown) shown = Object.keys(boards).sort((a, b) => (boards[b].at ?? 0) - (boards[a].at ?? 0))[0] ?? null;
     loaded = true;

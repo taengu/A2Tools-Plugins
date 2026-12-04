@@ -111,6 +111,18 @@
     return n;
   }
 
+  // The rewards a player wants (item ids, kept across boards and characters)
+  // that an offer gives: rolled for it, or fixed by its quest.
+  function wantedOf(o, wanted, fixedOf) {
+    const set = new Set(wanted || []);
+    const out = [];
+    for (const [item] of [...o.rewards, ...((fixedOf && fixedOf(o.quest)) || [])]) if (set.has(item) && !out.includes(item)) out.push(item);
+    return out;
+  }
+
+  // A reward wanted, or no longer.
+  const toggleWanted = (wanted, item) => ((wanted || []).includes(item) ? wanted.filter((x) => x !== item) : [...(wanted || []), item]);
+
   // Which offers a filter keeps: "all", "taken" (taken, ready or handed in)
   // or "open".
   const keeps = (filter, o) => filter === "taken" ? o.state !== STATE.open : filter === "open" ? o.state === STATE.open : true;
@@ -164,5 +176,5 @@
     return next;
   }
 
-  globalThis.DutyLogic = { SURE, STATE, KEEP, REROLLS_PER_DAY, rerollsToday, DUTIES_PER_SERVER, serverDuties, board, stale, taken, givenUp, keeps, totals, sharedFixed, percent, charKey, keep };
+  globalThis.DutyLogic = { SURE, STATE, KEEP, REROLLS_PER_DAY, rerollsToday, DUTIES_PER_SERVER, serverDuties, wantedOf, toggleWanted, board, stale, taken, givenUp, keeps, totals, sharedFixed, percent, charKey, keep };
 })();

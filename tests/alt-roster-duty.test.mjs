@@ -281,3 +281,26 @@ test("a server's duties today: every character's, five at most", () => {
     assert.equal(typeof words.duty.limitReached, "string", lang);
   }
 });
+
+test("rewards wanted: the offers giving them, rolled or fixed", () => {
+  const fixed = { 1: [[930100003, 2500], [930100001, 50000]] };
+  const fixedOf = (q) => fixed[q] || [];
+  const a = { quest: 1, rewards: [[531900006, 200, 33000000], [630900003, 1, 10000000]] };
+  const b = { quest: 2, rewards: [[930100023, 1500, 25000000]] };
+  assert.deepEqual(plain(L.wantedOf(a, [630900003], fixedOf)), [630900003]);
+  assert.deepEqual(plain(L.wantedOf(b, [630900003], fixedOf)), []);
+  // A quest's fixed Abyss Points count too; each item once.
+  assert.deepEqual(plain(L.wantedOf(a, [930100003, 531900006], fixedOf)), [531900006, 930100003]);
+  assert.deepEqual(plain(L.wantedOf(a, [], fixedOf)), []);
+  // On the real board after the second reroll: Key: Hidden Cube (Bound).
+  const board = L.board(decodeBoard(REROLLED_TWICE), 1);
+  const real = (q) => context.DUTY_QUESTS[String(q)]?.[2] || [];
+  const giving = board.offers.filter((o) => L.wantedOf(o, [630900003], real).length);
+  assert.ok(giving.length > 0 && giving.length < board.offers.length);
+  let w = L.toggleWanted([], 630900003);
+  assert.deepEqual(plain(w), [630900003]);
+  w = L.toggleWanted(w, 930100023);
+  assert.deepEqual(plain(w), [630900003, 930100023]);
+  assert.deepEqual(plain(L.toggleWanted(w, 630900003)), [930100023]);
+  assert.deepEqual(plain(L.toggleWanted(undefined, 5)), [5]);
+});

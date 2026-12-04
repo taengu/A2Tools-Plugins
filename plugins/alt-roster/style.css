@@ -410,8 +410,6 @@ body.tab-duty .displayRow, body.tab-duty .alertBar { display: none !important; }
 .dutyPick:hover { background: rgba(255, 255, 255, 0.08); }
 .dutyTotals tr.hit .dutyPick { background: color-mix(in srgb, var(--accent) 20%, transparent); }
 body.compact .dutyTotals, body.compact .dutyFixedAll { display: none; }
-.dutyOnly { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; color: var(--accent); }
-.dutyShowAll { padding: 1px 10px; }
 .dutyOffers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .dutyOffer { padding: 6px 4px; border-bottom: 1px solid var(--line); }
 .dutyOffer.st2, .dutyOffer.st3 { box-shadow: inset 2px 0 0 var(--accent); padding-left: 8px; }
@@ -436,3 +434,17 @@ body.compact .dutyTotals, body.compact .dutyFixedAll { display: none; }
 .dutyServer.full { color: var(--full); font-weight: 600; }
 .dutyLimit { color: var(--full); }
 .dutyView.limitReached .dutyOffer.st1 { opacity: 0.45; }
+/* The rewards wanted: chips on or off, the offers giving them marked. */
+.dutyWanted { margin-bottom: 8px; }
+.dutyWantedHead { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 4px; }
+.dutyWantedTitle { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.05em; }
+.dutyOnlyThese { display: flex; align-items: center; gap: 4px; font-size: 12px; cursor: pointer; }
+.dutyOnlyThese input { margin: 0; accent-color: var(--accent); }
+.dutyClear { padding: 0 8px; font-size: 11.5px; }
+.dutyWantCount { margin-left: auto; font-size: 11.5px; color: var(--accent); }
+.dutyChips { display: flex; flex-wrap: wrap; gap: 3px; }
+.dutyChip { padding: 1px 8px; border-radius: 10px; font-size: 11.5px; color: var(--g, var(--text)); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+.dutyChip:hover { border-color: rgba(255, 255, 255, 0.3); }
+.dutyChip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 600; }
+.dutyOffer.want { box-shadow: inset 3px 0 0 var(--accent); padding-left: 8px; background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.dutyRw.hit .dutyRwName { font-weight: 700; }

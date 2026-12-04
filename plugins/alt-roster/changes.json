@@ -1,16 +1,16 @@
 [
   {
     "version": "1.4.24",
-    "en": "New Duty tab: every Daily Duty offer's rewards and chances at a glance, which you've taken or handed in, and the rewards added up, kept for each character. It updates at login, a server change, a hand-in or a reroll.",
-    "ko": "새 사명 탭: 모든 사명 임무의 보상과 확률, 수락하거나 완료한 임무, 보상 합계를 한눈에 보고 캐릭터별로 기억합니다. 접속, 서버 이동, 완료 보고, 임무 재설정 때 갱신됩니다.",
-    "ja": "新しい使命タブ：使命の依頼すべての報酬と確率、受注・完了した依頼、報酬の合計をひと目で表示し、キャラクターごとに保存します。ログイン、サーバー移動、完了報告、依頼の再抽選のときに更新されます。",
-    "de": "Neuer Pflichten-Tab: die Belohnungen und Chancen aller Pflicht-Angebote auf einen Blick, welche du angenommen oder abgegeben hast, und alles zusammengezählt, für jeden Charakter gemerkt. Aktualisiert sich bei der Anmeldung, einem Serverwechsel, einer Abgabe oder einem Neuwurf der Angebote.",
-    "fr": "Nouvel onglet Vocations : les récompenses et chances de chaque offre de Vocation en un coup d'œil, celles acceptées ou rendues, et le total, gardés pour chaque personnage. Mis à jour à la connexion, à un changement de serveur, à un rendu ou quand les offres sont renouvelées.",
-    "es": "Nueva pestaña Campañas: las recompensas y probabilidades de cada oferta de Campañas de un vistazo, cuáles aceptaste o entregaste, y la suma, guardadas por personaje. Se actualiza al iniciar sesión, cambiar de servidor, entregar o renovar las ofertas.",
-    "pt": "Nova aba Dever: as recompensas e chances de cada oferta de Dever num relance, quais você aceitou ou entregou, e a soma, guardadas por personagem. Atualiza ao entrar, trocar de servidor, entregar ou renovar as ofertas.",
-    "ru": "Новая вкладка «Призвание»: награды и шансы всех заданий призвания, взятые и сданные задания и сумма наград, отдельно для каждого персонажа. Обновляется при входе, смене сервера, сдаче или обновлении заданий.",
-    "zh-Hant": "新增使命分頁：一眼看清所有使命任務的獎勵與機率、已接受或已完成的任務，以及獎勵合計，並依角色記住。在登入、更換伺服器、回報完成或重新整理任務時更新。",
-    "zh-Hans": "新增使命分页：一眼看清所有使命任务的奖励与概率、已接受或已完成的任务，以及奖励合计，并按角色记住。在登录、更换服务器、回报完成或重新刷新任务时更新。"
+    "en": "New Duty tab: every Daily Duty offer's rewards and chances at a glance, which you've taken or handed in, and the rewards added up, kept for each character. It updates at login, a server change, a hand-in or a reroll. Mark the rewards you want to pick out the offers that give them, and see the day's rerolls (of 10) and the server's duties (of 5).",
+    "ko": "새 사명 탭: 모든 사명 임무의 보상과 확률, 수락하거나 완료한 임무, 보상 합계를 한눈에 보고 캐릭터별로 기억합니다. 접속, 서버 이동, 완료 보고, 임무 재설정 때 갱신됩니다. 원하는 보상을 표시하면 그 보상을 주는 임무가 강조되고, 오늘의 재설정(10회 중)과 서버의 사명(5개 중)도 보여 줍니다.",
+    "ja": "新しい使命タブ：使命の依頼すべての報酬と確率、受注・完了した依頼、報酬の合計をひと目で表示し、キャラクターごとに保存します。ログイン、サーバー移動、完了報告、依頼の再抽選のときに更新されます。 欲しい報酬に印を付けるとそれがもらえる依頼が目立ち、本日の再抽選（10回中）とサーバーの使命（5件中）も表示します。",
+    "de": "Neuer Pflichten-Tab: die Belohnungen und Chancen aller Pflicht-Angebote auf einen Blick, welche du angenommen oder abgegeben hast, und alles zusammengezählt, für jeden Charakter gemerkt. Aktualisiert sich bei der Anmeldung, einem Serverwechsel, einer Abgabe oder einem Neuwurf der Angebote. Markiere gewünschte Belohnungen, um die Angebote hervorzuheben, die sie geben; dazu die heutigen Neuwürfe (von 10) und die Pflichten des Servers (von 5).",
+    "fr": "Nouvel onglet Vocations : les récompenses et chances de chaque offre de Vocation en un coup d'œil, celles acceptées ou rendues, et le total, gardés pour chaque personnage. Mis à jour à la connexion, à un changement de serveur, à un rendu ou quand les offres sont renouvelées. Marquez les récompenses voulues pour faire ressortir les offres qui les donnent, avec les renouvellements du jour (sur 10) et les vocations du serveur (sur 5).",
+    "es": "Nueva pestaña Campañas: las recompensas y probabilidades de cada oferta de Campañas de un vistazo, cuáles aceptaste o entregaste, y la suma, guardadas por personaje. Se actualiza al iniciar sesión, cambiar de servidor, entregar o renovar las ofertas. Marca las recompensas que quieres para destacar las ofertas que las dan, y ve las renovaciones del día (de 10) y las campañas del servidor (de 5).",
+    "pt": "Nova aba Dever: as recompensas e chances de cada oferta de Dever num relance, quais você aceitou ou entregou, e a soma, guardadas por personagem. Atualiza ao entrar, trocar de servidor, entregar ou renovar as ofertas. Marque as recompensas que quer para destacar as ofertas que as dão, e veja as renovações do dia (de 10) e os deveres do servidor (de 5).",
+    "ru": "Новая вкладка «Призвание»: награды и шансы всех заданий призвания, взятые и сданные задания и сумма наград, отдельно для каждого персонажа. Обновляется при входе, смене сервера, сдаче или обновлении заданий. Отметьте нужные награды, чтобы выделить задания с ними; также видно обновления за день (из 10) и задания сервера (из 5).",
+    "zh-Hant": "新增使命分頁：一眼看清所有使命任務的獎勵與機率、已接受或已完成的任務，以及獎勵合計，並依角色記住。在登入、更換伺服器、回報完成或重新整理任務時更新。標記想要的獎勵即可突顯給予它們的任務，並顯示今日重新整理次數（共 10 次）與伺服器的使命數（共 5 個）。",
+    "zh-Hans": "新增使命分页：一眼看清所有使命任务的奖励与概率、已接受或已完成的任务，以及奖励合计，并按角色记住。在登录、更换服务器、回报完成或重新刷新任务时更新。标记想要的奖励即可突出显示给予它们的任务，并显示今日刷新次数（共 10 次）与服务器的使命数（共 5 个）。"
   },
   {
     "version": "1.4.23",
