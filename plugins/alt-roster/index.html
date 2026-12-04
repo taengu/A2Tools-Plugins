@@ -107,6 +107,11 @@
           <button type="button" role="tab" data-filter="taken" data-dt="filterTaken">Taken</button>
           <button type="button" role="tab" data-filter="open" data-dt="filterOpen">Open</button>
         </nav>
+        <div class="dutyShow">
+          <label><input type="checkbox" class="dutyShowIcons" checked /> <span data-dt="showIcons">Show icons</span></label>
+          <label><input type="checkbox" class="dutyShowLabels" checked /> <span data-dt="showLabels">Show labels</span></label>
+          <label class="dutyShowWantedOpt"><input type="checkbox" class="dutyShowWanted" /> <span data-dt="showWanted">Show only rewards I want</span></label>
+        </div>
         <details class="dutyWanted" open>
           <summary><span class="dutyWantedTitle" data-dt="wanted">Rewards I want</span><span class="dutyChosen"></span></summary>
           <div class="dutySections"></div>
@@ -143,6 +148,7 @@
           <option value="tracked">Tracked</option>
         </select>
         <label class="achvOverlay"><input type="checkbox" class="achvOverlayOn" /> <span>Tracked on screen</span></label>
+        <label class="achvLock"><input type="checkbox" class="achvLockOn" /> <span>Lock tracker</span></label>
       </div>
       <div class="achvSummary"></div>
       <div class="achvScroll"><div class="achvList"></div></div>

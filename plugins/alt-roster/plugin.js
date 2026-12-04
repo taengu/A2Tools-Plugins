@@ -239,6 +239,7 @@ a2.on("character", (c) => {
   // doesn't write storage again.
   if (key !== current || Date.now() - (ch.seen || 0) > 300_000) ch.seen = Date.now();
   current = key;
+  if (achvHeld && key !== achvHeld.was) fileHeld(key);
   save();
   render();
   checkCubes();
@@ -1314,9 +1315,34 @@ function achvOwner(meta) {
   }
   return current;
 }
+// A login's whole list (83 56) comes some seconds before the game names the
+// character (its self record, ~4 s after, 2026-12-05), so the meter can't say
+// whose it is yet, or names the one played before a switch: it was dropped.
+// It waits for the next character named who isn't the one playing when it
+// came, else ACHV_HOLD and then goes to whoever plays by then. Changes that
+// come meanwhile (84 56) follow it.
+const ACHV_HOLD = 10_000;
+let achvHeld = null; // { lists: [[records, full], ...], was: current, timer }
+function fileHeld(key) {
+  const held = achvHeld;
+  if (!held) return;
+  achvHeld = null;
+  clearTimeout(held.timer);
+  for (const [records, full] of held.lists) fileAchievements(key, records, full);
+}
 function takeAchievements(records, full, meta) {
-  const key = achvOwner(meta);
-  const ch = state.chars[key];
+  if (achvHeld) {
+    achvHeld.lists.push([records, full]);
+    return;
+  }
+  if (full) {
+    achvHeld = { lists: [[records, full]], was: current, timer: setTimeout(() => fileHeld(current), ACHV_HOLD) };
+    return;
+  }
+  fileAchievements(achvOwner(meta), records, full);
+}
+function fileAchievements(key, records, full) {
+  const ch = key ? state.chars[key] : null;
   if (!ch) return;
   const next = achvMerge(ch.achv?.v, records, full, achvKnown);
   if (!next) return;
@@ -1383,6 +1409,8 @@ function renderAchv() {
   }
   pick.value = who || "";
   $(".achvOverlayOn").checked = state.prefs.achvOverlay !== false;
+  $(".achvLockOn").checked = state.prefs.achvLock === true;
+  $(".achvLockOn").disabled = state.prefs.achvOverlay === false;
 
   const q = $(".achvSearch").value.trim().toLowerCase();
   const filter = state.prefs.achvFilter || "all";
@@ -1519,6 +1547,13 @@ $(".achvOverlayOn").addEventListener("change", (e) => {
   save();
   sendTracked();
 });
+// Locked, the tracker lets every click through to the game (widget.js), the
+// other widgets as they were; the meter's Edit layout still moves it.
+$(".achvLockOn").addEventListener("change", (e) => {
+  state.prefs.achvLock = e.target.checked;
+  save();
+  sendTracked();
+});
 
 // The window over the game: who plays (else the last who did), their
 // tracked achievements in the order picked. Closed with none tracked, or
@@ -1546,7 +1581,7 @@ async function sendTracked() {
     const x = achvItem(id, ch);
     return { name: x.name, goal: x.goal, nums: x.nums, step: x.stepText, part: x.st.part, done: x.st.done, waiting: x.st.waiting ? t.achvWaiting : "" };
   });
-  const data = { kind: "achv", title: `${t.achvWidgetTitle} · ${ch.name}`, items };
+  const data = { kind: "achv", title: `${t.achvWidgetTitle} · ${ch.name}`, items, lock: state.prefs.achvLock === true };
   const key = JSON.stringify(data);
   if (key === achvSentKey && achvOpen) return;
   achvSentKey = key;
@@ -1732,6 +1767,8 @@ function applyLanguage() {
   for (const o of $(".achvFilter").options) o.textContent = t.achvFilter[o.value] ?? o.textContent;
   $(".achvOverlay span").textContent = t.achvOverlay;
   $(".achvOverlay").title = t.achvOverlayTip;
+  $(".achvLock span").textContent = t.achvLock;
+  $(".achvLock").title = t.achvLockTip;
   achvKey = "";
   $(".search").placeholder = t.search;
   $(".sort").title = t.order;

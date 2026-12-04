@@ -68,8 +68,10 @@ document.addEventListener("mouseup", (e) => {
 // { title, items: [{ name, goal, nums, step, part (0-1), done, waiting }] }.
 let locked = false;
 let editing = false;
-// Locked (and the layout not being edited), clicks go through to the game.
-const held = () => locked && !editing;
+// Locked, all widgets or the tracker alone (Roster's Lock tracker), and the
+// layout not being edited: clicks go through to the game.
+let pinned = false;
+const held = () => (locked || pinned) && !editing;
 let card = null;
 if (isAchv) {
   box.hidden = true;
@@ -109,6 +111,8 @@ function showAchv(d) {
   }
   card.replaceChildren(title, list);
   document.title = d.title || "Achievements";
+  pinned = d.lock === true;
+  document.body.classList.toggle("locked", held());
   reportArea();
 }
 let lastArea = "";
