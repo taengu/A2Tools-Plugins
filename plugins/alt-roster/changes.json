@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.27",
+    "en": "Duty tab: with Show labels off, Rewards I want shows just the icons too (names in the tooltips).",
+    "ko": "사명 탭: 이름 표시를 끄면 원하는 보상 목록도 아이콘만 보여 줍니다(이름은 툴팁에).",
+    "ja": "使命タブ：名前を非表示にすると、欲しい報酬の一覧もアイコンだけになります（名前はツールチップに）。",
+    "de": "Pflichten-Tab: Mit „Namen zeigen“ aus zeigen auch die gewünschten Belohnungen nur Symbole (Namen im Tooltip).",
+    "fr": "Onglet Vocations : noms masqués, les récompenses voulues n'affichent aussi que les icônes (noms en infobulle).",
+    "es": "Pestaña Campañas: sin nombres, las recompensas que quiero muestran solo iconos (nombres en la ayuda emergente).",
+    "pt": "Aba Dever: sem nomes, as recompensas que quero mostram só ícones (nomes na dica).",
+    "ru": "Вкладка «Призвание»: без названий список нужных наград тоже показывает только значки (названия в подсказке).",
+    "zh-Hant": "使命分頁：關閉顯示名稱時，想要的獎勵也只顯示圖示（名稱在提示中）。",
+    "zh-Hans": "使命分页：关闭显示名称时，想要的奖励也只显示图标（名称在提示中）。"
+  },
+  {
     "version": "1.4.26",
     "en": "Unticking Tracked on screen closes the achievements tracker, also one left open from before; it no longer stays up empty.",
     "ko": "추적 업적 화면 표시를 끄면 이전부터 열려 있던 창까지 업적 추적 창이 닫힙니다. 더 이상 빈 창으로 남지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Подземелья показывают прогресс гарантированной награды из окна экспедиции вместо старых входных билетов. Неполученные кубы сервера с предупреждением, когда остаётся 1. Строки и разделы можно скрыть; оповещение об энергии больше не бывает пустым.",
     "zh-Hans": "副本显示远征窗口中各自的保底奖励进度，取代旧的入场券数量。显示服务器的未获得立方体，剩余 1 次时提醒。可隐藏任意行或分区；能量提醒不再显示为空白。",
     "zh-Hant": "副本顯示遠征視窗中各自的保底獎勵進度，取代舊的入場券數量。顯示伺服器的未獲得立方體，剩餘 1 次時提醒。可隱藏任意列或區塊；能量提醒不再顯示為空白。"
-  },
-  {
-    "version": "1.4.22",
-    "en": "The Odyle Energy cap (840 or 560) and Shugo keys (21 or 12) follow your membership as the game reports it, so they go back to 560 and 12 once it ends (meter 2.1.9 or later).",
-    "ko": "오드 에너지 최대치(840 또는 560)와 슈고 열쇠(21 또는 12)가 게임이 알려 주는 멤버십을 따르므로, 멤버십이 끝나면 다시 560과 12가 됩니다(미터 2.1.9 이상).",
-    "ja": "オードエネルギーの上限（840 または 560）とシューゴの鍵（21 または 12）がゲームの伝えるメンバーシップに従い、終了すると 560 と 12 に戻ります（メーター 2.1.9 以降）。",
-    "de": "Das Odyle-Energie-Maximum (840 oder 560) und die Shugo-Schlüssel (21 oder 12) folgen deiner Mitgliedschaft, wie das Spiel sie meldet, und fallen nach ihrem Ende auf 560 und 12 zurück (ab Meter 2.1.9).",
-    "fr": "Le maximum d'énergie d'Odyle (840 ou 560) et les clés Shugo (21 ou 12) suivent votre abonnement tel que le jeu l'indique, et reviennent à 560 et 12 à sa fin (meter 2.1.9 ou plus).",
-    "es": "El máximo de energía de Odyle (840 o 560) y las llaves Shugo (21 o 12) siguen tu membresía tal como la indica el juego, y vuelven a 560 y 12 cuando termina (medidor 2.1.9 o posterior).",
-    "pt": "O máximo de energia de Odyle (840 ou 560) e as chaves Shugo (21 ou 12) seguem a sua assinatura como o jogo a informa, e voltam a 560 e 12 quando ela termina (medidor 2.1.9 ou mais recente).",
-    "ru": "Максимум энергии Одила (840 или 560) и ключи шиго (21 или 12) следуют за подпиской, как её сообщает игра, и после её окончания возвращаются к 560 и 12 (метр 2.1.9 и новее).",
-    "zh-Hans": "奥德能量上限（840 或 560）和树古钥匙（21 或 12）按游戏告知的会员状态显示，会员结束后恢复为 560 和 12（计量器 2.1.9 及以上）。",
-    "zh-Hant": "奧德能量上限（840 或 560）和樹古鑰匙（21 或 12）依遊戲告知的會員狀態顯示，會員結束後恢復為 560 和 12（計量器 2.1.9 以上）。"
   }
 ]

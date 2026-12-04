@@ -540,10 +540,14 @@ body.tab-achv > :not(.tabs):not(.achvView):not(script) { display: none !importan
 .dutyChip { display: flex; align-items: center; gap: 5px; padding: 1px 6px 1px 2px; }
 .dutyChipName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Duty: show icons, labels, only the rewards wanted. The picker keeps both. */
+/* Duty: show icons, labels, only the rewards wanted. The picker follows Show
+   labels (each chip's name stays in its tooltip) but keeps its icons. */
 .dutyShow { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-bottom: 8px; }
 .dutyShow label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 .dutyShow label.off { opacity: 0.5; cursor: default; }
 .dutyBoard.noIcons :is(.dutyOffers, .dutyTotals) .dutyIcon { display: none; }
 .dutyBoard.noLabels :is(.dutyOffers, .dutyTotals) .dutyLabel { display: none; }
+.dutyBoard.noLabels .dutyWanted .dutyChipName { display: none; }
+.dutyBoard.noLabels .dutyChips { display: flex; flex-wrap: wrap; }
+.dutyBoard.noLabels .dutyChip { padding: 1px; }
 .dutyRwNone { opacity: 0.6; font-style: italic; }
