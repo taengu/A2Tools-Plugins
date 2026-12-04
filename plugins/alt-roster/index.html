@@ -9,6 +9,7 @@
     <nav class="tabs" role="tablist">
       <button type="button" role="tab" data-tab="roster">Roster</button>
       <button type="button" role="tab" data-tab="content">Content</button>
+      <button type="button" role="tab" data-tab="duty">Duty</button>
       <button type="button" role="tab" data-tab="other">Other</button>
     </nav>
     <header class="top">
@@ -88,12 +89,50 @@
       <button type="button" class="showHidden" aria-pressed="false" hidden></button>
       <div class="contentScroll"><table class="contentTable"></table></div>
     </section>
+    <!-- The Duty tab (duty.js). -->
+    <section class="dutyView" hidden>
+      <header class="dutyTop">
+        <select class="dutyChar" title="Character"></select>
+        <span class="dutyReset"></span>
+      </header>
+      <p class="dutySummary"></p>
+      <p class="dutyServer"></p>
+      <p class="dutyNote dutyLimit" data-dt="limitReached" hidden></p>
+      <p class="dutyNote dutyStale" data-dt="stale" hidden></p>
+      <p class="dutyEmpty" data-dt="empty" hidden></p>
+      <div class="dutyBoard" hidden>
+        <nav class="dutyFilters" role="tablist">
+          <button type="button" role="tab" data-filter="all" data-dt="filterAll">All</button>
+          <button type="button" role="tab" data-filter="taken" data-dt="filterTaken">Taken</button>
+          <button type="button" role="tab" data-filter="open" data-dt="filterOpen">Open</button>
+        </nav>
+        <details class="dutyTotals" open>
+          <summary data-dt="totals">Rewards added up</summary>
+          <table>
+            <thead>
+              <tr><th data-dt="item">Reward</th><th class="num" data-dt="guaranteed">Sure</th><th class="num" data-dt="upTo">Up to</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="dutyNote" data-dt="pickItem"></p>
+        </details>
+        <div class="dutyOnly" hidden>
+          <span class="dutyOnlyText"></span>
+          <button type="button" class="dutyShowAll" data-dt="showAll">Show all</button>
+        </div>
+        <p class="dutyNote dutyFixedAll"></p>
+        <ol class="dutyOffers"></ol>
+      </div>
+    </section>
     <script src="/_sdk/a2.js"></script>
     <script src="sounds.js"></script>
     <script src="servers.js"></script>
     <script src="i18n.js"></script>
     <script src="items.js"></script>
     <script src="logic.js"></script>
+    <script src="duty-data.js"></script>
+    <script src="duty-logic.js"></script>
+    <script src="duty.js"></script>
     <script src="plugin.js"></script>
   </body>
 </html>

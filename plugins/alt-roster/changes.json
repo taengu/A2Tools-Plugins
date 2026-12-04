@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.24",
+    "en": "New Duty tab: every Daily Duty offer's rewards and chances at a glance, which you've taken or handed in, and the rewards added up, kept for each character. It updates at login, a server change, a hand-in or a reroll.",
+    "ko": "새 사명 탭: 모든 사명 임무의 보상과 확률, 수락하거나 완료한 임무, 보상 합계를 한눈에 보고 캐릭터별로 기억합니다. 접속, 서버 이동, 완료 보고, 임무 재설정 때 갱신됩니다.",
+    "ja": "新しい使命タブ：使命の依頼すべての報酬と確率、受注・完了した依頼、報酬の合計をひと目で表示し、キャラクターごとに保存します。ログイン、サーバー移動、完了報告、依頼の再抽選のときに更新されます。",
+    "de": "Neuer Pflichten-Tab: die Belohnungen und Chancen aller Pflicht-Angebote auf einen Blick, welche du angenommen oder abgegeben hast, und alles zusammengezählt, für jeden Charakter gemerkt. Aktualisiert sich bei der Anmeldung, einem Serverwechsel, einer Abgabe oder einem Neuwurf der Angebote.",
+    "fr": "Nouvel onglet Vocations : les récompenses et chances de chaque offre de Vocation en un coup d'œil, celles acceptées ou rendues, et le total, gardés pour chaque personnage. Mis à jour à la connexion, à un changement de serveur, à un rendu ou quand les offres sont renouvelées.",
+    "es": "Nueva pestaña Campañas: las recompensas y probabilidades de cada oferta de Campañas de un vistazo, cuáles aceptaste o entregaste, y la suma, guardadas por personaje. Se actualiza al iniciar sesión, cambiar de servidor, entregar o renovar las ofertas.",
+    "pt": "Nova aba Dever: as recompensas e chances de cada oferta de Dever num relance, quais você aceitou ou entregou, e a soma, guardadas por personagem. Atualiza ao entrar, trocar de servidor, entregar ou renovar as ofertas.",
+    "ru": "Новая вкладка «Призвание»: награды и шансы всех заданий призвания, взятые и сданные задания и сумма наград, отдельно для каждого персонажа. Обновляется при входе, смене сервера, сдаче или обновлении заданий.",
+    "zh-Hant": "新增使命分頁：一眼看清所有使命任務的獎勵與機率、已接受或已完成的任務，以及獎勵合計，並依角色記住。在登入、更換伺服器、回報完成或重新整理任務時更新。",
+    "zh-Hans": "新增使命分页：一眼看清所有使命任务的奖励与概率、已接受或已完成的任务，以及奖励合计，并按角色记住。在登录、更换服务器、回报完成或重新刷新任务时更新。"
+  },
+  {
     "version": "1.4.23",
     "en": "Dungeons show each one's Guaranteed Reward progress from the Expedition window, in place of the old entry ticket counts. A server's unobtained cubes, with a warning when 1 is left. Hide any row or section; the energy alert no longer comes up empty.",
     "ko": "던전마다 원정 창의 확정 보상 진행도를 예전 입장권 수 대신 보여 줍니다. 서버의 미획득 큐브를 표시하고 1회 남으면 알려 줍니다. 원하는 행이나 구역을 숨길 수 있고, 에너지 알림이 빈 창으로 뜨지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Энергия Одила и билеты в сумке и хранилище входят в итог каждого персонажа, с предупреждением до истечения (метр 2.1.7). Камни разлома и добавленное время Бездны, каждое подземелье, громкость, переключатель ключей, удобнее в узком окне.",
     "zh-Hans": "背包与仓库中的奥德能量和入场券计入每个角色的总计，到期前会提醒（计量器 2.1.7）。裂缝石与追加的深渊时间、每个征服与探险副本、音量调节、钥匙显示开关，窄窗口也更整齐。",
     "zh-Hant": "背包與倉庫中的奧德能量和入場券計入每個角色的總計，到期前會提醒（計量器 2.1.7）。裂縫石與追加的深淵時間、每個征服與探險副本、音量調整、鑰匙顯示開關，窄視窗也更整齊。"
-  },
-  {
-    "version": "1.4.19",
-    "en": "Each character shows its server's Shugo and Invasion keys with the next refill, and its Lower, Middle and Outer Abyss time. The Content tab adds every other limited instance (daily dungeons, Transcendence, Conquest, Subjugation, Ordeal, Sanctuaries). Alerts can use Event Timers' sounds.",
-    "ko": "캐릭터마다 서버의 슈고·침공 열쇠와 다음 충전, 어비스 하층·중층·표층 남은 시간을 표시합니다. 콘텐츠 탭에 다른 횟수 제한 인스턴스(일일 던전, 초월, 정복, 토벌전, 시련, 성역)를 추가했습니다. 알림에 이벤트 타이머 소리를 쓸 수 있습니다.",
-    "ja": "各キャラクターにサーバーのシューゴ・侵攻の鍵と次の補充、アビス下層・中層・表層の残り時間を表示。コンテンツタブに他の回数制限インスタンス (デイリーダンジョン、超越、征服、討伐戦、試練、聖域) を追加。通知にイベントタイマーのサウンドを使えます。",
-    "de": "Jeder Charakter zeigt die Shugo- und Invasionsschlüssel seines Servers mit dem nächsten Nachschub und seine Abyss-Zeit (unten, Mitte, außen). Der Inhalt-Tab zeigt alle übrigen begrenzten Instanzen. Der Alarm kann die Töne von Event Timers nutzen.",
-    "fr": "Chaque personnage affiche les clés Shugo et Invasion de son serveur avec la prochaine recharge, et son temps dans l'Abysse inférieur, intermédiaire et extérieur. L'onglet Contenu ajoute les autres instances limitées. L'alerte peut utiliser les sons d'Event Timers.",
-    "es": "Cada personaje muestra las llaves de Shugo e Invasión de su servidor con la próxima recarga, y su tiempo en el Abismo inferior, intermedio y exterior. La pestaña Contenido añade el resto de instancias limitadas. La alerta puede usar los sonidos de Event Timers.",
-    "pt": "Cada personagem mostra as chaves de Shugo e Invasão do servidor com a próxima recarga e o tempo no Abismo inferior, intermediário e exterior. A aba Conteúdo inclui as demais instâncias limitadas. O alerta pode usar os sons do Event Timers.",
-    "ru": "У каждого персонажа — ключи шиго и вторжения его сервера с пополнением и время в нижней, средней и внешней Бездне. Во вкладке «Контент» — остальные ограниченные инстансы. Для оповещения доступны звуки Event Timers.",
-    "zh-Hans": "每个角色显示其服务器的树古与进攻钥匙及下次补充，以及深渊下层、中层、表层的剩余时间。内容页新增其他限次副本（每日副本、超越、征服、讨伐战、试炼、圣域）。提醒可使用活动计时器的音效。",
-    "zh-Hant": "每個角色顯示其伺服器的樹古與進攻鑰匙及下次補充，以及深淵下層、中層、表層的剩餘時間。內容頁新增其他限次副本（每日副本、超越、征服、討伐戰、試煉、聖域）。提醒可使用活動計時器的音效。"
   }
 ]

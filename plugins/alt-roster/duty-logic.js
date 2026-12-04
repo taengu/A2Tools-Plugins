@@ -1,15 +1,23 @@
-// Daily Duty's bookkeeping, apart from the page so it can be tested.
+// The Duty tab's bookkeeping (duty.js), apart from the page so it can be tested.
 //
 // The board (decoder "duty-board", 1C 8D) comes at login, at a transfer and
 // after a turn-in; opening the Daily Duty window doesn't send it again
 // (2026-12-04: none in the capture after it opened). Read as:
-//   <8 bytes> <offers varint> then each offer:
+//   rerolls u8 (the day's rerolls of the offers, for Kinah: 00 at login, 01
+//   and 02 after the first and second, 2026-12-04), 7 bytes, offers varint,
+//   then each offer:
 //     offer u32, quest u32, number u32 (the taken quest's own number, 0 when
 //     open), 4 bytes, state u8 (1 open, 2 taken, 3 ready to hand in,
 //     4 handed in), rewards u8, then each reward:
 //       item u32, amount varint, 1 byte, chance u32 (in 1/100,000,000:
 //       100000000 is sure), 4 bytes
-//   then the next reset (unix ms, u64), 1 byte and the reset again.
+//   then the next reset (unix ms, u64), handed-in u8 then that many u32 (the
+//   quest numbers handed in on the day before: 408 410 412 413 411 in the
+//   first board after the 2026-12-04 reset, none in the others), and the
+//   reset again.
+// Every readable board replaces the character's kept one. A reroll sends one
+// at once: the taken offers kept and 15 new open ones (2026-12-04: 16 offers
+// after the first, 17 after the second), so a board can hold more than 15.
 // The rewards are the ones rolled for each slot of the quest's reward
 // package (DUTYMISSION_SLOT1..5: sure, 50%, 33%, 25%, 10%); the quest's
 // fixed Abyss Points and Kina are in the game's table (DUTY_QUESTS), not on
@@ -23,6 +31,11 @@
   const MIN_RESET = 1_750_000_000_000;
   const MAX_RESET = 1_850_000_000_000;
   const STATE = { open: 1, taken: 2, ready: 3, done: 4 };
+  // How many times a day the offers can be rerolled (for Kinah).
+  const REROLLS_PER_DAY = 10;
+  // How many Duty quests a server's characters may take, all together, a day.
+  const DUTIES_PER_SERVER = 5;
+  const DAY = 86_400_000;
   // The most characters kept: the ones seen longest ago go first.
   const KEEP = 40;
 
@@ -50,12 +63,15 @@
       }
       offers.push({ offer, quest, number: int(o.number) ?? 0, state, rewards });
     }
-    return { at: at ?? null, reset, offers };
+    return { at: at ?? null, reset, rerolls: int(d.rerolls) ?? 0, offers };
   }
 
   // The board's day is over: the game sends the new one at the next login,
   // transfer or turn-in.
   const stale = (b, now) => !!b && now >= b.reset;
+
+  // The rerolls used today: a board from before the reset used none of today's.
+  const rerollsToday = (b, now) => (!b || stale(b, now) ? 0 : Math.min(b.rerolls || 0, REROLLS_PER_DAY));
 
   // An offer taken (20 8D). Other quests come the same way: only one of the
   // board's offers counts, and only on the board's own day.
@@ -76,6 +92,23 @@
     const offers = b.offers.slice();
     offers[i] = { ...offers[i], state: STATE.open, number: 0 };
     return { ...b, offers };
+  }
+
+  // The duties taken or handed in on `serverId` in the day ending at `reset`,
+  // by all its characters: each character's from its board for that day, or
+  // the meter's count for it (counts: key -> { serverId, taken, at }, from the
+  // character's content count 0) if it says more.
+  function serverDuties(boards, counts, serverId, reset) {
+    let n = 0;
+    for (const key of new Set([...Object.keys(boards || {}), ...Object.keys(counts || {})])) {
+      const b = boards?.[key];
+      const m = counts?.[key];
+      if ((b?.serverId ?? m?.serverId) !== serverId) continue;
+      const fromBoard = b && b.reset === reset ? b.offers.filter((o) => o.state !== STATE.open).length : 0;
+      const fromMeter = m && m.at >= reset - DAY && m.at < reset ? m.taken : 0;
+      n += Math.max(fromBoard, fromMeter);
+    }
+    return n;
   }
 
   // Which offers a filter keeps: "all", "taken" (taken, ready or handed in)
@@ -131,5 +164,5 @@
     return next;
   }
 
-  globalThis.DutyLogic = { SURE, STATE, KEEP, board, stale, taken, givenUp, keeps, totals, sharedFixed, percent, charKey, keep };
+  globalThis.DutyLogic = { SURE, STATE, KEEP, REROLLS_PER_DAY, rerollsToday, DUTIES_PER_SERVER, serverDuties, board, stale, taken, givenUp, keeps, totals, sharedFixed, percent, charKey, keep };
 })();

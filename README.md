@@ -12,7 +12,6 @@ Reviewed plugins for the [A2 Tools DPS Meter](https://a2tools.app), the damage m
 | [Dice Rolls](plugins/dice-rolls) | Dice Roll loot as it happens: the item, every player's roll with yours marked, the time left and who won, on a card on screen and in a history. |
 | [Mantra Watch](plugins/mantra-watch) | For Chanters: your mantras on or off, how many party members they reach, an alert the moment one drops in a fight, and each fight's uptime. |
 | [Heal Alert](plugins/heal-alert) | For Clerics: a sound and a red banner the moment a party member's HP drops under 60% (or the level you pick), with each member's HP as a bar. |
-| [Daily Duty](plugins/daily-duty) | Every Daily Duty offer's rewards at a glance: what each gives and at what chance, which you've taken or handed in, and the rewards added up, kept for each character. |
 | [Daily Checklist](plugins/checklist) | Your dailies, weeklies and one-time goals, ticked per character and cleared at reset, with a reminder before reset. |
 | [Ping](plugins/ping) | Your ping to the game server in a widget you can drag anywhere, coloured by how good it is, the game's FPS if you want it, and a chart of the last day. |
 

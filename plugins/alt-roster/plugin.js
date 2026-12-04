@@ -485,6 +485,8 @@ function visibleCharacter({ key, ch }) {
 }
 
 function render() {
+  // The Duty tab draws itself (duty.js).
+  if (state.prefs.tab === "duty") return;
   if (state.prefs.tab !== "roster") {
     renderContent();
     return;
@@ -927,10 +929,13 @@ ${t.tipSaid(ago(seen.at, now), 0)}` : t.tipCubes;
 }
 
 function showTab(tab) {
-  state.prefs.tab = ["content", "other"].includes(tab) ? tab : "roster";
+  state.prefs.tab = ["content", "other", "duty"].includes(tab) ? tab : "roster";
+  const duty = state.prefs.tab === "duty";
   const table = state.prefs.tab !== "roster";
   document.body.classList.toggle("tab-content", table);
-  $(".contentView").hidden = !table;
+  document.body.classList.toggle("tab-duty", duty);
+  $(".contentView").hidden = !table || duty;
+  globalThis.RosterDuty?.show(duty);
   for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.tab === state.prefs.tab));
   render();
 }
@@ -1439,7 +1444,7 @@ $(".alertTest").addEventListener("click", () => {
 // The page's fixed words (index.html), in the meter's language.
 function applyLanguage() {
   document.documentElement.lang = lang;
-  const tabs = { roster: t.tabRoster, content: t.tabContent, other: t.tabOther };
+  const tabs = { roster: t.tabRoster, content: t.tabContent, other: t.tabOther, duty: t.duty?.tab ?? UI.en.duty.tab };
   for (const b of document.querySelectorAll(".tabs button")) b.textContent = tabs[b.dataset.tab];
   $(".refillLabel").textContent = t.nextRefill;
   $(".search").placeholder = t.search;

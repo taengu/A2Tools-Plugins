@@ -376,3 +376,63 @@ body.tab-content .list, body.tab-content .empty, body.tab-content .foot { displa
 .cell.low .cellValue b { color: #ff8a8a; }
 .cell.low .bar .barSeen { background: #ff8a8a; }
 .isLow { color: #ff8a8a; font-weight: 600; }
+
+/* The Duty tab (duty.js): the Daily Duty board, in the Content tab's look. */
+body.tab-duty .displayRow, body.tab-duty .alertBar { display: none !important; }
+.dutyView { flex: 1; min-height: 0; overflow: auto; font-size: 12.5px; padding-right: 2px; }
+.dutyView .num { text-align: right; white-space: nowrap; width: 1%; }
+.dutyTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dutyChar { max-width: 220px; font-weight: 600; }
+.dutyReset { color: var(--dim); font-variant-numeric: tabular-nums; }
+.dutySummary { margin: 6px 0 8px; color: var(--dim); }
+.dutyNote { margin: 6px 0; font-size: 11.5px; color: var(--dim); }
+.dutyStale { color: var(--full); }
+.dutyEmpty { color: var(--dim); margin: 14px 0 6px; }
+.dutyFilters { display: flex; gap: 2px; margin-bottom: 8px; padding: 2px; border-radius: 6px; background: rgba(255, 255, 255, 0.04); width: fit-content; }
+.dutyFilters button { border: 0; background: none; padding: 2px 12px; color: var(--dim); border-radius: 4px; }
+.dutyFilters button:hover { color: var(--text); }
+.dutyFilters button[aria-selected="true"] { color: var(--text); background: rgba(255, 255, 255, 0.1); }
+.dutyTotals { border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px 2px; margin-bottom: 8px; }
+.dutyTotals summary { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; margin-bottom: 4px; }
+.dutyTotals:not([open]) { padding-bottom: 6px; }
+.dutyTotals:not([open]) summary { margin: 0; }
+.dutyTotals table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.dutyTotals th { font-size: 11px; font-weight: 600; color: var(--dim); text-align: left; padding: 3px 6px; border-bottom: 1px solid var(--line); }
+.dutyTotals td { padding: 2px 6px; border-bottom: 1px solid var(--line); }
+.dutyTotals tr:last-child td { border-bottom: 0; }
+.dutyTotals td.sure { color: var(--full); font-weight: 600; }
+.dutyName { max-width: 0; width: 100%; }
+.dutyPick {
+  display: block; max-width: 100%; padding: 1px 4px; margin: 0 -4px;
+  color: var(--g, var(--text)); background: none; border: 0; border-radius: 4px;
+  font-size: 12.5px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dutyPick:hover { background: rgba(255, 255, 255, 0.08); }
+.dutyTotals tr.hit .dutyPick { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+body.compact .dutyTotals, body.compact .dutyFixedAll { display: none; }
+.dutyOnly { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; color: var(--accent); }
+.dutyShowAll { padding: 1px 10px; }
+.dutyOffers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.dutyOffer { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.dutyOffer.st2, .dutyOffer.st3 { box-shadow: inset 2px 0 0 var(--accent); padding-left: 8px; }
+.dutyOffer.st4, .dutyView.isStale .dutyOffer { opacity: 0.6; }
+.dutyHead { display: flex; align-items: center; gap: 8px; }
+.dutyGrade { width: 8px; height: 8px; border-radius: 2px; flex: 0 0 auto; background: var(--g, #e8edf3); }
+.dutyQName { flex: 1 1 auto; min-width: 0; font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--g, var(--text)); }
+.dutyPill { flex: 0 0 auto; font-size: 11px; padding: 0 7px; border-radius: 9px; color: var(--dim); background: rgba(255, 255, 255, 0.06); }
+.dutyPill.st2 { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.dutyPill.st3 { color: var(--full); background: rgba(242, 184, 75, 0.14); }
+.dutyPill.st4 { color: #7ee08a; background: rgba(126, 224, 138, 0.12); }
+.dutyRewards { list-style: none; margin: 3px 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.dutyRw { display: inline-flex; gap: 4px; align-items: baseline; max-width: 100%; border-radius: 4px; padding: 0 3px; margin: 0 -3px; }
+.dutyRw.hit { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.dutyRwName { color: var(--g, var(--text)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dutyAmt { font-variant-numeric: tabular-nums; font-weight: 600; }
+.dutyPct { font-variant-numeric: tabular-nums; font-size: 11px; color: var(--dim); }
+.dutyRw.sure .dutyPct { color: var(--full); }
+.dutyFixed { margin: 3px 0 0 16px; font-size: 11.5px; color: var(--dim); }
+.dutyNone { color: var(--dim); padding: 8px 0; }
+.dutyServer { margin: -4px 0 8px; font-variant-numeric: tabular-nums; }
+.dutyServer.full { color: var(--full); font-weight: 600; }
+.dutyLimit { color: var(--full); }
+.dutyView.limitReached .dutyOffer.st1 { opacity: 0.45; }

@@ -1,4 +1,4 @@
-"""Daily Duty's data.js: the Daily Duty quests' names and fixed rewards, and
+"""Alt Roster's duty-data.js (its Duty tab): the Daily Duty quests' names and fixed rewards, and
 the names of every item a Daily Duty offer can give, from the game's tables.
 
     python tools/daily-duty/build_data.py --tables <Output>/AION2/Content/Data/Table \
@@ -25,7 +25,7 @@ from pathlib import Path
 LANG_DIRS = {"en": "en-US", "ko": "ko-KR", "ja": "ja-JP", "de": "de-DE", "fr": "fr-FR",
              "es": "es-ES", "pt": "pt-BR", "ru": "ru-RU"}
 GRADES = ["Common", "Rare", "Legend", "Unique", "Epic", "Special"]
-OUT = Path(__file__).resolve().parents[2] / "plugins/daily-duty/data.js"
+OUT = Path(__file__).resolve().parents[2] / "plugins/alt-roster/duty-data.js"
 
 
 def rows(path):
