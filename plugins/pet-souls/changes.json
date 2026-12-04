@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.12",
+    "en": "Kinah tab: Kinah and Abyss Points per hour this session and over the last hour, and a spending log for Kinah, Abyss Points and the other currencies: how much, when, what came or went with it, and the map you were on.",
+    "ko": "키나 탭: 이번 세션과 최근 1시간의 시간당 키나·어비스 포인트, 그리고 키나·어비스 포인트·기타 재화의 지출 기록(얼마를, 언제, 함께 얻거나 사용한 아이템, 당시 지역).",
+    "ja": "キナタブ：今回のセッションと直近1時間の1時間あたりのキナとアビスポイント、そしてキナ・アビスポイント・その他の通貨の支出記録（金額、時刻、一緒に入手・使用したアイテム、そのときのマップ）。",
+    "de": "Kinah-Reiter: Kinah und Abysspunkte pro Stunde in dieser Sitzung und in der letzten Stunde, dazu ein Ausgabenprotokoll für Kinah, Abysspunkte und die anderen Währungen: wie viel, wann, was dabei kam oder ging, und die Karte, auf der du warst.",
+    "fr": "Onglet Kinah : kinah et points d'Abysse par heure sur la session et la dernière heure, et un journal des dépenses en kinah, points d'Abysse et autres monnaies : combien, quand, ce qui est venu ou parti avec, et la carte où vous étiez.",
+    "es": "Pestaña Kinah: kinah y puntos de Abismo por hora en la sesión y en la última hora, y un registro de gastos de kinah, puntos de Abismo y las demás monedas: cuánto, cuándo, lo que llegó o se fue con ello y el mapa donde estabas.",
+    "pt": "Aba Kinah: kinah e pontos do Abismo por hora na sessão e na última hora, e um registro de gastos de kinah, pontos do Abismo e das outras moedas: quanto, quando, o que veio ou foi junto e o mapa onde você estava.",
+    "ru": "Вкладка «Кина»: кинары и очки Бездны в час за сеанс и за последний час, а также журнал трат кинаров, очков Бездны и других валют: сколько, когда, что пришло или ушло вместе с тратой и на какой карте вы были.",
+    "zh-Hant": "基納分頁：本次連線與最近 1 小時的每小時基納與深淵點數，以及基納、深淵點數與其他貨幣的支出紀錄：金額、時間、一併獲得或用掉的物品，以及當時所在地圖。",
+    "zh-Hans": "基纳分页：本次连线与最近 1 小时的每小时基纳与深渊点数，以及基纳、深渊点数与其他货币的支出记录：金额、时间、一并获得或用掉的物品，以及当时所在地图。"
+  },
+  {
     "version": "0.8.11",
     "en": "The Black Market window no longer keeps reopening after you leave the shop: each tab's stock opens it once.",
     "ko": "상점을 나간 뒤 암시장 창이 계속 다시 열리지 않습니다. 탭별 상품마다 한 번만 열립니다.",
@@ -50,18 +63,5 @@
     "ru": "Сбор: что вы собрали за последний час, последнюю сессию (до перерыва в 15 минут) или любой период — каждый предмет с количеством и примерно в час, включая бонусы. В «Добыча, Сбор» тоже показан каждый собранный предмет.",
     "zh-Hant": "採集：最近 1 小時、最近一段（直到休息 15 分鐘）或任何期間採集到的每種物品，以及數量與約每小時數量（含額外獎勵）。掉落的採集也會列出你採集的每種物品。",
     "zh-Hans": "采集：最近 1 小时、最近一段（直到休息 15 分钟）或任何期间采集到的每种物品，以及数量与约每小时数量（含额外奖励）。掉落的采集也会列出你采集的每种物品。"
-  },
-  {
-    "version": "0.8.7",
-    "en": "Filters: pick several genera and levels at once (for example Fera and Natura, level 0 and 1). All clears the row.",
-    "ko": "필터: 종족과 레벨을 여러 개 함께 고를 수 있습니다(예: 야성과 자연, 0레벨과 1레벨). 「전체」는 선택을 지웁니다.",
-    "ja": "フィルター：種族とレベルを複数まとめて選べます（例：野性と自然、レベル0と1）。「すべて」で選択を解除します。",
-    "de": "Filter: mehrere Gattungen und Stufen gleichzeitig wählen (etwa Fera und Natura, Stufe 0 und 1). Alle hebt die Auswahl auf.",
-    "fr": "Filtres : choisissez plusieurs genres et niveaux à la fois (par exemple Bestia et Natura, niveaux 0 et 1). Tous efface la sélection.",
-    "es": "Filtros: elige varios géneros y niveles a la vez (por ejemplo Feras y Naturas, niveles 0 y 1). Todos borra la selección.",
-    "pt": "Filtros: escolha vários gêneros e níveis de uma vez (por exemplo Feral e Natural, níveis 0 e 1). Todos limpa a seleção.",
-    "ru": "Фильтры: можно выбрать сразу несколько родов и уровней (например, Дикие и Вириды, уровни 0 и 1). «Все» сбрасывает выбор.",
-    "zh-Hant": "篩選：可同時選擇多個種族和等級（例如野性和自然、0 級和 1 級）。「全部」會清除選擇。",
-    "zh-Hans": "筛选：可同时选择多个种族和等级（例如野性和自然、0 级和 1 级）。“全部”会清除选择。"
   }
 ]

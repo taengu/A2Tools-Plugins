@@ -467,6 +467,9 @@
       if (rec?.firstSeen) card.append(node("p", "kNote", t("kinahStartNote")));
     }
     parts.push(card);
+    // Kinah and Abyss Points per hour this session, and the spending log (coins.js).
+    const coins = globalThis.coinSections?.({ node, num, span, clock, me });
+    if (coins) parts.push(...coins.session);
 
     // Every character with Kinah today.
     const sect = node("div", "kSect", t("yourCharacters"));
@@ -561,7 +564,9 @@
       if (!drops.length) log.append(node("li", "muted", t("none")));
       parts.push(log);
     }
+    if (coins) parts.push(...coins.spending);
     parts.push(node("p", "kNote", t("kinahNote")));
+    if (coins) parts.push(node("p", "kNote", coins.note));
     view.replaceChildren(...parts);
   }
   els.kinahView.addEventListener("change", (e) => {
@@ -571,6 +576,7 @@
     savePrefs();
     renderKinah();
   });
+  globalThis.renderKinahTab = renderKinah;
   // The clocks and "running" age without an event.
   setInterval(() => { if (cprefs.tab === "kinah" && !document.hidden) renderKinah(); }, 30_000);
 
