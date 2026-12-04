@@ -1,0 +1,76 @@
+{
+  "id": "daily-duty",
+  "name": "Daily Duty",
+  "version": "0.1.0",
+  "apiVersion": 2,
+  "author": "A2 Tools",
+  "description": "Every Daily Duty offer's rewards at a glance: what each offer gives and at what chance, which you've taken or handed in, and the rewards added up. Updates whenever the game sends the board (opening Daily Duty in game sends it), and keeps each character's last board.",
+  "permissions": [
+    "storage",
+    "events:character",
+    "decoder:duty-board",
+    "decoder:duty-taken",
+    "decoder:duty-given-up"
+  ],
+  "decoders": [
+    {
+      "name": "duty-board",
+      "opcode": "1C 8D",
+      "fields": [
+        { "type": "skip:8" },
+        {
+          "name": "offers",
+          "type": "list",
+          "count": "varint",
+          "fields": [
+            { "name": "offer", "type": "u32" },
+            { "name": "quest", "type": "u32" },
+            { "name": "number", "type": "u32" },
+            { "type": "skip:4" },
+            { "name": "state", "type": "u8" },
+            {
+              "name": "rewards",
+              "type": "list",
+              "count": "u8",
+              "fields": [
+                { "name": "item", "type": "u32" },
+                { "name": "amount", "type": "varint" },
+                { "type": "skip:1" },
+                { "name": "chance", "type": "u32" },
+                { "type": "skip:4" }
+              ]
+            }
+          ]
+        },
+        { "name": "reset", "type": "u64" },
+        { "type": "skip:1" },
+        { "name": "resetAgain", "type": "u64" }
+      ]
+    },
+    {
+      "name": "duty-taken",
+      "opcode": "20 8D",
+      "fields": [
+        { "name": "flag", "type": "u8" },
+        { "name": "zero", "type": "u16" },
+        { "name": "offer", "type": "u32" },
+        { "name": "quest", "type": "u32" },
+        { "name": "number", "type": "u32" }
+      ]
+    },
+    {
+      "name": "duty-given-up",
+      "opcode": "0D 8D",
+      "fields": [
+        { "name": "zero", "type": "u16" },
+        { "name": "number", "type": "u32" }
+      ]
+    }
+  ],
+  "ui": {
+    "panel": {
+      "width": 460,
+      "height": 600
+    }
+  }
+}

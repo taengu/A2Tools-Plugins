@@ -56,9 +56,9 @@ def fail(plugin, message):
     raise SystemExit(f"plugins/{plugin}: {message}")
 
 
-def check_decoders(name, fields, depth=1):
-    if depth > 2:
-        fail(name, "decoders nest at most two lists deep")
+# depth: how many lists the fields are in. The meter reads a list inside a
+# list, and no deeper (MAX_DEPTH in its plugins/decoder.rs).
+def check_decoders(name, fields, depth=0):
     if len(fields) > 32:
         fail(name, "a decoder reads at most 32 fields")
     for field in fields:
@@ -70,6 +70,8 @@ def check_decoders(name, fields, depth=1):
         if kind not in DECODER_TYPES:
             fail(name, f"field type {kind!r} is not one the meter knows")
         if kind == "list":
+            if depth >= 2:
+                fail(name, "decoders nest at most two lists deep")
             if field.get("count") not in {"u8", "u16", "u32", "varint"}:
                 fail(name, "a list needs a count of u8, u16, u32 or varint")
             check_decoders(name, field.get("fields", []), depth + 1)
