@@ -128,6 +128,44 @@ globalThis.KdaLogic = (() => {
     return { kill: avg("kill"), assist: avg("assist") };
   }
 
+  // Your place in the game's PvP rankings, as its Ranking window shows it
+  // (the plugin's "own-ranking" decoder, `57 8D`: your own row of a table,
+  // sent as each tab opens): the Abyss (type 1; its grade is the Abyss rank),
+  // the Arena of Solitude (5) and the Arena of Cooperation (6). `status` is 0 for a row; a table you
+  // have no place in comes with another status and no place. `base` is the
+  // row as it was at the first view after a reset, so the change since shows.
+  const RANKED_TYPES = [1, 5, 6];
+  const freshRanked = () => ({});
+  function applyRanking(ranked, row, at) {
+    const type = Number(row?.type);
+    const place = Number(row?.place);
+    if (row?.status !== 0 || !RANKED_TYPES.includes(type) || !(place > 0)) return false;
+    const when = Number(at) || Date.now();
+    const now = { who: Number(row.character) || 0, place, points: Number(row.points) || 0, grade: type === 1 ? Number(row.grade) || null : null, at: when };
+    const old = ranked[type];
+    // The meter passes a window's decoders' events again when it opens: an
+    // older row than the one kept is that, not news.
+    if (old && when < old.at) return false;
+    // Another character's row starts its own count.
+    const base = old && old.who === now.who ? old.base : { place, points: now.points };
+    ranked[type] = { ...now, base };
+    return !old || old.place !== place || old.points !== now.points || old.grade !== now.grade || old.who !== now.who;
+  }
+  // The reset counts from the rows as they are now.
+  function rebaseRanked(ranked) {
+    for (const r of Object.values(ranked)) r.base = { place: r.place, points: r.points };
+  }
+  // The rows to show, Abyss first: points gained and places climbed since the
+  // reset (null when nothing changed).
+  function rankedRows(ranked) {
+    return RANKED_TYPES.filter((t) => ranked[t]).map((t) => {
+      const r = ranked[t];
+      const gained = r.points - r.base.points;
+      const climbed = r.base.place - r.place;
+      return { type: t, place: r.place, points: r.points, grade: r.grade, at: r.at, gained: gained || null, climbed: climbed || null, was: climbed ? r.base.place : null };
+    });
+  }
+
   // (kills + assists) per death, one decimal; deaths 0 counts as 1.
   const kda = (s) => ((s.kills + s.assists) / Math.max(s.deaths, 1)).toFixed(1);
   const clock = (ms) => {
@@ -137,5 +175,5 @@ globalThis.KdaLogic = (() => {
     return h ? `${h}:${rest}` : rest;
   };
 
-  return { apply, notes, fresh, kda, clock, logVictim, freshVictims, apEach, MAX_STREAK };
+  return { apply, notes, fresh, kda, clock, logVictim, freshVictims, apEach, freshRanked, applyRanking, rebaseRanked, rankedRows, MAX_STREAK };
 })();

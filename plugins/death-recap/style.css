@@ -198,6 +198,18 @@ select option { background: var(--a2-panel, #0e1420); color: #fff; }
 .kdaWeekBar { height: 6px; margin-top: 4px; border-radius: 3px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
 .kdaWeekBar i { display: block; height: 100%; background: #f5c84b; border-radius: 3px; }
 .kdaApEach { margin-top: 4px; font-size: 12.5px; color: var(--text-3); min-height: 16px; }
+.kdaRanked { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.kdaRankedHead { text-transform: uppercase; font-size: 11.5px; letter-spacing: 0.06em; color: var(--text-3); }
+.kdaRankedList { list-style: none; margin: 4px 0 0; padding: 0; }
+.kdaRankedList li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 3px 0; font-size: 12.5px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.kdaRankedList .rk { min-width: 0; }
+.kdaRankedList .rkName { color: var(--text); }
+.kdaRankedList .rkSub { color: var(--text-3); font-size: 11.5px; }
+.kdaRankedList .rkPts { text-align: right; white-space: nowrap; }
+.kdaRankedList .rkPts b { color: #f5c84b; }
+.kdaRankedList .rkGain { color: var(--text-3); font-size: 11.5px; }
+.kdaRankedList .rkGain.up { color: #6fd08c; }
+.kdaRanked .note { margin: 4px 0 0; }
 .kdaVictimsHead { margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-transform: uppercase; font-size: 11.5px; letter-spacing: 0.06em; color: var(--text-3); }
 .kdaVictims { list-style: none; margin: 4px 0 0; padding: 0; }
 .kdaVictims .victim { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }

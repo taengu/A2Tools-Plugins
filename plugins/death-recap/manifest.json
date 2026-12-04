@@ -1,19 +1,93 @@
 {
   "id": "death-recap",
   "name": "PvP Tracker",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "apiVersion": 2,
   "author": "A2 Tools, Nullception",
-  "description": "Your kills, deaths and assists against players, with a sound for each kill that climbs as you chain them (or your own sound files for a kill, an assist, a spree and a death), the Abyss Points you earn in the Abyss and the week's against their cap, and the players you killed or helped kill; and after a player kills you, who they were (name, legion, server, class, level, combat power and gear score) and what they did to you, in a popup and a history with tallies by player, legion and server. Who killed you is shown only after you die.",
+  "description": "Your kills, deaths and assists against players, with a sound for each kill that climbs as you chain them (or your own sound files for a kill, an assist, a spree and a death), the Abyss Points you earn in the Abyss and the week's against their cap, your place and points in the Abyss and Arena rankings, and the players you killed or helped kill; and after a player kills you, who they were (name, legion, server, class, level, combat power and gear score) and what they did to you, in a popup and a history with tallies by player, legion and server. Who killed you is shown only after you die.",
   "permissions": [
     "storage",
     "window",
     "widgets",
     "events:death-recap",
     "events:kda",
-    "screenshot"
+    "screenshot",
+    "decoder:own-ranking"
   ],
-  "decoders": [],
+  "decoders": [
+    {
+      "name": "own-ranking",
+      "opcode": "57 8D",
+      "fields": [
+        {
+          "name": "status",
+          "type": "u16"
+        },
+        {
+          "name": "type",
+          "type": "u8"
+        },
+        {
+          "type": "skip:1"
+        },
+        {
+          "name": "place",
+          "type": "u32"
+        },
+        {
+          "name": "character",
+          "type": "u32"
+        },
+        {
+          "type": "skip:4"
+        },
+        {
+          "name": "nameBytes",
+          "type": "list",
+          "count": "varint",
+          "fields": [
+            {
+              "type": "skip:1"
+            }
+          ]
+        },
+        {
+          "name": "legionBytes",
+          "type": "list",
+          "count": "varint",
+          "fields": [
+            {
+              "type": "skip:1"
+            }
+          ]
+        },
+        {
+          "type": "skip:11"
+        },
+        {
+          "name": "points",
+          "type": "u64"
+        },
+        {
+          "name": "recordBytes",
+          "type": "list",
+          "count": "varint",
+          "fields": [
+            {
+              "type": "skip:1"
+            }
+          ]
+        },
+        {
+          "type": "skip:8"
+        },
+        {
+          "name": "grade",
+          "type": "u32"
+        }
+      ]
+    }
+  ],
   "ui": {
     "panel": {
       "width": 420,
