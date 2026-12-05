@@ -2860,6 +2860,19 @@ a2.on("compact", (on) => document.body.classList.toggle("compact", !!on));
   a2.on("visible", (shown) => { if (shown !== false) wake("visible"); });
   a2.on("character", () => wake("character"));
   a2.on("game", () => wake("game"));
+  // The meter's own second (meter 2.1.13 on): the clock runs from it when
+  // this page's timers don't. Docked on Linux the page is never shown, the
+  // web engine stops its timers, and the restarts above lasted one tick (#205,
+  // GNOME: still frozen after alt-tab or a character change on 0.9.5).
+  let meterDriven = false;
+  a2.on("second", () => {
+    if (Date.now() - lastTick < 1500) return;
+    if (!meterDriven) {
+      meterDriven = true;
+      noteError("tick", `page timers stopped (hidden: ${document.hidden}): the meter's clock keeps it going`);
+    }
+    tick();
+  });
   if (!windowApi()) {
     els.pop.disabled = true;
     els.pop.parentElement.title = "Needs a newer meter";
