@@ -1612,7 +1612,10 @@ async function sendTracked() {
     if (at) {
       // where and place are in screen pixels; the sizes in CSS px.
       const scale = typeof devicePixelRatio === "number" && devicePixelRatio > 0 ? devicePixelRatio : 1;
-      const y = Math.round(at.y + (was - size.height) * scale);
+      // Not above the top of its screen: grown from the top edge, it went
+      // off screen (KDE VM, 2026-12-05).
+      const top = Number.isFinite(at.screen?.y) ? at.screen.y : -Infinity;
+      const y = Math.max(top, Math.round(at.y + (was - size.height) * scale));
       if (y !== at.y) await a2.widgets.place(ACHV_WIDGET, { x: at.x, y }).catch(() => {});
     }
     if (state.prefs.achvHeight !== size.height) {
