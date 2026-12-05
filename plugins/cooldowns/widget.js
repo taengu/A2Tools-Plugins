@@ -230,9 +230,10 @@ function tickVitals() {
   const now = Date.now();
   for (const key of ["hp", "mp", "fp"]) {
     const row = el.querySelector(`.vbar.${key}`);
-    row.hidden = key === "fp" && vit.look?.third !== "fp";
     const r = vit.res?.[key];
     const p = r && r.max > 0 ? Math.max(0, Math.min(1, r.v / r.max)) : null;
+    // HP: none until the game has sent it (see RES in plugin.js).
+    row.hidden = (key === "fp" && vit.look?.third !== "fp") || (key === "hp" && p == null);
     row.style.setProperty("--f", `${p == null ? 0 : (p * 100).toFixed(1)}%`);
     row.classList.toggle("unknown", p == null);
     row.querySelector("b").textContent = vit.words?.[key] || key.toUpperCase();

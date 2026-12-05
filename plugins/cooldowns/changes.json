@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.4",
+    "en": "On you: the MP bar shows your mana; it was shown as your HP. The HP bar appears once the game has sent your HP.",
+    "ko": "내 상태: MP 바가 마나를 보여 줍니다. 그동안 HP로 표시되었습니다. HP 바는 게임이 HP를 보낸 뒤에 나타납니다.",
+    "ja": "自分：MPバーがマナを表示するようになりました（これまではHPとして表示されていました）。HPバーはゲームがHPを送ってから表示されます。",
+    "de": "Bei dir: Der MP-Balken zeigt dein Mana; es wurde als HP angezeigt. Der HP-Balken erscheint, sobald das Spiel deine HP geschickt hat.",
+    "fr": "Sur vous : la barre de PM affiche votre mana, qui s'affichait comme vos PV. La barre de PV apparaît dès que le jeu a envoyé vos PV.",
+    "es": "Sobre ti: la barra de PM muestra tu maná; se mostraba como tus PV. La barra de PV aparece cuando el juego ha enviado tus PV.",
+    "pt": "Em você: a barra de MP mostra sua mana; ela aparecia como seu HP. A barra de HP aparece quando o jogo enviar seu HP.",
+    "ru": "На вас: полоса MP показывает ману — раньше она показывалась как HP. Полоса HP появится, когда игра пришлёт ваше HP.",
+    "zh-Hant": "自身：MP 條顯示你的魔力（之前被顯示為 HP）。HP 條會在遊戲送出你的 HP 後出現。",
+    "zh-Hans": "自身：MP 条显示你的魔力（之前被显示为 HP）。HP 条会在游戏发送你的 HP 后出现。"
+  },
+  {
     "version": "0.3.3",
     "en": "Pin any buff as its own widget to place anywhere. The buffs under your HP bars can go left, right, up or down, with a limit on how many show. Buffs sharing a name show the skill that gives them, or their id. New widgets no longer open empty on older meters.",
     "ko": "버프를 각각 따로 고정해 원하는 곳에 둘 수 있습니다. HP 바 아래 버프는 왼쪽, 오른쪽, 위, 아래로 놓을 수 있고 표시 수를 제한할 수 있습니다. 이름이 같은 버프에는 주는 스킬이나 ID가 표시됩니다. 이전 미터에서 새 위젯이 비어 열리지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Свои панели со своими умениями, баффами и видом: квадратные или круглые значки или полосы таймера. Стаки баффов; свечение готовых умений. Наборы для класса с кнопкой «Следующий набор». Контроль на вас — плашкой с оставшимся временем. HP, MP и сила полёта тонкими полосами.",
     "zh-Hant": "自訂技能列：新增技能列，把技能與增益放到任一列，並為每列選擇樣式：方形或圓形圖示，或附名稱的計時條。增益顯示疊加層數；技能就緒時可發光。依職業的預設組合，附「下一個預設組合」按鈕。自身的控制效果以橫幅顯示剩餘時間。你的 HP、MP 與飛行力以細條顯示，並附上增益。",
     "zh-Hans": "自定义技能栏：添加技能栏，把技能与增益放到任一栏，并为每栏选择样式：方形或圆形图标，或带名称的计时条。增益显示叠加层数；技能就绪时可发光。按职业的预设方案，附“下一个预设方案”按钮。自身的控制效果以横幅显示剩余时间。你的 HP、MP 与飞行力以细条显示，并附上增益。"
-  },
-  {
-    "version": "0.2.16",
-    "en": "Icons no longer drop off with a larger Windows Text size. New Grows option: Centered. Several Cleric icons fixed. Switching characters quickly no longer loads the wrong setup. Icons come back after a widget failed to open. Each alert sounds only once.",
-    "ko": "Windows 텍스트 크기가 커도 아이콘이 사라지지 않습니다. '늘어나는 방향'에 '가운데' 추가. 여러 치유성 아이콘 수정. 캐릭터를 빠르게 바꿔도 다른 설정을 불러오지 않습니다. 위젯 창이 열리지 않았을 때도 아이콘이 다시 나타납니다. 알림은 한 번만 울립니다.",
-    "ja": "Windowsのテキストのサイズが大きくてもアイコンが消えなくなりました。「伸びる方向」に「中央」を追加。いくつかのクレリックのアイコンを修正。キャラクターをすばやく切り替えても別の設定を読み込みません。ウィジェットが開けなかったときもアイコンが戻ります。通知は一度だけ鳴ります。",
-    "de": "Symbole fallen bei größerer Windows-Textgröße nicht mehr weg. „Wächst nach“: neu Beide Seiten. Mehrere Kleriker-Symbole korrigiert. Schneller Charakterwechsel lädt keine falschen Einstellungen mehr. Symbole kommen zurück, wenn ein Widget nicht aufging. Jeder Hinweis ertönt nur einmal.",
-    "fr": "Les icônes ne disparaissent plus avec un texte Windows plus grand. « S'étend vers » : Les deux côtés, nouveau. Icônes du Clerc corrigées. Changer vite de personnage ne charge plus le mauvais réglage. Les icônes reviennent si un widget n'a pas pu s'ouvrir. Chaque alerte sonne une fois.",
-    "es": "Los iconos ya no se pierden con un texto de Windows más grande. «Crece hacia»: nuevo Ambos lados. Iconos de Clérigo corregidos. Cambiar rápido de personaje ya no carga la configuración equivocada. Los iconos vuelven si un widget no pudo abrirse. Cada alerta suena una vez.",
-    "pt": "Os ícones não somem mais com um texto do Windows maior. “Cresce para”: novo Ambos os lados. Ícones de Clérigo corrigidos. Trocar de personagem rápido não carrega mais a configuração errada. Os ícones voltam se um widget não abriu. Cada alerta toca só uma vez.",
-    "ru": "Значки больше не пропадают при крупном тексте Windows. «Растёт»: новый вариант «От центра». Исправлены значки Целителя. Быстрая смена персонажа больше не загружает чужие настройки. Значки возвращаются, если виджет не открылся. Каждое оповещение звучит один раз.",
-    "zh-Hant": "Windows 文字大小較大時圖示不再消失。「延伸方向」新增「置中」。修正多個治癒聖圖示。快速切換角色時不再載入錯誤的設定。小工具開啟失敗後圖示會重新出現。每個提醒只響一次。",
-    "zh-Hans": "Windows 文本大小较大时图标不再消失。“延伸方向”新增“居中”。修正多个治愈圣图标。快速切换角色时不再加载错误的设置。小组件打开失败后图标会重新出现。每个提醒只响一次。"
   }
 ]

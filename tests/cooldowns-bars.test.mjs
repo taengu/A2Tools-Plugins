@@ -97,14 +97,23 @@ function window_controls() {
 test("HP and mana: the sheet's maximum, raised by a value above it, kept per character", () => {
   const { api } = engine();
   assert.equal(api.vitals().hp, null);
+  // Type 1 is the mana, its maximum 8 (#205); 2 and 9, if they come, the HP.
   api.onResources({ head: 3, values: [{ type: 1, value: 5000 }, { type: 8, value: 10000 }, { type: 2, value: 300 }, { type: 9, value: 600 }] });
-  assert.deepEqual({ ...api.vitals().hp }, { v: 5000, max: 10000 });
-  assert.deepEqual({ ...api.vitals().mp }, { v: 300, max: 600 });
+  assert.deepEqual({ ...api.vitals().mp }, { v: 5000, max: 10000 });
+  assert.deepEqual({ ...api.vitals().hp }, { v: 300, max: 600 });
   api.onResources({ head: 1, values: [{ type: 1, value: 12000 }] });
-  assert.deepEqual({ ...api.vitals().hp }, { v: 12000, max: 12000 });
-  assert.equal(api.mine.resMax.hp, 12000);
+  assert.deepEqual({ ...api.vitals().mp }, { v: 12000, max: 12000 });
+  assert.equal(api.mine.resMax2.mp, 12000);
   api.onResources({ head: 1, values: [{ type: 99, value: 1 }] });
-  assert.equal(api.vitals().hp.v, 12000, "a record with an unknown resource is not read");
+  assert.equal(api.vitals().mp.v, 12000, "a record with an unknown resource is not read");
+});
+
+test("the mana alone, as the game sends it: no HP to show", () => {
+  const { api } = engine();
+  api.onResources({ head: 3, values: [{ type: 8, value: 342800 }, { type: 10, value: 158000 }, { type: 13, value: 669807 }] });
+  api.onResources({ head: 1, values: [{ type: 1, value: 111600 }] });
+  assert.deepEqual({ ...api.vitals().mp }, { v: 111600, max: 342800 });
+  assert.equal(api.vitals().hp, null);
 });
 
 test("presets: a class's preset is taken by its characters and follows changes", () => {

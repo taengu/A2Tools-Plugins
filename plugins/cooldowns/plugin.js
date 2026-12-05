@@ -591,15 +591,21 @@ function onBuffRemoved(d, at) {
 
 // 00 8D: HP 1, MP 2, FP 6 and their maximums 8, 9, 13 (EResource + 1). The
 // maximums come only in the whole sheet at login; they are kept per
-// character (mine.resMax), and raised to any value read above them, so a
+// character (mine.resMax2), and raised to any value read above them, so a
 // meter started mid-session learns them once you are full.
-const RES = { hp: [1, 8], mp: [2, 9], fp: [6, 13] };
+// Not as EResource's names have them for the first two: type 1 is the mana
+// (3,428 of 3,428 here, a Sorcerer's MP bar going with it, #205) and its
+// maximum 8 the only one of the two in the login sheet. Type 2 never came in
+// any capture: if it is your HP, it comes as you are hurt; its bar shows
+// only once it has.
+const RES = { hp: [2, 9], mp: [1, 8], fp: [6, 13] };
 function onResources(d) {
   const head = Number(d?.head);
   const values = Array.isArray(d?.values) ? d.values : [];
   if (!(head >= 1 && head <= 3) || !values.length) return;
   if (values.some((v) => !(Number(v.type) >= 1 && Number(v.type) <= 14))) return;
-  const max = (mine.resMax ||= {});
+  // Kept anew from 0.3.4: before, "hp" held the mana's maximum.
+  const max = (mine.resMax2 ||= {});
   let saved = false;
   for (const v of values) live.res.set(Number(v.type), Number(v.value));
   for (const [key, [cur, top]] of Object.entries(RES)) {
@@ -619,7 +625,7 @@ function vitals() {
   const out = {};
   for (const [key, [cur]] of Object.entries(RES)) {
     const v = live.res.get(cur);
-    const m = mine.resMax?.[key] || 0;
+    const m = mine.resMax2?.[key] || 0;
     out[key] = v == null ? null : { v, max: Math.max(m, v) };
   }
   return out;
