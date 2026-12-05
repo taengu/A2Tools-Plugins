@@ -28,6 +28,17 @@ test("a count's rises are gains; a drop is a reset only once a reset has passed"
   assert.equal(c.total, 650);
 });
 
+test("a drop and back (a meter's stale reading) counts only what is above where it was", () => {
+  const c = {};
+  L.countStep(c, 100_000, T);
+  assert.equal(L.countStep(c, 100_900, T + MIN), 900);
+  assert.equal(L.countStep(c, 100_000, T + MIN + 1000), 0, "back to the login's for a moment");
+  assert.equal(L.countStep(c, 101_800, T + MIN + 4000), 900, "not 1,800: 900 of it was counted");
+  assert.equal(L.countStep(c, 100_000, T + 2 * MIN), 0);
+  assert.equal(L.countStep(c, 102_700, T + 2 * MIN + 3000), 900);
+  assert.equal(c.total, 2_700);
+});
+
 test("Kinah today and the week's Abyss Points: gains, the daily reset, a character switch", () => {
   const sessions = {};
   const s = L.switchTo(sessions, "main", T);

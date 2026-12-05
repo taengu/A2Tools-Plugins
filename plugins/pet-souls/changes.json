@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.13",
+    "en": "Abyss Points per hour: no longer counts the same points again after each kill (it could show over a million gained in under an hour).",
+    "ko": "시간당 어비스 포인트: 처치할 때마다 같은 포인트를 다시 세던 문제를 고쳤습니다 (한 시간도 안 돼 100만 이상으로 나올 수 있었습니다).",
+    "ja": "1時間あたりのアビスポイント：撃破のたびに同じポイントを数え直していた問題を修正しました（1時間足らずで100万以上と出ることがありました）。",
+    "de": "Abyss-Punkte pro Stunde: dieselben Punkte werden nicht mehr nach jedem Kill erneut gezählt (es konnten über eine Million in unter einer Stunde erscheinen).",
+    "fr": "Points abyssaux par heure : les mêmes points ne sont plus recomptés après chaque élimination (plus d'un million pouvait s'afficher en moins d'une heure).",
+    "es": "Puntos del Abismo por hora: ya no se vuelven a contar los mismos puntos tras cada baja (podía mostrar más de un millón en menos de una hora).",
+    "pt": "Pontos do Abismo por hora: os mesmos pontos não são mais contados de novo a cada abate (podia mostrar mais de um milhão em menos de uma hora).",
+    "ru": "Очки Бездны в час: одни и те же очки больше не учитываются заново после каждого убийства (могло показывать больше миллиона меньше чем за час).",
+    "zh-Hant": "每小時深淵點數：不再於每次擊殺後重複計算相同點數（先前可能在不到一小時內顯示超過一百萬）。",
+    "zh-Hans": "每小时深渊点数：不再在每次击杀后重复计算相同点数（之前可能在不到一小时内显示超过一百万）。"
+  },
+  {
     "version": "0.8.12",
     "en": "Kinah tab: Kinah and Abyss Points per hour this session and over the last hour, and a spending log for Kinah, Abyss Points and the other currencies: how much, when, what came or went with it, and the map you were on.",
     "ko": "키나 탭: 이번 세션과 최근 1시간의 시간당 키나·어비스 포인트, 그리고 키나·어비스 포인트·기타 재화의 지출 기록(얼마를, 언제, 함께 얻거나 사용한 아이템, 당시 지역).",
@@ -50,18 +63,5 @@
     "ru": "Сбор: больше периодов (15 и 30 минут, 2, 4 и 8 часов, вчера), доля неудач по каждому ресурсу и список сборов по 20 на странице с поиском. Список питомцев больше не показывается под ним.",
     "zh-Hant": "採集：更多期間（15、30 分鐘，2、4、8 小時，昨天）、各採集點的失敗率，以及每頁 20 筆並可搜尋的採集列表。下方不再顯示寵物列表。",
     "zh-Hans": "采集：更多期间（15、30 分钟，2、4、8 小时，昨天）、各采集点的失败率，以及每页 20 条并可搜索的采集列表。下方不再显示宠物列表。"
-  },
-  {
-    "version": "0.8.8",
-    "en": "Gathering: what you gathered in the last hour, your latest session (until a 15-minute break) or any period, every item with how many and about how many per hour, extras included. Drops, Gathering lists every item you gather too.",
-    "ko": "채집: 최근 1시간, 최근 세션(15분 쉬기 전까지) 또는 원하는 기간에 채집한 모든 아이템을 개수와 시간당 개수와 함께 표시합니다(추가 보상 포함). 드롭의 채집에도 채집한 모든 아이템이 나옵니다.",
-    "ja": "採集：直近1時間、直近のセッション（15分休むまで）または任意の期間に採集したすべてのアイテムを、個数と1時間あたりの個数とともに表示（追加報酬を含む）。ドロップの採集にも採集したすべてのアイテムを表示します。",
-    "de": "Sammeln: was du in der letzten Stunde, deiner letzten Sitzung (bis zu 15 Minuten Pause) oder einem beliebigen Zeitraum gesammelt hast, jeder Gegenstand mit Anzahl und etwa pro Stunde, Extras inklusive. Auch Beute, Sammeln listet jeden gesammelten Gegenstand.",
-    "fr": "Récolte : ce que vous avez récolté pendant la dernière heure, votre dernière session (jusqu'à 15 minutes de pause) ou toute période, chaque objet avec la quantité et environ combien par heure, bonus compris. Butin, Récolte liste aussi chaque objet récolté.",
-    "es": "Recolección: lo que recolectaste en la última hora, tu última sesión (hasta una pausa de 15 minutos) o cualquier periodo, cada objeto con cuántos y unos cuántos por hora, extras incluidos. Botín, Recolección también lista cada objeto recolectado.",
-    "pt": "Coleta: o que você coletou na última hora, na sua última sessão (até uma pausa de 15 minutos) ou em qualquer período, cada item com quantos e cerca de quantos por hora, extras incluídos. Saque, Coleta também lista cada item coletado.",
-    "ru": "Сбор: что вы собрали за последний час, последнюю сессию (до перерыва в 15 минут) или любой период — каждый предмет с количеством и примерно в час, включая бонусы. В «Добыча, Сбор» тоже показан каждый собранный предмет.",
-    "zh-Hant": "採集：最近 1 小時、最近一段（直到休息 15 分鐘）或任何期間採集到的每種物品，以及數量與約每小時數量（含額外獎勵）。掉落的採集也會列出你採集的每種物品。",
-    "zh-Hans": "采集：最近 1 小时、最近一段（直到休息 15 分钟）或任何期间采集到的每种物品，以及数量与约每小时数量（含额外奖励）。掉落的采集也会列出你采集的每种物品。"
   }
 ]

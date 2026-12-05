@@ -53,9 +53,17 @@
   function countStep(c, value, at, { settling = false, reset = false } = {}) {
     if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return 0;
     let gain = 0;
+    if (settling || reset) c.high = null;
     if (c.last != null && !settling) {
-      if (value >= c.last) gain = value - c.last;
-      else if (reset) gain = value;
+      if (value >= c.last) {
+        // Back past where it was before a drop: only what is above that is
+        // new. Meters to 2.1.12 dropped the week's Abyss Points back to the
+        // login's for 3 s after each kill, and each climb back was counted
+        // again (1.16M AP in 40 min).
+        gain = c.high != null && value >= c.high ? value - c.high : value - c.last;
+        if (c.high != null && value >= c.high) c.high = null;
+      } else if (reset) gain = value;
+      else c.high = Math.max(c.high ?? 0, c.last);
     }
     c.last = value;
     c.at = at;
