@@ -473,6 +473,7 @@ body.tab-achv > :not(.tabs):not(.achvView):not(script) { display: none !importan
 .achvSearch { flex: 1; min-width: 120px; padding: 3px 8px; }
 .achvOverlay { display: flex; gap: 4px; align-items: center; cursor: pointer; }
 .achvOverlay input { margin: 0; accent-color: var(--accent); }
+.achvGrow { display: flex; gap: 6px; align-items: center; }
 .achvSummary { display: flex; gap: 10px; align-items: baseline; margin: 8px 0 4px; font-size: 12px; }
 .achvSummary strong { font-weight: 600; }
 .achvAsOf { color: var(--dim); font-size: 11px; }

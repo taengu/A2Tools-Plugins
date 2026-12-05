@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.29",
+    "en": "Achievements: new Grows option for the tracker. Up keeps its bottom edge in place as you track more, for a tracker left low on the screen.",
+    "ko": "업적: 추적 창에 늘어나는 방향 옵션이 생겼습니다. 위로를 고르면 더 추적해도 아래쪽 가장자리가 그대로 있어, 화면 아래쪽에 둔 추적 창에 알맞습니다.",
+    "ja": "実績：追跡ウィンドウに「伸びる方向」を追加。上へを選ぶと、追跡を増やしても下端が動かず、画面下に置いたウィンドウに便利です。",
+    "de": "Erfolge: neue Option „Wächst“ für den Tracker. Nach oben hält seine Unterkante beim Verfolgen weiterer Erfolge an ihrem Platz, für einen Tracker unten am Bildschirm.",
+    "fr": "Exploits : nouvelle option « S'agrandit » pour le suivi. Vers le haut garde son bord inférieur en place quand vous suivez plus d'exploits, pour un suivi placé en bas de l'écran.",
+    "es": "Logros: nueva opción «Crece» para el seguimiento. Hacia arriba mantiene fijo su borde inferior al seguir más logros, para un seguimiento colocado abajo en la pantalla.",
+    "pt": "Conquistas: nova opção Cresce para o acompanhamento. Para cima mantém a borda inferior no lugar ao acompanhar mais, para um acompanhamento deixado embaixo na tela.",
+    "ru": "Достижения: новая настройка «Растёт» для трекера. «Вверх» оставляет на месте нижний край, когда вы отслеживаете больше, — для трекера внизу экрана.",
+    "zh-Hant": "成就：追蹤視窗新增「延伸方向」選項。選「向上」時，追蹤更多成就也不會移動底邊，適合放在畫面下方的追蹤視窗。",
+    "zh-Hans": "成就：追踪窗口新增“延伸方向”选项。选“向上”时，追踪更多成就也不会移动底边，适合放在屏幕下方的追踪窗口。"
+  },
+  {
     "version": "1.4.28",
     "en": "Items kept in the Server Storage, which meter 2.1.12 also reports, aren't added to each character's counts.",
     "ko": "미터 2.1.12부터 함께 전달되는 서버 창고의 아이템은 캐릭터별 수치에 더하지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Вкладка «Призвание»: показ значков и названий, и «Только нужные награды», оставляющее в каждом задании лишь их. Достижения снова видны после входа: список приходил раньше, чем игра называла персонажа, и терялся. «Закрепить трекер»: щелчки проходят.",
     "zh-Hant": "使命分頁：顯示圖示與名稱，以及「只顯示想要的獎勵」，讓每個任務只列出想要的獎勵。 登入後成就會正常顯示：遊戲在告知角色前就送出清單，導致遺失。 鎖定追蹤視窗後，點擊可穿透。",
     "zh-Hans": "使命分页：显示图标与名称，以及“只显示想要的奖励”，让每个任务只列出想要的奖励。 登录后成就会正常显示：游戏在告知角色前就发送清单，导致丢失。 锁定追踪窗口后，点击可穿透。"
-  },
-  {
-    "version": "1.4.24",
-    "en": "New Duty tab: each Daily Duty offer's rewards and chances, taken or handed in, added up per character; mark rewards you want. New Achievements tab: each character's achievements with progress, steps and rewards to claim; star up to 10 to track them in a small window over the game.",
-    "ko": "새 사명 탭: 사명 임무마다 보상과 확률, 수락·완료 여부, 캐릭터별 보상 합계를 보여 주고 원하는 보상을 표시할 수 있습니다. 새 업적 탭: 캐릭터마다 업적의 진행도, 단계, 받을 보상을 보여 주며, 별표로 최대 10개를 추적하면 게임 위 작은 창에 표시됩니다.",
-    "ja": "新しい使命タブ：使命の依頼ごとの報酬と確率、受注・完了、キャラクター別の報酬合計を表示し、欲しい報酬に印を付けられます。新しい実績タブ：キャラクターごとの実績の進行度・段階・受け取れる報酬を表示し、星で最大10件を追跡するとゲーム上の小さなウィンドウに表示されます。",
-    "de": "Neuer Pflichten-Tab: Belohnungen und Chancen aller Angebote, angenommen oder abgegeben, je Charakter zusammengezählt; Wunschbelohnungen markieren. Neuer Tab Erfolge: Fortschritt, Stufen und abholbare Belohnungen je Charakter; bis zu 10 per Stern in einem kleinen Fenster über dem Spiel verfolgen.",
-    "fr": "Nouvel onglet Vocations : récompenses et chances de chaque offre, acceptée ou rendue, additionnées par personnage ; marquez celles voulues. Nouvel onglet Exploits : progression, étapes et récompenses à recevoir par personnage ; suivez-en jusqu'à 10 dans une petite fenêtre sur le jeu.",
-    "es": "Nueva pestaña Campañas: recompensas y probabilidades de cada oferta, aceptada o entregada, sumadas por personaje; marca las que quieres. Nueva pestaña Logros: progreso, etapas y recompensas por recibir de cada personaje; sigue hasta 10 en una ventana pequeña sobre el juego.",
-    "pt": "Nova aba Dever: recompensas e chances de cada oferta, aceita ou entregue, somadas por personagem; marque as que quer. Nova aba Conquistas: progresso, etapas e recompensas a receber de cada personagem; acompanhe até 10 numa janela pequena sobre o jogo.",
-    "ru": "Новая вкладка «Призвание»: награды и шансы заданий, взятые и сданные, сумма по персонажу; отмечайте нужные награды. Новая вкладка «Достижения»: прогресс, этапы и ждущие награды каждого персонажа; до 10 можно отслеживать в маленьком окне поверх игры.",
-    "zh-Hant": "新增使命分頁：每個使命任務的獎勵與機率、接受或完成狀態，並按角色合計獎勵；可標記想要的獎勵。新增成就分頁：每個角色的成就進度、階段與可領取獎勵；用星號追蹤最多 10 個，顯示在遊戲上方的小視窗中。",
-    "zh-Hans": "新增使命分页：每个使命任务的奖励与概率、接受或完成状态，并按角色合计奖励；可标记想要的奖励。新增成就分页：每个角色的成就进度、阶段与可领取奖励；用星标追踪最多 10 个，显示在游戏上方的小窗口中。"
   }
 ]

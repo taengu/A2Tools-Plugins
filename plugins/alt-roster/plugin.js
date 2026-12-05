@@ -1413,6 +1413,8 @@ function renderAchv() {
   $(".achvOverlayOn").checked = state.prefs.achvOverlay !== false;
   $(".achvLockOn").checked = state.prefs.achvLock === true;
   $(".achvLockOn").disabled = state.prefs.achvOverlay === false;
+  $(".achvGrowPick").value = state.prefs.achvGrow === "up" ? "up" : "down";
+  $(".achvGrowPick").disabled = state.prefs.achvOverlay === false;
 
   const q = $(".achvSearch").value.trim().toLowerCase();
   const filter = state.prefs.achvFilter || "all";
@@ -1556,6 +1558,13 @@ $(".achvLockOn").addEventListener("change", (e) => {
   save();
   sendTracked();
 });
+// Which way the tracker grows as achievements are tracked or untracked: down
+// keeps its top edge where it was left, up its bottom edge (for a tracker
+// left low on the screen).
+$(".achvGrowPick").addEventListener("change", (e) => {
+  state.prefs.achvGrow = e.target.value === "up" ? "up" : "down";
+  save();
+});
 
 // The window over the game: who plays (else the last who did), their
 // tracked achievements in the order picked. Closed with none tracked, or
@@ -1591,7 +1600,25 @@ async function sendTracked() {
   if (key === achvSentKey && achvOpen) return;
   achvSentKey = key;
   const size = { width: 300, height: 34 + items.length * 46 };
+  // Growing up: the bottom edge stays put, so the window moves by what its
+  // height changes, from where it is now (open) or opens again (its top
+  // left as it was left, its last height kept in the prefs).
+  const was = Number(state.prefs.achvHeight) || 0;
+  const up = state.prefs.achvGrow === "up" && was > 0 && was !== size.height
+    && typeof a2.widgets.where === "function" && typeof a2.widgets.place === "function";
+  const before = up && achvOpen ? await a2.widgets.where(ACHV_WIDGET).catch(() => null) : null;
   if (await a2.widgets.open(ACHV_WIDGET, size).then(() => true, () => false)) {
+    const at = up ? before || await a2.widgets.where(ACHV_WIDGET).catch(() => null) : null;
+    if (at) {
+      // where and place are in screen pixels; the sizes in CSS px.
+      const scale = typeof devicePixelRatio === "number" && devicePixelRatio > 0 ? devicePixelRatio : 1;
+      const y = Math.round(at.y + (was - size.height) * scale);
+      if (y !== at.y) await a2.widgets.place(ACHV_WIDGET, { x: at.x, y }).catch(() => {});
+    }
+    if (state.prefs.achvHeight !== size.height) {
+      state.prefs.achvHeight = size.height;
+      save();
+    }
     achvOpen = true;
     sendWidget(ACHV_WIDGET, data);
   }
@@ -1781,6 +1808,10 @@ function applyLanguage() {
   $(".achvOverlay").title = t.achvOverlayTip;
   $(".achvLock span").textContent = t.achvLock;
   $(".achvLock").title = t.achvLockTip;
+  $(".achvGrow span").textContent = t.achvGrow;
+  $(".achvGrow").title = t.achvGrowTip;
+  $(".achvGrowPick").options[0].textContent = t.achvGrowDown;
+  $(".achvGrowPick").options[1].textContent = t.achvGrowUp;
   achvKey = "";
   $(".search").placeholder = t.search;
   $(".sort").title = t.order;
