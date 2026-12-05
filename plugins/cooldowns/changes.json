@@ -1,16 +1,16 @@
 [
   {
-    "version": "0.3.4",
-    "en": "On you: the MP bar shows your mana; it was shown as your HP. The HP bar appears once the game has sent your HP.",
-    "ko": "내 상태: MP 바가 마나를 보여 줍니다. 그동안 HP로 표시되었습니다. HP 바는 게임이 HP를 보낸 뒤에 나타납니다.",
-    "ja": "自分：MPバーがマナを表示するようになりました（これまではHPとして表示されていました）。HPバーはゲームがHPを送ってから表示されます。",
-    "de": "Bei dir: Der MP-Balken zeigt dein Mana; es wurde als HP angezeigt. Der HP-Balken erscheint, sobald das Spiel deine HP geschickt hat.",
-    "fr": "Sur vous : la barre de PM affiche votre mana, qui s'affichait comme vos PV. La barre de PV apparaît dès que le jeu a envoyé vos PV.",
-    "es": "Sobre ti: la barra de PM muestra tu maná; se mostraba como tus PV. La barra de PV aparece cuando el juego ha enviado tus PV.",
-    "pt": "Em você: a barra de MP mostra sua mana; ela aparecia como seu HP. A barra de HP aparece quando o jogo enviar seu HP.",
-    "ru": "На вас: полоса MP показывает ману — раньше она показывалась как HP. Полоса HP появится, когда игра пришлёт ваше HP.",
-    "zh-Hant": "自身：MP 條顯示你的魔力（之前被顯示為 HP）。HP 條會在遊戲送出你的 HP 後出現。",
-    "zh-Hans": "自身：MP 条显示你的魔力（之前被显示为 HP）。HP 条会在游戏发送你的 HP 后出现。"
+    "version": "0.3.5",
+    "en": "On you: the HP bar shows your HP and the MP bar your mana (the HP bar showed your mana). Your HP needs meter 2.1.13.",
+    "ko": "내 상태: HP 바는 HP를, MP 바는 마나를 보여 줍니다 (그동안 HP 바에 마나가 표시되었습니다). HP는 미터 2.1.13이 필요합니다.",
+    "ja": "自分：HPバーがHPを、MPバーがマナを表示するようになりました（これまではHPバーにマナが表示されていました）。HPにはメーター 2.1.13 が必要です。",
+    "de": "Bei dir: Der HP-Balken zeigt deine HP, der MP-Balken dein Mana (der HP-Balken zeigte dein Mana). Deine HP brauchen Meter 2.1.13.",
+    "fr": "Sur vous : la barre de PV affiche vos PV et celle de PM votre mana (la barre de PV affichait votre mana). Vos PV demandent le meter 2.1.13.",
+    "es": "Sobre ti: la barra de PV muestra tus PV y la de PM tu maná (la barra de PV mostraba tu maná). Tus PV requieren el medidor 2.1.13.",
+    "pt": "Em você: a barra de HP mostra seu HP e a de MP sua mana (a barra de HP mostrava sua mana). Seu HP requer o medidor 2.1.13.",
+    "ru": "На вас: полоса HP показывает ваше HP, полоса MP — ману (раньше полоса HP показывала ману). Для HP нужен метр 2.1.13.",
+    "zh-Hant": "自身：HP 條顯示你的 HP，MP 條顯示你的魔力（之前 HP 條顯示的是魔力）。HP 需要 2.1.13 版計量器。",
+    "zh-Hans": "自身：HP 条显示你的 HP，MP 条显示你的魔力（之前 HP 条显示的是魔力）。HP 需要 2.1.13 版计量器。"
   },
   {
     "version": "0.3.3",

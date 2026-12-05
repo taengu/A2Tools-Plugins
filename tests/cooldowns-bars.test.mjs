@@ -21,7 +21,7 @@ function engine({ prefs = {}, now = 1000 } = {}) {
     function renderSkills() {}
     prefs = { ...prefs, ...${JSON.stringify(prefs)} };
     globalThis.api = {
-      migratePrefs, barList, skillBarId, buffBarId, sizeFor, slots, crowdControl, onBuffAdded, onSkill, onResources, vitals,
+      migratePrefs, barList, skillBarId, buffBarId, sizeFor, slots, crowdControl, onBuffAdded, onSkill, onResources, onHp, vitals,
       applyPreset, followPreset, syncPreset, snapshot, buffKey,
       get mine() { return mine; }, set mine(v) { mine = v; },
       get prefs() { return prefs; }, set prefs(v) { prefs = v; },
@@ -106,6 +106,21 @@ test("HP and mana: the sheet's maximum, raised by a value above it, kept per cha
   assert.equal(api.mine.resMax2.mp, 12000);
   api.onResources({ head: 1, values: [{ type: 99, value: 1 }] });
   assert.equal(api.vitals().mp.v, 12000, "a record with an unknown resource is not read");
+});
+
+test("your HP from the meter, its maximum the highest seen", () => {
+  const { api } = engine();
+  api.onHp(19580);
+  assert.deepEqual({ ...api.vitals().hp }, { v: 19580, max: 19580 });
+  api.onHp(8365);
+  assert.deepEqual({ ...api.vitals().hp }, { v: 8365, max: 19580 });
+  assert.equal(api.mine.resMax2.hpLive, 19580);
+  api.onHp(null);
+  assert.equal(api.vitals().hp, null, "not known (another character, not yet read)");
+  // The game's maximum when it has sent one: a buff's higher HP seen before
+  // doesn't keep the bar short of full.
+  api.onHp(18000, 18000);
+  assert.deepEqual({ ...api.vitals().hp }, { v: 18000, max: 18000 });
 });
 
 test("the mana alone, as the game sends it: no HP to show", () => {

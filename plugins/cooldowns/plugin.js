@@ -285,6 +285,9 @@ const live = {
   clock: null, // the server's clock minus ours (buff ends are in its time)
   // Your resources as last read (00 8D): type -> value, in hundredths.
   res: new Map(),
+  // Your HP from the meter (a2.on("hp"), 2.1.13 on): null until known.
+  hp: null,
+  hpMax: null,
 };
 
 // How far measured cooldowns are below base: the median ratio, one per base
@@ -620,6 +623,20 @@ function onResources(d) {
   if (saved) saveMine();
   vitalsSoon();
 }
+// Your HP and its maximum, from the meter (2.1.13 on). The game's maximum
+// when it has sent one; else the highest seen, kept per character.
+function onHp(hp, max) {
+  live.hp = typeof hp === "number" && hp >= 0 ? hp : null;
+  live.hpMax = typeof max === "number" && max > 0 ? max : null;
+  if (live.hp != null) {
+    const max = (mine.resMax2 ||= {});
+    if (live.hp > (max.hpLive || 0)) {
+      max.hpLive = live.hp;
+      saveMine();
+    }
+  }
+  vitalsSoon();
+}
 // What the HP and mana bars show: each resource's value and maximum.
 function vitals() {
   const out = {};
@@ -628,6 +645,7 @@ function vitals() {
     const m = mine.resMax2?.[key] || 0;
     out[key] = v == null ? null : { v, max: Math.max(m, v) };
   }
+  if (live.hp != null) out.hp = { v: live.hp, max: Math.max(live.hpMax || mine.resMax2?.hpLive || 0, live.hp) };
   return out;
 }
 
@@ -1699,6 +1717,7 @@ a2.on("decoded:buff-added", (d, meta) => onBuffAdded(d, atOf(meta)));
 a2.on("decoded:buff-changed", (d, meta) => onBuffChanged(d, atOf(meta)));
 a2.on("decoded:buff-removed", (d, meta) => onBuffRemoved(d, atOf(meta)));
 a2.on("decoded:resources", (d) => onResources(d));
+a2.on("hp", (d) => onHp(d?.hp, d?.max));
 a2.on("character", (c) => loadCharacter(c));
 a2.on("game", (d) => {
   const open = !!(d && d.running);
