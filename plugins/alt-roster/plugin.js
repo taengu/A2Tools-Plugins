@@ -242,6 +242,7 @@ a2.on("character", (c) => {
   if (key !== current || Date.now() - (ch.seen || 0) > 300_000) ch.seen = Date.now();
   current = key;
   if (achvHeld && key !== achvHeld.was) fileHeld(key);
+  if (rewardsHeld && key !== rewardsHeld.was) fileRewards(key);
   save();
   render();
   checkCubes();
@@ -250,17 +251,34 @@ a2.on("character", (c) => {
 // The Expedition window's Guaranteed Reward progress (decoder 12 57, at
 // login): each party dungeon with progress, its count and whether the reward
 // was taken. One missing has none yet. Kept whole, as the game said it.
+// It comes with the login's lists, 3-4 s before the game names who logged in
+// (2026-12-06, three switches): filed with who was playing, each character
+// got the one played before's (xanthic). So it waits as a login's
+// achievements do: for the next character named who isn't the one playing
+// when it came, else REWARDS_HOLD (the same one logged in again), and then
+// goes to whoever plays by then.
+const REWARDS_HOLD = 10_000;
+let rewardsHeld = null; // { v, was: current, timer }
+function fileRewards(key) {
+  const held = rewardsHeld;
+  if (!held) return;
+  rewardsHeld = null;
+  clearTimeout(held.timer);
+  const ch = key ? state.chars[key] : null;
+  if (!ch) return;
+  ch.rewards = { at: Date.now(), v: held.v };
+  save();
+  render();
+}
 a2.on("decoded:dungeon-rewards", (d) => {
-  const ch = state.chars[current];
-  if (!ch || !Array.isArray(d?.list)) return;
+  if (!Array.isArray(d?.list)) return;
   const v = {};
   for (const r of d.list) {
     if (!dungeonOf(r?.dungeon)) continue;
     v[r.dungeon] = [Number(r.progress) || 0, r.claimed ? 1 : 0];
   }
-  ch.rewards = { at: Date.now(), v };
-  save();
-  render();
+  if (rewardsHeld) clearTimeout(rewardsHeld.timer);
+  rewardsHeld = { v, was: current, timer: setTimeout(() => fileRewards(current), REWARDS_HOLD) };
 });
 
 // The Abyss Artifact Siege (permission "feed:boss-timers"): who holds each
@@ -1886,6 +1904,14 @@ function applyLanguage() {
     if (!real) continue;
     for (const [field, value] of Object.entries(ch)) if (real[field] == null) real[field] = value;
     delete state.chars[key];
+    merged = true;
+  }
+  // Guaranteed Rewards kept before 1.4.31 can be the character played
+  // before's (above): dropped once, each character's comes again at its
+  // next login.
+  if (!state.prefs.rewardsRefiled) {
+    for (const ch of Object.values(state.chars)) if (ch) delete ch.rewards;
+    state.prefs.rewardsRefiled = true;
     merged = true;
   }
   if (merged) save();

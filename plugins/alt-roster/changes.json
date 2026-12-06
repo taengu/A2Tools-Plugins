@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.31",
+    "en": "Content: Guaranteed Reward progress is kept with the character who logged in, not the one played before a switch. Progress saved before is cleared once: each character's shows ? until you log in to it again.",
+    "ko": "콘텐츠: 보장 보상 진행도가 캐릭터를 바꾸기 전에 플레이한 캐릭터가 아니라, 접속한 캐릭터에 저장됩니다. 이전에 저장된 진행도는 한 번 지워지며, 각 캐릭터로 다시 접속할 때까지 ?로 표시됩니다.",
+    "ja": "コンテンツ：確定報酬の進行度が、切り替え前にプレイしていたキャラクターではなく、ログインしたキャラクターに保存されます。以前に保存された進行度は一度消去され、各キャラクターに再びログインするまで ? と表示されます。",
+    "de": "Inhalte: Der Fortschritt garantierter Belohnungen wird beim eingeloggten Charakter gespeichert, nicht bei dem vor dem Wechsel gespielten. Bisher gespeicherter Fortschritt wird einmal gelöscht: Bei jedem Charakter steht ?, bis du dich wieder mit ihm einloggst.",
+    "fr": "Contenu : la progression des récompenses garanties est enregistrée pour le personnage connecté, et non pour celui joué avant le changement. La progression enregistrée auparavant est effacée une fois : chaque personnage affiche ? jusqu'à votre prochaine connexion avec lui.",
+    "es": "Contenido: el progreso de las recompensas garantizadas se guarda con el personaje que inicia sesión, no con el que jugabas antes del cambio. El progreso guardado antes se borra una vez: cada personaje muestra ? hasta que vuelvas a entrar con él.",
+    "pt": "Conteúdo: o progresso das recompensas garantidas fica com o personagem que entrou, não com o jogado antes da troca. O progresso salvo antes é apagado uma vez: cada personagem mostra ? até você entrar com ele de novo.",
+    "ru": "Контент: прогресс гарантированных наград сохраняется за вошедшим персонажем, а не за тем, кем вы играли до смены. Сохранённый ранее прогресс один раз очищается: у каждого персонажа будет ?, пока вы снова не зайдёте за него.",
+    "zh-Hant": "內容：保底獎勵進度會記在登入的角色上，而不是切換前遊玩的角色。先前儲存的進度會清除一次：每個角色會顯示 ?，直到你再次登入該角色。",
+    "zh-Hans": "内容：保底奖励进度会记在登录的角色上，而不是切换前游玩的角色。之前保存的进度会清除一次：每个角色会显示 ?，直到你再次登录该角色。"
+  },
+  {
     "version": "1.4.30",
     "en": "Achievements: the tracker no longer leaves a frozen second copy on screen (Linux), showing a character you aren't playing.",
     "ko": "업적: 추적 창이 플레이하지 않는 캐릭터를 보여 주는 멈춘 두 번째 창을 더 이상 화면에 남기지 않습니다 (Linux).",
