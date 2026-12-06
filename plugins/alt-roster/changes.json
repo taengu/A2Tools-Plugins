@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.30",
+    "en": "Achievements: the tracker no longer leaves a frozen second copy on screen (Linux), showing a character you aren't playing.",
+    "ko": "업적: 추적 창이 플레이하지 않는 캐릭터를 보여 주는 멈춘 두 번째 창을 더 이상 화면에 남기지 않습니다 (Linux).",
+    "ja": "実績：プレイしていないキャラクターを表示する、止まった2つ目の追跡ウィンドウが画面に残らなくなりました（Linux）。",
+    "de": "Erfolge: Der Tracker lässt keine eingefrorene zweite Kopie mehr auf dem Bildschirm zurück, die einen Charakter zeigt, den du nicht spielst (Linux).",
+    "fr": "Succès : le suivi ne laisse plus à l'écran une seconde copie figée montrant un personnage que vous ne jouez pas (Linux).",
+    "es": "Logros: el seguimiento ya no deja en pantalla una segunda copia congelada con un personaje que no estás jugando (Linux).",
+    "pt": "Conquistas: o rastreador não deixa mais na tela uma segunda cópia congelada mostrando um personagem que você não está jogando (Linux).",
+    "ru": "Достижения: трекер больше не оставляет на экране застывшую вторую копию с персонажем, за которого вы не играете (Linux).",
+    "zh-Hant": "成就：追蹤視窗不再於畫面上留下顯示非目前角色、已凍結的第二個副本（Linux）。",
+    "zh-Hans": "成就：追踪窗口不再在屏幕上留下显示非当前角色、已冻结的第二个副本（Linux）。"
+  },
+  {
     "version": "1.4.29",
     "en": "Achievements: new Grows option for the tracker. Up keeps its bottom edge in place as you track more, for a tracker left low on the screen.",
     "ko": "업적: 추적 창에 늘어나는 방향 옵션이 생겼습니다. 위로를 고르면 더 추적해도 아래쪽 가장자리가 그대로 있어, 화면 아래쪽에 둔 추적 창에 알맞습니다.",
@@ -50,18 +63,5 @@
     "ru": "Если снять «Отслеживаемые на экране», трекер достижений закрывается, даже оставшийся открытым ранее; пустым он больше не висит.",
     "zh-Hant": "取消「在畫面上顯示追蹤的成就」會關閉成就追蹤視窗，包括先前留下的；不再留下空白視窗。",
     "zh-Hans": "取消“在画面上显示追踪的成就”会关闭成就追踪窗口，包括之前留下的；不再留下空白窗口。"
-  },
-  {
-    "version": "1.4.25",
-    "en": "Duty tab: Show icons and Show labels, and Show only rewards I want, which leaves just those in each offer's rewards. Achievements show again after a login: the game's list came before it named the character, and was lost. Lock tracker lets clicks through the achievements tracker.",
-    "ko": "사명 탭: 아이콘 표시와 이름 표시, 그리고 각 임무의 보상에서 원하는 보상만 남기는 '원하는 보상만 표시'. 로그인 후 업적이 다시 표시됩니다. 게임이 캐릭터를 알리기 전에 목록을 보내 누락되던 문제입니다. 추적 창 잠금으로 클릭이 업적 추적 창을 통과합니다.",
-    "ja": "使命タブ：アイコンの表示・名前の表示と、各依頼の報酬を欲しいものだけにする「欲しい報酬だけ表示」。 ログイン後に実績が表示されるようになりました。キャラクターが判明する前に一覧が届き、失われていました。 追跡ウィンドウを固定すると、クリックが通り抜けます。",
-    "de": "Pflichten-Tab: Symbole zeigen und Namen zeigen, dazu „Nur gewünschte Belohnungen zeigen“, das in jedem Angebot nur diese lässt. Erfolge erscheinen nach dem Einloggen wieder: Die Liste kam, bevor das Spiel den Charakter nannte, und ging verloren. „Tracker sperren“: Klicks gehen durch.",
-    "fr": "Onglet Vocations : afficher les icônes et les noms, et « Seulement les récompenses voulues », qui ne garde qu'elles dans chaque offre. Les exploits s'affichent de nouveau après la connexion : la liste arrivait avant que le jeu nomme le personnage et se perdait. Verrou du suivi : clics traversants.",
-    "es": "Pestaña Campañas: mostrar iconos y nombres, y «Solo las recompensas que quiero», que deja solo esas en cada oferta. Los logros vuelven a mostrarse al iniciar sesión: la lista llegaba antes de que el juego nombrara al personaje y se perdía. «Bloquear seguimiento»: los clics pasan.",
-    "pt": "Aba Dever: mostrar ícones e nomes, e “Só as recompensas que quero”, que deixa só essas em cada oferta. As conquistas voltam a aparecer após o login: a lista chegava antes de o jogo nomear o personagem e se perdia. “Travar acompanhamento”: cliques passam.",
-    "ru": "Вкладка «Призвание»: показ значков и названий, и «Только нужные награды», оставляющее в каждом задании лишь их. Достижения снова видны после входа: список приходил раньше, чем игра называла персонажа, и терялся. «Закрепить трекер»: щелчки проходят.",
-    "zh-Hant": "使命分頁：顯示圖示與名稱，以及「只顯示想要的獎勵」，讓每個任務只列出想要的獎勵。 登入後成就會正常顯示：遊戲在告知角色前就送出清單，導致遺失。 鎖定追蹤視窗後，點擊可穿透。",
-    "zh-Hans": "使命分页：显示图标与名称，以及“只显示想要的奖励”，让每个任务只列出想要的奖励。 登录后成就会正常显示：游戏在告知角色前就发送清单，导致丢失。 锁定追踪窗口后，点击可穿透。"
   }
 ]

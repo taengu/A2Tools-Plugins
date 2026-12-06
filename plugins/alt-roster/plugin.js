@@ -1574,7 +1574,16 @@ $(".achvGrowPick").addEventListener("change", (e) => {
 // leaves it up: unticking "Tracked on screen" then left an empty window.
 let achvOpen = null;
 let achvSentKey = "";
-async function sendTracked() {
+// One at a time: two at once (who plays named as the tracker said hello, at
+// start) both opened it before either knew it was open, and the meter made
+// two windows; the first stayed on screen frozen, the other character's
+// (Catson, KDE, 2026-12-06).
+let achvQueue = Promise.resolve();
+function sendTracked() {
+  achvQueue = achvQueue.then(sendTrackedNow, sendTrackedNow);
+  return achvQueue;
+}
+async function sendTrackedNow() {
   if (!canAlert()) return;
   const who = current && state.chars[current] ? current : state.prefs.achvLast;
   const ch = state.chars[who];
@@ -1655,7 +1664,15 @@ function alertLine(key, now) {
   return { name: ch.name, energy: `${fmt.format(est.basic)} / ${cap}`, note, full: est.full };
 }
 
-async function showAlert(keys, now) {
+// One at a time, as the tracker (sendTracked): two opens at once made two
+// windows.
+let alertQueue = Promise.resolve();
+function showAlert(keys, now) {
+  const run = () => showAlertNow(keys, now);
+  alertQueue = alertQueue.then(run, run);
+  return alertQueue;
+}
+async function showAlertNow(keys, now) {
   if (!canAlert()) return;
   const lines = keys.map((key) => alertLine(key, now)).filter(Boolean);
   if (!lines.length) {
