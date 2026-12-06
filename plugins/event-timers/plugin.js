@@ -2468,20 +2468,34 @@ function feedBusy(now) {
   });
 }
 
-// An error in the tick, kept so a report can say what it was: the last one
-// shows at the foot of Settings (and in the console).
-let lastError = null;
+// An error in the tick, kept so a report can say what it was: the last ten,
+// newest first, at the foot of Settings, and each in the meter's log (meter
+// 2.1.18 on, a2.log), with its time. Only the last one was kept, and the one
+// written after a reload (players reload to get out of a freeze) replaced
+// the one that said why it froze (#205).
+const ERRORS_KEPT = 10;
+let errors = [];
+function showErrors() {
+  const note = document.querySelector(".lastError");
+  if (!note || !errors.length) return;
+  note.textContent = ["Recent errors (for bug reports):", ...errors.map((e) => `${new Date(e.at).toLocaleString()}  ${e.message}`)].join("
+");
+  note.hidden = false;
+}
 function noteError(where, e) {
   const message = `${where}: ${e?.message || e}`;
-  if (lastError?.message === message) return;
+  if (errors[0]?.message === message) return;
   console.error("Event Timers:", where, e);
-  lastError = { message, at: Date.now() };
-  a2.storage.set("lastError", lastError).catch(() => {});
-  const note = document.querySelector(".lastError");
-  if (note) {
-    note.textContent = `Last error (for bug reports): ${message} (${new Date(lastError.at).toLocaleString()})`;
-    note.hidden = false;
-  }
+  logLine(message);
+  errors = [{ message, at: Date.now() }, ...errors].slice(0, ERRORS_KEPT);
+  a2.storage.set("errors", errors).catch(() => {});
+  showErrors();
+}
+// A line in the meter's debug log; nothing on meters before 2.1.18.
+function logLine(text) {
+  try {
+    a2.log?.(text)?.catch?.(() => {});
+  } catch {}
 }
 function tickStep(where, run, after) {
   try {
@@ -2779,13 +2793,14 @@ a2.on("compact", (on) => document.body.classList.toggle("compact", !!on));
 
 (async () => {
   prefs = { ...prefs, ...((await a2.storage.get("prefs").catch(() => null)) || {}) };
-  // The last error from before a reload (players reload to get out of it).
-  const kept = await a2.storage.get("lastError").catch(() => null);
-  const note = document.querySelector(".lastError");
-  if (kept?.message && note) {
-    note.textContent = `Last error (for bug reports): ${kept.message} (${new Date(kept.at).toLocaleString()})`;
-    note.hidden = false;
-  }
+  // The errors from before a reload (players reload to get out of a freeze),
+  // and 0.9.6's single one.
+  const kept = await a2.storage.get("errors").catch(() => null);
+  const old = Array.isArray(kept) ? null : await a2.storage.get("lastError").catch(() => null);
+  const before = Array.isArray(kept) ? kept : old?.message ? [old] : [];
+  errors = [...errors, ...before.filter((e) => e?.message && Number.isFinite(e.at))].slice(0, ERRORS_KEPT);
+  showErrors();
+  logLine(`started (window hidden: ${document.hidden})`);
   prefs.closedLeads = prefs.closedLeads || {};
   // 0.6.22 and before listed the Abyss's scheduled bosses as events: their
   // alerts, times and icon settings go to the world bosses they are.
@@ -2829,7 +2844,20 @@ a2.on("compact", (on) => document.body.classList.toggle("compact", !!on));
   // state after a zone change) stopped the tick there every second, and
   // the countdowns and icons froze until the plugins were reloaded (#185).
   let lastTick = Date.now();
-  const tick = () => {
+  // The minute's ticks, by what drove them, for a line in the meter's log:
+  // the lines stopping says the page stopped; going on while the icons
+  // don't change says the icons' updates are what failed (#205).
+  const ticks = { timers: 0, meter: 0, since: Date.now() };
+  const tick = (by = "timers") => {
+    ticks[by]++;
+    if (Date.now() - ticks.since >= 60_000) {
+      const p = typeof pinStats === "object" ? pinStats : null;
+      const icons = p ? `, icons: last update ${p.doneAt ? Math.round((Date.now() - p.doneAt) / 1000) + " s ago" : "never"}, ${p.sent} sent, ${p.failed} refused${p.error ? ` (${p.error})` : ""}` : "";
+      logLine(`ticks in ${Math.round((Date.now() - ticks.since) / 1000)} s: ${ticks.timers} by the page's timers, ${ticks.meter} by the meter's clock; window hidden: ${document.hidden}${icons}`);
+      ticks.timers = ticks.meter = 0;
+      ticks.since = Date.now();
+      if (p) p.sent = p.failed = 0;
+    }
     const now = serverNow();
     // The once-a-second tick that didn't come for a while: the page was paused
     // (its window hidden, the web engine slowing it). Noted, so a report
@@ -2871,7 +2899,7 @@ a2.on("compact", (on) => document.body.classList.toggle("compact", !!on));
       meterDriven = true;
       noteError("tick", `page timers stopped (hidden: ${document.hidden}): the meter's clock keeps it going`);
     }
-    tick();
+    tick("meter");
   });
   if (!windowApi()) {
     els.pop.disabled = true;

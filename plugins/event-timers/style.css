@@ -1353,3 +1353,4 @@ body.alertOnly .openFull:hover {
 }
 .addExclude:hover, .addExclude:focus-visible { color: #ff9a8a; border-color: rgba(255, 140, 120, 0.45); outline: none; }
 .addExclude.on { color: #ffb3a6; border-color: rgba(255, 140, 120, 0.45); padding: 0 7px; }
+.note.lastError { white-space: pre-line; user-select: text; }

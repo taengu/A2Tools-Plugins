@@ -600,9 +600,16 @@ a2.on("bossHp", (m) => {
 // sent straight after opening, a new icon's first message was lost (meters
 // before 2.1.12), which left the Test Alert's sample icon empty.
 const widgetSent = new Map();
+// What the icons were sent, for the minute's line in the meter's log
+// (plugin.js): sends answered, sends refused and the last refusal, and when
+// an update last finished. The icons froze with nothing to say why (#205).
+const pinStats = { sent: 0, failed: 0, error: "", doneAt: 0 };
 function sendWidget(name, data) {
   widgetSent.set(name, data);
-  a2.widgets.send(name, data).catch(() => {});
+  a2.widgets.send(name, data).then(
+    () => { pinStats.sent++; },
+    (e) => { pinStats.failed++; pinStats.error = String(e?.message || e).slice(0, 80); },
+  );
 }
 
 const openPins = new Map();
@@ -707,6 +714,7 @@ async function updatePins(now) {
     }
   } finally {
     pinsBusy = false;
+    pinStats.doneAt = Date.now();
   }
 }
 
