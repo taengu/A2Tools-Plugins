@@ -63,18 +63,5 @@
     "ru": "Вкладка «Призвание»: без названий свёрнутый список нужных наград показывает только значки (названия в подсказке); развёрнутый — с названиями.",
     "zh-Hant": "使命分頁：關閉顯示名稱時，收合的想要的獎勵只顯示圖示（名稱在提示中）；展開時仍顯示名稱。",
     "zh-Hans": "使命分页：关闭显示名称时，收起的想要的奖励只显示图标（名称在提示中）；展开时仍显示名称。"
-  },
-  {
-    "version": "1.4.26",
-    "en": "Unticking Tracked on screen closes the achievements tracker, also one left open from before; it no longer stays up empty.",
-    "ko": "추적 업적 화면 표시를 끄면 이전부터 열려 있던 창까지 업적 추적 창이 닫힙니다. 더 이상 빈 창으로 남지 않습니다.",
-    "ja": "「追跡中の実績を画面に表示」をオフにすると、以前から開いていたものも含め追跡ウィンドウが閉じます。空のまま残らなくなりました。",
-    "de": "„Verfolgte im Spiel zeigen“ ausgeschaltet schließt den Erfolgs-Tracker, auch einen noch offenen von vorher; er bleibt nicht mehr leer stehen.",
-    "fr": "Décocher « Suivis à l'écran » ferme le suivi des exploits, même resté ouvert d'avant ; il ne reste plus vide à l'écran.",
-    "es": "Desmarcar «Seguidos en pantalla» cierra el seguimiento de logros, también uno abierto de antes; ya no queda vacío.",
-    "pt": "Desmarcar “Acompanhadas na tela” fecha o acompanhamento de conquistas, mesmo um aberto de antes; ele não fica mais vazio.",
-    "ru": "Если снять «Отслеживаемые на экране», трекер достижений закрывается, даже оставшийся открытым ранее; пустым он больше не висит.",
-    "zh-Hant": "取消「在畫面上顯示追蹤的成就」會關閉成就追蹤視窗，包括先前留下的；不再留下空白視窗。",
-    "zh-Hans": "取消“在画面上显示追踪的成就”会关闭成就追踪窗口，包括之前留下的；不再留下空白窗口。"
   }
 ]
