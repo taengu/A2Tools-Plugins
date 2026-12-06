@@ -2478,8 +2478,7 @@ let errors = [];
 function showErrors() {
   const note = document.querySelector(".lastError");
   if (!note || !errors.length) return;
-  note.textContent = ["Recent errors (for bug reports):", ...errors.map((e) => `${new Date(e.at).toLocaleString()}  ${e.message}`)].join("
-");
+  note.textContent = ["Recent errors (for bug reports):", ...errors.map((e) => `${new Date(e.at).toLocaleString()}  ${e.message}`)].join("\n");
   note.hidden = false;
 }
 function noteError(where, e) {
