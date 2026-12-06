@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.2.5",
+    "en": "A larger settings button.",
+    "ko": "설정 버튼이 더 커졌습니다.",
+    "ja": "設定ボタンが大きくなりました。",
+    "de": "Größere Einstellungen-Schaltfläche.",
+    "fr": "Un bouton de paramètres plus grand.",
+    "es": "Botón de ajustes más grande.",
+    "pt": "Botão de configurações maior.",
+    "ru": "Кнопка настроек стала крупнее.",
+    "zh-Hant": "設定按鈕變大了。",
+    "zh-Hans": "设置按钮变大了。"
+  },
+  {
     "version": "1.2.4",
     "en": "Uses less memory: its sound engine closes after 30 seconds of silence and starts again for the next alert.",
     "ko": "메모리를 덜 사용합니다. 30초 동안 소리가 없으면 사운드 엔진을 닫고, 다음 알림 때 다시 시작합니다.",
