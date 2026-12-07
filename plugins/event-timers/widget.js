@@ -1,12 +1,15 @@
 // A pinned timer's icon (pins.js sends it what to show every second). It
-// follows the pointer when dragged, unless the pins are locked; a
-// double-click opens the plugin's window.
+// follows the pointer when dragged, unless the pins are locked or fixed in
+// place; a click stops its alert's sound, a double-click opens the plugin's
+// window.
 //
 // In anchor mode the anchor's widget is the whole grid (anchor.js sends it
 // { kind: "grid", cells, ... }): the anchor's grip in the corner the grid
 // grows from, and each icon drawn in its place, the same way as a single one.
 const single = document.querySelector(".pin");
 let locked = false;
+// Fixed in place (Settings): clicks still come, drags don't move it.
+let fixed = false;
 let gridBox = null;
 let listBox = null;
 
@@ -293,6 +296,8 @@ function renderList(g) {
 
 a2.on("widget", (d) => {
   if (!d) return;
+  fixed = !!d.fixed;
+  document.body.classList.toggle("fixed", fixed);
   if (d.kind === "list") renderList(d);
   else if (d.kind === "grid") renderGrid(d);
   else {
@@ -394,7 +399,7 @@ document.addEventListener("mousemove", (e) => {
     press = null;
     return;
   }
-  if (Math.abs(e.screenX - press.x) + Math.abs(e.screenY - press.y) >= DRAG_PX) {
+  if (!fixed && Math.abs(e.screenX - press.x) + Math.abs(e.screenY - press.y) >= DRAG_PX) {
     press = null;
     lastClick = 0;
     a2.widget.drag().catch(() => {});
@@ -409,6 +414,8 @@ document.addEventListener("mouseup", (e) => {
     a2.widget.post({ open: true }).catch(() => {});
   } else {
     lastClick = now;
+    // A click stops the alert's sound (a right-click too, below).
+    a2.widget.post({ mute: true }).catch(() => {});
   }
 });
 // A right-click stops its alert's sound; a second on the same icon within

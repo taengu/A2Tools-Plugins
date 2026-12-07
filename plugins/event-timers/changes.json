@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.8",
+    "en": "A click on an alert's icon stops its sound (as a right-click does). New: Fixed in place (Settings, under Lock icons): the icons can't be dragged but still take clicks.",
+    "ko": "알림 아이콘을 클릭하면 소리가 멈춥니다(오른쪽 클릭처럼). 새 기능: 위치 고정(설정, 아이콘 잠금 아래) — 아이콘을 끌어서 옮길 수 없지만 클릭은 됩니다.",
+    "ja": "通知のアイコンをクリックすると音が止まります（右クリックと同じ）。新機能：位置を固定（設定の「アイコンをロック」の下）— アイコンはドラッグで動かせませんが、クリックはできます。",
+    "de": "Ein Klick auf das Symbol eines Alarms stoppt seinen Ton (wie ein Rechtsklick). Neu: Fest an der Stelle (Einstellungen, unter Symbole sperren): Symbole lassen sich nicht ziehen, nehmen aber Klicks an.",
+    "fr": "Un clic sur l'icône d'une alerte coupe son son (comme un clic droit). Nouveau : Fixées sur place (Réglages, sous Verrouiller les icônes) : les icônes ne se déplacent plus mais restent cliquables.",
+    "es": "Un clic en el icono de una alerta detiene su sonido (como el clic derecho). Nuevo: Fijos en su sitio (Ajustes, bajo Bloquear los iconos): los iconos no se arrastran pero sí se pueden pulsar.",
+    "pt": "Um clique no ícone de um alerta para o som (como o clique direito). Novo: Fixos no lugar (Configurações, abaixo de Travar os ícones): os ícones não se arrastam, mas aceitam cliques.",
+    "ru": "Щелчок по значку оповещения останавливает звук (как правый щелчок). Новое: «Закрепить на месте» (Настройки, под «Зафиксировать значки»): значки нельзя перетащить, но по ним можно щёлкнуть.",
+    "zh-Hant": "點擊提醒圖示即可停止音效（與右鍵相同）。新增：固定位置（設定中「鎖定圖示」下方）—圖示無法拖曳，但仍可點擊。",
+    "zh-Hans": "点击提醒图标即可停止音效（与右键相同）。新增：固定位置（设置中「锁定图标」下方）—图标无法拖动，但仍可点击。"
+  },
+  {
     "version": "0.9.7",
     "en": "Settings lists the last ten errors with their times, and with meter 2.1.18 they go in the meter's log too, so a report shows why the countdowns stopped.",
     "ko": "설정에 최근 오류 10개가 시간과 함께 표시되며, 미터 2.1.18부터는 미터 로그에도 기록되어 카운트다운이 멈춘 이유를 보고서에서 확인할 수 있습니다.",
@@ -50,18 +63,5 @@
     "ru": "В Linux таймеры больше не замирают после Alt+Tab, переноса окна на другой монитор или смены персонажа: часы снова идут, как только окно появляется.",
     "zh-Hant": "在 Linux 上，Alt+Tab、把視窗移到其他螢幕或切換角色後，計時器不再凍結：視窗一出現時鐘就會重新走動。",
     "zh-Hans": "在 Linux 上，Alt+Tab、把窗口移到其他屏幕或切换角色后，计时器不再冻结：窗口一出现时钟就会重新走动。"
-  },
-  {
-    "version": "0.9.3",
-    "en": "World Boss Train: a world boss with its own alert now also shows from the train's time (Spawning within), not only from its alert's.",
-    "ko": "월드 보스 트레인: 자체 알림이 있는 월드 보스도 이제 알림 시간뿐 아니라 트레인 시간(출현까지 남은 시간)부터 표시됩니다.",
-    "ja": "ワールドボストレイン：独自の通知があるワールドボスも、通知の時刻だけでなくトレインの時間（出現までの時間）から表示されます。",
-    "de": "Weltboss-Train: Ein Weltboss mit eigenem Alarm erscheint jetzt auch ab der Zeit des Trains (Erscheint innerhalb von), nicht nur ab seinem Alarm.",
-    "fr": "Train de boss mondiaux : un boss mondial avec sa propre alerte s'affiche aussi dès le délai du train, pas seulement dès son alerte.",
-    "es": "Tren de jefes mundiales: un jefe mundial con su propia alerta ahora también aparece desde el tiempo del tren, no solo desde su alerta.",
-    "pt": "Trem de chefes mundiais: um chefe mundial com alerta próprio agora também aparece a partir do tempo do trem, não só do seu alerta.",
-    "ru": "Трейн мировых боссов: мировой босс со своим оповещением теперь тоже показывается со времени трейна, а не только со своего оповещения.",
-    "zh-Hant": "世界首領車隊：有自己提醒的世界首領，現在也會從車隊的時間開始顯示，而不只是從它的提醒時間。",
-    "zh-Hans": "世界首领车队：有自己提醒的世界首领，现在也会从车队的时间开始显示，而不只是从它的提醒时间。"
   }
 ]

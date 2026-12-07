@@ -31,6 +31,8 @@ With **Spacetime Rift: enemy world bosses** on (its switch on the **Bosses** tab
 
 ## Anchor mode
 
+Each icon can be dragged where you want it. A click on an icon stops its alert's sound (a right-click too; right-click twice copies a line about it for chat), and a double-click opens this window. **Lock icons** lets every click through to the game instead. **Fixed in place** keeps the icons where they are but still takes clicks, so a click still stops the sound.
+
 With alerts shown as icons, **Anchor mode** (Settings → On screen, the Placement card) puts all the icons in one grid beside an anchor (⚓), instead of each in its own window where it was dragged. While the Settings tab is open, the anchor and every place in the grid show on screen: unlock the icons and drag the anchor to place the grid. Leave Settings and only the icons stay.
 
 In the card, click a corner of the small grid to set where the anchor sits (the grid grows away from it), use **Across** and **Down** to size it, and **Column gap** and **Row gap** to space the icons (4 px unless changed; below 0 packs them closer). Each row is as tall as its tallest icon. When more icons would show than fit, the last place shows "+N", with the rest named in its tooltip. **Sort by** decides the order: **Most urgent first** (bosses being fought, lowest HP first, then what is up now, rarest first, then the soonest), **Rarest first** (what is up now, the longest to respawn first, then the soonest), or **Soonest first**.
