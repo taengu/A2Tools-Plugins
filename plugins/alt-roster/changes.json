@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.35",
+    "en": "Characters made from a browser window's title (\"TIMERS — Dashboard … - Google Chrome\"), which older meters took for the game, are removed and no longer added.",
+    "ko": "이전 미터가 게임으로 착각한 브라우저 창 제목(\"TIMERS — Dashboard … - Google Chrome\")으로 만들어진 캐릭터를 삭제하고 더 이상 추가하지 않습니다.",
+    "ja": "古いメーターがゲームと誤認したブラウザのウィンドウ名（\"TIMERS — Dashboard … - Google Chrome\"）から作られたキャラクターを削除し、今後は追加しません。",
+    "de": "Charaktere aus dem Titel eines Browserfensters („TIMERS — Dashboard … - Google Chrome“), das ältere Meter für das Spiel hielten, werden entfernt und nicht mehr angelegt.",
+    "fr": "Les personnages créés à partir du titre d'une fenêtre de navigateur (« TIMERS — Dashboard … - Google Chrome »), que d'anciens compteurs prenaient pour le jeu, sont supprimés et ne sont plus ajoutés.",
+    "es": "Se eliminan y ya no se añaden los personajes creados a partir del título de una ventana del navegador («TIMERS — Dashboard … - Google Chrome»), que medidores antiguos tomaban por el juego.",
+    "pt": "Personagens criados a partir do título de uma janela do navegador (\"TIMERS — Dashboard … - Google Chrome\"), que medidores antigos confundiam com o jogo, são removidos e não são mais adicionados.",
+    "ru": "Персонажи, созданные из заголовка окна браузера («TIMERS — Dashboard … - Google Chrome»), которое старые версии метра принимали за игру, удалены и больше не добавляются.",
+    "zh-Hant": "舊版計量器誤認為遊戲的瀏覽器視窗標題（\"TIMERS — Dashboard … - Google Chrome\"）所產生的角色已移除，且不再新增。",
+    "zh-Hans": "旧版计量器误认为游戏的浏览器窗口标题（\"TIMERS — Dashboard … - Google Chrome\"）所产生的角色已移除，且不再添加。"
+  },
+  {
     "version": "1.4.34",
     "en": "New class emblems. The Abyss Corridors note under a character's name is in its faction's colour while it has corridors to run: Elyos blue, Asmodian violet.",
     "ko": "새 직업 문장. 캐릭터 이름 아래 어비스 회랑 표시는 남은 회랑이 있을 때 진영 색으로 표시됩니다: 천족은 파란색, 마족은 보라색.",
@@ -50,18 +63,5 @@
     "ru": "Контент: прогресс гарантированных наград сохраняется за вошедшим персонажем, а не за тем, кем вы играли до смены. Сохранённый ранее прогресс один раз очищается: у каждого персонажа будет ?, пока вы снова не зайдёте за него.",
     "zh-Hant": "內容：保底獎勵進度會記在登入的角色上，而不是切換前遊玩的角色。先前儲存的進度會清除一次：每個角色會顯示 ?，直到你再次登入該角色。",
     "zh-Hans": "内容：保底奖励进度会记在登录的角色上，而不是切换前游玩的角色。之前保存的进度会清除一次：每个角色会显示 ?，直到你再次登录该角色。"
-  },
-  {
-    "version": "1.4.30",
-    "en": "Achievements: the tracker no longer leaves a frozen second copy on screen (Linux), showing a character you aren't playing.",
-    "ko": "업적: 추적 창이 플레이하지 않는 캐릭터를 보여 주는 멈춘 두 번째 창을 더 이상 화면에 남기지 않습니다 (Linux).",
-    "ja": "実績：プレイしていないキャラクターを表示する、止まった2つ目の追跡ウィンドウが画面に残らなくなりました（Linux）。",
-    "de": "Erfolge: Der Tracker lässt keine eingefrorene zweite Kopie mehr auf dem Bildschirm zurück, die einen Charakter zeigt, den du nicht spielst (Linux).",
-    "fr": "Succès : le suivi ne laisse plus à l'écran une seconde copie figée montrant un personnage que vous ne jouez pas (Linux).",
-    "es": "Logros: el seguimiento ya no deja en pantalla una segunda copia congelada con un personaje que no estás jugando (Linux).",
-    "pt": "Conquistas: o rastreador não deixa mais na tela uma segunda cópia congelada mostrando um personagem que você não está jogando (Linux).",
-    "ru": "Достижения: трекер больше не оставляет на экране застывшую вторую копию с персонажем, за которого вы не играете (Linux).",
-    "zh-Hant": "成就：追蹤視窗不再於畫面上留下顯示非目前角色、已凍結的第二個副本（Linux）。",
-    "zh-Hans": "成就：追踪窗口不再在屏幕上留下显示非当前角色、已冻结的第二个副本（Linux）。"
   }
 ]

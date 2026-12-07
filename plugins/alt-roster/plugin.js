@@ -119,11 +119,17 @@ async function copyText(text) {
   }
 }
 
+// A name the game could give a character: no spaces. Meters before 2.1.10
+// took a browser window titled "AION2 ..." for the game, and the rest of its
+// title for the character ("TIMERS — Dashboard de Resultados - Google
+// Chrome"), and Roster kept it.
+const realName = (name) => typeof name === "string" && name.trim() !== "" && !/\s/.test(name.trim());
+
 a2.on("character", (c) => {
   // Only once the server is known: a meter started before the game says the
   // last name played before it knows where, and that made a second, empty
   // character of it (#122).
-  if (!c?.name || !c.serverId) return;
+  if (!c?.name || !c.serverId || !realName(c.name)) return;
   const key = `${c.name}@${c.serverId ?? ""}`;
   // 560 until more is seen: only a membership goes over it.
   const ch = (state.chars[key] ||= { name: c.name, serverId: c.serverId, cap: CAPS[1] });
@@ -2030,6 +2036,10 @@ function applyLanguage() {
     a2.storage.get("account").catch(() => null),
   ]);
   if (chars && typeof chars === "object") state.chars = chars;
+  // Characters made from a window title (realName): gone.
+  for (const [key, ch] of Object.entries(state.chars)) {
+    if (!realName(ch?.name)) delete state.chars[key];
+  }
   if (servers && typeof servers === "object") state.servers = servers;
   if (account && typeof account === "object") state.account = account;
   Object.assign(state.prefs, prefs || {});
