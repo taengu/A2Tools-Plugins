@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.33",
+    "en": "Command Shop: only the scrolls you can buy: Verteron for Elyos, Eltnen for Asmodians, and the Abyss's Western Root for the Elyos side, Eastern Root for the Asmodian side. A full one says \"all purchased\".",
+    "ko": "지령서 상점: 구매할 수 있는 지령서만 표시합니다. 천족은 베르테론, 마족은 엘테넨, 어비스는 천족 진영이 서쪽 뿌리, 마족 진영이 동쪽 뿌리입니다. 다 산 항목은 \"모두 구매함\"으로 표시됩니다.",
+    "ja": "指令書商店：購入できる指令書だけを表示します。天族はベルテロン、魔族はエルテネン、アビスは天族側が西の根、魔族側が東の根です。上限まで買ったものは「すべて購入済み」と表示します。",
+    "de": "Schriftrollen-Händler: nur die Schriftrollen, die du kaufen kannst: Verteron für Elyos, Eltnen für Asmodier, im Abyss die Westwurzel für die Elyos-Seite, die Ostwurzel für die Asmodier-Seite. Voll steht dort \"alles gekauft\".",
+    "fr": "Boutique de parchemin de consigne : seulement les parchemins que vous pouvez acheter : Verteron pour les Elyséens, Eltnen pour les Asmodiens, et dans l'Abysse la racine ouest pour le camp elyséen, est pour le camp asmodien. Plein : « tout acheté ».",
+    "es": "Tienda de consignas: solo las que puedes comprar: Verteron para los Elyos, Eltnen para los Asmodianos, y en el Abismo la raíz oeste para el bando Elyos, la este para el Asmodiano. Completa: \"todo comprado\".",
+    "pt": "Loja de Pergaminho de Ordem: só os que você pode comprar: Verteron para Elyos, Eltnen para Asmodianos, e no Abismo a raiz oeste para o lado Elyos, a leste para o Asmodiano. Completo: \"tudo comprado\".",
+    "ru": "Магазин свитков приказа: только те, что можно купить: Вертерон для элийцев, Элтенен для асмодиан, а в Бездне западный корень для стороны элийцев, восточный для асмодиан. Купленное до предела: «всё куплено».",
+    "zh-Hant": "指令書商店：只顯示可購買的指令書：天族為貝爾特倫，魔族為艾爾特內，深淵中天族陣營為西側根部、魔族陣營為東側根部。買滿時顯示「已全部購買」。",
+    "zh-Hans": "指令书商店：只显示可购买的指令书：天族为贝尔特伦，魔族为艾尔特内，深渊中天族阵营为西侧根部、魔族阵营为东侧根部。买满时显示「已全部购买」。"
+  },
+  {
     "version": "1.4.32",
     "en": "Achievements: the Season Mission tabs (Abyss, Arena, Transcendence, Nightmare, Challenge) for the current season, weekly missions marked. Other: the Command Shops' scrolls bought this week, shared on the server, from when a shop opens.",
     "ko": "업적: 현재 시즌의 시즌 미션 탭(어비스, 투기장, 초월, 악몽, 도전)이 추가되었고, 주간 미션은 표시됩니다. 기타: 지령서 상점에서 이번 주에 구매한 지령서 수를 상점을 열 때부터 서버 공유로 보여 줍니다.",
@@ -50,18 +63,5 @@
     "ru": "Достижения: новая настройка «Растёт» для трекера. «Вверх» оставляет на месте нижний край, когда вы отслеживаете больше, — для трекера внизу экрана.",
     "zh-Hant": "成就：追蹤視窗新增「延伸方向」選項。選「向上」時，追蹤更多成就也不會移動底邊，適合放在畫面下方的追蹤視窗。",
     "zh-Hans": "成就：追踪窗口新增“延伸方向”选项。选“向上”时，追踪更多成就也不会移动底边，适合放在屏幕下方的追踪窗口。"
-  },
-  {
-    "version": "1.4.28",
-    "en": "Items kept in the Server Storage, which meter 2.1.12 also reports, aren't added to each character's counts.",
-    "ko": "미터 2.1.12부터 함께 전달되는 서버 창고의 아이템은 캐릭터별 수치에 더하지 않습니다.",
-    "ja": "メーター2.1.12から届くサーバー倉庫のアイテムは、キャラクターごとの数に加えません。",
-    "de": "Gegenstände im Serverlager, das Meter 2.1.12 mitmeldet, werden nicht zu jedem Charakter gezählt.",
-    "fr": "Les objets de l'entrepôt du serveur, que le compteur 2.1.12 transmet aussi, ne s'ajoutent pas à chaque personnage.",
-    "es": "Los objetos del almacén del servidor, que el medidor 2.1.12 también envía, no se suman a cada personaje.",
-    "pt": "Os itens do armazém do servidor, que o medidor 2.1.12 também envia, não somam a cada personagem.",
-    "ru": "Предметы из серверного хранилища, которое передаёт и метр 2.1.12, не добавляются к каждому персонажу.",
-    "zh-Hant": "計量器 2.1.12 起一併傳來的伺服器倉庫物品，不會計入每個角色。",
-    "zh-Hans": "计量器 2.1.12 起一并传来的服务器仓库物品，不会计入每个角色。"
   }
 ]

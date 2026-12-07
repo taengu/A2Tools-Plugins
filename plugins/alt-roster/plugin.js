@@ -655,16 +655,37 @@ const OTHER = [
 // limit, shared by your characters on a server. The shop says how many were
 // bought this week as it opens (01 8C: only those bought, so the shop's
 // others are at 0), and how many each purchase took (03 8C), as Verteron's
-// 12/12 and the Abyss shop's 5, 1, 2 of 5 showed (2026-12-07). Only your
-// side's shops show (side).
+// 12/12 and the Abyss shop's 5, 1, 2 of 5 showed (2026-12-07).
 const SHOPS = globalThis.ROSTER_SHOPS || { shops: [], goods: {}, title: null, texts: { en: [] } };
 const shopText = (i) => (i == null ? "" : SHOPS.texts[lang]?.[i] || SHOPS.texts.en?.[i] || "");
-for (const [race, ids] of SHOPS.shops) {
+for (const [, ids, kind] of SHOPS.shops) {
   for (const id of ids) {
     const [cap, label, shared] = SHOPS.goods[id] || [];
     if (!cap) continue;
-    OTHER.push({ name: "command", label, id: `cmd:${id}`, scope: shared ? "server" : "char", cap, add: cap, every: "weekly", used: true, group: "commands", side: race === 1 ? "elyos" : "asmodian" });
+    OTHER.push({ name: "command", label, id: `cmd:${id}`, goods: id, kind, scope: shared ? "server" : "char", cap, add: cap, every: "weekly", used: true, group: "commands" });
   }
+}
+// Which a character can buy in Global (as players know it, 2026-12-07; the
+// tables tag Eltnen's as Elyos): a region's, Verteron for the Elyos and
+// Eltnen for the Asmodians; the Abyss's by the side the server fights on
+// there (an Asmodian server paired against another Asmodian one may be on
+// the Elyos side), the Western Root's for the Elyos side, the Eastern's for
+// the Asmodian. Any the game has given a count for shows whatever this
+// says, and then another of the same name without one doesn't.
+const COMMAND_REGION = { elyos: 133019901, asmodian: 144019901 };
+const COMMAND_ABYSS = { elyos: 1, asmodian: 2 };
+function commandRows(rows, serverId, now) {
+  const counts = state.servers[serverId ?? ""]?.counts || {};
+  const known = (c) => !!countNow(c, counts[c.id], now);
+  const named = new Set(rows.filter(known).map((c) => c.label));
+  const side = sideOf(serverId);
+  const abyss = abyssSide(serverId);
+  return rows.filter((c) => {
+    if (known(c)) return true;
+    if (named.has(c.label)) return false;
+    if (c.kind === 0) return !side || c.goods === COMMAND_REGION[side];
+    return !abyss || c.kind === COMMAND_ABYSS[abyss];
+  });
 }
 const PASSAGES = [10000001, 10000002, 10000003];
 // The pity corridor (Dungeon_Artifact_Lose_L_01 / _D_01): a portal in each
@@ -757,9 +778,9 @@ function renderContent() {
     .map((id) => ({ id: Number(id), d: dungeonOf(id) }))
     .filter((r) => r.d)
     .sort((a, b) => a.d.order - b.d.order);
-  const mySide = sideOf(serverId);
   for (const key of ["daily", "weekly", "conquest", "exploration", "commands"]) {
-    const rows = list.filter((x) => (x.group || x.every) === key && (!x.side || !mySide || x.side === mySide));
+    let rows = list.filter((x) => (x.group || x.every) === key);
+    if (key === "commands") rows = commandRows(rows, serverId, now);
     if (key === "conquest" || key === "exploration") {
       for (const r of rewardIds) {
         if ((r.d.mode === "exploration") === (key === "exploration")) rows.push({ reward: true, id: `reward:${r.id}`, dungeon: r.id, d: r.d, scope: "char", every: "none" });
@@ -944,7 +965,7 @@ function cellOf(c, seen, at, now, cls = "") {
   const next = seen?.reset && seen.reset > now ? seen.reset : at;
   const note = c.used
     ? (c.siege ? (est && seen.reset > now ? t.untilSiege(span(seen.reset - now)) : "")
-      : est?.full ? t.allDone : c.id === 0 ? t.doneToday(span(at - now)) : c.every === "daily" ? t.usedToday(span(next - now)) : t.usedWeek(span(next - now)))
+      : est?.full ? (c.name === "command" || c.name === "buyOdyle" ? t.allBought : t.allDone) : c.id === 0 ? t.doneToday(span(at - now)) : c.every === "daily" ? t.usedToday(span(next - now)) : t.usedWeek(span(next - now)))
     : est?.full ? t.full : t.plusIn(c.add, span(at - now));
   td.append(value, bar, el("div", `cellNote${est?.full ? " isFull" : ""}`, seen?.pity ? [t.pity, note].filter(Boolean).join(" · ") : note));
   if (est?.full) td.classList.add("full");
