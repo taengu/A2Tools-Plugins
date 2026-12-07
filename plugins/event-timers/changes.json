@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.9",
+    "en": "Lighter: a due event's icon and row move for a few seconds, then stay highlighted, instead of moving until it starts.",
+    "ko": "더 가벼워짐: 곧 시작할 이벤트의 아이콘과 줄은 몇 초 움직인 뒤 강조된 채로 멈춥니다. 시작할 때까지 계속 움직이지 않습니다.",
+    "ja": "軽量化：開始間近のイベントのアイコンと行は数秒動いた後、強調表示のまま止まります。開始まで動き続けません。",
+    "de": "Leichter: Symbol und Zeile eines fälligen Events bewegen sich ein paar Sekunden und bleiben dann hervorgehoben, statt sich bis zum Start zu bewegen.",
+    "fr": "Plus léger : l'icône et la ligne d'un événement imminent bougent quelques secondes, puis restent en surbrillance, au lieu de bouger jusqu'au début.",
+    "es": "Más ligero: el icono y la fila de un evento próximo se mueven unos segundos y luego quedan resaltados, en vez de moverse hasta que empiece.",
+    "pt": "Mais leve: o ícone e a linha de um evento próximo se movem por alguns segundos e depois ficam destacados, em vez de se mover até ele começar.",
+    "ru": "Легче: значок и строка наступающего события двигаются несколько секунд, затем остаются подсвеченными, а не двигаются до начала.",
+    "zh-Hant": "更輕量：即將開始的活動圖示與列會動幾秒，之後保持醒目顯示，不再一直動到開始。",
+    "zh-Hans": "更轻量：即将开始的活动图标与行会动几秒，之后保持醒目显示，不再一直动到开始。"
+  },
+  {
     "version": "0.9.8",
     "en": "A click on an alert's icon stops its sound (as a right-click does). New: Fixed in place (Settings, under Lock icons): the icons can't be dragged but still take clicks.",
     "ko": "알림 아이콘을 클릭하면 소리가 멈춥니다(오른쪽 클릭처럼). 새 기능: 위치 고정(설정, 아이콘 잠금 아래) — 아이콘을 끌어서 옮길 수 없지만 클릭은 됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Босса можно исключить новой кнопкой в его строке (вкладка Боссы) или в «Добавить оповещения»: его нет в таймерах, значках и оповещениях, даже с трейном мировых боссов, быстрым выбором или собственным оповещением. Исключённые перечислены и возвращаются одним нажатием.",
     "zh-Hant": "可用首領列（首領分頁）或新增提醒中的新按鈕排除首領：即使開啟世界首領車隊、快速選擇或它自己的提醒，也不會出現在計時、圖示和提醒中。已排除的首領會列出，點擊即可重新加入。",
     "zh-Hans": "可用首领行（首领分页）或添加提醒中的新按钮排除首领：即使开启世界首领车队、快速选择或它自己的提醒，也不会出现在计时、图标和提醒中。已排除的首领会列出，点击即可重新加入。"
-  },
-  {
-    "version": "0.9.4",
-    "en": "Timers no longer freeze after alt-tab, moving the window to another monitor or changing characters on Linux: the clock starts again as soon as the window shows.",
-    "ko": "Linux에서 Alt+Tab, 다른 모니터로 창 이동, 캐릭터 변경 후 타이머가 멈추지 않습니다. 창이 다시 보이면 바로 시계가 다시 움직입니다.",
-    "ja": "Linux で Alt+Tab、別モニターへの移動、キャラクター変更の後にタイマーが止まらなくなりました。ウィンドウが表示されるとすぐに時計が再開します。",
-    "de": "Timer frieren unter Linux nach Alt+Tab, einem Wechsel auf einen anderen Monitor oder einem Charakterwechsel nicht mehr ein: Die Uhr läuft weiter, sobald das Fenster wieder sichtbar ist.",
-    "fr": "Sous Linux, les minuteurs ne se figent plus après Alt+Tab, un déplacement vers un autre écran ou un changement de personnage : l’horloge repart dès que la fenêtre réapparaît.",
-    "es": "En Linux, los temporizadores ya no se congelan tras Alt+Tab, mover la ventana a otro monitor o cambiar de personaje: el reloj vuelve a andar en cuanto se ve la ventana.",
-    "pt": "No Linux, os timers não congelam mais depois de Alt+Tab, mover a janela para outro monitor ou trocar de personagem: o relógio volta assim que a janela aparece.",
-    "ru": "В Linux таймеры больше не замирают после Alt+Tab, переноса окна на другой монитор или смены персонажа: часы снова идут, как только окно появляется.",
-    "zh-Hant": "在 Linux 上，Alt+Tab、把視窗移到其他螢幕或切換角色後，計時器不再凍結：視窗一出現時鐘就會重新走動。",
-    "zh-Hans": "在 Linux 上，Alt+Tab、把窗口移到其他屏幕或切换角色后，计时器不再冻结：窗口一出现时钟就会重新走动。"
   }
 ]

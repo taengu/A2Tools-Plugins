@@ -248,3 +248,17 @@ body.locked .lrow { cursor: default; }
   0% { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95); }
   100% { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0); }
 }
+
+/* Due: six cycles of whichever motion, then still, the highlight kept.
+   Endless, they kept this transparent window over the game redrawing at
+   the screen's rate for as long as an event was due (a quarter of a core
+   in the graphics process for one such loop, measured 2026-12-08). */
+.lrow.due,
+.pin.due .badge,
+.pin.due .badge.hasHp::after,
+.pin.bare.due .time { animation-iteration-count: 6 !important; }
+/* What stays once the motion ends: the glow's resting ring and edge. */
+.lrow.due { box-shadow: inset 2px 0 0 var(--edge, #5a95d6), inset 0 0 0 1px var(--edge, #5a95d6); }
+.pin.due .badge:not(.hasHp) { box-shadow: 0 0 0 2px var(--ring), 0 0 4px 1px var(--ring); }
+.pin.due .badge.hasHp::after { filter: drop-shadow(0 0 2px var(--hp-color, #5fe08a)); }
+.pin.bare.due .time { text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 6px #ffd54a; }
