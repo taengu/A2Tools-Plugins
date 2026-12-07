@@ -72,7 +72,9 @@ function tick() {
   const now = Date.now();
   for (const t of document.querySelectorAll(".timer")) {
     const ms = Number(t.dataset.endsAt) - now;
-    t.textContent = left(ms);
+    // Only when it differs: setting the same text still redid the layout.
+    const text = left(ms);
+    if (t.textContent !== text) t.textContent = text;
     t.classList.toggle("low", ms <= 10_000);
   }
 }

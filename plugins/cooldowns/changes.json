@@ -1,16 +1,16 @@
 [
   {
     "version": "0.3.6",
-    "en": "Starts faster: the built-in voice loads only when it's used.",
-    "ko": "더 빠른 시작: 내장 음성은 사용할 때만 불러옵니다.",
-    "ja": "起動が速く：内蔵音声は使うときだけ読み込みます。",
-    "de": "Startet schneller: Die eingebaute Stimme lädt erst, wenn sie gebraucht wird.",
-    "fr": "Démarre plus vite : la voix intégrée ne se charge que lorsqu'elle sert.",
-    "es": "Arranca más rápido: la voz integrada solo se carga cuando se usa.",
-    "pt": "Inicia mais rápido: a voz embutida só carrega quando é usada.",
-    "ru": "Быстрее запуск: встроенный голос загружается только при использовании.",
-    "zh-Hant": "啟動更快：內建語音只在使用時載入。",
-    "zh-Hans": "启动更快：内置语音只在使用时加载。"
+    "en": "Starts faster: the built-in voice loads only when it's used. Its on-screen box rests while nothing counts down.",
+    "ko": "더 빠른 시작: 내장 음성은 사용할 때만 불러옵니다. 카운트다운이 없을 때 화면 상자가 쉬어 갑니다.",
+    "ja": "起動が速く：内蔵音声は使うときだけ読み込みます。 カウントダウンがない間は画面の表示が休みます。",
+    "de": "Startet schneller: Die eingebaute Stimme lädt erst, wenn sie gebraucht wird. Die Bildschirmanzeige ruht, solange nichts herunterzählt.",
+    "fr": "Démarre plus vite : la voix intégrée ne se charge que lorsqu'elle sert. L'affichage à l'écran se repose quand rien ne décompte.",
+    "es": "Arranca más rápido: la voz integrada solo se carga cuando se usa. La caja en pantalla descansa mientras nada cuenta atrás.",
+    "pt": "Inicia mais rápido: a voz embutida só carrega quando é usada. A caixa na tela descansa enquanto nada está em contagem.",
+    "ru": "Быстрее запуск: встроенный голос загружается только при использовании. Экранный блок отдыхает, пока ничего не отсчитывается.",
+    "zh-Hant": "啟動更快：內建語音只在使用時載入。 沒有倒數時，畫面上的方塊會暫停更新。",
+    "zh-Hans": "启动更快：内置语音只在使用时加载。 没有倒数时，屏幕上的方块会暂停更新。"
   },
   {
     "version": "0.3.5",

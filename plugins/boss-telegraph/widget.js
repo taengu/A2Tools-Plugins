@@ -72,8 +72,14 @@ function render() {
     }
   });
   reportArea();
+  // Counting down every 100 ms only while a call shows, then once more as
+  // the last ends; with none, nothing runs (it ran 10 a second, always).
+  clearTimeout(countdown);
+  const next = live.reduce((m, x) => Math.min(m, x.until), Infinity);
+  if (next < Infinity) countdown = setTimeout(render, Math.max(0, Math.min(100, next - now)));
 }
-setInterval(render, 100);
+let countdown = 0;
+render();
 
 // Only the boxes take the mouse; around them clicks go through to the game.
 let lastArea = "";

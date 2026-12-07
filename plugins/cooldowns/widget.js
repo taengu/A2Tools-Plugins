@@ -162,7 +162,25 @@ function tick() {
   }
   reportArea();
 }
-setInterval(tick, 100);
+// Something counting down (a cooldown, buff, charge, control or pin), or
+// just ended (the ready flash, the last redraw): only then the 100 ms tick.
+// Idle, it redrew 10 times a second for nothing; the plugin's messages
+// still redraw at once (a2.on "widget" below).
+const ENDED_MS = 400;
+function counting(now) {
+  const t = now - ENDED_MS;
+  if (mode === "control") return !!control?.cc && control.cc.end > t;
+  if (mode === "vitals") return (vit?.buffs || []).some((b) => b.end > t);
+  if (mode === "pin") return !!pin && pin.end > t;
+  return slots.some((s) => s.cdEnd > t || s.buffEnd > t || (!!s.chMax && s.chFull > t));
+}
+setInterval(() => {
+  if (counting(Date.now())) tick();
+}, 100);
+// Text set only when it differs: setting the same text still redid the layout.
+function setText(el, text) {
+  if (el.textContent !== text) el.textContent = text;
+}
 
 // ---- The crowd control banner ------------------------------------------------
 
@@ -236,8 +254,8 @@ function tickVitals() {
     row.hidden = (key === "fp" && vit.look?.third !== "fp") || (key === "hp" && p == null);
     row.style.setProperty("--f", `${p == null ? 0 : (p * 100).toFixed(1)}%`);
     row.classList.toggle("unknown", p == null);
-    row.querySelector("b").textContent = vit.words?.[key] || key.toUpperCase();
-    row.querySelector("span").textContent = vit.look?.numbers && p != null ? `${Math.round(p * 100)}%` : "";
+    setText(row.querySelector("b"), vit.words?.[key] || key.toUpperCase());
+    setText(row.querySelector("span"), vit.look?.numbers && p != null ? `${Math.round(p * 100)}%` : "");
   }
   const box = el.querySelector(".vbuffs");
   box.hidden = !vit.look?.showBuffs;
@@ -291,12 +309,12 @@ function tickPin() {
   const bg = url ? `url("${url}")` : "";
   const art = el.querySelector("i");
   if (art.style.backgroundImage !== bg) art.style.backgroundImage = bg;
-  el.title = pin.name || "";
+  if (el.title !== (pin.name || "")) el.title = pin.name || "";
   el.hidden = !on && !pin.always && held();
   el.classList.toggle("off", !on);
   el.style.opacity = pin.away && held() ? "0" : "";
-  el.querySelector(".t").textContent = on ? fmt(pin.end - now) : "";
-  el.querySelector(".st").textContent = on && pin.stacks >= 2 ? String(pin.stacks) : "";
+  setText(el.querySelector(".t"), on ? fmt(pin.end - now) : "");
+  setText(el.querySelector(".st"), on && pin.stacks >= 2 ? String(pin.stacks) : "");
   el.style.setProperty("--w", on ? `${Math.max(0, Math.min(1, (pin.end - now) / Math.max(1, pin.end - pin.start))) * 100}%` : "0%");
   reportArea();
 }

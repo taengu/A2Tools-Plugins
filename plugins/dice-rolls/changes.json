@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.1.3",
+    "en": "Lighter: the on-screen timer updates only when its text changes.",
+    "ko": "더 가벼워짐: 화면 타이머는 글자가 바뀔 때만 갱신됩니다.",
+    "ja": "軽量化：画面のタイマーは表示が変わるときだけ更新します。",
+    "de": "Leichter: Der Timer auf dem Bildschirm aktualisiert sich nur, wenn sich sein Text ändert.",
+    "fr": "Plus léger : le minuteur à l'écran ne se met à jour que si son texte change.",
+    "es": "Más ligero: el temporizador en pantalla solo se actualiza cuando cambia su texto.",
+    "pt": "Mais leve: o temporizador na tela só atualiza quando o texto muda.",
+    "ru": "Легче: таймер на экране обновляется только при изменении текста.",
+    "zh-Hant": "更輕量：畫面計時器只在文字變動時更新。",
+    "zh-Hans": "更轻量：屏幕计时器只在文字变动时更新。"
+  },
+  {
     "version": "0.1.2",
     "en": "Server names as the game has them: the newest servers' new names in every region (Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir), and server names in Japanese and Russian.",
     "ko": "서버 이름을 게임과 같게 표시합니다: 모든 지역의 최신 서버 새 이름(Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir), 일본어와 러시아어 서버 이름.",
