@@ -64,7 +64,8 @@ move it to a second monitor: it never hides by itself.
 - **Achievements** tab: the game's Achievements window for each character
   (pick one; the one playing by default), by section and group as in the
   game, with each achievement's step, count and goal, a reward still to
-  claim marked, and search and filters. A star tracks it (up to 10 per
+  claim marked, and search and filters; the buttons above the list show
+  All sections, or just the ones picked (any number). A star tracks it (up to 10 per
   character): "Tracked on screen" shows the playing character's tracked
   ones in a small window over the game, updated as the counts change.
   Dragged like the other windows; locked, clicks go through it. The

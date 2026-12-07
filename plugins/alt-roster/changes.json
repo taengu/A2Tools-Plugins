@@ -1,16 +1,16 @@
 [
   {
     "version": "1.4.33",
-    "en": "Command Shop: only the scrolls you can buy: Verteron for Elyos, Eltnen for Asmodians, and the Abyss's Western Root for the Elyos side, Eastern Root for the Asmodian side. A full one says \"all purchased\".",
-    "ko": "지령서 상점: 구매할 수 있는 지령서만 표시합니다. 천족은 베르테론, 마족은 엘테넨, 어비스는 천족 진영이 서쪽 뿌리, 마족 진영이 동쪽 뿌리입니다. 다 산 항목은 \"모두 구매함\"으로 표시됩니다.",
-    "ja": "指令書商店：購入できる指令書だけを表示します。天族はベルテロン、魔族はエルテネン、アビスは天族側が西の根、魔族側が東の根です。上限まで買ったものは「すべて購入済み」と表示します。",
-    "de": "Schriftrollen-Händler: nur die Schriftrollen, die du kaufen kannst: Verteron für Elyos, Eltnen für Asmodier, im Abyss die Westwurzel für die Elyos-Seite, die Ostwurzel für die Asmodier-Seite. Voll steht dort \"alles gekauft\".",
-    "fr": "Boutique de parchemin de consigne : seulement les parchemins que vous pouvez acheter : Verteron pour les Elyséens, Eltnen pour les Asmodiens, et dans l'Abysse la racine ouest pour le camp elyséen, est pour le camp asmodien. Plein : « tout acheté ».",
-    "es": "Tienda de consignas: solo las que puedes comprar: Verteron para los Elyos, Eltnen para los Asmodianos, y en el Abismo la raíz oeste para el bando Elyos, la este para el Asmodiano. Completa: \"todo comprado\".",
-    "pt": "Loja de Pergaminho de Ordem: só os que você pode comprar: Verteron para Elyos, Eltnen para Asmodianos, e no Abismo a raiz oeste para o lado Elyos, a leste para o Asmodiano. Completo: \"tudo comprado\".",
-    "ru": "Магазин свитков приказа: только те, что можно купить: Вертерон для элийцев, Элтенен для асмодиан, а в Бездне западный корень для стороны элийцев, восточный для асмодиан. Купленное до предела: «всё куплено».",
-    "zh-Hant": "指令書商店：只顯示可購買的指令書：天族為貝爾特倫，魔族為艾爾特內，深淵中天族陣營為西側根部、魔族陣營為東側根部。買滿時顯示「已全部購買」。",
-    "zh-Hans": "指令书商店：只显示可购买的指令书：天族为贝尔特伦，魔族为艾尔特内，深渊中天族阵营为西侧根部、魔族阵营为东侧根部。买满时显示「已全部购买」。"
+    "en": "Command Shop: only the scrolls you can buy: Verteron for Elyos, Eltnen for Asmodians, and the Abyss's Western Root for the Elyos side, Eastern Root for the Asmodian side. A full one says \"all purchased\". Achievements: section buttons at the top show All, or just the sections picked.",
+    "ko": "지령서 상점: 구매할 수 있는 지령서만 표시합니다. 천족은 베르테론, 마족은 엘테넨, 어비스는 천족 진영이 서쪽 뿌리, 마족 진영이 동쪽 뿌리입니다. 다 산 항목은 \"모두 구매함\"으로 표시됩니다. 업적: 상단의 섹션 버튼으로 전체 또는 선택한 섹션만 표시합니다.",
+    "ja": "指令書商店：購入できる指令書だけを表示します。天族はベルテロン、魔族はエルテネン、アビスは天族側が西の根、魔族側が東の根です。上限まで買ったものは「すべて購入済み」と表示します。 実績：上部のセクションボタンで、すべて、または選んだセクションだけを表示します。",
+    "de": "Schriftrollen-Händler: nur die Schriftrollen, die du kaufen kannst: Verteron für Elyos, Eltnen für Asmodier, im Abyss die Westwurzel für die Elyos-Seite, die Ostwurzel für die Asmodier-Seite. Voll steht dort \"alles gekauft\". Erfolge: Abschnitts-Schaltflächen oben zeigen alle oder nur die gewählten.",
+    "fr": "Boutique de parchemin de consigne : seulement ceux que vous pouvez acheter : Verteron (Elyséens), Eltnen (Asmodiens), racine ouest de l'Abysse pour le camp elyséen, est pour l'asmodien. Plein : « tout acheté ». Succès : des boutons en haut affichent tout ou les sections choisies.",
+    "es": "Tienda de consignas: solo las que puedes comprar: Verteron para los Elyos, Eltnen para los Asmodianos, y en el Abismo la raíz oeste para el bando Elyos, la este para el Asmodiano. Completa: \"todo comprado\". Logros: botones de sección arriba muestran todo o solo las secciones elegidas.",
+    "pt": "Loja de Pergaminho de Ordem: só os que você pode comprar: Verteron para Elyos, Eltnen para Asmodianos, e no Abismo a raiz oeste para o lado Elyos, a leste para o Asmodiano. Completo: \"tudo comprado\". Conquistas: botões de seção no topo mostram tudo ou só as seções escolhidas.",
+    "ru": "Магазин свитков приказа: только те, что можно купить: Вертерон для элийцев, Элтенен для асмодиан, а в Бездне западный корень для стороны элийцев, восточный для асмодиан. Купленное до предела: «всё куплено». Достижения: кнопки разделов сверху показывают всё или только выбранные разделы.",
+    "zh-Hant": "指令書商店：只顯示可購買的指令書：天族為貝爾特倫，魔族為艾爾特內，深淵中天族陣營為西側根部、魔族陣營為東側根部。買滿時顯示「已全部購買」。 成就：上方的分類按鈕可顯示全部或只顯示所選分類。",
+    "zh-Hans": "指令书商店：只显示可购买的指令书：天族为贝尔特伦，魔族为艾尔特内，深渊中天族阵营为西侧根部、魔族阵营为东侧根部。买满时显示「已全部购买」。 成就：上方的分类按钮可显示全部或只显示所选分类。"
   },
   {
     "version": "1.4.32",

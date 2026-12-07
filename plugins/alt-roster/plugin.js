@@ -1535,7 +1535,8 @@ function renderAchv() {
   const filter = state.prefs.achvFilter || "all";
   const tracked = new Set(ch?.achvTracked || []);
   // Rebuilt only when something shown changed (the page redraws every 30 s).
-  const key = JSON.stringify([who, lang, q, filter, ch?.achv?.at, [...tracked], [...achvClosed]]);
+  const picked = new Set((state.prefs.achvSets || []).map(Number));
+  const key = JSON.stringify([who, lang, q, filter, ch?.achv?.at, [...tracked], [...achvClosed], [...picked]]);
   if (key === achvKey) return;
   achvKey = key;
 
@@ -1543,6 +1544,7 @@ function renderAchv() {
   const list = $(".achvList");
   if (!ch?.achv) {
     list.replaceChildren();
+    $(".achvSets").replaceChildren();
     $(".achvSummary").replaceChildren();
     empty.hidden = false;
     empty.textContent = t.achvEmpty;
@@ -1565,9 +1567,28 @@ function renderAchv() {
     el("span", "achvAsOf", t.achvAsOf(ago(ch.achv.at, Date.now()))),
   );
 
+  // The section picker: All, then each section this character has, by its
+  // title (the same on both sides and in every season), in the window's
+  // order. All by default; one or more picked instead show just those.
+  const setTitle = (x) => ACHV.sets[ACHV.groups[x.def[0]][0]][1];
+  const titles = [...new Set(items.map((x) => [ACHV.groups[x.def[0]][0], setTitle(x)]).sort((a, b) => a[0] - b[0]).map((p) => p[1]))];
+  const shown = new Set([...picked].filter((s) => titles.includes(s)));
+  const chip = (value, label, on) => {
+    const b = el("button", "achvSetPick", label);
+    b.type = "button";
+    b.dataset.set = value;
+    b.setAttribute("aria-pressed", String(on));
+    return b;
+  };
+  $(".achvSets").replaceChildren(
+    chip("all", t.achvFilter.all, shown.size === 0),
+    ...titles.map((s) => chip(s, achvText(s), shown.has(s))),
+  );
+
   // Sets in the window's order, groups in theirs.
   const bySet = new Map();
   for (const x of items) {
+    if (shown.size && !shown.has(setTitle(x))) continue;
     if (!achvShown(filter, x.st, tracked.has(x.id))) continue;
     if (q && !`${x.name} ${x.goal}`.toLowerCase().includes(q)) continue;
     const g = String(x.def[0]);
@@ -1663,6 +1684,21 @@ $(".achvWho").addEventListener("change", (e) => {
   render();
 });
 $(".achvSearch").addEventListener("input", () => render());
+// All, or a section switched on or off; none left is All again.
+$(".achvSets").addEventListener("click", (e) => {
+  const b = e.target.closest(".achvSetPick");
+  if (!b) return;
+  const now = new Set((state.prefs.achvSets || []).map(Number));
+  if (b.dataset.set === "all") now.clear();
+  else {
+    const s = Number(b.dataset.set);
+    if (now.has(s)) now.delete(s);
+    else now.add(s);
+  }
+  state.prefs.achvSets = [...now];
+  save();
+  render();
+});
 $(".achvFilter").addEventListener("change", (e) => {
   state.prefs.achvFilter = e.target.value;
   save();
