@@ -178,7 +178,8 @@ body.alertTicked .bell { display: inline-flex; align-items: center; justify-cont
   border: 0; border-radius: 3px; background: var(--panel); color: var(--dim); font-size: 13px;
 }
 .row:hover .remove, .remove.confirm { display: block; }
-.remove.confirm { font-size: 11px; color: #ff8b8b; background: rgba(255, 90, 90, 0.12); }
+/* Opaque, over whatever is under it (the card's text showed through). */
+.remove.confirm { font-size: 11px; color: #ffb3b3; background: #4a1f26; border: 1px solid #8a3340; z-index: 2; }
 
 .cp { color: #5fe3dc; }
 .energy { min-width: 0; }

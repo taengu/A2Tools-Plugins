@@ -42,7 +42,7 @@ const state = {
   chars: {},
   servers: {},
   account: {},
-  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", volume: 100, showKeys: true, alerted: {}, hidden: [], showHidden: false, cubesWarned: {} },
+  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", volume: 100, showKeys: true, alerted: {}, hidden: [], showHidden: false, cubesWarned: {}, removed: {} },
 };
 let current = null; // the key of who is playing now
 let gameRunning = true; // meters before 2.0.65 don't say
@@ -87,10 +87,15 @@ function takeSheets(list) {
   }
   let added = false;
   for (const sh of list) {
-    if (!sh?.name || !sh.serverId || !sh.code) continue;
+    if (!sh?.name || !sh.serverId || !sh.code || !realName(sh.name)) continue;
     const key = `${sh.name}@${sh.serverId}`;
     sheets[key] = sh;
     if (state.chars[key]) continue;
+    // Removed here (×): the meter's sheet brings it back only once the meter
+    // has seen it since. It came straight back on every start (a player's
+    // phantom characters, 2026-12-08).
+    const removedAt = state.prefs.removed?.[key];
+    if (removedAt && !(num(sh.seenAt) > removedAt)) continue;
     state.chars[key] = { name: sh.name, serverId: sh.serverId, cap: CAPS[1], seen: num(sh.seenAt) || undefined };
     const ch = state.chars[key];
     if (sh.className) ch.class = sh.className;
@@ -131,6 +136,8 @@ a2.on("character", (c) => {
   // character of it (#122).
   if (!c?.name || !c.serverId || !realName(c.name)) return;
   const key = `${c.name}@${c.serverId ?? ""}`;
+  // Played again: no longer removed.
+  if (state.prefs.removed?.[key]) delete state.prefs.removed[key];
   // 560 until more is seen: only a membership goes over it.
   const ch = (state.chars[key] ||= { name: c.name, serverId: c.serverId, cap: CAPS[1] });
   ch.name = c.name;
@@ -1316,6 +1323,8 @@ $(".list").addEventListener("click", (e) => {
     const button = e.target.closest(".remove");
     if (button.classList.contains("confirm")) {
       delete state.chars[li.dataset.key];
+      // Kept removed: not brought back by the meter's character sheets.
+      (state.prefs.removed ||= {})[li.dataset.key] = Date.now();
       save();
       render();
     } else {

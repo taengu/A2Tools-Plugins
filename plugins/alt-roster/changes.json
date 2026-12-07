@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.36",
+    "en": "A character you remove stays removed: the meter's saved character sheets no longer bring it back, unless you play it again. The Remove button is solid, not see-through.",
+    "ko": "삭제한 캐릭터는 다시 나타나지 않습니다. 다시 플레이하지 않는 한 미터에 저장된 캐릭터 정보로 되돌아오지 않습니다. 삭제 버튼이 투명하지 않게 표시됩니다.",
+    "ja": "削除したキャラクターは削除されたままです。再びプレイしない限り、メーターに保存されたキャラクター情報から戻りません。削除ボタンは透けずに表示されます。",
+    "de": "Ein entfernter Charakter bleibt entfernt: Die gespeicherten Charakterbögen des Meters bringen ihn nicht mehr zurück, außer du spielst ihn wieder. Der Entfernen-Knopf ist deckend.",
+    "fr": "Un personnage supprimé le reste : les fiches enregistrées par le compteur ne le ramènent plus, sauf si vous le jouez à nouveau. Le bouton Supprimer est opaque.",
+    "es": "Un personaje que quitas sigue quitado: las fichas guardadas del medidor ya no lo traen de vuelta, salvo que lo vuelvas a jugar. El botón Quitar es opaco.",
+    "pt": "Um personagem removido continua removido: as fichas salvas do medidor não o trazem de volta, a menos que você o jogue de novo. O botão Remover é opaco.",
+    "ru": "Удалённый персонаж больше не возвращается из сохранённых метром листов персонажей, если вы снова им не играете. Кнопка удаления теперь непрозрачная.",
+    "zh-Hant": "移除的角色會保持移除：除非再次遊玩，否則不會從計量器儲存的角色資料中回來。移除按鈕改為不透明。",
+    "zh-Hans": "移除的角色会保持移除：除非再次游玩，否则不会从计量器保存的角色资料中回来。移除按钮改为不透明。"
+  },
+  {
     "version": "1.4.35",
     "en": "Characters made from a browser window's title (\"TIMERS — Dashboard … - Google Chrome\"), which older meters took for the game, are removed and no longer added.",
     "ko": "이전 미터가 게임으로 착각한 브라우저 창 제목(\"TIMERS — Dashboard … - Google Chrome\")으로 만들어진 캐릭터를 삭제하고 더 이상 추가하지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Достижения: вкладки «Миссия сезона» (Бездна, Арена, Возвышение, Кошмар, Испытание) текущего сезона, еженедельные отмечены. Прочее: свитки, купленные на этой неделе в магазине свитков приказа, общие для сервера, с момента его открытия.",
     "zh-Hant": "成就：新增本季的賽季任務分頁（深淵、競技場、超越、惡夢、挑戰），每週任務會標示。其他：指令書商店本週已購買的指令書數量，伺服器共用，自開啟商店起顯示。",
     "zh-Hans": "成就：新增本季的赛季任务分页（深渊、竞技场、超越、恶梦、挑战），每周任务会标示。其他：指令书商店本周已购买的指令书数量，服务器共用，自打开商店起显示。"
-  },
-  {
-    "version": "1.4.31",
-    "en": "Content: Guaranteed Reward progress is kept with the character who logged in, not the one played before a switch. Progress saved before is cleared once: each character's shows ? until you log in to it again.",
-    "ko": "콘텐츠: 보장 보상 진행도가 캐릭터를 바꾸기 전에 플레이한 캐릭터가 아니라, 접속한 캐릭터에 저장됩니다. 이전에 저장된 진행도는 한 번 지워지며, 각 캐릭터로 다시 접속할 때까지 ?로 표시됩니다.",
-    "ja": "コンテンツ：確定報酬の進行度が、切り替え前にプレイしていたキャラクターではなく、ログインしたキャラクターに保存されます。以前に保存された進行度は一度消去され、各キャラクターに再びログインするまで ? と表示されます。",
-    "de": "Inhalte: Der Fortschritt garantierter Belohnungen wird beim eingeloggten Charakter gespeichert, nicht bei dem vor dem Wechsel gespielten. Bisher gespeicherter Fortschritt wird einmal gelöscht: Bei jedem Charakter steht ?, bis du dich wieder mit ihm einloggst.",
-    "fr": "Contenu : la progression des récompenses garanties est enregistrée pour le personnage connecté, et non pour celui joué avant le changement. La progression enregistrée auparavant est effacée une fois : chaque personnage affiche ? jusqu'à votre prochaine connexion avec lui.",
-    "es": "Contenido: el progreso de las recompensas garantizadas se guarda con el personaje que inicia sesión, no con el que jugabas antes del cambio. El progreso guardado antes se borra una vez: cada personaje muestra ? hasta que vuelvas a entrar con él.",
-    "pt": "Conteúdo: o progresso das recompensas garantidas fica com o personagem que entrou, não com o jogado antes da troca. O progresso salvo antes é apagado uma vez: cada personagem mostra ? até você entrar com ele de novo.",
-    "ru": "Контент: прогресс гарантированных наград сохраняется за вошедшим персонажем, а не за тем, кем вы играли до смены. Сохранённый ранее прогресс один раз очищается: у каждого персонажа будет ?, пока вы снова не зайдёте за него.",
-    "zh-Hant": "內容：保底獎勵進度會記在登入的角色上，而不是切換前遊玩的角色。先前儲存的進度會清除一次：每個角色會顯示 ?，直到你再次登入該角色。",
-    "zh-Hans": "内容：保底奖励进度会记在登录的角色上，而不是切换前游玩的角色。之前保存的进度会清除一次：每个角色会显示 ?，直到你再次登录该角色。"
   }
 ]
