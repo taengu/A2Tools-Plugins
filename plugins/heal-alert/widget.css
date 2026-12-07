@@ -37,7 +37,11 @@ body.locked .pin { cursor: default; }
 li.mid .fill { background: linear-gradient(90deg, #b88a24, #e0b23c); }
 li.low .fill { background: linear-gradient(90deg, #b52a2a, #e04848); }
 li.low .pct { color: #ff8a8a; }
-li.low { animation: pulse 1s ease-in-out infinite; }
+/* Three pulses as a member drops under the line, then a steady red: an
+   endless pulse kept the window (transparent, over the game) redrawing at
+   the screen's rate, about a quarter of a core in the graphics process
+   for as long as anyone stayed low (measured 2026-12-08). */
+li.low { animation: pulse 1s ease-in-out 3; }
 li.down { opacity: 0.5; }
 li.down .pct { color: #b9c0cc; }
 @keyframes pulse { 50% { opacity: 0.65; } }

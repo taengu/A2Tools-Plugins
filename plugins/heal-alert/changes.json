@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.3.3",
+    "en": "Lighter: a member under the line pulses three times, then stays red, instead of pulsing for as long as they stay low.",
+    "ko": "더 가벼워짐: 기준 아래로 떨어진 파티원은 세 번 깜박인 뒤 빨간색으로 유지됩니다. 계속 깜박이지 않습니다.",
+    "ja": "軽量化：ラインを下回ったメンバーは3回点滅した後、赤のままになります。低いままずっと点滅することはありません。",
+    "de": "Leichter: Ein Mitglied unter der Linie pulsiert dreimal und bleibt dann rot, statt die ganze Zeit zu pulsieren.",
+    "fr": "Plus léger : un membre sous la ligne clignote trois fois puis reste rouge, au lieu de clignoter tant qu'il y reste.",
+    "es": "Más ligero: un miembro bajo la línea parpadea tres veces y luego queda en rojo, en vez de parpadear mientras siga bajo.",
+    "pt": "Mais leve: um membro abaixo da linha pisca três vezes e depois fica vermelho, em vez de piscar enquanto estiver baixo.",
+    "ru": "Легче: участник ниже порога мигает три раза и остаётся красным, а не мигает всё время.",
+    "zh-Hant": "更輕量：低於門檻的隊員閃爍三次後保持紅色，不再持續閃爍。",
+    "zh-Hans": "更轻量：低于阈值的队员闪烁三次后保持红色，不再持续闪烁。"
+  },
+  {
     "version": "1.3.2",
     "en": "Party HP bars only on the pin, not in the window. The pin shows faster on the first alert after starting.",
     "ko": "파티 HP 막대는 창이 아닌 핀에만 표시됩니다. 시작 후 첫 알림에서 핀이 더 빨리 나타납니다.",
@@ -50,18 +63,5 @@
     "ru": "Кнопка настроек стала крупнее.",
     "zh-Hant": "設定按鈕變大了。",
     "zh-Hans": "设置按钮变大了。"
-  },
-  {
-    "version": "1.2.4",
-    "en": "Uses less memory: its sound engine closes after 30 seconds of silence and starts again for the next alert.",
-    "ko": "메모리를 덜 사용합니다. 30초 동안 소리가 없으면 사운드 엔진을 닫고, 다음 알림 때 다시 시작합니다.",
-    "ja": "メモリ使用量が減りました。30秒間音がなければサウンドエンジンを閉じ、次の通知で再び起動します。",
-    "de": "Braucht weniger Speicher: Die Sound-Engine schließt nach 30 Sekunden Stille und startet beim nächsten Alarm neu.",
-    "fr": "Utilise moins de mémoire : son moteur audio se ferme après 30 secondes de silence et redémarre à la prochaine alerte.",
-    "es": "Usa menos memoria: su motor de sonido se cierra tras 30 segundos de silencio y se reinicia con la siguiente alerta.",
-    "pt": "Usa menos memória: o motor de som fecha após 30 segundos de silêncio e reinicia no próximo alerta.",
-    "ru": "Меньше расход памяти: звуковой движок закрывается после 30 секунд тишины и запускается снова при следующем оповещении.",
-    "zh-Hant": "佔用更少記憶體：靜音 30 秒後關閉音效引擎，下次提醒時再重新啟動。",
-    "zh-Hans": "占用更少内存：静音 30 秒后关闭音效引擎，下次提醒时再重新启动。"
   }
 ]
