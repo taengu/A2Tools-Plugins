@@ -264,6 +264,34 @@ function petOf(id) {
   };
 }
 
+// The pet list (~2,700 elements) is made only while it can be seen: the
+// page on view (a2.on "visible") and the Pets tab open (or popped). Else it waits, and
+// is made once both are; made on every soul while hidden, it was half the
+// page's elements and work. Meters before 2.0.77 don't say: after 3 s the
+// page is taken as on view.
+let onView = false;
+let toldView = false;
+let listStale = false;
+const listSeen = () => {
+  if (!onView) return false;
+  // Shown on the Pets tab, on any tab while popped (style.css), and with no tabs.
+  const body = document.body.classList;
+  return body.contains("tab-pets") || body.contains("popped") || ![...body].some((c) => c.startsWith("tab-"));
+};
+function petListShown() {
+  if (listStale && listSeen()) render();
+}
+a2.on("visible", (shown) => {
+  toldView = true;
+  onView = shown !== false;
+  petListShown();
+});
+setTimeout(() => {
+  if (toldView) return;
+  onView = true;
+  petListShown();
+}, 3000);
+
 function render() {
   renderNearby();
   renderMarket();
@@ -367,7 +395,8 @@ function render() {
   }
   els.empty.hidden = !(pets.length && !shown.length);
 
-  els.list.replaceChildren(...shown.map((p) => rowOf(p, pinned, farming)));
+  listStale = !listSeen();
+  if (!listStale) els.list.replaceChildren(...shown.map((p) => rowOf(p, pinned, farming)));
   renderFarm(pinned, farming);
 }
 

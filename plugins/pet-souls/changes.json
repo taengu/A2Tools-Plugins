@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.14",
+    "en": "Lighter: the pet list is built only while you can see it.",
+    "ko": "더 가벼워짐: 펫 목록은 보일 때만 만들어집니다.",
+    "ja": "軽量化：ペット一覧は見えているときだけ作ります。",
+    "de": "Leichter: Die Haustierliste wird nur aufgebaut, solange sie sichtbar ist.",
+    "fr": "Plus léger : la liste des familiers n'est construite que lorsqu'elle est visible.",
+    "es": "Más ligero: la lista de mascotas solo se construye mientras se ve.",
+    "pt": "Mais leve: a lista de mascotes só é montada enquanto está visível.",
+    "ru": "Легче: список питомцев строится, только когда он виден.",
+    "zh-Hant": "更輕量：寵物列表只在看得到時才建立。",
+    "zh-Hans": "更轻量：宠物列表只在看得到时才建立。"
+  },
+  {
     "version": "0.8.13",
     "en": "Abyss Points per hour: no longer counts the same points again after each kill (it could show over a million gained in under an hour).",
     "ko": "시간당 어비스 포인트: 처치할 때마다 같은 포인트를 다시 세던 문제를 고쳤습니다 (한 시간도 안 돼 100만 이상으로 나올 수 있었습니다).",
@@ -50,18 +63,5 @@
     "ru": "Сбор: полученные материалы, шанс каждого качества в начале сбора для каждого ресурса (как часто одил начинается тонким или чистым), «Богатый урожай» удваивает сборы больше одного. Скорость в час считает только время сбора.",
     "zh-Hant": "採集：在採集次數旁顯示獲得的材料數、各採集點開始採集時各品質的機率（例如奧德以精良或純淨開始的頻率），以及豐饒的收穫會加倍多於一個的採集。時間與每小時數量只計採集的時間。",
     "zh-Hans": "采集：在采集次数旁显示获得的材料数、各采集点开始采集时各品质的概率（例如奥德以精良或纯净开始的频率），以及丰饶的收获会加倍多于一个的采集。时间与每小时数量只计采集的时间。"
-  },
-  {
-    "version": "0.8.9",
-    "en": "Gathering: more time ranges (15 and 30 minutes, 2, 4 and 8 hours, yesterday), the fail rate for each node, and the gathers list in pages of 20 with a search. The Pets list no longer shows under it.",
-    "ko": "채집: 더 많은 기간(15분, 30분, 2·4·8시간, 어제), 채집물별 실패율, 20개씩 페이지로 나뉘고 검색할 수 있는 채집 목록. 아래에 펫 목록이 더 이상 나오지 않습니다.",
-    "ja": "採集：期間を追加（15分・30分、2・4・8時間、昨日）、採集物ごとの失敗率、20件ずつのページと検索付きの採集一覧。下にペット一覧が表示されなくなりました。",
-    "de": "Sammeln: mehr Zeiträume (15 und 30 Minuten, 2, 4 und 8 Stunden, gestern), die Fehlschlagrate je Vorkommen und die Sammelliste in Seiten zu 20 mit Suche. Die Haustierliste erscheint nicht mehr darunter.",
-    "fr": "Récolte : plus de périodes (15 et 30 minutes, 2, 4 et 8 heures, hier), le taux d'échec par point, et la liste des récoltes par pages de 20 avec recherche. La liste des familiers n'apparaît plus en dessous.",
-    "es": "Recolección: más periodos (15 y 30 minutos, 2, 4 y 8 horas, ayer), la tasa de fallos por nodo y la lista de recolecciones en páginas de 20 con búsqueda. La lista de mascotas ya no aparece debajo.",
-    "pt": "Coleta: mais períodos (15 e 30 minutos, 2, 4 e 8 horas, ontem), a taxa de falha por ponto e a lista de coletas em páginas de 20 com busca. A lista de mascotes não aparece mais embaixo.",
-    "ru": "Сбор: больше периодов (15 и 30 минут, 2, 4 и 8 часов, вчера), доля неудач по каждому ресурсу и список сборов по 20 на странице с поиском. Список питомцев больше не показывается под ним.",
-    "zh-Hant": "採集：更多期間（15、30 分鐘，2、4、8 小時，昨天）、各採集點的失敗率，以及每頁 20 筆並可搜尋的採集列表。下方不再顯示寵物列表。",
-    "zh-Hans": "采集：更多期间（15、30 分钟，2、4、8 小时，昨天）、各采集点的失败率，以及每页 20 条并可搜索的采集列表。下方不再显示宠物列表。"
   }
 ]

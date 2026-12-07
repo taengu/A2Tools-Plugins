@@ -320,6 +320,8 @@
     else if (cprefs.tab === "drops") renderDrops();
     else if (cprefs.tab === "skins") renderSkins();
     else if (cprefs.tab === "gathering") globalThis.renderGathering?.();
+    // The pet list, if it waited while another tab was open (plugin.js).
+    else if (cprefs.tab === "pets") globalThis.petListShown?.();
   }
   els.tabs.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-tab]");
@@ -1117,6 +1119,7 @@
   const observer = new MutationObserver(() => {
     const popped = document.body.classList.contains("farmOnly") || document.body.classList.contains("marketOnly");
     document.body.classList.toggle("popped", popped);
+    if (popped) globalThis.petListShown?.();
   });
   observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
