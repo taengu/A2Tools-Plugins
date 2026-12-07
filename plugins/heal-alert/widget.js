@@ -1,6 +1,7 @@
 // The floating pin: what the plugin's page sends it ({ rows, alerting }),
-// dragged by the pin unless locked (then clicks go through to the game); its
-// lock button locks it, and a double-click opens Heal Alert's window.
+// dragged by the pin unless locked (then clicks go through to the game); a
+// double-click opens Heal Alert's window. Locked in its settings, or with a
+// double-click in the meter's layout editor.
 const pin = document.querySelector(".pin");
 const list = document.querySelector(".rows");
 const empty = document.querySelector(".empty");
@@ -42,10 +43,6 @@ a2.on("layout", (l) => {
   editing = !!l?.editing;
   document.body.classList.toggle("locked", locked && !editing);
 });
-document.querySelector(".lock").addEventListener("click", (e) => {
-  e.stopPropagation();
-  a2.widget.post({ lock: true }).catch(() => {});
-});
 
 // Only the pin takes the mouse.
 let lastArea = "";
@@ -70,7 +67,7 @@ const DOUBLE_MS = 400;
 let press = null;
 let lastClick = 0;
 pin.addEventListener("mousedown", (e) => {
-  if (e.button !== 0 || (locked && !editing) || e.target.closest(".lock")) return;
+  if (e.button !== 0 || (locked && !editing)) return;
   e.preventDefault();
   press = { x: e.screenX, y: e.screenY };
 });

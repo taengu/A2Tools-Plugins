@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.3.1",
+    "en": "The floating pin is the alert now, on by default while someone is under the line; the window no longer pops up. Settings always shown. Lock the pin in its settings, or double-click it in the meter's Edit layout.",
+    "ko": "이제 떠 있는 핀이 알림입니다. 누군가 기준 아래일 때 기본으로 표시되며 창은 더 이상 뜨지 않습니다. 설정은 항상 표시됩니다. 핀은 설정에서 잠그거나 미터의 레이아웃 편집에서 더블클릭해 잠급니다.",
+    "ja": "浮かぶピンがアラートになりました。誰かがラインを下回ると既定で表示され、ウィンドウはもう開きません。設定は常に表示。ピンは設定か、メーターのレイアウト編集でダブルクリックしてロックします。",
+    "de": "Der schwebende Pin ist jetzt der Alarm, standardmäßig an, solange jemand unter der Linie ist; das Fenster springt nicht mehr auf. Einstellungen immer sichtbar. Pin sperren in den Einstellungen oder per Doppelklick in „Layout bearbeiten“.",
+    "fr": "Le repère flottant est désormais l'alerte, actif par défaut quand quelqu'un passe sous la ligne ; la fenêtre ne s'ouvre plus. Réglages toujours visibles. Verrouillez-le dans les réglages ou d'un double-clic dans « Modifier la disposition ».",
+    "es": "El pin flotante es ahora la alerta, activo por defecto cuando alguien baja de la línea; la ventana ya no se abre. Ajustes siempre visibles. Bloquéalo en sus ajustes o con doble clic en Editar diseño del medidor.",
+    "pt": "O pino flutuante agora é o alerta, ativo por padrão quando alguém fica abaixo da linha; a janela não abre mais. Configurações sempre visíveis. Trave-o nas configurações ou com clique duplo em Editar layout do medidor.",
+    "ru": "Плавающая панель теперь и есть оповещение, по умолчанию видна, пока кто-то ниже порога; окно больше не всплывает. Настройки всегда видны. Закрепите панель в настройках или двойным щелчком в «Изменить раскладку».",
+    "zh-Hant": "浮動釘選面板現在就是警示，有人低於門檻時預設顯示；視窗不再彈出。設定一律顯示。可在設定中鎖定，或在計量器的「編輯版面」中按兩下鎖定。",
+    "zh-Hans": "浮动钉选面板现在就是警报，有人低于阈值时默认显示；窗口不再弹出。设置始终显示。可在设置中锁定，或在计量器的“编辑布局”中双击锁定。"
+  },
+  {
     "version": "1.3.0",
     "en": "A floating pin over the game with each party member's class, name and HP: always, only while someone is under the line, or never (the default). Locked, clicks go through to the game; place it with the meter's Edit layout. Names need meter 2.1.18.",
     "ko": "게임 위에 떠 있는 핀: 파티원마다 직업, 이름, HP를 항상, 누군가 기준 아래일 때만, 또는 표시 안 함(기본값)으로 표시합니다. 잠그면 클릭이 게임으로 통과됩니다. 미터의 레이아웃 편집에서 위치를 정하세요. 이름은 미터 2.1.18이 필요합니다.",
@@ -50,18 +63,5 @@
     "ru": "Оповещение может быть только звуком, с регулировкой громкости.",
     "zh-Hant": "提醒可以只用聲音，並可調整音量。",
     "zh-Hans": "提醒可以只用声音，并可调整音量。"
-  },
-  {
-    "version": "1.2.0",
-    "en": "For Clerics: a voice and a banner when a party member drops under 60% HP.",
-    "ko": "치유성 전용: 파티원의 HP가 60% 아래로 떨어지면 음성과 배너로 알려 줍니다.",
-    "ja": "治癒星向け：パーティーメンバーのHPが60%を下回ると音声とバナーで知らせます。",
-    "de": "Für Kleriker: eine Stimme und ein Banner, wenn ein Gruppenmitglied unter 60 % LP fällt.",
-    "fr": "Pour les Clercs : une voix et une bannière quand un membre du groupe passe sous 60 % de PV.",
-    "es": "Para Clérigos: una voz y un aviso cuando un miembro del grupo baja del 60 % de PV.",
-    "pt": "Para Clérigos: uma voz e um aviso quando um membro do grupo cai abaixo de 60% de PV.",
-    "ru": "Для Целителей: голос и баннер, когда у члена группы меньше 60% здоровья.",
-    "zh-Hant": "治癒星專用：隊友 HP 低於 60% 時以語音與橫幅提醒。",
-    "zh-Hans": "治愈星专用：队友 HP 低于 60% 时以语音与横幅提醒。"
   }
 ]

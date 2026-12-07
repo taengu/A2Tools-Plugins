@@ -9,9 +9,10 @@ const STALE_MS = 5_000;
 // The sound at most this often, however many members drop at once.
 const SOUND_GAP_MS = 1_500;
 // volume: every sound's loudness, 0-100 %.
-// pin: the floating pin, "never", "always" or "low" (only while someone is
-// under the line).
-const prefs = { line: 60, sound: "voice", volume: 100, showWindow: true, pin: "never" };
+// pin: the floating pin, "low" (only while someone is under the line, the
+// default: the alert's picture since the window no longer pops up),
+// "always" or "never"; pinChosen once the player has picked one.
+const prefs = { line: 60, sound: "voice", volume: 100, pin: "low", pinChosen: false };
 // Your own sound, as the file's bytes in base64 and its name.
 let own = null; // { name, data }
 // Most a file may be: the plugin's storage holds 1 MB.
@@ -49,25 +50,13 @@ a2.on("decoded:party-hp", (d, meta) => {
 });
 
 // ── Alert ──────────────────────────────────────────────────────────────────
-let alerting = false;
-let hideAfterAlert = false;
-let lastUse = 0;
-for (const ev of ["pointerdown", "keydown", "wheel"]) addEventListener(ev, () => (lastUse = Date.now()), true);
-
+// The sound; the pin shows who (the window no longer pops up: it could take
+// the game's focus on some Linux desktops, #112).
 function alert() {
   const now = Date.now();
   if (now - lastSound >= SOUND_GAP_MS) {
     lastSound = now;
     playSound(prefs.sound);
-  }
-  if (!alerting) {
-    alerting = true;
-    // Shown for the alert: hidden again once everyone is healed, unless the
-    // window was in use.
-    hideAfterAlert = now - lastUse > 60_000;
-    // Off: the sound alone. Showing the window can take the game's focus on
-    // some Linux desktops, so a player there may want it off (#112).
-    if (prefs.showWindow) a2.window?.show().catch(() => {});
   }
 }
 
@@ -100,11 +89,6 @@ function update() {
   $(".banner").textContent = low.length
     ? `Heal! ${low.map((m) => `${party.list().indexOf(m) + 1}: ${Math.round(m.pct)}%`).join(" · ")}`
     : "";
-  if (alerting && !low.length) {
-    alerting = false;
-    if (hideAfterAlert) a2.window?.hide().catch(() => {});
-    hideAfterAlert = false;
-  }
   updatePin(members, low);
 }
 
@@ -168,7 +152,6 @@ a2.on("layout", (l) => {
 });
 a2.on("widget-message", ({ data }) => {
   if (data?.open) a2.window?.show?.().catch?.(() => {});
-  if (data?.lock) a2.widgets?.lock?.(true).catch(() => {});
 });
 a2.on("locked", (on) => {
   $(".pinLock").checked = !!on;
@@ -262,9 +245,6 @@ function playSound(name) {
 }
 
 // ── Settings ───────────────────────────────────────────────────────────────
-$(".gear").addEventListener("click", () => {
-  $(".settings").hidden = !$(".settings").hidden;
-});
 $(".line").addEventListener("change", (e) => {
   prefs.line = Number(e.target.value);
   a2.storage.set("prefs", prefs).catch(() => {});
@@ -308,26 +288,26 @@ $(".volume").addEventListener("change", () => playSound(prefs.sound));
 $(".test").addEventListener("click", () => playSound(prefs.sound));
 $(".pinMode").addEventListener("change", (e) => {
   prefs.pin = e.target.value;
+  prefs.pinChosen = true;
   a2.storage.set("prefs", prefs).catch(() => {});
   update();
 });
 $(".pinLock").addEventListener("change", (e) => {
   a2.widgets?.lock?.(e.target.checked).catch(() => {});
 });
-$(".showWindow").addEventListener("change", (e) => {
-  prefs.showWindow = e.target.checked;
-  a2.storage.set("prefs", prefs).catch(() => {});
-});
 a2.on("compact", (on) => document.body.classList.toggle("compact", !!on));
 
 (async () => {
   const [savedPrefs, savedOwn] = await Promise.all([a2.storage.get("prefs").catch(() => null), a2.storage.get("own").catch(() => null)]);
   Object.assign(prefs, savedPrefs || {});
+  delete prefs.showWindow;
+  // 1.3.0 started the pin at Never: the pin now shows the alert, so once,
+  // until picked here, it is on while someone is under the line.
+  if (!prefs.pinChosen && prefs.pin !== "always") prefs.pin = "low";
   if (savedOwn?.data) own = savedOwn;
   $(".line").value = String(prefs.line);
   $(".sound").value = prefs.sound;
   $(".volume").value = String(prefs.volume);
-  $(".showWindow").checked = prefs.showWindow !== false;
   $(".pinMode").value = prefs.pin || "never";
   if (!canPin()) $(".pinRow").title = "Needs a newer meter";
   $(".pinLock").checked = canPin() ? await a2.widgets.locked().catch(() => false) : false;
