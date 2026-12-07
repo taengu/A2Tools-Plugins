@@ -650,6 +650,31 @@ function callRow(c) {
 // Dungeons (open while filtering), their bosses, each boss's calls. A
 // mechanic with several ids (a skill's easy and normal copies) is one row.
 const openGroups = new Set();
+// One boss in the Bosses list: its switch and its calls'.
+function bossBlock(key, b, calls) {
+  const div = document.createElement("div");
+  div.className = "boss";
+  const head = document.createElement("label");
+  head.className = "bossHead";
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.checked = !prefs.offBoss[key];
+  box.addEventListener("change", () => {
+    if (box.checked) delete prefs.offBoss[key];
+    else prefs.offBoss[key] = true;
+    div.classList.toggle("isOff", !box.checked);
+    save();
+  });
+  head.append(box, document.createTextNode(T(b.n)));
+  div.classList.toggle("isOff", !box.checked);
+  const ul = document.createElement("ul");
+  ul.className = "calls";
+  // Curated mechanics first.
+  for (const c of [...calls].sort((x, y) => !!y.act - !!x.act)) ul.append(callRow(c));
+  div.append(head, ul);
+  return div;
+}
+
 function renderBosses() {
   const q = $(".filter").value.trim().toLowerCase();
   const byBoss = new Map();
@@ -667,38 +692,27 @@ function renderBosses() {
     const sum = document.createElement("summary");
     sum.textContent = groupName(g);
     det.append(sum);
-    let any = false;
+    // Each group's bosses and calls are made the first time it is open (a
+    // click, open before, or a search): all made at start, closed, they were
+    // ~5,100 of the page's ~5,300 elements.
+    const shown = [];
     for (const [key, b] of bosses) {
       const calls = byBoss.get(key) || [];
       const hit = !q || groupName(g).toLowerCase().includes(q) || T(b.n).toLowerCase().includes(q) ||
         calls.some((c) => [T(c.act), T(c.line), T(c.n)].some((s) => s.toLowerCase().includes(q)));
-      if (!hit || !calls.length) continue;
-      any = true;
-      const div = document.createElement("div");
-      div.className = "boss";
-      const head = document.createElement("label");
-      head.className = "bossHead";
-      const box = document.createElement("input");
-      box.type = "checkbox";
-      box.checked = !prefs.offBoss[key];
-      box.addEventListener("change", () => {
-        if (box.checked) delete prefs.offBoss[key];
-        else prefs.offBoss[key] = true;
-        div.classList.toggle("isOff", !box.checked);
-        save();
-      });
-      head.append(box, document.createTextNode(T(b.n)));
-      div.classList.toggle("isOff", !box.checked);
-      const ul = document.createElement("ul");
-      ul.className = "calls";
-      // Curated mechanics first.
-      for (const c of [...calls].sort((x, y) => !!y.act - !!x.act)) ul.append(callRow(c));
-      div.append(head, ul);
-      det.append(div);
+      if (hit && calls.length) shown.push([key, b, calls]);
     }
-    if (!any) continue;
+    if (!shown.length) continue;
+    let made = false;
+    const fill = () => {
+      if (made) return;
+      made = true;
+      for (const [key, b, calls] of shown) det.append(bossBlock(key, b, calls));
+    };
     det.open = !!q || openGroups.has(g);
+    if (det.open) fill();
     det.addEventListener("toggle", () => {
+      if (det.open) fill();
       if (q) return;
       if (det.open) openGroups.add(g);
       else openGroups.delete(g);
