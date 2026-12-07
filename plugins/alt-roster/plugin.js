@@ -1201,7 +1201,9 @@ function rowOf(r) {
     const n = countNow(corr, seenCorr, now);
     const cap = seenCorr.cap ?? corr.cap;
     const done = n ? Math.min(n.left, cap) : null;
-    const pill = el("span", `corr${done == null ? " unknown" : done >= cap ? " done" : " todo"}`,
+    // In the character's faction's colour while it has corridors to run.
+    const side = sideOf(ch.serverId);
+    const pill = el("span", `corr${done == null ? " unknown" : done >= cap ? " done" : " todo"}${side ? ` ${side}` : ""}`,
       `${t.names.corridors} ${done == null ? "?" : `${seenCorr.guess ? "≈" : ""}${done}/${cap}`}`);
     pill.title = done == null ? t.corrUnknown : done >= cap ? t.corrDone : t.corrTodo(cap - done);
     names.append(pill);

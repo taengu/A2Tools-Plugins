@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.6.1",
+    "en": "New class emblems.",
+    "ko": "새 직업 문장.",
+    "ja": "新しいクラスの紋章。",
+    "de": "Neue Klassen-Embleme.",
+    "fr": "Nouveaux emblèmes de classe.",
+    "es": "Nuevos emblemas de clase.",
+    "pt": "Novos emblemas de classe.",
+    "ru": "Новые эмблемы классов.",
+    "zh-Hant": "新的職業紋章。",
+    "zh-Hans": "新的职业纹章。"
+  },
+  {
     "version": "0.6.0",
     "en": "Rankings in the PvP tab: your place and points in the Abyss, Arena of Solitude and Arena of Cooperation rankings, with the points gained since the reset, as the game's Ranking window last showed them.",
     "ko": "PvP 탭의 랭킹: 어비스, 고독의 투기장, 협력의 투기장 랭킹에서 내 순위와 점수, 초기화 후 얻은 점수를 게임의 랭킹 창에 마지막으로 표시된 대로 보여 줍니다.",

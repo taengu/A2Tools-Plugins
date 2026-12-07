@@ -319,6 +319,9 @@ body.tab-content .list, body.tab-content .empty, body.tab-content .foot { displa
   border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
 .corr.todo { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .corr.done { color: #7ee787; border-color: color-mix(in srgb, #7ee787 35%, transparent); }
+/* Corridors still to run, in the character's faction: Elyos blue, Asmodian violet. */
+.corr.todo.elyos { color: #7fbcff; border-color: color-mix(in srgb, #4a9cff 50%, transparent); background: color-mix(in srgb, #4a9cff 12%, transparent); }
+.corr.todo.asmodian { color: #c99bff; border-color: color-mix(in srgb, #a46bff 50%, transparent); background: color-mix(in srgb, #a46bff 12%, transparent); }
 
 /* A quiet scrollbar, as Event Timers' and Checklist's: thin, no track,
    brighter (in the accent) only while in use. */
