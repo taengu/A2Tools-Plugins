@@ -1,14 +1,16 @@
 {
   "id": "heal-alert",
   "name": "Heal Alert",
-  "version": "1.2.5",
+  "version": "1.3.0",
   "apiVersion": 2,
   "author": "Nullception",
-  "description": "For Clerics: a sound and a red banner the moment a party member's HP drops under 60% (or the level you pick), with each member's HP as a bar.",
+  "description": "For Clerics: a sound and a red banner the moment a party member's HP drops under 60% (or the level you pick), with each member's HP as a bar, and a floating pin over the game with each member's class, name and HP.",
   "permissions": [
     "storage",
     "events:character",
     "window",
+    "widgets",
+    "events:party",
     "decoder:party-hp"
   ],
   "decoders": [
@@ -17,9 +19,18 @@
       "opcode": "1B 92",
       "immediate": true,
       "fields": [
-        { "name": "member", "type": "varint" },
-        { "name": "hp", "type": "varint" },
-        { "name": "max", "type": "varint" }
+        {
+          "name": "member",
+          "type": "varint"
+        },
+        {
+          "name": "hp",
+          "type": "varint"
+        },
+        {
+          "name": "max",
+          "type": "varint"
+        }
       ]
     }
   ],

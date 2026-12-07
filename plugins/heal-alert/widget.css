@@ -1,0 +1,47 @@
+/* The floating pin: each party member's class, name and HP. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: #eef3fa;
+  font: 600 12px/1.2 "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+.pin {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 5px 7px 6px;
+  border-radius: 8px;
+  background: rgba(12, 18, 30, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+}
+body.locked .pin { cursor: default; }
+/* Someone under the line: a red edge round the whole pin. */
+.pin.alerting { border-color: rgba(255, 92, 92, 0.85); box-shadow: 0 0 0 1px rgba(255, 92, 92, 0.5), 0 2px 12px rgba(255, 60, 60, 0.35); }
+.head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.title { flex: 1; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+.lock { border: 0; background: none; padding: 0 2px; font-size: 12px; line-height: 1; cursor: pointer; opacity: 0.7; }
+.lock:hover { opacity: 1; }
+/* Locked, clicks go through: the button would do nothing, so it goes. */
+body.locked .lock { display: none; }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.rows li { display: grid; grid-template-columns: 18px minmax(0, 1fr) 34px; align-items: center; gap: 5px; height: 20px; }
+.rows img { width: 18px; height: 18px; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8)); }
+.rows img.none { visibility: hidden; }
+.who { position: relative; height: 18px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.07); }
+.fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #2f9e63, #45c47e); transition: width 300ms ease-out; }
+.name { position: relative; display: block; padding: 0 5px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 0 1px #000, 0 1px 2px rgba(0, 0, 0, 0.9); }
+.pct { text-align: right; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
+li.mid .fill { background: linear-gradient(90deg, #b88a24, #e0b23c); }
+li.low .fill { background: linear-gradient(90deg, #b52a2a, #e04848); }
+li.low .pct { color: #ff8a8a; }
+li.low { animation: pulse 1s ease-in-out infinite; }
+li.down { opacity: 0.5; }
+li.down .pct { color: #b9c0cc; }
+@keyframes pulse { 50% { opacity: 0.65; } }
+@media (prefers-reduced-motion: reduce) { li.low { animation: none; } }
+.empty { color: rgba(255, 255, 255, 0.55); font-weight: 500; padding: 2px 0; }

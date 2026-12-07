@@ -36,6 +36,16 @@
       <label title="Off: only the sound plays, and the window stays as it is">Show the window on an alert
         <input type="checkbox" class="showWindow" />
       </label>
+      <label class="pinRow" title="A small panel over the game: each party member's class, name and HP">Floating pin
+        <select class="pinMode">
+          <option value="never">Never</option>
+          <option value="always">Always</option>
+          <option value="low">Only when someone is under the line</option>
+        </select>
+      </label>
+      <label title="Locked, clicks go through it to the game. Unlock to move it (or place it with the meter's Edit layout)">Lock the pin
+        <input type="checkbox" class="pinLock" />
+      </label>
       <label class="ownRow" hidden>File
         <span>
           <span class="ownName"></span>

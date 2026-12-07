@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.3.0",
+    "en": "A floating pin over the game with each party member's class, name and HP: always, only while someone is under the line, or never (the default). Locked, clicks go through to the game; place it with the meter's Edit layout. Names need meter 2.1.18.",
+    "ko": "게임 위에 떠 있는 핀: 파티원마다 직업, 이름, HP를 항상, 누군가 기준 아래일 때만, 또는 표시 안 함(기본값)으로 표시합니다. 잠그면 클릭이 게임으로 통과됩니다. 미터의 레이아웃 편집에서 위치를 정하세요. 이름은 미터 2.1.18이 필요합니다.",
+    "ja": "ゲーム上に浮かぶピン：パーティメンバーごとのクラス、名前、HPを、常に・誰かがラインを下回ったときだけ・表示しない（既定）から選べます。ロックするとクリックがゲームに通ります。メーターのレイアウト編集で配置できます。名前の表示にはメーター2.1.18が必要です。",
+    "de": "Ein schwebender Pin mit Klasse, Name und HP jedes Gruppenmitglieds: immer, nur wenn jemand unter der Linie ist, oder nie (Standard). Gesperrt gehen Klicks zum Spiel durch; platzieren mit „Layout bearbeiten“. Namen brauchen Meter 2.1.18.",
+    "fr": "Un repère flottant avec la classe, le nom et les PV de chaque membre du groupe : toujours, seulement sous la ligne, ou jamais (par défaut). Verrouillé, les clics passent au jeu ; placez-le via « Modifier la disposition ». Noms : compteur 2.1.18.",
+    "es": "Un pin flotante con la clase, el nombre y los PV de cada miembro del grupo: siempre, solo bajo la línea, o nunca (por defecto). Bloqueado, los clics pasan al juego; colócalo con Editar diseño. Los nombres necesitan el medidor 2.1.18.",
+    "pt": "Um pino flutuante com a classe, o nome e os PV de cada membro do grupo: sempre, só abaixo da linha, ou nunca (padrão). Travado, os cliques passam para o jogo; posicione-o com Editar layout. Os nomes precisam do medidor 2.1.18.",
+    "ru": "Плавающая панель с классом, именем и HP каждого участника группы: всегда, только ниже порога или никогда (по умолчанию). Закреплённая пропускает клики в игру; расставьте её через «Изменить раскладку». Для имён нужен метр 2.1.18.",
+    "zh-Hant": "遊戲上方的浮動釘選面板：每位隊員的職業、名稱與 HP，可設為一律顯示、僅在有人低於門檻時顯示，或不顯示（預設）。鎖定後點擊會穿透到遊戲；可用計量器的「編輯版面」擺放。名稱需要計量器 2.1.18。",
+    "zh-Hans": "游戏上方的浮动钉选面板：每位队员的职业、名称与 HP，可设为始终显示、仅在有人低于阈值时显示，或不显示（默认）。锁定后点击会穿透到游戏；可用计量器的“编辑布局”摆放。名称需要计量器 2.1.18。"
+  },
+  {
     "version": "1.2.5",
     "en": "A larger settings button.",
     "ko": "설정 버튼이 더 커졌습니다.",

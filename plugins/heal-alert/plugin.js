@@ -9,7 +9,9 @@ const STALE_MS = 5_000;
 // The sound at most this often, however many members drop at once.
 const SOUND_GAP_MS = 1_500;
 // volume: every sound's loudness, 0-100 %.
-const prefs = { line: 60, sound: "voice", volume: 100, showWindow: true };
+// pin: the floating pin, "never", "always" or "low" (only while someone is
+// under the line).
+const prefs = { line: 60, sound: "voice", volume: 100, showWindow: true, pin: "never" };
 // Your own sound, as the file's bytes in base64 and its name.
 let own = null; // { name, data }
 // Most a file may be: the plugin's storage holds 1 MB.
@@ -26,6 +28,14 @@ a2.on("character", (c) => {
   if (key && who && key !== who) party.clear();
   if (key) who = key;
   cleric = c?.class ? c.class === CLERIC : null;
+  update();
+});
+
+// Party members' names and classes by the id their HP comes with (meter
+// 2.1.18's events:party; names only for a plugin from the reviewed catalog).
+let names = new Map();
+a2.on("party", (members) => {
+  names = new Map((Array.isArray(members) ? members : []).map((m) => [m.id, m]));
   update();
 });
 
@@ -95,7 +105,74 @@ function update() {
     if (hideAfterAlert) a2.window?.hide().catch(() => {});
     hideAfterAlert = false;
   }
+  updatePin(members, low);
 }
+
+// ── The floating pin ───────────────────────────────────────────────────────
+// Each party member's class, name and HP in a widget over the game: always,
+// only while someone is under the line, or never. Placed in the meter's
+// layout editor too, with sample members when no party is seen.
+const PIN = "pin";
+const PIN_WIDTH = 230;
+const canPin = () => typeof a2.widgets?.open === "function";
+let layoutEditing = false;
+let pinOpen = false;
+let pinSize = "";
+let pinSent = "";
+const SAMPLE = [
+  { name: "Gladiator", class: "gladiator", pct: 88, state: "" },
+  { name: "Templar", class: "templar", pct: 52, state: "low" },
+  { name: "Sorcerer", class: "sorcerer", pct: 71, state: "mid" },
+];
+function pinRows(members) {
+  return members.map((m, i) => {
+    const who = names.get(m.id);
+    return {
+      name: who?.name || `#${i + 1}`,
+      class: who?.class || null,
+      pct: m.pct,
+      state: m.hp === 0 ? "down" : m.pct < prefs.line ? "low" : m.pct < prefs.line + 20 ? "mid" : "",
+    };
+  });
+}
+async function updatePin(members, low) {
+  if (!canPin()) return;
+  const want = layoutEditing || prefs.pin === "always" || (prefs.pin === "low" && low.length > 0);
+  if (!want) {
+    if (pinOpen) {
+      pinOpen = false;
+      pinSize = "";
+      pinSent = "";
+      await a2.widgets.close(PIN).catch(() => {});
+    }
+    return;
+  }
+  const rows = members.length ? pinRows(members) : layoutEditing ? SAMPLE : [];
+  const height = 30 + Math.max(1, rows.length) * 23;
+  const size = `${PIN_WIDTH}x${height}`;
+  if (!pinOpen || size !== pinSize) {
+    pinOpen = true;
+    pinSize = size;
+    pinSent = "";
+    await a2.widgets.open(PIN, { width: PIN_WIDTH, height }).catch(() => (pinOpen = false));
+  }
+  const data = { rows, alerting: low.length > 0 };
+  const key = JSON.stringify(data);
+  if (key === pinSent) return;
+  pinSent = key;
+  await a2.widgets.send(PIN, data).catch(() => {});
+}
+a2.on("layout", (l) => {
+  layoutEditing = !!l?.editing;
+  update();
+});
+a2.on("widget-message", ({ data }) => {
+  if (data?.open) a2.window?.show?.().catch?.(() => {});
+  if (data?.lock) a2.widgets?.lock?.(true).catch(() => {});
+});
+a2.on("locked", (on) => {
+  $(".pinLock").checked = !!on;
+});
 
 // ── Sounds ─────────────────────────────────────────────────────────────────
 // Notes made with Web Audio, the voice (voice.js), or your own file. The page
@@ -229,6 +306,14 @@ $(".volume").addEventListener("input", (e) => {
 // Heard where the slider is let go.
 $(".volume").addEventListener("change", () => playSound(prefs.sound));
 $(".test").addEventListener("click", () => playSound(prefs.sound));
+$(".pinMode").addEventListener("change", (e) => {
+  prefs.pin = e.target.value;
+  a2.storage.set("prefs", prefs).catch(() => {});
+  update();
+});
+$(".pinLock").addEventListener("change", (e) => {
+  a2.widgets?.lock?.(e.target.checked).catch(() => {});
+});
 $(".showWindow").addEventListener("change", (e) => {
   prefs.showWindow = e.target.checked;
   a2.storage.set("prefs", prefs).catch(() => {});
@@ -243,6 +328,9 @@ a2.on("compact", (on) => document.body.classList.toggle("compact", !!on));
   $(".sound").value = prefs.sound;
   $(".volume").value = String(prefs.volume);
   $(".showWindow").checked = prefs.showWindow !== false;
+  $(".pinMode").value = prefs.pin || "never";
+  if (!canPin()) $(".pinRow").title = "Needs a newer meter";
+  $(".pinLock").checked = canPin() ? await a2.widgets.locked().catch(() => false) : false;
   showOwn();
   update();
   a2.ready();

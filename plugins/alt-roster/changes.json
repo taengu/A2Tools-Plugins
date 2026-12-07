@@ -63,18 +63,5 @@
     "ru": "Достижения: трекер больше не оставляет на экране застывшую вторую копию с персонажем, за которого вы не играете (Linux).",
     "zh-Hant": "成就：追蹤視窗不再於畫面上留下顯示非目前角色、已凍結的第二個副本（Linux）。",
     "zh-Hans": "成就：追踪窗口不再在屏幕上留下显示非当前角色、已冻结的第二个副本（Linux）。"
-  },
-  {
-    "version": "1.4.29",
-    "en": "Achievements: new Grows option for the tracker. Up keeps its bottom edge in place as you track more, for a tracker left low on the screen.",
-    "ko": "업적: 추적 창에 늘어나는 방향 옵션이 생겼습니다. 위로를 고르면 더 추적해도 아래쪽 가장자리가 그대로 있어, 화면 아래쪽에 둔 추적 창에 알맞습니다.",
-    "ja": "実績：追跡ウィンドウに「伸びる方向」を追加。上へを選ぶと、追跡を増やしても下端が動かず、画面下に置いたウィンドウに便利です。",
-    "de": "Erfolge: neue Option „Wächst“ für den Tracker. Nach oben hält seine Unterkante beim Verfolgen weiterer Erfolge an ihrem Platz, für einen Tracker unten am Bildschirm.",
-    "fr": "Exploits : nouvelle option « S'agrandit » pour le suivi. Vers le haut garde son bord inférieur en place quand vous suivez plus d'exploits, pour un suivi placé en bas de l'écran.",
-    "es": "Logros: nueva opción «Crece» para el seguimiento. Hacia arriba mantiene fijo su borde inferior al seguir más logros, para un seguimiento colocado abajo en la pantalla.",
-    "pt": "Conquistas: nova opção Cresce para o acompanhamento. Para cima mantém a borda inferior no lugar ao acompanhar mais, para um acompanhamento deixado embaixo na tela.",
-    "ru": "Достижения: новая настройка «Растёт» для трекера. «Вверх» оставляет на месте нижний край, когда вы отслеживаете больше, — для трекера внизу экрана.",
-    "zh-Hant": "成就：追蹤視窗新增「延伸方向」選項。選「向上」時，追蹤更多成就也不會移動底邊，適合放在畫面下方的追蹤視窗。",
-    "zh-Hans": "成就：追踪窗口新增“延伸方向”选项。选“向上”时，追踪更多成就也不会移动底边，适合放在屏幕下方的追踪窗口。"
   }
 ]

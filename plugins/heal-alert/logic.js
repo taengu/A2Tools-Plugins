@@ -17,7 +17,7 @@
     update(d, at, line) {
       if (!d || !(d.max > 0)) return false;
       let m = this.members.get(d.member);
-      if (!m) this.members.set(d.member, (m = { n: ++this.seen, low: false }));
+      if (!m) this.members.set(d.member, (m = { id: d.member, n: ++this.seen, low: false }));
       m.hp = Math.min(d.hp, d.max);
       m.max = d.max;
       m.pct = (m.hp * 100) / d.max;
