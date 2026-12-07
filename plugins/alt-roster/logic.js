@@ -171,14 +171,17 @@
 
   // A login's list (full) replaces a character's; an update's records join
   // it. Only achievements the window lists (known) are kept. A record is
-  // { id, n (count), s (steps taken) }. Returns the new map, or null when
-  // nothing changed.
-  function achvMerge(prev, records, full, known) {
+  // { id, n (count), s (steps taken) }. A weekly one (weekly(id)) keeps when
+  // it was said (`at`), to count as 0 again past the weekly reset. Returns
+  // the new map, or null when nothing changed.
+  function achvMerge(prev, records, full, known, weekly, at) {
     const next = full ? {} : { ...(prev || {}) };
     for (const r of Array.isArray(records) ? records : []) {
       const id = String(r?.id ?? "");
       if (!id || (known && !known(id))) continue;
-      next[id] = [Math.max(0, Number(r.n) || 0), Math.max(0, Number(r.s) || 0)];
+      const v = [Math.max(0, Number(r.n) || 0), Math.max(0, Number(r.s) || 0)];
+      if (weekly?.(id) && at) v.push(at);
+      next[id] = v;
     }
     const before = JSON.stringify(prev || {});
     return JSON.stringify(next) === before ? null : next;

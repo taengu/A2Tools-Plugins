@@ -164,3 +164,62 @@ test("filters", () => {
   assert.equal(L.achvShown("tracked", st(3, false, false), true), true);
   assert.equal(L.achvShown("all", st(0, false, false), false), true);
 });
+
+// ── Season Missions and the Command Shops (2026-12-07) ─────────────────────
+vm.runInContext(readFileSync(new URL("../plugins/alt-roster/shops.js", import.meta.url), "utf8"), context);
+const SHOPS = context.ROSTER_SHOPS;
+
+test("Season Missions: the window's tabs, steps and weekly ones", () => {
+  // As the Season Mission window showed them: Abyss "Wandering Wraith of the
+  // Floating Island I", 1026/2000 hunted in Reshanta; Challenge 27/50.
+  const hunt = ACHV.list[230111200];
+  assert.equal(ACHV.texts.en[hunt[3]], "Wandering Wraith of the Floating Island");
+  assert.equal(hunt[2][0], 2000);
+  const g = ACHV.groups[hunt[0]];
+  assert.equal(ACHV.texts.en[g[1]], "Abyss");
+  assert.equal(ACHV.sets[g[0]][2], 1, "a season's set");
+  assert.equal(ACHV.texts.en[ACHV.sets[g[0]][1]], "Season Mission");
+  assert.equal(ACHV.list[234111800][2][0], 50);
+  // A weekly one, and the game's word for it.
+  assert.equal(ACHV.list[230211500][5] & 2, 2);
+  assert.equal(hunt[5] & 2, 0);
+  assert.equal(ACHV.texts.en[ACHV.weekly], "Weekly Mission");
+  // The achievements' own sets are no season's.
+  assert.equal(ACHV.sets[ACHV.groups[ACHV.list[301100200][0]][0]][2], undefined);
+});
+
+test("a weekly record keeps when it was said", () => {
+  const weekly = (id) => id === "230211500";
+  const v = L.achvMerge({}, [{ id: 230211500, n: 1, s: 0 }, { id: 230111200, n: 1026, s: 0 }], true, null, weekly, 5000);
+  assert.deepEqual(JSON.parse(JSON.stringify(v)), { 230211500: [1, 0, 5000], 230111200: [1026, 0] });
+});
+
+// The Abyss Command Shop as it opened with 5, 1 and 2 bought (21:31:55), the
+// Verteron one with 12 (21:41:27); purchases of one each (21:31:45).
+const SHOP_OPEN = bytes("00 00 cb 9e 01 03 3d fb fc 07 05 00 00 00 3e fb fc 07 01 00 00 00 3f fb fc 07 02 00 00 00 0d 33 b4 50 a2 01 00 00");
+const VERTERON = bytes("00 00 f7 ef 01 01 fd b8 ed 07 0c 00 00 00 b8 ec bc 50 a2 01 00 00");
+const BOUGHT = bytes("00 06 4b 4f 00 00 02 3e fb fc 07 01 00 00 00 3f fb fc 07 01 00 00 00");
+
+test("Command Shops: the frames and the data", () => {
+  for (const name of ["command-shop", "command-bought"]) assert.ok(manifest.permissions.includes(`decoder:${name}`), name);
+  assert.equal(decoder("command-shop").opcode, "01 8C");
+  assert.equal(decoder("command-bought").opcode, "03 8C");
+  const open = decode(decoder("command-shop").fields, SHOP_OPEN);
+  assert.deepEqual(JSON.parse(JSON.stringify(open.list)), [
+    { id: 134019901, n: 5 }, { id: 134019902, n: 1 }, { id: 134019903, n: 2 },
+  ]);
+  assert.deepEqual(JSON.parse(JSON.stringify(decode(decoder("command-shop").fields, VERTERON).list)), [{ id: 133019901, n: 12 }]);
+  assert.deepEqual(JSON.parse(JSON.stringify(decode(decoder("command-bought").fields, BOUGHT).list)), [
+    { id: 134019902, n: 1 }, { id: 134019903, n: 1 },
+  ]);
+  // The limits as the shops showed them: 12 a week, 5 for each Abyss scroll.
+  assert.deepEqual(Array.from(SHOPS.goods[133019901]).slice(0, 1), [12]);
+  assert.equal(SHOPS.texts.en[SHOPS.goods[133019901][1]], "Command: Verteron");
+  const abyss = SHOPS.shops.find(([, ids]) => ids.includes(134019901));
+  assert.deepEqual(Array.from(abyss[1]), [134019901, 134019902, 134019903, 134019904]);
+  assert.ok(abyss[1].every((id) => SHOPS.goods[id][0] === 5 && SHOPS.goods[id][2] === 1));
+  assert.equal(SHOPS.texts.en[SHOPS.title], "Command Shop");
+  for (const code of ["en", "ko", "ja", "de", "fr", "es", "pt", "ru", "zh-Hant", "zh-Hans"]) {
+    assert.equal(SHOPS.texts[code].length, SHOPS.texts.en.length, code);
+  }
+});

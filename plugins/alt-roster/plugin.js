@@ -627,7 +627,7 @@ const CONTENT = [
   { name: "cubes", id: 60000009, scope: "server", cap: 10, add: 0, every: "weekly", group: "conquest", cubes: true },
 ];
 // A content row's name: a dungeon's from the game's map names.
-const contentName = (c) => (c.name.startsWith("dungeon:") ? t.dungeons[c.name.slice(8)] : t.names[c.name]);
+const contentName = (c) => (c.label != null ? shopText(c.label) : c.name.startsWith("dungeon:") ? t.dungeons[c.name.slice(8)] : t.names[c.name]);
 // A cycled count's steps: every `hours`, on the hours that meet the 07:00
 // UTC daily reset.
 const cycleTick = (hours, t) => Math.floor((t - 7 * 3_600_000) / (hours * 3_600_000));
@@ -651,6 +651,21 @@ const OTHER = [
   { name: "kinah", id: "kinah:today", scope: "char", cap: 1_000_000, add: 0, every: "daily", used: true },
   { name: "abyss", id: "abyss:week", scope: "char", cap: 2_000_000, add: 0, every: "weekly", used: true, capFromGame: true },
 ];
+// The Command Shops (shops.js, the game's tables): each scroll's weekly
+// limit, shared by your characters on a server. The shop says how many were
+// bought this week as it opens (01 8C: only those bought, so the shop's
+// others are at 0), and how many each purchase took (03 8C), as Verteron's
+// 12/12 and the Abyss shop's 5, 1, 2 of 5 showed (2026-12-07). Only your
+// side's shops show (side).
+const SHOPS = globalThis.ROSTER_SHOPS || { shops: [], goods: {}, title: null, texts: { en: [] } };
+const shopText = (i) => (i == null ? "" : SHOPS.texts[lang]?.[i] || SHOPS.texts.en?.[i] || "");
+for (const [race, ids] of SHOPS.shops) {
+  for (const id of ids) {
+    const [cap, label, shared] = SHOPS.goods[id] || [];
+    if (!cap) continue;
+    OTHER.push({ name: "command", label, id: `cmd:${id}`, scope: shared ? "server" : "char", cap, add: cap, every: "weekly", used: true, group: "commands", side: race === 1 ? "elyos" : "asmodian" });
+  }
+}
 const PASSAGES = [10000001, 10000002, 10000003];
 // The pity corridor (Dungeon_Artifact_Lose_L_01 / _D_01): a portal in each
 // side's base for a side that holds none of the artifacts, one run until the
@@ -742,8 +757,9 @@ function renderContent() {
     .map((id) => ({ id: Number(id), d: dungeonOf(id) }))
     .filter((r) => r.d)
     .sort((a, b) => a.d.order - b.d.order);
-  for (const key of ["daily", "weekly", "conquest", "exploration"]) {
-    const rows = list.filter((x) => (x.group || x.every) === key);
+  const mySide = sideOf(serverId);
+  for (const key of ["daily", "weekly", "conquest", "exploration", "commands"]) {
+    const rows = list.filter((x) => (x.group || x.every) === key && (!x.side || !mySide || x.side === mySide));
     if (key === "conquest" || key === "exploration") {
       for (const r of rewardIds) {
         if ((r.d.mode === "exploration") === (key === "exploration")) rows.push({ reward: true, id: `reward:${r.id}`, dungeon: r.id, d: r.d, scope: "char", every: "none" });
@@ -760,7 +776,7 @@ function renderContent() {
     const every = kinds.size === 1 ? [...kinds][0] : null;
     const headAt = every === "daily" ? nextDaily(now) : every === "weekly" ? nextWeekly(now) : null;
     const group = el("tr", "group");
-    const th = el("th", null, key === "daily" ? t.dailyRecharge : key === "weekly" ? t.weeklyRecharge : t.dungeonGroups[key]);
+    const th = el("th", null, key === "daily" ? t.dailyRecharge : key === "weekly" ? t.weeklyRecharge : key === "commands" ? shopText(SHOPS.title) : t.dungeonGroups[key]);
     th.colSpan = cols;
     if (headAt) {
       th.append(el("span", "when", t.in(span(headAt - now))));
@@ -935,7 +951,7 @@ function cellOf(c, seen, at, now, cls = "") {
   td.title = !est
     ? (c.id == null ? t.tipUnknownRecord : c.siege ? (seen ? t.tipAfterSiege : t.tipCorridorsUnknown) : t.tipNotSeen)
     : c.used
-      ? (c.id !== 0 ? (est.reset ? t.tipUsedReset(seen.v[0]) : c.id.startsWith("shop:") || c.id.startsWith("craft:") ? t.tipUsed(est.left, ago(seen.at, now)) : t.tipSaid(ago(seen.at, now), 0))
+      ? (c.id !== 0 ? (est.reset ? t.tipUsedReset(seen.v[0]) : c.id.startsWith("shop:") || c.id.startsWith("craft:") || c.id.startsWith("cmd:") ? t.tipUsed(est.left, ago(seen.at, now)) : t.tipSaid(ago(seen.at, now), 0))
         : est.reset ? t.tipDutyReset(seen.v[0]) : t.tipDutyToday(est.left, seen.v[1], ago(seen.at, now)))
     : est.gained
       ? t.tipGained(est.left - est.gained, ago(seen.at, now), est.gained, est.extra)
@@ -1320,6 +1336,11 @@ const ACHV = globalThis.ROSTER_ACHIEVEMENTS || { sets: [], groups: {}, list: {},
 const ACHV_WIDGET = "achievements";
 const ACHV_MAX = 10;
 const achvKnown = (id) => Object.prototype.hasOwnProperty.call(ACHV.list, id);
+// A Season Mission that starts again each week (achievements.js flag 2).
+const achvWeekly = (id) => !!(ACHV.list[id]?.[5] & 2);
+// A season's set (kind 1): every season's and region's are listed, the
+// login's list carries the current one's, so only groups with records show.
+const achvSeasonSet = (s) => ACHV.sets[s]?.[2] === 1;
 const achvText = (i) => (i == null ? "" : ACHV.texts[lang]?.[i] || ACHV.texts.en?.[i] || "");
 // Sets open in the list (closed ones are remembered for the run).
 const achvClosed = new Set();
@@ -1364,13 +1385,60 @@ function takeAchievements(records, full, meta) {
 function fileAchievements(key, records, full) {
   const ch = key ? state.chars[key] : null;
   if (!ch) return;
-  const next = achvMerge(ch.achv?.v, records, full, achvKnown);
+  const next = achvMerge(ch.achv?.v, records, full, achvKnown, achvWeekly, Date.now());
   if (!next) return;
   ch.achv = { at: Date.now(), v: next };
   save();
   if (state.prefs.tab === "achv") render();
   sendTracked();
 }
+// ── Command Shops ──────────────────────────────────────────────────────────
+// A shop opening (01 8C): the goods bought this week, those with none left
+// out, so its others are at 0 (by the shop that sells the first listed; a
+// shop with none bought lists nothing, and nothing is changed). A purchase
+// (03 8C): how many of each it took, on top of the week's count (the shop
+// was opened just before, so the count is known; else none this week).
+function commandHome(meta, row) {
+  const key = achvOwner(meta);
+  const ch = key ? state.chars[key] : null;
+  if (!ch) return null;
+  if (row.scope === "char") return ch;
+  return ch.serverId ? (state.servers[ch.serverId] ||= {}) : null;
+}
+const commandRow = (id) => OTHER.find((x) => x.id === `cmd:${id}`);
+function putCommand(meta, id, n, now) {
+  const row = commandRow(id);
+  const home = row && commandHome(meta, row);
+  if (!home) return;
+  home.counts ||= {};
+  home.counts[row.id] = { v: [Math.max(0, Math.min(row.cap, n)), 0], at: now };
+}
+a2.on("decoded:command-shop", (d, meta) => {
+  const list = (Array.isArray(d?.list) ? d.list : []).filter((x) => commandRow(x?.id));
+  if (!list.length) return;
+  const now = Date.now();
+  const shop = SHOPS.shops.find(([, ids]) => ids.includes(Number(list[0].id)));
+  for (const id of shop?.[1] || []) putCommand(meta, id, 0, now);
+  for (const x of list) putCommand(meta, x.id, Number(x.n) || 0, now);
+  save();
+  if (state.prefs.tab === "other") render();
+});
+a2.on("decoded:command-bought", (d, meta) => {
+  const now = Date.now();
+  let any = false;
+  for (const x of Array.isArray(d?.list) ? d.list : []) {
+    const row = commandRow(x?.id);
+    const home = row && commandHome(meta, row);
+    if (!home) continue;
+    const was = countNow(row, home.counts?.[row.id], now)?.left ?? 0;
+    putCommand(meta, x.id, was + (Number(x.n) || 0), now);
+    any = true;
+  }
+  if (!any) return;
+  save();
+  if (state.prefs.tab === "other") render();
+});
+
 a2.on("decoded:achievements", (d, meta) => takeAchievements(d?.list, true, meta));
 a2.on("decoded:achievement", (d, meta) => takeAchievements(d?.list, false, meta));
 
@@ -1388,20 +1456,28 @@ function achvWho() {
 function achvSide(ch) {
   const side = sideOf(ch?.serverId);
   if (side) return side === "elyos" ? 1 : 2;
-  const any = Object.keys(ch?.achv?.v || {})[0];
-  return any?.[0] === "4" ? 2 : 1;
+  // Season Missions (2xx: 23x Elyos, 24x Asmodian) say it too.
+  const ids = Object.keys(ch?.achv?.v || {});
+  const any = ids.find((id) => id[0] === "3" || id[0] === "4");
+  if (any) return any[0] === "4" ? 2 : 1;
+  return ids.some((id) => id.startsWith("24")) ? 2 : 1;
 }
 const achvNum = (def, n) => (def[5] & 1 ? t.achvHours(fmt.format(Math.floor(n / 60))) : fmt.format(n));
 // One achievement as shown: its name, the goal of the step worked on, the
 // numbers and how far.
 function achvItem(id, ch) {
   const def = ACHV.list[id];
-  const st = achvState(def, ch?.achv?.v?.[id]);
+  // A weekly one said before the last weekly reset: started again since.
+  let seen = ch?.achv?.v?.[id];
+  const weekly = !!(def[5] & 2);
+  if (weekly && seen && resetsBetween("weekly", seen[2] || ch.achv.at || 0, Date.now()) > 0) seen = undefined;
+  const st = achvState(def, seen);
   const n = def[5] & 1 ? Math.floor(st.target / 60) : st.target;
   return {
     id,
     def,
     st,
+    weekly,
     name: achvText(def[3]),
     goal: achvGoal(achvText(def[4]), st.step, fmt.format(n)),
     nums: st.done ? achvNum(def, Math.max(st.count, st.target)) : `${achvNum(def, st.count)} / ${achvNum(def, st.target)}`,
@@ -1452,8 +1528,14 @@ function renderAchv() {
     return;
   }
   const side = achvSide(ch);
+  // A season's groups: only those the game listed (the current season's).
+  const listed = new Set(Object.keys(ch.achv.v).map((id) => String(ACHV.list[id]?.[0])));
   const ids = Object.keys(ACHV.list)
-    .filter((id) => ACHV.sets[ACHV.groups[ACHV.list[id][0]]?.[0]]?.[0] === side)
+    .filter((id) => {
+      const g = ACHV.list[id][0];
+      const s = ACHV.groups[g]?.[0];
+      return ACHV.sets[s]?.[0] === side && (!achvSeasonSet(s) || listed.has(String(g)));
+    })
     .sort((a, b) => ACHV.list[a][1] - ACHV.list[b][1]);
   const items = ids.map((id) => achvItem(id, ch));
   const doneAll = items.filter((x) => x.st.done).length;
@@ -1509,6 +1591,7 @@ function achvRow(x, isTracked) {
   star.title = isTracked ? t.achvUntrack : t.achvTrack;
   const main = el("div", "achvMain");
   const name = el("div", "achvName", x.name);
+  if (x.weekly && ACHV.weekly != null) name.append(el("span", "achvWeekly", achvText(ACHV.weekly)));
   if (x.st.waiting) {
     const w = el("span", "achvWaiting", t.achvWaiting);
     w.title = t.achvWaitingTip;

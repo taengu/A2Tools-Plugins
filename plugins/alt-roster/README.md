@@ -57,7 +57,9 @@ move it to a second monitor: it never hides by itself.
   reset): Odyle Energy crafts (16 a week on the server, 4 per character),
   Buy Odyle Energy (20) and Buy Rift Stones (7) per character; and from
   each login, the Kinah gained today (1,000,000 a day) and the week's Abyss
-  Points with the limit the game sends.
+  Points with the limit the game sends. Under **Command Shop**, your side's
+  Command scrolls bought this week (shared by your characters on a
+  server): each shop's count comes as it opens, and goes up as you buy.
 
 - **Achievements** tab: the game's Achievements window for each character
   (pick one; the one playing by default), by section and group as in the
@@ -65,7 +67,11 @@ move it to a second monitor: it never hides by itself.
   claim marked, and search and filters. A star tracks it (up to 10 per
   character): "Tracked on screen" shows the playing character's tracked
   ones in a small window over the game, updated as the counts change.
-  Dragged like the other windows; locked, clicks go through it.
+  Dragged like the other windows; locked, clicks go through it. The
+  **Season Mission** window's tabs (Abyss, Arena, Transcendence, Nightmare,
+  Challenge) follow as sections of their own, the current season's as the
+  game sends it; a weekly mission is marked and counts from 0 again after
+  the weekly reset.
 
 **Show** limits the displayed characters to the current faction, server or
 character. All characters remain visible by default, and until the current
@@ -78,9 +84,14 @@ full-energy warnings are unchanged. The choice is saved between launches.
 Decoders: `12 57` (dungeon rewards), and the achievements: `83 56`, the
 list each login sends (every achievement: u32 id, u32 count, 8 bytes of
 when it last changed, u8 steps whose reward was taken), and `84 56`, each
-change after (the same records). Names, steps and goals come from the
-game's tables (`achievements.js`, built by
-`tools/alt-roster/build_achievements.py`). The meter's `character` event (`events:character`): name,
+change after (the same records); Season Missions are in the same lists.
+Names, steps and goals come from the game's tables (`achievements.js`,
+built by `tools/alt-roster/build_achievements.py`). The Command Shops:
+`01 8C` as a shop opens (after 2 bytes, the shop's NPC as a varint, then a
+u8 count of u32 goods id and u32 bought this week; goods with none bought
+left out) and `03 8C` as you buy (after 6 bytes, the same list with how
+many that purchase took); the limits and names from the game's tables
+(`shops.js`, built by `tools/alt-roster/build_shops.py`). The meter's `character` event (`events:character`): name,
 server, class and level, and from meter 2.0.78 on combat power, gear score
 and Odyle energy (basic and charged). On older meters the roster shows the
 characters without those. The Content counts (`contentCounts`) come from

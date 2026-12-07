@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.32",
+    "en": "Achievements: the Season Mission tabs (Abyss, Arena, Transcendence, Nightmare, Challenge) for the current season, weekly missions marked. Other: the Command Shops' scrolls bought this week, shared on the server, from when a shop opens.",
+    "ko": "업적: 현재 시즌의 시즌 미션 탭(어비스, 투기장, 초월, 악몽, 도전)이 추가되었고, 주간 미션은 표시됩니다. 기타: 지령서 상점에서 이번 주에 구매한 지령서 수를 상점을 열 때부터 서버 공유로 보여 줍니다.",
+    "ja": "実績：現シーズンのシーズンミッション（アビス、闘技場、超越、悪夢、挑戦）を追加し、週間ミッションには印を付けます。その他：指令書商店で今週購入した指令書の数を、商店を開いた時点からサーバー共有で表示します。",
+    "de": "Erfolge: die Reiter der Saisonmission (Abyss, Arena, Transzendenz, Albtraum, Herausforderung) der laufenden Saison, wöchentliche markiert. Sonstiges: die diese Woche beim Schriftrollen-Händler gekauften Schriftrollen, serverweit, ab dem Öffnen des Händlers.",
+    "fr": "Succès : les onglets Mission de saison (Abysse, Arène, Transcendance, Cauchemar, Défi) de la saison en cours, les hebdomadaires marquées. Autre : les parchemins achetés cette semaine à la Boutique de parchemin de consigne, partagés sur le serveur, dès son ouverture.",
+    "es": "Logros: las pestañas de Misiones de temporada (Abismo, Arena, Trascendencia, Pesadilla, Desafío) de la temporada actual, con las semanales marcadas. Otros: las consignas compradas esta semana en la Tienda de consignas, compartidas en el servidor, desde que se abre.",
+    "pt": "Conquistas: as abas de Missão da temporada (Abismo, Arena, Transcendência, Pesadelo, Desafio) da temporada atual, com as semanais marcadas. Outros: os pergaminhos comprados nesta semana na Loja de Pergaminho de Ordem, compartilhados no servidor, desde que ela é aberta.",
+    "ru": "Достижения: вкладки «Миссия сезона» (Бездна, Арена, Возвышение, Кошмар, Испытание) текущего сезона, еженедельные отмечены. Прочее: свитки, купленные на этой неделе в магазине свитков приказа, общие для сервера, с момента его открытия.",
+    "zh-Hant": "成就：新增本季的賽季任務分頁（深淵、競技場、超越、惡夢、挑戰），每週任務會標示。其他：指令書商店本週已購買的指令書數量，伺服器共用，自開啟商店起顯示。",
+    "zh-Hans": "成就：新增本季的赛季任务分页（深渊、竞技场、超越、恶梦、挑战），每周任务会标示。其他：指令书商店本周已购买的指令书数量，服务器共用，自打开商店起显示。"
+  },
+  {
     "version": "1.4.31",
     "en": "Content: Guaranteed Reward progress is kept with the character who logged in, not the one played before a switch. Progress saved before is cleared once: each character's shows ? until you log in to it again.",
     "ko": "콘텐츠: 보장 보상 진행도가 캐릭터를 바꾸기 전에 플레이한 캐릭터가 아니라, 접속한 캐릭터에 저장됩니다. 이전에 저장된 진행도는 한 번 지워지며, 각 캐릭터로 다시 접속할 때까지 ?로 표시됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Предметы из серверного хранилища, которое передаёт и метр 2.1.12, не добавляются к каждому персонажу.",
     "zh-Hant": "計量器 2.1.12 起一併傳來的伺服器倉庫物品，不會計入每個角色。",
     "zh-Hans": "计量器 2.1.12 起一并传来的服务器仓库物品，不会计入每个角色。"
-  },
-  {
-    "version": "1.4.27",
-    "en": "Duty tab: with Show labels off, the folded Rewards I want shows just their icons (names in the tooltips); open, it still names them all.",
-    "ko": "사명 탭: 이름 표시를 끄면 접힌 원하는 보상 목록이 아이콘만 보여 줍니다(이름은 툴팁에). 펼치면 모두 이름과 함께 표시됩니다.",
-    "ja": "使命タブ：名前を非表示にすると、たたんだ「欲しい報酬」はアイコンだけになります（名前はツールチップに）。開くと名前も表示されます。",
-    "de": "Pflichten-Tab: Mit „Namen zeigen“ aus zeigt die eingeklappte Liste gewünschter Belohnungen nur Symbole (Namen im Tooltip); aufgeklappt mit Namen.",
-    "fr": "Onglet Vocations : noms masqués, les récompenses voulues repliées n'affichent que leurs icônes (noms en infobulle) ; dépliées, avec les noms.",
-    "es": "Pestaña Campañas: sin nombres, las recompensas que quiero plegadas muestran solo iconos (nombres en la ayuda); desplegadas, con nombres.",
-    "pt": "Aba Dever: sem nomes, as recompensas que quero recolhidas mostram só ícones (nomes na dica); abertas, com os nomes.",
-    "ru": "Вкладка «Призвание»: без названий свёрнутый список нужных наград показывает только значки (названия в подсказке); развёрнутый — с названиями.",
-    "zh-Hant": "使命分頁：關閉顯示名稱時，收合的想要的獎勵只顯示圖示（名稱在提示中）；展開時仍顯示名稱。",
-    "zh-Hans": "使命分页：关闭显示名称时，收起的想要的奖励只显示图标（名称在提示中）；展开时仍显示名称。"
   }
 ]
