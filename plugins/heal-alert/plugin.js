@@ -65,21 +65,7 @@ function update() {
   party.prune(Date.now());
   const members = party.list();
   const low = cleric ? party.low(prefs.line) : [];
-  const ul = $(".members");
-  while (ul.children.length < members.length) {
-    const li = document.createElement("li");
-    li.innerHTML = '<span class="n"></span><span class="bar"><span class="fill"></span></span><span class="pct"></span>';
-    ul.append(li);
-  }
-  while (ul.children.length > members.length) ul.lastChild.remove();
-  members.forEach((m, i) => {
-    const li = ul.children[i];
-    const pct = Math.round(m.pct);
-    $(".n", li).textContent = i + 1;
-    $(".fill", li).style.width = `${m.pct}%`;
-    $(".pct", li).textContent = m.hp > 0 ? `${pct}%` : "down";
-    li.className = m.hp === 0 ? "down" : m.pct < prefs.line ? "low" : m.pct < prefs.line + 20 ? "mid" : "";
-  });
+  // Each member's HP is drawn only on the pin (updatePin).
   $(".status").textContent =
     cleric === false ? "Not a Cleric: no alerts"
     : cleric === null ? "Waiting to learn your class"
@@ -146,6 +132,24 @@ async function updatePin(members, low) {
   pinSent = key;
   await a2.widgets.send(PIN, data).catch(() => {});
 }
+// The pin's window made ready at start, unseen: the first alert after a
+// cold start waited for the meter to build the window and load its page.
+// A widget closed is only hidden, so the alert then shows it at once. The
+// page draws nothing until it has rows (widget.js), so nothing flashes.
+const WARM_MS = 2500;
+let warmed = false;
+async function warmPin() {
+  if (warmed || !canPin() || prefs.pin !== "low" || pinOpen) return;
+  warmed = true;
+  const height = 30 + 3 * 23;
+  await a2.widgets.open(PIN, { width: PIN_WIDTH, height }).catch(() => {});
+  await a2.widgets.send(PIN, { rows: [], alerting: false, hidden: true }).catch(() => {});
+  setTimeout(() => {
+    // Not if an alert (or the layout editor) has opened it meanwhile.
+    if (!pinOpen) a2.widgets.close(PIN).catch(() => {});
+  }, WARM_MS);
+}
+
 a2.on("layout", (l) => {
   layoutEditing = !!l?.editing;
   update();
@@ -315,4 +319,5 @@ a2.on("compact", (on) => document.body.classList.toggle("compact", !!on));
   update();
   a2.ready();
   setInterval(update, 500);
+  warmPin();
 })();

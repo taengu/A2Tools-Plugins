@@ -8,6 +8,8 @@ html, body {
   font: 600 12px/1.2 "Segoe UI", system-ui, sans-serif;
   user-select: none;
 }
+/* Until the plugin sends rows (and while it warms the window): nothing. */
+body:not(.ready) .pin, body.unseen .pin { visibility: hidden; }
 .pin {
   box-sizing: border-box;
   width: 100%;

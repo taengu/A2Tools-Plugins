@@ -10,6 +10,8 @@ let editing = false;
 
 a2.on("widget", (d) => {
   if (!d) return;
+  // Opened unseen to be ready (plugin.js warmPin): nothing drawn.
+  document.body.classList.toggle("unseen", !!d.hidden);
   const rows = Array.isArray(d.rows) ? d.rows : [];
   while (list.children.length < rows.length) {
     const li = document.createElement("li");
@@ -31,6 +33,7 @@ a2.on("widget", (d) => {
     li.querySelector(".pct").textContent = r.state === "down" ? "down" : `${Math.round(r.pct)}%`;
   });
   empty.hidden = rows.length > 0;
+  document.body.classList.add("ready");
   pin.classList.toggle("alerting", !!d.alerting);
   reportArea();
 });
@@ -48,7 +51,8 @@ a2.on("layout", (l) => {
 let lastArea = "";
 function reportArea() {
   if (typeof a2.widget.area !== "function") return;
-  const r = pin.getBoundingClientRect();
+  // Warming unseen (plugin.js warmPin): it takes no clicks.
+  const r = document.body.classList.contains("unseen") ? { left: 0, top: 0, width: 1, height: 1 } : pin.getBoundingClientRect();
   const area = { x: Math.max(0, Math.floor(r.left)), y: Math.max(0, Math.floor(r.top)), width: Math.ceil(r.width), height: Math.ceil(r.height) };
   const key = JSON.stringify(area);
   if (key === lastArea) return;

@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.3.2",
+    "en": "Party HP bars only on the pin, not in the window. The pin shows faster on the first alert after starting.",
+    "ko": "파티 HP 막대는 창이 아닌 핀에만 표시됩니다. 시작 후 첫 알림에서 핀이 더 빨리 나타납니다.",
+    "ja": "パーティのHPバーはウィンドウではなくピンだけに表示。起動後最初のアラートでピンがより早く表示されます。",
+    "de": "Gruppen-HP-Balken nur noch im Pin, nicht im Fenster. Der Pin erscheint beim ersten Alarm nach dem Start schneller.",
+    "fr": "Barres de PV du groupe seulement sur le repère, plus dans la fenêtre. Le repère s'affiche plus vite à la première alerte après le démarrage.",
+    "es": "Barras de PV del grupo solo en el pin, no en la ventana. El pin aparece más rápido en la primera alerta tras iniciar.",
+    "pt": "Barras de PV do grupo só no pino, não na janela. O pino aparece mais rápido no primeiro alerta após iniciar.",
+    "ru": "Полоски HP группы только на панели, не в окне. Панель появляется быстрее при первом оповещении после запуска.",
+    "zh-Hant": "隊伍 HP 條只顯示在釘選面板，不在視窗中。啟動後第一次警示時面板會更快出現。",
+    "zh-Hans": "队伍 HP 条只显示在钉选面板，不在窗口中。启动后第一次警报时面板会更快出现。"
+  },
+  {
     "version": "1.3.1",
     "en": "The floating pin is the alert now, on by default while someone is under the line; the window no longer pops up. Settings always shown. Lock the pin in its settings, or double-click it in the meter's Edit layout.",
     "ko": "이제 떠 있는 핀이 알림입니다. 누군가 기준 아래일 때 기본으로 표시되며 창은 더 이상 뜨지 않습니다. 설정은 항상 표시됩니다. 핀은 설정에서 잠그거나 미터의 레이아웃 편집에서 더블클릭해 잠급니다.",
@@ -50,18 +63,5 @@
     "ru": "Меньше расход памяти: звуковой движок закрывается после 30 секунд тишины и запускается снова при следующем оповещении.",
     "zh-Hant": "佔用更少記憶體：靜音 30 秒後關閉音效引擎，下次提醒時再重新啟動。",
     "zh-Hans": "占用更少内存：静音 30 秒后关闭音效引擎，下次提醒时再重新启动。"
-  },
-  {
-    "version": "1.2.3",
-    "en": "The alert can be the sound alone, and it has a volume.",
-    "ko": "알림을 소리만으로 설정할 수 있고, 음량도 조절됩니다.",
-    "ja": "通知を音だけにでき、音量も調整できます。",
-    "de": "Der Alarm kann nur ein Ton sein, mit eigener Lautstärke.",
-    "fr": "L'alerte peut n'être qu'un son, avec son volume.",
-    "es": "El aviso puede ser solo el sonido, con su volumen.",
-    "pt": "O alerta pode ser só o som, com volume ajustável.",
-    "ru": "Оповещение может быть только звуком, с регулировкой громкости.",
-    "zh-Hant": "提醒可以只用聲音，並可調整音量。",
-    "zh-Hans": "提醒可以只用声音，并可调整音量。"
   }
 ]

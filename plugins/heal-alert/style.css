@@ -37,16 +37,6 @@ select:focus-visible { outline: 2px solid var(--a2-accent, #8fc2ff); outline-off
 select:disabled { opacity: 0.5; cursor: default; }
 select option, select optgroup { background: var(--a2-panel, #0e1420); color: #fff; }
 
-.members { margin: 0; padding: 0; list-style: none; }
-.members li { display: flex; align-items: center; gap: 6px; padding: 1px 0; font-size: 12px; }
-.members .n { flex: none; width: 10px; color: rgba(255, 255, 255, 0.5); }
-.members .bar { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
-.members .fill { display: block; height: 100%; background: #4caf50; transition: width 0.3s; }
-.members .pct { flex: none; width: 34px; text-align: right; }
-.members li.mid .fill { background: #e0b030; }
-.members li.low .fill { background: #ff4d4d; }
-.members li.low .pct { color: #ff6b6b; font-weight: 600; }
-.members li.down { color: rgba(255, 255, 255, 0.4); }
 
 .foot { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
 .status { flex: 1; min-width: 0; font-size: 12px; color: rgba(255, 255, 255, 0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
