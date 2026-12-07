@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.6",
+    "en": "Starts faster: the built-in voice loads only when it's used.",
+    "ko": "더 빠른 시작: 내장 음성은 사용할 때만 불러옵니다.",
+    "ja": "起動が速く：内蔵音声は使うときだけ読み込みます。",
+    "de": "Startet schneller: Die eingebaute Stimme lädt erst, wenn sie gebraucht wird.",
+    "fr": "Démarre plus vite : la voix intégrée ne se charge que lorsqu'elle sert.",
+    "es": "Arranca más rápido: la voz integrada solo se carga cuando se usa.",
+    "pt": "Inicia mais rápido: a voz embutida só carrega quando é usada.",
+    "ru": "Быстрее запуск: встроенный голос загружается только при использовании.",
+    "zh-Hant": "啟動更快：內建語音只在使用時載入。",
+    "zh-Hans": "启动更快：内置语音只在使用时加载。"
+  },
+  {
     "version": "0.3.5",
     "en": "On you: the HP bar shows your HP and the MP bar your mana (the HP bar showed your mana). Your HP needs meter 2.1.13.",
     "ko": "내 상태: HP 바는 HP를, MP 바는 마나를 보여 줍니다 (그동안 HP 바에 마나가 표시되었습니다). HP는 미터 2.1.13이 필요합니다.",
@@ -50,18 +63,5 @@
     "ru": "Горячая клавиша для «Следующий набор»: задайте её в Настройки → Горячие клавиши, в разделе «Плагины» (метр 2.1.10 или новее).",
     "zh-Hant": "「下一個預設組合」快捷鍵：在「設定 → 快捷鍵」的「外掛程式」中設定（計量器 2.1.10 以上）。",
     "zh-Hans": "“下一个预设方案”快捷键：在“设置 → 快捷键”的“插件”中设置（计量器 2.1.10 及以上）。"
-  },
-  {
-    "version": "0.3.0",
-    "en": "Bars of your own, each with its skills and buffs and its look: square or round icons, or timer bars. Buff stacks; a glow while ready. Presets per class with Next preset. Crowd control on you as a banner with the time left. Your HP, mana and flight power as thin bars.",
-    "ko": "나만의 바: 바를 추가하고 스킬과 버프를 원하는 바에 놓은 뒤, 바마다 사각·원형 아이콘이나 이름이 있는 타이머 막대로 모양을 정할 수 있습니다. 버프 중첩 수 표시, 준비된 스킬 빛남. 직업별 프리셋과 '다음 프리셋' 버튼. 내게 걸린 상태 이상을 남은 시간과 함께 띠로 표시. 내 HP·MP·비행력을 얇은 막대로, 버프와 함께 표시.",
-    "ja": "自分だけのバー：バーを追加し、スキルとバフを好きなバーに置き、バーごとに四角・丸いアイコンや名前付きのタイマーバーを選べます。バフのスタック数を表示、準備できたスキルが光ります。クラスごとのプリセットと「次のプリセット」ボタン。自分への行動阻害を残り時間付きの帯で表示。HP・MP・飛行力を細いバーで、バフと一緒に表示。",
-    "de": "Eigene Leisten mit ihren Fertigkeiten und Buffs und eigenem Aussehen: eckige oder runde Symbole oder Zeitbalken. Buff-Stapel; Leuchten, wenn bereit. Vorlagen pro Klasse mit „Nächste Vorlage“. Kontrolleffekte auf dir als Banner mit Restzeit. TP, MP und Flugkraft als schmale Balken.",
-    "fr": "Vos propres barres, chacune avec ses compétences, ses buffs et son style : icônes carrées ou rondes, ou barres de temps. Cumuls des buffs ; lueur quand prête. Préréglages par classe avec Préréglage suivant. Contrôles sur vous en bannière avec le temps restant. PV, PM et vol en barres fines.",
-    "es": "Barras propias, cada una con sus habilidades, buffs y estilo: iconos cuadrados o redondos, o barras de tiempo. Acumulaciones de buffs; brillo cuando está lista. Ajustes por clase con Siguiente ajuste. El control sobre ti como cartel con el tiempo restante. PV, PM y vuelo en barras finas.",
-    "pt": "Barras próprias, cada uma com suas habilidades, buffs e estilo: ícones quadrados ou redondos, ou barras de tempo. Acúmulos de buffs; brilho quando pronta. Predefinições por classe com Próxima predefinição. Controle em você como faixa com o tempo restante. HP, MP e voo em barras finas.",
-    "ru": "Свои панели со своими умениями, баффами и видом: квадратные или круглые значки или полосы таймера. Стаки баффов; свечение готовых умений. Наборы для класса с кнопкой «Следующий набор». Контроль на вас — плашкой с оставшимся временем. HP, MP и сила полёта тонкими полосами.",
-    "zh-Hant": "自訂技能列：新增技能列，把技能與增益放到任一列，並為每列選擇樣式：方形或圓形圖示，或附名稱的計時條。增益顯示疊加層數；技能就緒時可發光。依職業的預設組合，附「下一個預設組合」按鈕。自身的控制效果以橫幅顯示剩餘時間。你的 HP、MP 與飛行力以細條顯示，並附上增益。",
-    "zh-Hans": "自定义技能栏：添加技能栏，把技能与增益放到任一栏，并为每栏选择样式：方形或圆形图标，或带名称的计时条。增益显示叠加层数；技能就绪时可发光。按职业的预设方案，附“下一个预设方案”按钮。自身的控制效果以横幅显示剩余时间。你的 HP、MP 与飞行力以细条显示，并附上增益。"
   }
 ]

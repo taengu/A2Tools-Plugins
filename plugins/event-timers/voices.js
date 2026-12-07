@@ -150,6 +150,37 @@ function voiceStretch(ctx, buffer, rate) {
 // may load no audio files, so the clips are decoded from their bytes). The
 // same queue as the computer's voices: the one playing and two waiting at
 // most.
+// The built-in voice's clips (megabytes of base64 Opus) run only once that
+// voice is wanted: the page holds them as <script type="text/plain"
+// data-clips="NAME" src="...">, which the web view neither fetches nor
+// parses (parsed at every start, they were ~40% of all plugin script).
+// Then the file is added as a script (Windows); on Linux the meter inlines
+// every script, allowed by its hash, so the inlined text runs as a copy of
+// itself. An older Linux meter ran it at start, and the clips are just there.
+function loadClips(name) {
+  loadClips.pending ||= {};
+  if (window[name]) return Promise.resolve(window[name]);
+  loadClips.pending[name] ||= new Promise((resolve) => {
+    const tag = document.querySelector(`script[data-clips="${name}"]`);
+    if (!tag) return resolve(null);
+    const script = document.createElement("script");
+    const done = () => resolve(window[name] || null);
+    script.onload = script.onerror = done;
+    if (tag.textContent.trim()) {
+      script.textContent = tag.textContent;
+      document.head.append(script);
+      done();
+    } else {
+      script.src = tag.getAttribute("src");
+      document.head.append(script);
+    }
+  });
+  return loadClips.pending[name];
+}
+function clipsWaiting(name) {
+  return !window[name] && !!document.querySelector(`script[data-clips="${name}"]`);
+}
+
 function makeBuiltInVoice(clips, prefs) {
   const context = () => {
     // sounds.js' context when it's there: one for the page.
@@ -268,13 +299,23 @@ function makeVoices({ lang, prefs, onChange }) {
   const synth = window.speechSynthesis || null;
   let all = [];
   const clips = window.KOKORO_CLIPS || {};
-  const builtIn = Object.keys(clips).length ? makeBuiltInVoice(clips, prefs) : null;
+  let builtIn = Object.keys(clips).length ? makeBuiltInVoice(clips, prefs) : null;
+  // Clips in the page, not run yet (loadClips); false again if they fail.
+  let lazy = !builtIn && clipsWaiting("KOKORO_CLIPS");
+  const hasBuiltIn = () => !!builtIn || lazy;
+  const ready = () => builtIn ? Promise.resolve(builtIn) : loadClips("KOKORO_CLIPS").then((loaded) => {
+    if (!builtIn && loaded && Object.keys(loaded).length) builtIn = makeBuiltInVoice(loaded, prefs);
+    if (!builtIn) lazy = false;
+    return builtIn;
+  });
   let settled = false;
   setTimeout(() => {
     settled = true;
-    if (builtIn && !all.length) onChange?.();
+    if (hasBuiltIn() && !all.length) onChange?.();
+    // The built-in voice in use: its clips now, so the first line isn't late.
+    if (usesBuiltIn()) ready();
   }, 1500);
-  const usesBuiltIn = () => !!builtIn && (prefs().voiceName === KOKORO || !synth || (settled && !all.length));
+  const usesBuiltIn = () => hasBuiltIn() && (prefs().voiceName === KOKORO || !synth || (settled && !all.length));
   const typeOf = () => (VOICE_TYPES.includes(prefs().voiceType) ? prefs().voiceType : "any");
   const fits = (v) => typeOf() === "any" || voiceGender(v) === typeOf();
   // The built-in voice is Kokoro's af_heart: female.
@@ -308,7 +349,7 @@ function makeVoices({ lang, prefs, onChange }) {
   const fill = (select, defaultText) => {
     if (!select) return;
     const opt = (value, text) => Object.assign(document.createElement("option"), { value, textContent: text });
-    const own = builtIn && builtInFits() ? [opt(KOKORO, `${KOKORO_LABEL[lang()] || KOKORO_LABEL.en} ♀`)] : [];
+    const own = hasBuiltIn() && builtInFits() ? [opt(KOKORO, `${KOKORO_LABEL[lang()] || KOKORO_LABEL.en} ♀`)] : [];
     const options = [opt("", defaultText), ...own, ...list().map((v) => opt(v.voiceURI || v.name, voiceLabel(v, lang())))];
     const name = prefs().voiceName || "";
     if (name && !options.some((o) => o.value === name)) {
@@ -389,6 +430,8 @@ function makeVoices({ lang, prefs, onChange }) {
     const p = prefs();
     if (!text || Number(p.volume ?? 100) <= 0) return;
     if (usesBuiltIn()) {
+      // Its clips not run yet: once they are (or failed), the line again.
+      if (!builtIn) return void ready().then(() => say(text, parts));
       const en = parts || [text];
       if (builtIn.has(en)) return builtIn.say(en);
     }
@@ -411,5 +454,5 @@ function makeVoices({ lang, prefs, onChange }) {
     if (typeof synth.addEventListener === "function") synth.addEventListener("voiceschanged", load);
     else synth.onvoiceschanged = load;
   }
-  return { available: !!synth || !!builtIn, say, stop, pick, fill, savedFits };
+  return { available: !!synth || hasBuiltIn(), say, stop, pick, fill, savedFits };
 }

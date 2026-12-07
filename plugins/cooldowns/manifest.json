@@ -1,7 +1,7 @@
 {
   "id": "cooldowns",
   "name": "Cooldowns",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "apiVersion": 2,
   "author": "A2 Tools",
   "description": "Your skill cooldowns and buffs on bars of your own over the game (square or round icons, or timer bars), with presets per class, crowd control on you as a banner, your HP and mana, and a sound or your skill's name spoken when one is ready.",

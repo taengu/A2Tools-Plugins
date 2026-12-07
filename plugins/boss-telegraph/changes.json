@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.2.3",
+    "en": "Starts faster: the built-in voice loads only when it's used.",
+    "ko": "더 빠른 시작: 내장 음성은 사용할 때만 불러옵니다.",
+    "ja": "起動が速く：内蔵音声は使うときだけ読み込みます。",
+    "de": "Startet schneller: Die eingebaute Stimme lädt erst, wenn sie gebraucht wird.",
+    "fr": "Démarre plus vite : la voix intégrée ne se charge que lorsqu'elle sert.",
+    "es": "Arranca más rápido: la voz integrada solo se carga cuando se usa.",
+    "pt": "Inicia mais rápido: a voz embutida só carrega quando é usada.",
+    "ru": "Быстрее запуск: встроенный голос загружается только при использовании.",
+    "zh-Hant": "啟動更快：內建語音只在使用時載入。",
+    "zh-Hans": "启动更快：内置语音只在使用时加载。"
+  },
+  {
     "version": "0.2.2",
     "en": "Look → Theme: Clean (new default), Minimal, Light, High contrast (the old look) or Custom colours. Colours you had changed are kept as Custom.",
     "ko": "모양 → 테마: 깔끔하게(새 기본값), 최소, 밝게, 고대비(이전 모습), 직접 고른 색. 바꿔 둔 색은 '직접 고른 색'으로 유지됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Обновлено по патчу игры от 4 ноября: русские и французские реплики в нынешней формулировке игры и новый навык Вакрона.",
     "zh-Hant": "依 11 月 4 日的遊戲更新：俄文與法文台詞改為遊戲目前的用語，並加入巴克隆的新技能。",
     "zh-Hans": "依 11 月 4 日的游戏更新：俄文与法文台词改为游戏目前的用语，并加入巴克隆的新技能。"
-  },
-  {
-    "version": "0.1.8",
-    "en": "Enhanced Boss Telegraph is now called Boss Callouts. Your settings and your own words for calls are kept.",
-    "ko": "Enhanced Boss Telegraph의 이름이 보스 알림(Boss Callouts)으로 바뀌었습니다. 설정과 직접 입력한 알림 문구는 그대로 유지됩니다.",
-    "ja": "Enhanced Boss Telegraph は Boss Callouts(ボスコールアウト)に名前が変わりました。設定と自分で入力した呼びかけはそのままです。",
-    "de": "Enhanced Boss Telegraph heißt jetzt Boss Callouts (Boss-Ansagen). Deine Einstellungen und eigenen Ansagen bleiben erhalten.",
-    "fr": "Enhanced Boss Telegraph s'appelle désormais Boss Callouts (Annonces de boss). Vos réglages et vos propres textes sont conservés.",
-    "es": "Enhanced Boss Telegraph ahora se llama Boss Callouts (Avisos de jefes). Se conservan tus ajustes y tus propios textos.",
-    "pt": "Enhanced Boss Telegraph agora se chama Boss Callouts (Avisos de chefes). Suas configurações e seus próprios textos são mantidos.",
-    "ru": "Enhanced Boss Telegraph теперь называется Boss Callouts (Подсказки боссов). Настройки и ваши собственные фразы сохраняются.",
-    "zh-Hant": "Enhanced Boss Telegraph 已更名為 Boss Callouts（首領提示）。你的設定與自訂提示文字都會保留。",
-    "zh-Hans": "Enhanced Boss Telegraph 已更名为 Boss Callouts（首领提示）。你的设置与自定义提示文字都会保留。"
   }
 ]

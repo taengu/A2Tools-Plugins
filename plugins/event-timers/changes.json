@@ -1,16 +1,16 @@
 [
   {
     "version": "0.9.9",
-    "en": "Lighter: a due event's icon and row move for a few seconds, then stay highlighted, instead of moving until it starts.",
-    "ko": "더 가벼워짐: 곧 시작할 이벤트의 아이콘과 줄은 몇 초 움직인 뒤 강조된 채로 멈춥니다. 시작할 때까지 계속 움직이지 않습니다.",
-    "ja": "軽量化：開始間近のイベントのアイコンと行は数秒動いた後、強調表示のまま止まります。開始まで動き続けません。",
-    "de": "Leichter: Symbol und Zeile eines fälligen Events bewegen sich ein paar Sekunden und bleiben dann hervorgehoben, statt sich bis zum Start zu bewegen.",
-    "fr": "Plus léger : l'icône et la ligne d'un événement imminent bougent quelques secondes, puis restent en surbrillance, au lieu de bouger jusqu'au début.",
-    "es": "Más ligero: el icono y la fila de un evento próximo se mueven unos segundos y luego quedan resaltados, en vez de moverse hasta que empiece.",
-    "pt": "Mais leve: o ícone e a linha de um evento próximo se movem por alguns segundos e depois ficam destacados, em vez de se mover até ele começar.",
-    "ru": "Легче: значок и строка наступающего события двигаются несколько секунд, затем остаются подсвеченными, а не двигаются до начала.",
-    "zh-Hant": "更輕量：即將開始的活動圖示與列會動幾秒，之後保持醒目顯示，不再一直動到開始。",
-    "zh-Hans": "更轻量：即将开始的活动图标与行会动几秒，之后保持醒目显示，不再一直动到开始。"
+    "en": "Lighter: a due event's icon and row move for a few seconds, then stay highlighted, instead of moving until it starts. Starts faster: the built-in voice loads only when it's used.",
+    "ko": "더 가벼워짐: 곧 시작할 이벤트의 아이콘과 줄은 몇 초 움직인 뒤 강조된 채로 멈춥니다. 시작할 때까지 계속 움직이지 않습니다. 더 빠른 시작: 내장 음성은 사용할 때만 불러옵니다.",
+    "ja": "軽量化：開始間近のイベントのアイコンと行は数秒動いた後、強調表示のまま止まります。開始まで動き続けません。 起動が速く：内蔵音声は使うときだけ読み込みます。",
+    "de": "Leichter: Symbol und Zeile eines fälligen Events bewegen sich ein paar Sekunden und bleiben dann hervorgehoben, statt sich bis zum Start zu bewegen. Startet schneller: Die eingebaute Stimme lädt erst, wenn sie gebraucht wird.",
+    "fr": "Plus léger : l'icône et la ligne d'un événement imminent bougent quelques secondes, puis restent en surbrillance, au lieu de bouger jusqu'au début. Démarre plus vite : la voix intégrée ne se charge que lorsqu'elle sert.",
+    "es": "Más ligero: el icono y la fila de un evento próximo se mueven unos segundos y luego quedan resaltados, en vez de moverse hasta que empiece. Arranca más rápido: la voz integrada solo se carga cuando se usa.",
+    "pt": "Mais leve: o ícone e a linha de um evento próximo se movem por alguns segundos e depois ficam destacados, em vez de se mover até ele começar. Inicia mais rápido: a voz embutida só carrega quando é usada.",
+    "ru": "Легче: значок и строка наступающего события двигаются несколько секунд, затем остаются подсвеченными, а не двигаются до начала. Быстрее запуск: встроенный голос загружается только при использовании.",
+    "zh-Hant": "更輕量：即將開始的活動圖示與列會動幾秒，之後保持醒目顯示，不再一直動到開始。 啟動更快：內建語音只在使用時載入。",
+    "zh-Hans": "更轻量：即将开始的活动图标与行会动几秒，之后保持醒目显示，不再一直动到开始。 启动更快：内置语音只在使用时加载。"
   },
   {
     "version": "0.9.8",

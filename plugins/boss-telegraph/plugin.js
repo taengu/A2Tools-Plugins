@@ -66,8 +66,45 @@ const save = () => a2.storage.set("prefs", prefs).catch(() => {});
 // speaks: every line in English, made with Kokoro (voice.js).
 const synth = window.speechSynthesis || null;
 const KOKORO = "kokoro";
-const CLIPS = window.BOSS_VOICE || {};
-const hasClips = Object.keys(CLIPS).length > 0;
+// The built-in voice's clips (megabytes of base64 Opus) run only once that
+// voice is wanted: the page holds them as <script type="text/plain"
+// data-clips="NAME" src="...">, which the web view neither fetches nor
+// parses (parsed at every start, they were ~40% of all plugin script).
+// Then the file is added as a script (Windows); on Linux the meter inlines
+// every script, allowed by its hash, so the inlined text runs as a copy of
+// itself. An older Linux meter ran it at start, and the clips are just there.
+function loadClips(name) {
+  loadClips.pending ||= {};
+  if (window[name]) return Promise.resolve(window[name]);
+  loadClips.pending[name] ||= new Promise((resolve) => {
+    const tag = document.querySelector(`script[data-clips="${name}"]`);
+    if (!tag) return resolve(null);
+    const script = document.createElement("script");
+    const done = () => resolve(window[name] || null);
+    script.onload = script.onerror = done;
+    if (tag.textContent.trim()) {
+      script.textContent = tag.textContent;
+      document.head.append(script);
+      done();
+    } else {
+      script.src = tag.getAttribute("src");
+      document.head.append(script);
+    }
+  });
+  return loadClips.pending[name];
+}
+function clipsWaiting(name) {
+  return !window[name] && !!document.querySelector(`script[data-clips="${name}"]`);
+}
+let CLIPS = window.BOSS_VOICE || {};
+let hasClips = Object.keys(CLIPS).length > 0 || clipsWaiting("BOSS_VOICE");
+// The clips run (loadClips); none, and the built-in voice is off.
+function clipsReady() {
+  return loadClips("BOSS_VOICE").then((loaded) => {
+    CLIPS = loaded || {};
+    hasClips = Object.keys(CLIPS).length > 0;
+  });
+}
 // Each text in every language, to its English (the clips' keys).
 const toEnglish = new Map();
 for (const t of DATA.texts) if (t && t.en) for (const s of Object.values(t)) if (s) toEnglish.set(s, t.en);
@@ -107,7 +144,11 @@ function pickVoice() {
 // has come (voiceschanged) or 1.5 s have passed; meanwhile the computer's
 // default voice speaks.
 let voicesSettled = false;
-setTimeout(() => { voicesSettled = true; }, 1500);
+setTimeout(() => {
+  voicesSettled = true;
+  // The built-in voice in use: its clips now, so the first call isn't late.
+  if (builtIn() && !window.BOSS_VOICE) clipsReady();
+}, 1500);
 const builtIn = () => hasClips && (prefs.voiceName === KOKORO || !synth || (voicesSettled && !voices.length));
 const volumeGain = (percent) => Math.pow(Math.max(0, Math.min(100, Number(percent) || 0)) / 100, 2);
 
@@ -119,6 +160,8 @@ function say(text, prio = "high") {
   if (!text || prefs.volume <= 0) return;
   // The built-in voice says only its own lines: the player's own words for a
   // call go to the computer's voices, when it has any.
+  // Its clips not run yet: once they are (or failed), the call again.
+  if (builtIn() && !window.BOSS_VOICE) return void clipsReady().then(() => say(text, prio));
   if (builtIn() && (clip(text) || !synth || !voices.length)) return sayBuiltIn(text, prio);
   if (!synth) return;
   const now = Date.now();
