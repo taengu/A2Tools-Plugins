@@ -79,7 +79,6 @@ function render() {
   if (next < Infinity) countdown = setTimeout(render, Math.max(0, Math.min(100, next - now)));
 }
 let countdown = 0;
-render();
 
 // Only the boxes take the mouse; around them clicks go through to the game.
 let lastArea = "";
@@ -146,4 +145,8 @@ document.addEventListener("mouseup", (e) => {
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 
 style();
+// First drawn here, once everything it uses is declared: drawn above
+// reportArea's lastArea, it threw (0.2.3) and the rest never ran, so the
+// sample box stayed, deaf to Lock, Test and dragging.
+render();
 a2.ready();

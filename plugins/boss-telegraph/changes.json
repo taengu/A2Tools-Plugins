@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.2.4",
+    "en": "Fixes the on-screen box staying on its sample: it follows Lock, Test and dragging again.",
+    "ko": "화면 상자가 예시 문구에 멈춰 있던 문제를 고쳤습니다. 잠금, 테스트, 끌기가 다시 작동합니다.",
+    "ja": "画面の表示がサンプルのまま止まる問題を修正：ロック、テスト、ドラッグが再び効きます。",
+    "de": "Behebt, dass die Bildschirmanzeige auf ihrem Beispiel hängen blieb: Sperren, Test und Ziehen wirken wieder.",
+    "fr": "Corrige l'affichage à l'écran bloqué sur son exemple : verrouillage, test et déplacement fonctionnent à nouveau.",
+    "es": "Corrige la caja en pantalla atascada en su ejemplo: bloquear, probar y arrastrar vuelven a funcionar.",
+    "pt": "Corrige a caixa na tela presa no exemplo: travar, testar e arrastar voltam a funcionar.",
+    "ru": "Исправлено: экранный блок застревал на образце. Закрепление, тест и перетаскивание снова работают.",
+    "zh-Hant": "修正畫面上的方塊停在範例文字：鎖定、測試和拖曳恢復正常。",
+    "zh-Hans": "修复屏幕上的方块停在示例文字：锁定、测试和拖动恢复正常。"
+  },
+  {
     "version": "0.2.3",
     "en": "Starts faster: the built-in voice loads only when it's used. Its on-screen box rests while nothing counts down.",
     "ko": "더 빠른 시작: 내장 음성은 사용할 때만 불러옵니다. 카운트다운이 없을 때 화면 상자가 쉬어 갑니다.",
@@ -50,18 +63,5 @@
     "ru": "Подсказки теперь могут объяснять, что делать (Инструкции). В настройках можно выбрать Реплики босса, чтобы слышать диалоги как раньше. Есть гайды для Global и Кореи. Выберите регион, активность и этап в контексте гайда.",
     "zh-Hant": "提示現在可以告訴你該怎麼做（行動指引）。在設定中選擇「首領台詞」，即可像以前一樣朗讀台詞。提供 Global 與韓版攻略。請在指引條件中選擇地區、活動與階段。",
     "zh-Hans": "提示现在可以告诉你该怎么做（行动指引）。在设置中选择“首领台词”，即可像以前一样朗读台词。提供 Global 与韩版攻略。请在指引条件中选择地区、活动与阶段。"
-  },
-  {
-    "version": "0.1.9",
-    "en": "Updated from the game's November 4 patch: Russian and French lines as the game now words them, and Vakron's new skill.",
-    "ko": "11월 4일 게임 패치 반영: 러시아어와 프랑스어 대사를 게임의 현재 표현으로, 바크론의 새 스킬 추가.",
-    "ja": "11月4日のゲームパッチを反映：ロシア語とフランス語のセリフをゲームの現在の表現に更新し、バクロンの新スキルを追加。",
-    "de": "Aktualisiert mit dem Spielpatch vom 4. November: russische und französische Zeilen wie im Spiel, und Vakrons neue Fertigkeit.",
-    "fr": "Mis à jour avec le patch du 4 novembre : répliques russes et françaises telles que le jeu les formule, et la nouvelle compétence de Vakron.",
-    "es": "Actualizado con el parche del 4 de noviembre: frases en ruso y francés como las dice ahora el juego, y la nueva habilidad de Vakron.",
-    "pt": "Atualizado com o patch de 4 de novembro: falas em russo e francês como o jogo as diz agora, e a nova habilidade de Vakron.",
-    "ru": "Обновлено по патчу игры от 4 ноября: русские и французские реплики в нынешней формулировке игры и новый навык Вакрона.",
-    "zh-Hant": "依 11 月 4 日的遊戲更新：俄文與法文台詞改為遊戲目前的用語，並加入巴克隆的新技能。",
-    "zh-Hans": "依 11 月 4 日的游戏更新：俄文与法文台词改为游戏目前的用语，并加入巴克隆的新技能。"
   }
 ]
