@@ -8,7 +8,7 @@ const activation = BossActivation.create(MECHANICS);
 
 const DEFAULTS = {
   enabled: true, widget: true, style: "both", tellMeWhatToDo: true,
-  theme: "clean", size: "60", fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 85,
+  theme: "clean", effect: "none", size: "60", fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 85,
   volume: 100, voiceName: "", rate: "1",
   offBoss: {}, offCall: {}, waves: {}, custom: {},
   // This window's own text size (Look): the whole page scaled, for reduced vision.
@@ -427,7 +427,7 @@ async function placeWidget() {
 }
 function send() {
   if (!widgetOpen) return;
-  const look = { theme: prefs.theme, size: Number(prefs.size) || 60, fg: prefs.fg, safe: prefs.safe, bg: prefs.bg, bgOpacity: prefs.bgOpacity / 100 };
+  const look = { theme: prefs.theme, effect: prefs.effect, size: Number(prefs.size) || 60, fg: prefs.fg, safe: prefs.safe, bg: prefs.bg, bgOpacity: prefs.bgOpacity / 100 };
   const items = shown.slice(0, 2).map(({ kind, text, sub, end, until }) => ({ kind, text, sub, end, until }));
   a2.widgets.send("callout", { look, items, preview: { text: words.preview, sub: words.previewSub } }).catch(() => {});
 }
@@ -436,7 +436,7 @@ function send() {
 
 const els = {
   enabled: $(".enabled"), widget: $(".widget"), style: $(".style"), tellMeWhatToDo: $(".tellMeWhatToDo"),
-  theme: $(".theme"), size: $(".size"), fg: $(".fg"), safe: $(".safe"), bg: $(".bg"), bgOpacity: $(".bgOpacity"),
+  theme: $(".theme"), effect: $(".effect"), size: $(".size"), fg: $(".fg"), safe: $(".safe"), bg: $(".bg"), bgOpacity: $(".bgOpacity"),
   volume: $(".volume"), voiceName: $(".voiceName"), rate: $(".rate"),
   menuSize: $(".menuSize"),
   guideRegion: $(".guideRegion"), guideCategory: $(".guideCategory"),

@@ -89,3 +89,127 @@ body[data-theme="light"] .box.safe { --edge: #0b7a3e; }
 body[data-theme="light"] .box.phase { --edge: #2f6fd6; }
 body[data-theme="light"] .box.preview { --edge: rgba(0, 0, 0, 0.25); }
 body[data-theme="light"] .sub { font-weight: 500; color: #3a414c; }
+
+/* Text effects (body[data-effect], from the settings' Text effect): on the
+   first call's headline (.head), never the countdown or the second call.
+   Entrances (tracking in, the glitch's first burst) play when a call shows;
+   the rest loop gently. The copies some draw come from data-text. */
+.head { display: inline-block; position: relative; }
+body:not([data-effect="none"]) .box:not(.second) .head::before,
+body:not([data-effect="none"]) .box:not(.second) .head::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  text-shadow: none;
+}
+body[data-effect="none"] .head::before, body[data-effect="none"] .head::after { content: none; }
+
+/* Pulse: the words swell and settle. */
+body[data-effect="pulse"] .box:not(.second) .head { animation: fx-pulse 1.2s ease-in-out infinite; }
+body[data-effect="pulse"] .box:not(.second) .head::before,
+body[data-effect="pulse"] .box:not(.second) .head::after { content: none; }
+@keyframes fx-pulse { 50% { transform: scale(1.07); } }
+
+/* Glitch burst: red and cyan slices jump about for a moment as the call
+   shows, then again every few seconds. */
+body[data-effect="glitch"] .box:not(.second) .head { animation: fx-glitch-shake 3.5s steps(1) infinite; }
+body[data-effect="glitch"] .box:not(.second) .head::before { color: #ff2a55; animation: fx-glitch-a 3.5s steps(1) infinite; }
+body[data-effect="glitch"] .box:not(.second) .head::after { color: #22e5ff; animation: fx-glitch-b 3.5s steps(1) infinite; }
+@keyframes fx-glitch-shake {
+  0% { transform: translate(2px, -1px) skewX(-6deg); } 3% { transform: translate(-3px, 1px); }
+  6% { transform: translate(1px, 2px) skewX(4deg); } 9%, 100% { transform: none; }
+}
+@keyframes fx-glitch-a {
+  0% { clip-path: inset(10% 0 60% 0); transform: translateX(-6px); opacity: 0.9; }
+  3% { clip-path: inset(55% 0 20% 0); transform: translateX(5px); }
+  6% { clip-path: inset(30% 0 45% 0); transform: translateX(-4px); }
+  9%, 100% { clip-path: inset(50% 0 50% 0); transform: none; opacity: 0; }
+}
+@keyframes fx-glitch-b {
+  0% { clip-path: inset(65% 0 5% 0); transform: translateX(6px); opacity: 0.9; }
+  3% { clip-path: inset(15% 0 70% 0); transform: translateX(-5px); }
+  6% { clip-path: inset(40% 0 30% 0); transform: translateX(4px); }
+  9%, 100% { clip-path: inset(50% 0 50% 0); transform: none; opacity: 0; }
+}
+
+/* Tracking in: the words draw together out of a blur as the call shows (a
+   stretch, not letter-spacing, so the box keeps its size and doesn't wrap). */
+body[data-effect="trackingIn"] .box:not(.second) .head { animation: fx-tracking 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
+body[data-effect="trackingIn"] .box:not(.second) .head::before,
+body[data-effect="trackingIn"] .box:not(.second) .head::after { content: none; }
+@keyframes fx-tracking {
+  0% { transform: scaleX(1.5); filter: blur(8px); opacity: 0; }
+  40% { opacity: 0.6; }
+  100% { transform: none; filter: none; opacity: 1; }
+}
+
+/* Shimmer: a band of light sweeps across the words (a copy on top, so the
+   colour and outline beneath stay as the theme has them; its glow shows it
+   on white text too). */
+body[data-effect="shimmer"] .box:not(.second) .head::before { content: none; }
+body[data-effect="shimmer"] .box:not(.second) .head::after {
+  color: transparent;
+  background: linear-gradient(105deg, transparent 40%, #fff 50%, transparent 60%) no-repeat;
+  background-size: 250% 100%;
+  filter: drop-shadow(0 0 0.08em #fff) drop-shadow(0 0 0.2em rgba(255, 255, 255, 0.85));
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: fx-shimmer 2.4s ease-in-out infinite;
+}
+@keyframes fx-shimmer { 0% { background-position: 130% 0; } 70%, 100% { background-position: -30% 0; } }
+
+/* Echo ping: a copy of the words grows and fades out from them, over and over. */
+body[data-effect="echo"] .box:not(.second) .head::before { content: none; }
+body[data-effect="echo"] .box:not(.second) .head::after { animation: fx-echo 1.6s ease-out infinite; }
+@keyframes fx-echo { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.45); opacity: 0; } }
+
+/* Glowing underline: a line in the text's colour draws in under the words,
+   then breathes. */
+body[data-effect="underline"] .box:not(.second) .head::before { content: none; }
+body[data-effect="underline"] .box:not(.second) .head::after {
+  content: "";
+  inset: auto 0 -0.06em 0;
+  height: 0.07em;
+  border-radius: 1em;
+  background: currentColor;
+  box-shadow: 0 0 0.12em currentColor, 0 0 0.3em currentColor;
+  transform-origin: left;
+  animation: fx-underline-in 0.6s ease-out both, fx-underline-glow 1.8s ease-in-out 0.6s infinite;
+}
+@keyframes fx-underline-in { from { transform: scaleX(0); } }
+@keyframes fx-underline-glow { 50% { box-shadow: 0 0 0.2em currentColor, 0 0 0.55em currentColor; opacity: 0.8; } }
+
+/* Fire: a flickering orange and red glow behind the words (the dark outline
+   kept first, so they stay readable). */
+body[data-effect="fire"] .box:not(.second) .head { animation: fx-fire 0.9s ease-in-out infinite alternate; }
+body[data-effect="fire"] .box:not(.second) .head::before,
+body[data-effect="fire"] .box:not(.second) .head::after { content: none; }
+@keyframes fx-fire {
+  0% { text-shadow: 0 0 3px #000, 0 -0.03em 0.08em #fff3b0, 0 -0.08em 0.15em #ffb300, 0 -0.16em 0.25em #ff6a00, 0 -0.26em 0.4em #e02000; }
+  50% { text-shadow: 0 0 3px #000, 0 -0.04em 0.1em #fff3b0, 0 -0.1em 0.18em #ffc400, 0 -0.2em 0.3em #ff5a00, 0 -0.32em 0.48em #c81800; }
+  100% { text-shadow: 0 0 3px #000, 0 -0.02em 0.07em #fff3b0, 0 -0.07em 0.14em #ffa000, 0 -0.14em 0.22em #ff7a00, 0 -0.22em 0.36em #ef2a00; }
+}
+
+/* Neon border trace: a glowing line runs round the box's edge in the text's
+   colour. */
+@property --fx-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+body[data-effect="neon"] .box:not(.second) .head::before,
+body[data-effect="neon"] .box:not(.second) .head::after { content: none; }
+body[data-effect="neon"] .box:not(.second) { position: relative; }
+body[data-effect="neon"] .box:not(.second)::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  padding: 3px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--fx-angle), transparent 0 45%, currentColor 80%, #fff 92%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor) drop-shadow(0 0 12px currentColor);
+  animation: fx-neon 2.2s linear infinite;
+}
+@keyframes fx-neon { to { --fx-angle: 360deg; } }
+

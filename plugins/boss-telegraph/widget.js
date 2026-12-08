@@ -3,8 +3,11 @@
 // shows so it can be placed; a double-click opens the settings.
 const stack = document.querySelector(".stack");
 let locked = false;
-let look = { theme: "clean", size: 60, fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 0.85 };
+let look = { theme: "clean", effect: "none", size: 60, fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 0.85 };
 const THEMES = ["clean", "minimal", "light", "contrast", "custom"];
+// The headline's effect (widget.css, body[data-effect]): on the first call only,
+// never on the countdown, so the seconds stay readable.
+const EFFECTS = ["none", "pulse", "glitch", "trackingIn", "shimmer", "echo", "underline", "fire", "neon"];
 let items = [];
 let preview = { text: "Boss Callouts", sub: "" };
 
@@ -27,6 +30,7 @@ function style() {
   r.setProperty("--bg", hex(look.bg, look.bgOpacity ?? 0.85));
   // The theme's own colours (widget.css) win over these, except for Custom.
   document.body.dataset.theme = THEMES.includes(look.theme) ? look.theme : "clean";
+  document.body.dataset.effect = EFFECTS.includes(look.effect) ? look.effect : "none";
 }
 
 let lastKey = "";
@@ -34,8 +38,9 @@ function render() {
   const now = Date.now();
   const live = items.filter((x) => x.until > now);
   const list = live.length ? live : locked ? [] : [{ kind: "preview", text: preview.text, sub: preview.sub, end: 0 }];
-  // Rebuilt only when the words change; the seconds are updated in place.
-  const key = JSON.stringify(list.map((x) => [x.kind, x.text, x.sub, !!x.end]));
+  // Rebuilt only when the words (or the effect, so an entrance plays again on
+  // picking it) change; the seconds are updated in place.
+  const key = JSON.stringify([look.effect, list.map((x) => [x.kind, x.text, x.sub, !!x.end])]);
   if (key !== lastKey) {
     lastKey = key;
     stack.replaceChildren(
@@ -45,7 +50,10 @@ function render() {
         const big = document.createElement("div");
         big.className = "big";
         const text = document.createElement("span");
+        text.className = "head";
         text.textContent = x.text;
+        // The copies the effects draw (echo, glitch, shimmer) are of these words.
+        text.dataset.text = x.text;
         big.append(text);
         if (x.end) {
           big.append(document.createTextNode(" — "));
@@ -94,6 +102,9 @@ function reportArea() {
     a2.widget.area(r).catch(() => {});
   }
 }
+
+// An entrance effect done, the boxes measured again for the mouse.
+stack.addEventListener("animationend", () => reportArea());
 
 a2.on("widget", (d) => {
   if (!d) return;
