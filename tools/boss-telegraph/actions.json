@@ -28,7 +28,7 @@
     "thamon-violet": {
       "source": {
         "field": "act",
-        "en": "Purple — stop magic attacks"
+        "en": "Purple, stop magic attacks"
       },
       "text": {
         "en": "Stop magic",
@@ -46,7 +46,7 @@
     "thamon-red": {
       "source": {
         "field": "act",
-        "en": "Red — stop physical attacks"
+        "en": "Red, stop physical attacks"
       },
       "text": {
         "en": "Stop physical",
@@ -64,7 +64,7 @@
     "lakshmi-reflect": {
       "source": {
         "field": "act",
-        "en": "Reflect — stop attacking"
+        "en": "Reflect, stop attacking"
       },
       "text": {
         "en": "Stop attacking",

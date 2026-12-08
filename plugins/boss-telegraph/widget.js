@@ -56,7 +56,8 @@ function render() {
         text.dataset.text = x.text;
         big.append(text);
         if (x.end) {
-          big.append(document.createTextNode(" — "));
+          // "Dodge the wave: 9.0 s"
+          big.append(document.createTextNode(": "));
           const s = document.createElement("span");
           s.className = "secs";
           big.append(s);

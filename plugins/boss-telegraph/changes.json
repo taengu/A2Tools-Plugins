@@ -1,16 +1,16 @@
 [
   {
     "version": "0.2.5",
-    "en": "New Text effect setting (Look): pulse, glitch, shimmer, fire, neon border and more on the callout's headline.",
-    "ko": "새 텍스트 효과 설정(모양): 알림 제목에 맥동, 글리치, 반짝임, 불꽃, 네온 테두리 등을 적용합니다.",
-    "ja": "新しい「文字エフェクト」設定（見た目）：コールの見出しにパルス、グリッチ、きらめき、炎、ネオン枠などを付けられます。",
-    "de": "Neue Einstellung Texteffekt (Aussehen): Pulsieren, Glitch, Schimmer, Feuer, Neon-Rahmen und mehr für die Überschrift der Ansage.",
-    "fr": "Nouveau réglage Effet de texte (Apparence) : pulsation, glitch, miroitement, feu, contour néon et plus sur le titre de l'alerte.",
-    "es": "Nuevo ajuste Efecto de texto (Aspecto): pulso, glitch, destello, fuego, borde de neón y más en el titular del aviso.",
-    "pt": "Nova opção Efeito do texto (Aparência): pulsar, glitch, brilho, fogo, borda neon e mais no título do alerta.",
-    "ru": "Новая настройка «Эффект текста» (Вид): пульсация, глитч, блеск, огонь, неоновая рамка и другое для заголовка подсказки.",
-    "zh-Hant": "新增「文字特效」設定（外觀）：提示標題可加上脈動、故障閃爍、閃光、火焰、霓虹邊框等效果。",
-    "zh-Hans": "新增“文字特效”设置（外观）：提示标题可加上脉动、故障闪烁、闪光、火焰、霓虹边框等效果。"
+    "en": "New Text effect setting (Look): pulse, glitch, shimmer, fire, neon border and more on the callout's headline. Calls read \"Dodge the wave: 9.0 s\", without dashes.",
+    "ko": "새 텍스트 효과 설정(모양): 알림 제목에 맥동, 글리치, 반짝임, 불꽃, 네온 테두리 등을 적용합니다. 알림이 대시 없이 \"웨이브 피하기: 9.0 s\" 형식으로 표시됩니다.",
+    "ja": "新しい「文字エフェクト」設定（見た目）：コールの見出しにパルス、グリッチ、きらめき、炎、ネオン枠などを付けられます。 コールはダッシュなしで「波をよけて: 9.0 s」と表示されます。",
+    "de": "Neue Einstellung Texteffekt (Aussehen): Pulsieren, Glitch, Schimmer, Feuer, Neon-Rahmen und mehr für die Überschrift der Ansage. Ansagen lauten \"Welle ausweichen: 9.0 s\", ohne Gedankenstriche.",
+    "fr": "Nouveau réglage Effet de texte (Apparence) : pulsation, glitch, miroitement, feu, contour néon et plus sur le titre de l'alerte. Les alertes s'affichent « Esquivez la vague : 9.0 s », sans tirets.",
+    "es": "Nuevo ajuste Efecto de texto (Aspecto): pulso, glitch, destello, fuego, borde de neón y más en el titular del aviso. Los avisos se leen \"Esquiva la ola: 9.0 s\", sin guiones.",
+    "pt": "Nova opção Efeito do texto (Aparência): pulsar, glitch, brilho, fogo, borda neon e mais no título do alerta. Os alertas aparecem \"Desvie da onda: 9.0 s\", sem travessões.",
+    "ru": "Новая настройка «Эффект текста» (Вид): пульсация, глитч, блеск, огонь, неоновая рамка и другое для заголовка подсказки. Подсказки выглядят как «Увернитесь от волны: 9.0 s», без тире.",
+    "zh-Hant": "新增「文字特效」設定（外觀）：提示標題可加上脈動、故障閃爍、閃光、火焰、霓虹邊框等效果。提示改為「躲開波動: 9.0 s」，不再使用破折號。",
+    "zh-Hans": "新增“文字特效”设置（外观）：提示标题可加上脉动、故障闪烁、闪光、火焰、霓虹边框等效果。提示改为“躲开波动: 9.0 s”，不再使用破折号。"
   },
   {
     "version": "0.2.4",

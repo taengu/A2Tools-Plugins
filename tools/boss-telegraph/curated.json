@@ -26,10 +26,10 @@
       "boss": "M_PD_BakronIsland_Tamon_01_001",
       "trigger": "cast", "id": 1604670,
       "call": {
-        "en": "Purple — stop magic attacks", "ko": "보라색 — 마법 공격 중지", "ja": "紫 — 魔法攻撃をやめて",
-        "de": "Lila — keine Magieangriffe", "fr": "Violet — arrêtez la magie", "es": "Morado — deja los ataques mágicos",
-        "pt": "Roxo — pare os ataques mágicos", "ru": "Фиолетовый — без магических атак",
-        "zh-Hant": "紫色 — 停止魔法攻擊", "zh-Hans": "紫色 — 停止魔法攻击"
+        "en": "Purple, stop magic attacks", "ko": "보라색, 마법 공격 중지", "ja": "紫、魔法攻撃をやめて",
+        "de": "Lila, keine Magieangriffe", "fr": "Violet, arrêtez la magie", "es": "Morado, deja los ataques mágicos",
+        "pt": "Roxo, pare os ataques mágicos", "ru": "Фиолетовый, без магических атак",
+        "zh-Hant": "紫色，停止魔法攻擊", "zh-Hans": "紫色，停止魔法攻击"
       },
       "phase": {
         "abnormal": 16046701, "ms": 10000,
@@ -44,10 +44,10 @@
       "boss": "M_PD_BakronIsland_Tamon_01_001",
       "trigger": "cast", "id": 1604660,
       "call": {
-        "en": "Red — stop physical attacks", "ko": "빨간색 — 물리 공격 중지", "ja": "赤 — 物理攻撃をやめて",
-        "de": "Rot — keine physischen Angriffe", "fr": "Rouge — arrêtez les attaques physiques", "es": "Rojo — deja los ataques físicos",
-        "pt": "Vermelho — pare os ataques físicos", "ru": "Красный — без физических атак",
-        "zh-Hant": "紅色 — 停止物理攻擊", "zh-Hans": "红色 — 停止物理攻击"
+        "en": "Red, stop physical attacks", "ko": "빨간색, 물리 공격 중지", "ja": "赤、物理攻撃をやめて",
+        "de": "Rot, keine physischen Angriffe", "fr": "Rouge, arrêtez les attaques physiques", "es": "Rojo, deja los ataques físicos",
+        "pt": "Vermelho, pare os ataques físicos", "ru": "Красный, без физических атак",
+        "zh-Hant": "紅色，停止物理攻擊", "zh-Hans": "红色，停止物理攻击"
       },
       "phase": {
         "abnormal": 16046601, "ms": 10000,
@@ -62,10 +62,10 @@
       "boss": "M_PD_Draupnir_NagaElite_01",
       "trigger": "cast", "id": 1605910,
       "call": {
-        "en": "Reflect — stop attacking", "ko": "반사 — 공격 중지", "ja": "反射 — 攻撃をやめて",
-        "de": "Reflexion — nicht angreifen", "fr": "Renvoi — arrêtez d'attaquer", "es": "Reflejo — deja de atacar",
-        "pt": "Reflexão — pare de atacar", "ru": "Отражение — не атакуйте",
-        "zh-Hant": "反射 — 停止攻擊", "zh-Hans": "反射 — 停止攻击"
+        "en": "Reflect, stop attacking", "ko": "반사, 공격 중지", "ja": "反射、攻撃をやめて",
+        "de": "Reflexion, nicht angreifen", "fr": "Renvoi, arrêtez d'attaquer", "es": "Reflejo, deja de atacar",
+        "pt": "Reflexão, pare de atacar", "ru": "Отражение, не атакуйте",
+        "zh-Hant": "反射，停止攻擊", "zh-Hans": "反射，停止攻击"
       },
       "phase": {
         "abnormal": 16059101, "ms": 8000,
