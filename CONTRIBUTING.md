@@ -65,6 +65,9 @@ a2.ready()                            // once your handlers are set: queued even
                    // shopLimits, crafts, kinahToday, abyssPoints, …              (events:character)
                    //   …and inventory: bag and warehouse stacks (meter 2.1.7)    (+ events:inventory)
 "stats"            // your stats by EStat id, and cooldownReduction               (events:stats)
+"party"            // your party: [{ id, name, class }] (meter 2.1.18)            (events:party)
+"ready"            // your party's Ready marks, counts only: { party, dungeon,
+                   // leader, ready, others, othersReady } or null (meter 2.1.23) (events:ready)
 "characterSheets"  // every character the meter has seen, with its code           (events:stats)
 "loot"             // items gained or used, gathering, drops, kills               (events:loot)
 "lootRoll"         // Dice Roll loot: open, rolls, passes, winner                 (events:loot-rolls)

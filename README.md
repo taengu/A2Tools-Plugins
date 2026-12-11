@@ -74,6 +74,8 @@ A plugin runs in a sandboxed frame with no network, no access to the meter, and 
 | `events:character` | See the player's own character: name, server, class, level, combat power, gear score, Odyle energy and content counts |
 | `events:stats` | See the player's own character's stats and Genus, and the character code |
 | `events:inventory` | See the items in the player's own bag and personal warehouse |
+| `events:party` | See the player's party members' names and classes (names only to reviewed plugins) |
+| `events:ready` | See how many of the player's party have marked Ready, not who |
 | `events:loot` | See the player's own loot: items picked up or received, and what they gather |
 | `events:loot-rolls` | See Dice Roll loot: the item, who rolled what, and who won it |
 | `events:black-market` | See the Black Cloud Merchants' stock when the player opens their shop |
