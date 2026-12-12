@@ -71,10 +71,14 @@ button { cursor: pointer; }
 .displayRow { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-top: 8px; }
 .displayFilter { display: flex; gap: 6px; align-items: center; }
 body.compact .displayRow { display: none; }
-/* Keys under each character, on or off (prefs.showKeys); Roster tab only. */
-.keysToggle { display: flex; gap: 4px; align-items: center; font-size: 12px; cursor: pointer; }
-.keysToggle input { margin: 0; accent-color: var(--accent); }
-body.tab-content .keysToggle { display: none; }
+/* Main Roster display controls. */
+.rosterToggle { display: flex; gap: 4px; align-items: center; font-size: 12px; cursor: pointer; }
+.rosterToggle input { margin: 0; accent-color: var(--accent); }
+.rosterDutyTotals { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; font-size: 11px; }
+.rosterDutyTotals .facet { flex-direction: column; align-items: stretch; gap: 1px; max-width: 100%; white-space: normal; }
+.rosterDutyValue { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.rosterDutyCoverage { color: var(--dim); }
+body.tab-content .rosterToggle, body.tab-content .rosterDutyTotals, body.compact .rosterDutyTotals { display: none; }
 body.hideKeys .extras .group.keys { display: none; }
 /* The energy alert's settings (plugin.js checkAlerts), under Show. */
 .alertBar { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 12px; }

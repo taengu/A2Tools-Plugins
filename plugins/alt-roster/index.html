@@ -37,7 +37,10 @@
           <option value="character">Current character</option>
         </select>
       </label>
-      <label class="keysToggle"><input type="checkbox" class="showKeys" /> <span>Keys</span></label>
+      <label class="rosterToggle keysToggle"><input type="checkbox" class="showKeys" /> <span>Keys</span></label>
+      <label class="rosterToggle"><input type="checkbox" data-roster-content="nightmare" /> <span>Nightmare</span></label>
+      <label class="rosterToggle"><input type="checkbox" data-roster-content="ascension" /> <span>Ascension Trial</span></label>
+      <label class="rosterToggle"><input type="checkbox" data-roster-content="duty" /> <span>Daily Duty</span></label>
     </div>
     <div class="alertBar">
       <label><span class="alertLabel">Alert</span>
@@ -79,6 +82,7 @@
       </select>
       <span class="count"></span>
     </div>
+    <div class="rosterDutyTotals" hidden></div>
     <div class="head">
       <button type="button" data-sort="name">Character</button><button type="button" class="num" data-sort="cp">Combat</button><button type="button" class="num" data-sort="gs">Gear</button><button type="button" data-sort="energy">Basic energy</button><button type="button" class="num" data-sort="charged">Charged</button><button type="button" class="num" data-sort="full">Full in</button>
     </div>
