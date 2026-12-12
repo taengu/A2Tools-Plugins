@@ -626,11 +626,11 @@ const CONTENT = [
   { name: "subjugation", id: 70000001, scope: "char", cap: 3, add: 3, every: "weekly" },
   { name: "ordeal", id: 60015101, scope: "char", cap: 7, add: 7, every: "weekly" },
   { name: "forge", id: 90000001, scope: "char", cap: 4, add: 4, every: "weekly" },
-  { name: "forgeBoss", id: 90000002, scope: "char", cap: 1, add: 1, every: "weekly" },
+  { name: "forgeBoss", id: 90000002, bossOf: "forge", scope: "char", cap: 1, add: 1, every: "weekly" },
   { name: "decon", id: 90000003, scope: "char", cap: 4, add: 4, every: "weekly" },
-  { name: "deconBoss", id: 90000004, scope: "char", cap: 7, add: 7, every: "weekly" },
+  { name: "deconBoss", id: 90000004, bossOf: "decon", scope: "char", cap: 7, add: 7, every: "weekly" },
   { name: "chalice", id: 90000005, scope: "char", cap: 4, add: 4, every: "weekly" },
-  { name: "chaliceBoss", id: 90000006, scope: "char", cap: 2, add: 2, every: "weekly" },
+  { name: "chaliceBoss", id: 90000006, bossOf: "chalice", scope: "char", cap: 2, add: 2, every: "weekly" },
   // The game's Remaining Unobtained Cube Count (ContentsTicket 60000009),
   // shared by a server's characters: one goes each time a dungeon's final
   // boss falls and its final Odyle cube is left unopened (against carrying
@@ -837,7 +837,8 @@ function renderContent() {
       }
       const tr = el("tr", rowHidden || groupHidden ? "isHidden" : null);
       const name = el("td");
-      const cName = el("div", "cName", contentName(c));
+      const label = c.bossOf ? sanctuaryBossName(c.bossOf) : contentName(c);
+      const cName = el("div", c.bossOf ? "cName cNameBoss" : "cName", label);
       cName.append(hideButton(rowKey, rowHidden));
       if (c.name === "odyleCraft" || c.name === "buyOdyle") cName.prepend(odyleIcon());
       name.append(cName);
@@ -909,6 +910,12 @@ ${t.tipSaid(ago(rec.at, now), 0)}`;
     tr.append(td);
   }
   return tr;
+}
+
+function sanctuaryBossName(dungeonKey) {
+  const dungeon = t.names[dungeonKey];
+  const boss = t.sanctuaryBosses?.[dungeonKey];
+  return boss ? `${dungeon} · ${boss}` : t.finalBoss(dungeon);
 }
 
 // A row's or section's hide button (prefs.hidden holds the keys): "Hide",

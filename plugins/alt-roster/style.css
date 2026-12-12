@@ -275,6 +275,8 @@ body.tab-content .list, body.tab-content .empty, body.tab-content .foot { displa
 }
 .contentTable .group .when { margin-left: 6px; text-transform: none; letter-spacing: 0; color: var(--accent); }
 .cName { font-weight: 600; white-space: nowrap; }
+.cNameBoss { white-space: normal; hyphens: auto; overflow-wrap: anywhere; }
+.cNameBoss .hideRow { white-space: nowrap; }
 .cMeta { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 11px; color: var(--dim); white-space: nowrap; }
 .scope { padding: 0 5px; border-radius: 3px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.04em; border: 1px solid; }
 .scope.char { color: #8fc2ff; border-color: rgba(143, 194, 255, 0.45); }
