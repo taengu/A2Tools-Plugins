@@ -6,10 +6,90 @@ import vm from "node:vm";
 const context = vm.createContext({});
 vm.runInContext(readFileSync(new URL("../plugins/alt-roster/logic.js", import.meta.url), "utf8"), context);
 const L = context.RosterLogic;
+const plain = (value) => JSON.parse(JSON.stringify(value));
 
 const HOUR = 3_600_000;
 // 02:00 UTC on a day: the last refill was 01:00, the next is 04:00.
 const now = Date.UTC(2026, 10, 7, 2, 0, 0);
+
+test("Roster content is off for missing, malformed, and legacy preferences", () => {
+  const off = { nightmare: false, ascension: false, duty: false };
+  for (const prefs of [undefined, null, { showKeys: false }, { rosterContent: true },
+    { rosterContent: [] }, { rosterContent: "nightmare" },
+    { rosterContent: { nightmare: "true", ascension: 1, duty: {} } }]) {
+    assert.deepEqual(plain(L.rosterContentPrefs(prefs?.rosterContent)), off);
+  }
+});
+
+const nightmare = { id: 4, cap: 14, add: 2, every: "daily" };
+const ascension = { id: 80000001, cap: 3, add: 3, every: "weekly" };
+const duty = { id: 0, cap: 5, add: 5, every: "daily", used: true };
+const dayReset = Date.UTC(2026, 11, 8, 7);
+const weekReset = Date.UTC(2026, 11, 9, 7);
+
+test("unseen entries differ from observed zero, with extra entries tracked separately", () => {
+  assert.equal(L.countNow(nightmare, undefined, dayReset - 1), null);
+  assert.deepEqual(plain(L.countNow(nightmare, { v: [0, 2], at: dayReset - HOUR }, dayReset - 1)),
+    { left: 0, extra: 2, gained: 0, full: false });
+});
+
+test("Nightmare recharges at the daily boundary and caps the estimate", () => {
+  const seen = { v: [13, 2], at: dayReset - HOUR };
+  assert.equal(L.countNow(nightmare, seen, dayReset - 1).gained, 0);
+  assert.deepEqual(plain(L.countNow(nightmare, seen, dayReset)),
+    { left: 14, extra: 2, gained: 1, full: true });
+});
+
+test("Ascension waits for the weekly boundary, keeping extra entries", () => {
+  const seen = { v: [0, 1], at: dayReset - HOUR };
+  assert.equal(L.countNow(ascension, seen, dayReset).left, 0);
+  assert.equal(L.countNow(ascension, seen, weekReset - 1).left, 0);
+  assert.deepEqual(plain(L.countNow(ascension, seen, weekReset)),
+    { left: 3, extra: 1, gained: 3, full: true });
+});
+
+const dutyChar = (serverId, seen) => ({ ch: { serverId, counts: { 0: seen } } });
+
+test("each visible server totals completed and taken separately across all its saved characters", () => {
+  const visible = dutyChar(1001, { v: [1, 2], at: dayReset });
+  const filtered = dutyChar("1001", { v: [2, 3], at: dayReset + 1 });
+  const secondServer = dutyChar(1002, { v: [0, 1], at: dayReset });
+  const hiddenServer = dutyChar(2001, { v: [4, 4], at: dayReset });
+  const all = [visible, filtered, secondServer, hiddenServer];
+  assert.deepEqual(plain(L.rosterDutyTotals(duty, [visible, filtered, secondServer], all, dayReset + 1)), [
+    { serverId: "1001", characters: 2, total: { v: [3, 5], observed: 2, at: dayReset + 1 } },
+    { serverId: "1002", characters: 1, total: { v: [0, 1], observed: 1, at: dayReset } },
+  ]);
+  assert.deepEqual(plain(L.rosterDutyTotals(duty, [visible], all, dayReset + 1)), [
+    { serverId: "1001", characters: 2, total: { v: [3, 5], observed: 2, at: dayReset + 1 } },
+  ]);
+});
+
+test("Daily Duty drops stale counts at reset and reports observation coverage", () => {
+  const stale = dutyChar(1001, { v: [4, 5], at: dayReset - 1 });
+  const missing = dutyChar(1001);
+  const freshZero = dutyChar(1001, { v: [0, 1], at: dayReset });
+  assert.equal(L.rosterDutyTotals(duty, [stale], [stale, missing], dayReset - 1)[0].total.v[0], 4);
+  const unknown = L.rosterDutyTotals(duty, [stale], [stale, missing], dayReset)[0];
+  assert.equal(unknown.total, undefined);
+  assert.equal(unknown.characters, 2);
+  const partial = L.rosterDutyTotals(duty, [stale], [stale, missing, freshZero], dayReset)[0];
+  assert.equal(partial.characters, 3);
+  assert.deepEqual(plain(partial.total), { v: [0, 1], at: dayReset, observed: 1 });
+});
+
+test("all ten Roster locales have content labels and visible Duty coverage", () => {
+  vm.runInContext(readFileSync(new URL("../plugins/alt-roster/i18n.js", import.meta.url), "utf8"), context);
+  const locales = Object.values(context.ROSTER_UI);
+  assert.equal(locales.length, 10);
+  for (const words of locales) {
+    for (const name of ["nightmare", "ascension", "duty"]) assert.ok(words.names[name]);
+    assert.ok(words.dutyCompletedToday);
+    const coverage = words.dutyCoverage("1", "2");
+    assert.match(coverage, /1/);
+    assert.match(coverage, /2/);
+  }
+});
 
 test("the next refill is wasted above cap - 15", () => {
   const seen = (basic) => ({ basic, charged: 0, at: now });
@@ -122,4 +202,130 @@ test("dungeon ids name the dungeon and mode as the Expedition window showed them
   assert.equal(L.rewardGoal(600072), 21);
   assert.equal(L.rewardGoal(600091), null);
   assert.ok(L.dungeonOf(600001).order < L.dungeonOf(600004).order && L.dungeonOf(600004).order < L.dungeonOf(600002).order);
+});
+
+test("content count estimates preserve explicit shop resets, cycles, and amounts above cap", () => {
+  const shop = { used: true, cap: 5, every: "weekly" };
+  const seen = { v: [3, 0], at: dayReset - HOUR, reset: dayReset + 1 };
+  assert.equal(L.countNow(shop, seen, dayReset).reset, false);
+  assert.equal(L.countNow(shop, seen, dayReset + 1).left, 0);
+  const cycled = { cap: 14, add: 1, every: "daily", cycle: 12 };
+  const nextCycle = dayReset + 12 * HOUR;
+  assert.equal(L.nextCycle(12, dayReset), nextCycle);
+  assert.equal(L.countNow(cycled, { v: [0, 0], at: dayReset }, nextCycle - 1).left, 0);
+  assert.equal(L.countNow(cycled, { v: [0, 0], at: dayReset }, nextCycle).left, 1);
+  assert.equal(L.countNow(nightmare, { v: [15, 0], at: dayReset - 1 }, dayReset).left, 15);
+});
+
+test("siege expiry takes precedence over a guessed corridor count", () => {
+  const corridors = { cap: 3, used: true, siege: true };
+  const guessed = { guess: true, reset: dayReset };
+  assert.deepEqual(plain(L.countNow(corridors, guessed, dayReset - 1)),
+    { left: 0, extra: 0, gained: 0, full: false, reset: true });
+  assert.equal(L.countNow(corridors, guessed, dayReset), null);
+});
+
+// Run the actual page handlers with just the DOM and SDK calls they use.
+async function startRoster(stored) {
+  const read = (file) => readFileSync(new URL(`../plugins/alt-roster/${file}`, import.meta.url), "utf8");
+  const element = () => ({
+    value: "", dataset: {}, style: { setProperty() {} }, children: [],
+    classList: { add() {}, toggle() {} }, setAttribute() {},
+    addEventListener(event, handler) { this[event] = handler; },
+    append(...children) { this.children.push(...children); },
+    replaceChildren(...children) { this.children = children; },
+  });
+  const elements = new Map();
+  const select = (selector) => {
+    if (!elements.has(selector)) elements.set(selector, element());
+    return elements.get(selector);
+  };
+  const controls = Object.fromEntries([...read("index.html").matchAll(/data-roster-content="([^"]+)"/g)].map(([, name]) => {
+    const input = element();
+    input.dataset.rosterContent = name;
+    return [name, input];
+  }));
+  const listeners = {};
+  let pendingSave;
+  let at = dayReset - 1;
+  let ready;
+  const started = new Promise((resolve) => { ready = resolve; });
+  const page = vm.createContext({
+    document: {
+      body: element(), createElement: element, querySelector: select,
+      querySelectorAll: (selector) => selector === "[data-roster-content]" ? Object.values(controls) : [],
+    },
+    a2: {
+      ready,
+      on(event, handler) { listeners[event] = handler; },
+      storage: {
+        async get(key) { return structuredClone(stored[key]); },
+        async set(key, value) { stored[key] = plain(value); },
+      },
+    },
+    Date: class extends Date { static now() { return at; } },
+    setTimeout(callback) { pendingSave = callback; return 1; },
+    clearTimeout() { pendingSave = undefined; },
+    setInterval() {},
+  });
+  for (const file of ["logic.js", "i18n.js", "plugin.js"]) vm.runInContext(read(file), page, { filename: file });
+  await started;
+  return { controls, select, setTime(value) { at = value; }, flushSave() { pendingSave?.(); }, listeners };
+}
+
+test("Roster checkbox events save independent settings and reload with the Keys preference", async () => {
+  const stored = { prefs: { showKeys: false, rewardsRefiled: true } };
+  let roster = await startRoster(stored);
+  for (const input of Object.values(roster.controls)) assert.equal(input.checked, false);
+  assert.equal(roster.select(".showKeys").checked, false);
+  roster.controls.nightmare.checked = true;
+  roster.controls.nightmare.change();
+  roster.controls.duty.checked = true;
+  roster.controls.duty.change();
+  roster.flushSave();
+  assert.deepEqual(stored.prefs.rosterContent, { nightmare: true, ascension: false, duty: true });
+  assert.equal(stored.prefs.showKeys, false);
+
+  roster = await startRoster(stored);
+  assert.deepEqual(Object.values(roster.controls).map((input) => input.checked), [true, false, true]);
+  const keys = roster.select(".showKeys");
+  assert.equal(keys.checked, false);
+  keys.checked = true;
+  keys.change({ target: keys });
+  roster.flushSave();
+  assert.equal(stored.prefs.showKeys, true);
+  assert.deepEqual(stored.prefs.rosterContent, { nightmare: true, ascension: false, duty: true });
+});
+
+test("Roster renders coverage states and keeps identical Duty snapshots stale after reset", async () => {
+  const stored = {
+    prefs: { rosterContent: { duty: true }, rewardsRefiled: true, display: "server" },
+    chars: {
+      "Alt@1001": { name: "Alt", serverId: "1001", counts: { 0: { v: [0, 0], at: dayReset - 1 } } },
+    },
+  };
+  const roster = await startRoster(stored);
+  const character = (name, completed, taken) => roster.listeners.character({
+    name, serverId: 1001, contentCounts: { 0: [completed, taken] },
+  });
+  const summary = () => {
+    const chips = roster.select(".rosterDutyTotals").children;
+    assert.equal(chips.length, 1);
+    const [line, coverage] = chips[0].children;
+    return [line.children[1].textContent, coverage.textContent];
+  };
+  character("Main", 0, 0);
+  assert.deepEqual(summary(), ["0", "Today’s records: 2 of 2 characters"]);
+  assert.equal(roster.select(".list").children.length, 2, "Current Server accepts both ID types");
+
+  roster.setTime(dayReset);
+  character("Main", 0, 0);
+  roster.flushSave();
+  assert.equal(stored.chars["Main@1001"].counts[0].at, dayReset - 1);
+  assert.deepEqual(summary(), ["?", "Today’s records: 0 of 2 characters"]);
+
+  character("Main", 0, 1);
+  assert.deepEqual(summary(), ["0", "Today’s records: 1 of 2 characters"]);
+  character("Main", 1, 2);
+  assert.deepEqual(summary(), ["1", "Today’s records: 1 of 2 characters"]);
 });

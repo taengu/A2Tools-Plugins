@@ -3,7 +3,8 @@
 // sessions. Basic energy refills while you are away, so it is shown as it
 // likely is now (≈), until the game says again.
 const { CAPS, STEP, ALERT_MODES, nextRefill, estimate, fullAt, EVERY, wastesNext, alertsDue, abyssSide: sideIn, corridorsOpen, shortPower, cubesDue, dungeonOf, rewardGoal,
-  achvState, achvMerge, achvToggle, achvGoal, achvShown } =
+  achvState, achvMerge, achvToggle, achvGoal, achvShown,
+  nextDaily, nextWeekly, nextCycle, resetsBetween, countNow, sumOfChars, serverGroupId, rosterDutyTotals, rosterContentPrefs } =
   globalThis.RosterLogic;
 const SERVERS = globalThis.ROSTER_SERVERS || {};
 const UI = globalThis.ROSTER_UI;
@@ -42,7 +43,7 @@ const state = {
   chars: {},
   servers: {},
   account: {},
-  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", volume: 100, showKeys: true, alerted: {}, hidden: [], showHidden: false, cubesWarned: {}, removed: {} },
+  prefs: { sort: "name", tab: "roster", display: "all", alert: "waste", alertWho: "all", sound: "chime", volume: 100, showKeys: true, alerted: {}, hidden: [], showHidden: false, cubesWarned: {}, removed: {}, rosterContent: rosterContentPrefs() },
 };
 let current = null; // the key of who is playing now
 let gameRunning = true; // meters before 2.0.65 don't say
@@ -65,6 +66,8 @@ const num = (v) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : n
 // What was seen again unchanged keeps when it was first seen: the meter sends
 // its last values with every character event, so a count from Monday sent
 // again on Wednesday is still Monday's, and its reset has passed since.
+// This includes Daily Duty: character.contentCounts[0] has no board timestamp
+// or reset, so an unchanged pair cannot confirm a new day's observation.
 const same = (a, b) => JSON.stringify({ ...a, at: 0 }) === JSON.stringify({ ...b, at: 0 });
 const kept = (prev, next) => (prev && same(prev, next) ? prev : next);
 
@@ -513,13 +516,15 @@ function visibleCharacter({ key, ch }) {
   const playing = state.chars[current];
   if (!playing) return true;
   if (state.prefs.display === "character") return key === current;
-  if (state.prefs.display === "server") return ch.serverId === playing.serverId;
+  if (state.prefs.display === "server") return sameServer(ch.serverId, playing.serverId);
   if (state.prefs.display === "faction") {
     const side = sideOf(playing.serverId);
     return !side || sideOf(ch.serverId) === side;
   }
   return true;
 }
+
+const sameServer = (a, b) => (serverGroupId(a) ?? a) === (serverGroupId(b) ?? b);
 
 function render() {
   // The Duty tab draws itself (duty.js).
@@ -550,6 +555,7 @@ function render() {
   const all = Object.entries(state.chars).map(([key, ch]) => view(key, ch, now));
   const rows = sorted(all.filter(visibleCharacter).filter((r) => !q || `${r.ch.name} ${serverName(r.ch.serverId)}`.toLowerCase().includes(q)));
   $(".count").textContent = all.length ? t.count(rows.length, all.length) : "";
+  renderRosterDuty(rows, all, now);
 
   // Full: each refill until they spend some is lost.
   const capped = all.filter((r) => r.est?.full && !r.playing);
@@ -576,7 +582,8 @@ function render() {
 
   renderHead();
   const list = $(".list");
-  list.replaceChildren(...rows.map(rowOf));
+  const entries = ROSTER_ENTRIES.filter((c) => state.prefs.rosterContent[c.name]);
+  list.replaceChildren(...rows.map((r) => rowOf(r, now, entries)));
   const empty = $(".empty");
   empty.hidden = rows.length > 0;
   empty.textContent = all.length ? t.noMatch : t.empty;
@@ -639,13 +646,10 @@ const CONTENT = [
   // of, so nothing is estimated: the game's word only.
   { name: "cubes", id: 60000009, scope: "server", cap: 10, add: 0, every: "weekly", group: "conquest", cubes: true },
 ];
+const ROSTER_ENTRIES = CONTENT.filter((c) => c.name === "nightmare" || c.name === "ascension");
+const ROSTER_DUTY = CONTENT.find((c) => c.name === "duty");
 // A content row's name: a dungeon's from the game's map names.
 const contentName = (c) => (c.label != null ? shopText(c.label) : c.name.startsWith("dungeon:") ? t.dungeons[c.name.slice(8)] : t.names[c.name]);
-// A cycled count's steps: every `hours`, on the hours that meet the 07:00
-// UTC daily reset.
-const cycleTick = (hours, t) => Math.floor((t - 7 * 3_600_000) / (hours * 3_600_000));
-const nextCycle = (hours, now) => (cycleTick(hours, now) + 1) * hours * 3_600_000 + 7 * 3_600_000;
-
 // The Other tab: weekly limits from the shop and the crafting window. id:
 // "shop:<item>" or "craft:<recipe>" (as the meter names them, 2026-10-25:
 // the server's Odyle Energy craft 1, 2, 3 and the character's 0 to 1, as the
@@ -724,38 +728,6 @@ function zoneNow(z, seen, now) {
 // A server's side, as its id says: 1xxx Elyos, 2xxx Asmodian.
 const sideOf = (serverId) => ({ 1: "elyos", 2: "asmodian" })[String(serverId ?? "")[0]];
 
-// The recharges between two times: daily or weekly resets passed.
-function resetsBetween(every, from, to) {
-  let n = 0;
-  for (let t = every === "daily" ? nextDaily(from) : nextWeekly(from); t <= to && n < 60;
-    t += every === "daily" ? 86_400_000 : 7 * 86_400_000) n++;
-  return n;
-}
-
-// A count as it likely is now: { left, extra, gained, full }, from what the
-// game last said and the recharges since (a daily reset back to its cap).
-function countNow(c, seen, now) {
-  if (!seen) return null;
-  // Past a siege the corridors may or may not have reset: not known until
-  // the game says again.
-  if (c.siege && seen.reset && now >= seen.reset) return null;
-  // No time on any passage and none seen this holding: likely none done.
-  if (seen.guess) return { left: 0, extra: 0, gained: 0, full: false, reset: true };
-  // The shop says when its count resets; else the game's daily or weekly.
-  const passed = seen.reset ? (now >= seen.reset ? 1 : 0)
-    : c.cycle ? Math.max(0, cycleTick(c.cycle, now) - cycleTick(c.cycle, seen.at))
-    : resetsBetween(c.every, seen.at, now);
-  const [was, extra] = seen.v;
-  // Taken today: none again after a reset.
-  if (c.used) {
-    const left = passed ? 0 : was;
-    return { left, extra, gained: 0, full: left >= c.cap, reset: passed > 0 };
-  }
-  const grown = Math.min(c.cap, was + passed * c.add);
-  const left = Math.max(was, grown);
-  return { left, extra, gained: left - was, full: left >= c.cap };
-}
-
 function renderContent() {
   const now = Date.now();
   const other = state.prefs.tab === "other";
@@ -765,7 +737,7 @@ function renderContent() {
   const chars = Object.entries(state.chars).map(([key, ch]) => ({ key, ch }));
   const lead = state.chars[current] || chars.slice().sort((a, b) => (b.ch.seen || 0) - (a.ch.seen || 0))[0]?.ch;
   const serverId = lead?.serverId;
-  const mine = chars.filter((c) => c.ch.serverId === serverId)
+  const mine = chars.filter((c) => sameServer(c.ch.serverId, serverId))
     .sort((a, b) => (b.key === current) - (a.key === current) || a.ch.name.localeCompare(b.ch.name));
   const visible = mine.filter(visibleCharacter);
 
@@ -939,17 +911,6 @@ function withHeld(td, n) {
   return td;
 }
 
-// A server's total of a count kept per character (Daily Duty): each one's
-// today (none after a reset) added up, as last seen; undefined before any.
-function sumOfChars(c, chars, now) {
-  const today = chars.map((m) => m.ch.counts?.[c.id]).filter((seen) => seen && !countNow(c, seen, now).reset);
-  if (!today.length) return undefined;
-  return {
-    v: [today.reduce((n, s) => n + s.v[0], 0), today.reduce((n, s) => n + s.v[1], 0)],
-    at: Math.max(...today.map((s) => s.at)),
-  };
-}
-
 // A count: left / cap (+extra), a bar, and when it next recharges. "?" when
 // the game hasn't said it yet (or its entry isn't known).
 function cellOf(c, seen, at, now, cls = "") {
@@ -986,7 +947,7 @@ function cellOf(c, seen, at, now, cls = "") {
     ? (c.id == null ? t.tipUnknownRecord : c.siege ? (seen ? t.tipAfterSiege : t.tipCorridorsUnknown) : t.tipNotSeen)
     : c.used
       ? (c.id !== 0 ? (est.reset ? t.tipUsedReset(seen.v[0]) : c.id.startsWith("shop:") || c.id.startsWith("craft:") || c.id.startsWith("cmd:") ? t.tipUsed(est.left, ago(seen.at, now)) : t.tipSaid(ago(seen.at, now), 0))
-        : est.reset ? t.tipDutyReset(seen.v[0]) : t.tipDutyToday(est.left, seen.v[1], ago(seen.at, now)))
+        : est.reset ? t.tipDutyReset(seen.v[0]) : t.tipDutyToday(est.left, seen.v[1]))
     : est.gained
       ? t.tipGained(est.left - est.gained, ago(seen.at, now), est.gained, est.extra)
       : t.tipSaid(ago(seen.at, now), est.extra);
@@ -1034,19 +995,6 @@ function resetChip(label, at, now) {
   chip.title = t.yourTime(clock(at));
   return chip;
 }
-// The game's resets: 07:00 UTC daily, Wednesday 07:00 UTC weekly.
-function nextDaily(now) {
-  const d = new Date(now);
-  let t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 7);
-  if (t <= now) t += 86_400_000;
-  return t;
-}
-function nextWeekly(now) {
-  let t = nextDaily(now);
-  while (new Date(t).getUTCDay() !== 3) t += 86_400_000;
-  return t;
-}
-
 // What a character holds that adds to content, as last seen, without what
 // has ended since: by content id how much (a count, or ms of time), the
 // selection chests, and each stack that ends, with how much and when.
@@ -1082,10 +1030,26 @@ function odyleEnding(held) {
   return { at: first, amount: ends.filter((e) => e.at - first < 86_400_000).reduce((n, e) => n + e.amount, 0) };
 }
 
-// Under each character: its server's Shugo Festival and Dimensional
-// Invasion keys (with when the next come) and its own Abyss time per zone.
+function renderRosterDuty(rows, all, now) {
+  const summary = $(".rosterDutyTotals");
+  const totals = state.prefs.rosterContent.duty ? rosterDutyTotals(ROSTER_DUTY, rows, all, now) : [];
+  summary.hidden = !totals.length;
+  summary.replaceChildren(...totals.map(({ serverId, characters, total }) => {
+    const observed = total?.observed ?? 0;
+    const chip = el("div", `facet${total ? "" : " unknown"}`);
+    const line = el("span", "rosterDutyValue");
+    line.append(
+      el("b", null, `${serverName(serverId)} · ${t.dutyCompletedToday}`),
+      el("span", "v", total ? fmt.format(total.v[0]) : "?"),
+    );
+    chip.append(line, el("span", "rosterDutyCoverage", t.dutyCoverage(fmt.format(observed), fmt.format(characters))));
+    return chip;
+  }));
+}
+
+// Under each character: its server's keys and its own content and items.
 // Shugo keys fill to 12, 21 with a membership (ContentsTicket 1).
-function extrasOf(ch, now) {
+function extrasOf(ch, now, entries) {
   const line = el("div", "extras");
   const shared = state.servers[ch.serverId ?? ""]?.counts || {};
   const keys = el("span", "group keys");
@@ -1128,6 +1092,23 @@ function extrasOf(ch, now) {
     zones.append(item);
   }
   line.append(keys, zones);
+
+  if (entries.length) {
+    const group = el("span", "group");
+    for (const c of entries) {
+      const seen = ch.counts?.[c.id];
+      const n = countNow(c, seen, now);
+      const chip = el("span", `facet${n ? "" : " unknown"}`);
+      chip.append(el("b", null, t.names[c.name]),
+        el("span", "v", n ? `${n.gained ? "≈" : ""}${fmt.format(n.left)}/${fmt.format(c.cap)}` : "?"));
+      if (n?.extra) chip.append(el("span", "plus", `+${fmt.format(n.extra)}`));
+      chip.title = !n ? t.tipNotSeen : n.gained
+        ? t.tipGained(n.left - n.gained, ago(seen.at, now), n.gained, n.extra)
+        : t.tipSaid(ago(seen.at, now), n.extra);
+      group.append(chip);
+    }
+    line.append(group);
+  }
 
   // Odyle energy held in items, what it all comes to, and the soonest to end.
   const stored = held.adds[ODYLE] || 0;
@@ -1178,9 +1159,8 @@ function extrasOf(ch, now) {
   return line;
 }
 
-function rowOf(r) {
+function rowOf(r, now, entries) {
   const { ch, cap: capOf, est, full, playing } = r;
-  const now = Date.now();
   const li = el("li", "row");
   li.dataset.key = r.key;
   if (playing) li.classList.add("playing");
@@ -1288,7 +1268,7 @@ ${t.codeNoGenus}`;
   }
   fullIn.dataset.label = t.colFullIn;
 
-  li.append(who, cp, gs, energy, charged, fullIn, extrasOf(ch, now));
+  li.append(who, cp, gs, energy, charged, fullIn, extrasOf(ch, now, entries));
   return li;
 }
 
@@ -1362,6 +1342,14 @@ $(".showKeys").addEventListener("change", (e) => {
   document.body.classList.toggle("hideKeys", !state.prefs.showKeys);
   save();
 });
+const rosterContentControls = document.querySelectorAll("[data-roster-content]");
+for (const input of rosterContentControls) {
+  input.addEventListener("change", () => {
+    state.prefs.rosterContent[input.dataset.rosterContent] = input.checked;
+    save();
+    render();
+  });
+}
 
 // ── Achievements ───────────────────────────────────────────────────────────
 // The game's Achievements window per character (achievements.js: the
@@ -2013,6 +2001,7 @@ function applyLanguage() {
   $(".displayFilter span").textContent = t.show;
   $(".keysToggle span").textContent = t.short.keys;
   $(".keysToggle").title = t.keysToggleTip;
+  for (const input of rosterContentControls) input.nextElementSibling.textContent = t.names[input.dataset.rosterContent];
   $(".alertLabel").textContent = t.alertLabel;
   for (const o of $(".alertMode").options) o.textContent = t.alertModes[o.value] ?? o.textContent;
   $(".alertForLabel").textContent = t.alertFor;
@@ -2052,6 +2041,7 @@ function applyLanguage() {
   if (servers && typeof servers === "object") state.servers = servers;
   if (account && typeof account === "object") state.account = account;
   Object.assign(state.prefs, prefs || {});
+  state.prefs.rosterContent = rosterContentPrefs(state.prefs.rosterContent);
   // Before 1.4.19 a Chime box: off stays off, on is the chime.
   if (prefs?.chime === false && !prefs.sound) state.prefs.sound = "off";
   delete state.prefs.chime;
@@ -2098,6 +2088,7 @@ function applyLanguage() {
   document.body.classList.toggle("alertTicked", state.prefs.alertWho === "ticked");
   state.prefs.showKeys = state.prefs.showKeys !== false;
   $(".showKeys").checked = state.prefs.showKeys;
+  for (const input of rosterContentControls) input.checked = state.prefs.rosterContent[input.dataset.rosterContent];
   document.body.classList.toggle("hideKeys", !state.prefs.showKeys);
   showTab(state.prefs.tab);
   a2.ready();
