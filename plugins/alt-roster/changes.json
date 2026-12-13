@@ -1,5 +1,9 @@
 [
   {
+    "version": "1.4.37",
+    "en": "Choose whether Roster shows Nightmare and Ascension Trial entries for each character, and Daily Duties completed today for each server. Duty totals show how many characters have reported today. All three options start off."
+  },
+  {
     "version": "1.4.36",
     "en": "A character you remove stays removed: the meter's saved character sheets no longer bring it back, unless you play it again. The Remove button is solid, not see-through.",
     "ko": "삭제한 캐릭터는 다시 나타나지 않습니다. 다시 플레이하지 않는 한 미터에 저장된 캐릭터 정보로 되돌아오지 않습니다. 삭제 버튼이 투명하지 않게 표시됩니다.",
@@ -50,18 +54,5 @@
     "ru": "Магазин свитков приказа: только те, что можно купить: Вертерон для элийцев, Элтенен для асмодиан, а в Бездне западный корень для стороны элийцев, восточный для асмодиан. Купленное до предела: «всё куплено». Достижения: кнопки разделов сверху показывают всё или только выбранные разделы.",
     "zh-Hant": "指令書商店：只顯示可購買的指令書：天族為貝爾特倫，魔族為艾爾特內，深淵中天族陣營為西側根部、魔族陣營為東側根部。買滿時顯示「已全部購買」。 成就：上方的分類按鈕可顯示全部或只顯示所選分類。",
     "zh-Hans": "指令书商店：只显示可购买的指令书：天族为贝尔特伦，魔族为艾尔特内，深渊中天族阵营为西侧根部、魔族阵营为东侧根部。买满时显示「已全部购买」。 成就：上方的分类按钮可显示全部或只显示所选分类。"
-  },
-  {
-    "version": "1.4.32",
-    "en": "Achievements: the Season Mission tabs (Abyss, Arena, Transcendence, Nightmare, Challenge) for the current season, weekly missions marked. Other: the Command Shops' scrolls bought this week, shared on the server, from when a shop opens.",
-    "ko": "업적: 현재 시즌의 시즌 미션 탭(어비스, 투기장, 초월, 악몽, 도전)이 추가되었고, 주간 미션은 표시됩니다. 기타: 지령서 상점에서 이번 주에 구매한 지령서 수를 상점을 열 때부터 서버 공유로 보여 줍니다.",
-    "ja": "実績：現シーズンのシーズンミッション（アビス、闘技場、超越、悪夢、挑戦）を追加し、週間ミッションには印を付けます。その他：指令書商店で今週購入した指令書の数を、商店を開いた時点からサーバー共有で表示します。",
-    "de": "Erfolge: die Reiter der Saisonmission (Abyss, Arena, Transzendenz, Albtraum, Herausforderung) der laufenden Saison, wöchentliche markiert. Sonstiges: die diese Woche beim Schriftrollen-Händler gekauften Schriftrollen, serverweit, ab dem Öffnen des Händlers.",
-    "fr": "Succès : les onglets Mission de saison (Abysse, Arène, Transcendance, Cauchemar, Défi) de la saison en cours, les hebdomadaires marquées. Autre : les parchemins achetés cette semaine à la Boutique de parchemin de consigne, partagés sur le serveur, dès son ouverture.",
-    "es": "Logros: las pestañas de Misiones de temporada (Abismo, Arena, Trascendencia, Pesadilla, Desafío) de la temporada actual, con las semanales marcadas. Otros: las consignas compradas esta semana en la Tienda de consignas, compartidas en el servidor, desde que se abre.",
-    "pt": "Conquistas: as abas de Missão da temporada (Abismo, Arena, Transcendência, Pesadelo, Desafio) da temporada atual, com as semanais marcadas. Outros: os pergaminhos comprados nesta semana na Loja de Pergaminho de Ordem, compartilhados no servidor, desde que ela é aberta.",
-    "ru": "Достижения: вкладки «Миссия сезона» (Бездна, Арена, Возвышение, Кошмар, Испытание) текущего сезона, еженедельные отмечены. Прочее: свитки, купленные на этой неделе в магазине свитков приказа, общие для сервера, с момента его открытия.",
-    "zh-Hant": "成就：新增本季的賽季任務分頁（深淵、競技場、超越、惡夢、挑戰），每週任務會標示。其他：指令書商店本週已購買的指令書數量，伺服器共用，自開啟商店起顯示。",
-    "zh-Hans": "成就：新增本季的赛季任务分页（深渊、竞技场、超越、恶梦、挑战），每周任务会标示。其他：指令书商店本周已购买的指令书数量，服务器共用，自打开商店起显示。"
   }
 ]

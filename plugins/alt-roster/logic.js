@@ -219,9 +219,100 @@
     return true;
   }
 
+  // The game's resets: 07:00 UTC daily, Wednesday 07:00 UTC weekly.
+  function nextDaily(now) {
+    const d = new Date(now);
+    let t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 7);
+    if (t <= now) t += 86_400_000;
+    return t;
+  }
+  function nextWeekly(now) {
+    let t = nextDaily(now);
+    while (new Date(t).getUTCDay() !== 3) t += 86_400_000;
+    return t;
+  }
+
+  // A cycled count's steps: every `hours`, on the hours that meet the 07:00
+  // UTC daily reset.
+  const cycleTick = (hours, t) => Math.floor((t - 7 * 3_600_000) / (hours * 3_600_000));
+  const nextCycle = (hours, now) => (cycleTick(hours, now) + 1) * hours * 3_600_000 + 7 * 3_600_000;
+
+  // The recharges between two times: daily or weekly resets passed.
+  function resetsBetween(every, from, to) {
+    let n = 0;
+    for (let t = every === "daily" ? nextDaily(from) : nextWeekly(from); t <= to && n < 60;
+      t += every === "daily" ? 86_400_000 : 7 * 86_400_000) n++;
+    return n;
+  }
+
+  // A count as it likely is now: { left, extra, gained, full }, from what the
+  // game last said and the recharges since (a daily reset back to its cap).
+  function countNow(c, seen, now) {
+    if (!seen) return null;
+    // Past a siege the corridors may or may not have reset: not known until
+    // the game says again.
+    if (c.siege && seen.reset && now >= seen.reset) return null;
+    // No time on any passage and none seen this holding: likely none done.
+    if (seen.guess) return { left: 0, extra: 0, gained: 0, full: false, reset: true };
+    // The shop says when its count resets; else the game's daily or weekly.
+    const passed = seen.reset ? (now >= seen.reset ? 1 : 0)
+      : c.cycle ? Math.max(0, cycleTick(c.cycle, now) - cycleTick(c.cycle, seen.at))
+      : resetsBetween(c.every, seen.at, now);
+    const [was, extra] = seen.v;
+    // Taken today: none again after a reset.
+    if (c.used) {
+      const left = passed ? 0 : was;
+      return { left, extra, gained: 0, full: left >= c.cap, reset: passed > 0 };
+    }
+    const grown = Math.min(c.cap, was + passed * c.add);
+    const left = Math.max(was, grown);
+    return { left, extra, gained: left - was, full: left >= c.cap };
+  }
+
+  // Add today's snapshots and retain coverage. No observation means unknown.
+  function sumOfChars(c, chars, now) {
+    const today = chars.map((m) => m.ch.counts?.[c.id]).filter((seen) => seen && !countNow(c, seen, now).reset);
+    if (!today.length) return undefined;
+    return {
+      v: [today.reduce((n, s) => n + s.v[0], 0), today.reduce((n, s) => n + s.v[1], 0)],
+      observed: today.length,
+      at: Math.max(...today.map((s) => s.at)),
+    };
+  }
+
+  // Normalize grouping only. Saved character identity keys stay as they are.
+  function serverGroupId(id) {
+    if (typeof id === "string" && /^\d+$/.test(id)) id = Number(id);
+    return Number.isSafeInteger(id) && id > 0 ? String(id) : null;
+  }
+
+  // Each visible server uses all its saved characters, even those filtered out.
+  function rosterDutyTotals(c, rows, all, now) {
+    const byServer = new Map();
+    for (const { ch } of rows) {
+      const id = serverGroupId(ch.serverId);
+      if (id && !byServer.has(id)) byServer.set(id, []);
+    }
+    for (const row of all) byServer.get(serverGroupId(row.ch.serverId))?.push(row);
+    return [...byServer].map(([serverId, chars]) => ({
+      serverId,
+      characters: chars.length,
+      total: sumOfChars(c, chars, now),
+    }));
+  }
+
+  function rosterContentPrefs(saved) {
+    return {
+      nightmare: saved?.nightmare === true,
+      ascension: saved?.ascension === true,
+      duty: saved?.duty === true,
+    };
+  }
+
   globalThis.RosterLogic = {
     STEP, EVERY, CAPS, ALERT_MODES, nextRefill, refillsBetween, estimate, fullAt, wastesNext, alertMark, alertsDue,
     abyssSide, corridorsOpen, shortPower, cubesDue, dungeonOf, rewardGoal,
     achvState, achvMerge, achvToggle, achvGoal, achvShown,
+    nextDaily, nextWeekly, nextCycle, resetsBetween, countNow, sumOfChars, serverGroupId, rosterDutyTotals, rosterContentPrefs,
   };
 })();

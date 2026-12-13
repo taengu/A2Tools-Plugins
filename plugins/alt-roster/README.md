@@ -23,6 +23,20 @@ move it to a second monitor: it never hides by itself.
   confirm) removes a character; it comes back when you play it. A character
   moved to another server shows up as a new one: remove the old row.
 - The fold button leaves only names, energy and Full in.
+- In **Roster**, turn on **Nightmare**, **Ascension Trial**, or **Daily
+  Duty** beside **Show**. Each option starts off and is saved between
+  launches. Nightmare and Ascension show remaining entries per character:
+  `?` means unseen, `≈` means estimated after a recharge, and `+N` shows
+  extra entries from recharge items already used. Held tickets stay in
+  the Items line. Daily Duty shows completed today once per displayed
+  server, including saved characters hidden by search or the Show filter.
+  Each server summary shows how many saved characters have a count for
+  today. A partial count may change as more characters report. A reported
+  zero is shown as `0`; `?` means none have a count for today.
+  The meter sends completed and taken counts without a board timestamp.
+  If it repeats the same pair across the daily reset, Roster cannot tell
+  whether it came from a new board. That character's previous count stays
+  out of today's total until a different pair is reported.
 - **Content** tab: Nightmare and Ascension Trial left per character, Shugo
   Festival, Invasion and Daily Dungeon per server, as the game last said,
   with the extra from recharge items (`+N`). Daily Duty shows the quests
