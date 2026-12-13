@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.7",
+    "en": "A specialisation that removes a skill's cooldown (Judgment, Overhead Slam, Upward Strike, Dark Crush) no longer shows a cooldown.",
+    "ko": "스킬의 재사용 대기시간을 없애는 특화(심판, 내려찍기, 올려치기, 암격쇄)는 더 이상 재사용 대기시간을 표시하지 않습니다.",
+    "ja": "スキルの再使用時間をなくす特化（審判、打ち下ろし、叩き上げ、岩撃砕）は、再使用時間を表示しなくなりました。",
+    "de": "Eine Spezialisierung, die die Abklingzeit einer Fertigkeit entfernt (Urteil, Abwärtsschlag, Aufwärtsschlag, Finsterbruch), zeigt keine Abklingzeit mehr an.",
+    "fr": "Une spécialisation qui supprime le temps de recharge d'une compétence (Jugement, Fracas, Coup montant, Coup ombreux) n'affiche plus de temps de recharge.",
+    "es": "Una especialización que elimina el tiempo de reutilización de una habilidad (Juicio, Punzada descendente, Golpeo elevado, Fractura sombría) ya no muestra tiempo de reutilización.",
+    "pt": "Uma especialização que remove a recarga de uma habilidade (Julgamento, Esmagada Descendente, Ataque Ascendente, Esmagamento Sombrio) não mostra mais recarga.",
+    "ru": "Специализация, убирающая перезарядку умения (Суд, Разящий удар, Апперкот, Удар скалы), больше не показывает перезарядку.",
+    "zh-Hant": "移除技能冷卻時間的特化（審判、下鑿擊、上擊、闇擊碎）不再顯示冷卻時間。",
+    "zh-Hans": "移除技能冷却时间的特化（审判、下凿击、上击、暗击碎）不再显示冷却时间。"
+  },
+  {
     "version": "0.3.6",
     "en": "Starts faster: the built-in voice loads only when it's used. Its on-screen box rests while nothing counts down.",
     "ko": "더 빠른 시작: 내장 음성은 사용할 때만 불러옵니다. 카운트다운이 없을 때 화면 상자가 쉬어 갑니다.",

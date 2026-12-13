@@ -141,6 +141,9 @@ def main():
     variants = {}
     charges = {}  # group -> {skill id: [charges, ms per charge]}
     held = set()
+    # A specialisation that takes the cooldown away (Judgment's "Remove
+    # cooldown", 12240050): group -> its ids, a cooldown of 0 in `vc`.
+    free = {}
     for r in skills:
         m = re.match(r"STR_SKILL_PC_([A-Z]+)_", r["SkillString_Key"])
         if not m or m.group(1) not in CLASSES or r["SkillType"] != "ESkillType::Active":
@@ -150,6 +153,9 @@ def main():
         times = r.get("AutoLoadTimeList") or []
         stacked = r.get("AutoLoadType") == "ESkillAutoLoadType::Time" and 2 <= (r.get("AutoLoadCount") or 0) <= 3 and times
         if not r["NeedCoolTime"] and not stacked:
+            sid = r["ID"]["Value"]
+            if sid % 10 == 0 and r["GroupCoolTimeId"] != sid and r["GroupCoolTimeId"] == sid - sid % 10000:
+                free.setdefault(r["GroupCoolTimeId"], []).append(sid)
             continue
         prefix, _ = CLASSES[m.group(1)]
         sid, group = r["ID"]["Value"], r["GroupCoolTimeId"]
@@ -185,6 +191,8 @@ def main():
         # A specialisation's cooldown, by the variant a cast names (01 38
         # carries it): Power of the Storm's -30 s.
         vc = {str(r["ID"]["Value"]): int(r["NeedCoolTime"]) for r in timed if int(r["NeedCoolTime"]) != cd}
+        for sid in free.get(group, ()):
+            vc.setdefault(str(sid), 0)
         if vc:
             s["vc"] = vc
         if base.get("CoolTimeStat") is False:

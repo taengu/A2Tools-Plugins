@@ -328,7 +328,8 @@ function reduction() {
 // group's.
 const baseOf = (g) => {
   const s = SKILLS.get(g);
-  return (s?.vc && s.vc[mine.spec?.[g]]) || s?.cd || 0;
+  // A specialisation's own cooldown, 0 for one that removes it (Judgment 12240050).
+  return s?.vc?.[mine.spec?.[g]] ?? s?.cd ?? 0;
 };
 const hasCdr = () => typeof mine.cdr === "number" && mine.cdr >= 0 && mine.cdr < 100;
 const scaled = (g, ms) => (SKILLS.get(g)?.noCdr ? ms : Math.round(ms * reduction()));
@@ -392,6 +393,14 @@ function onSkill(data, at) {
       renderSkills();
     }
     saveMine();
+  }
+  // A specialisation that removes the cooldown (Judgment's 12240050): nothing
+  // to count down, and any cooldown still shown from before goes.
+  if (!baseOf(g)) {
+    if (live.cd.delete(g)) renderSkills();
+    live.used.set(g, at);
+    changed();
+    return;
   }
   // A variant with charges (Healing Light 17100130: 3, one back every 6 s):
   // each use takes one, and they come back one after another.
