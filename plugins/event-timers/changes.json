@@ -63,18 +63,5 @@
     "ru": "В Linux отсчёты, значки и оповещения больше не замирают после Alt+Tab или смены персонажа (метр 2.1.13 и новее).",
     "zh-Hant": "在 Linux 上切換視窗（Alt+Tab）或更換角色後，倒數、圖示與提醒會繼續運作（需 2.1.13 以上的計量器）。",
     "zh-Hans": "在 Linux 上切换窗口（Alt+Tab）或更换角色后，倒计时、图标和提醒会继续运行（需 2.1.13 及以上的计量器）。"
-  },
-  {
-    "version": "0.9.5",
-    "en": "Exclude a boss with the new button on its row (Bosses tab) or in Add alerts: it stays off the timers, icons and alerts, even with World Boss Train, a quick pick or its own alert. Excluded bosses are listed to bring back with a click.",
-    "ko": "보스 행(보스 탭)이나 알림 추가의 새 버튼으로 보스를 제외할 수 있습니다. 월드 보스 트레인, 빠른 선택, 개별 알림이 있어도 타이머·아이콘·알림에 나오지 않습니다. 제외한 보스는 목록에서 클릭 한 번으로 되돌립니다.",
-    "ja": "ボスの行（ボスタブ）や通知を追加の新しいボタンでボスを除外できます。ワールドボストレイン、まとめて選ぶ、個別の通知があってもタイマー・アイコン・通知に出ません。除外したボスは一覧からクリックで戻せます。",
-    "de": "Einen Boss mit dem neuen Knopf in seiner Zeile (Bosse) oder unter Alarme hinzufügen ausschließen: Er bleibt aus Timern, Symbolen und Alarmen, auch mit Weltboss-Train, Schnellauswahl oder eigenem Alarm. Ausgeschlossene Bosse sind aufgelistet und mit einem Klick zurückzuholen.",
-    "fr": "Excluez un boss avec le nouveau bouton de sa ligne (onglet Boss) ou dans Ajouter des alertes : il reste hors des minuteurs, icônes et alertes, même avec le Train de boss mondiaux, un choix rapide ou sa propre alerte. Les boss exclus sont listés, un clic les réintègre.",
-    "es": "Excluye un jefe con el nuevo botón de su fila (pestaña Jefes) o en Añadir alertas: queda fuera de temporizadores, iconos y alertas, incluso con el Tren de jefes mundiales, una selección rápida o su propia alerta. Los excluidos se listan y vuelven con un clic.",
-    "pt": "Exclua um chefe com o novo botão na linha dele (aba Chefes) ou em Adicionar alertas: ele fica fora dos timers, ícones e alertas, mesmo com o Trem de chefes mundiais, uma escolha rápida ou um alerta próprio. Os excluídos ficam listados e voltam com um clique.",
-    "ru": "Босса можно исключить новой кнопкой в его строке (вкладка Боссы) или в «Добавить оповещения»: его нет в таймерах, значках и оповещениях, даже с трейном мировых боссов, быстрым выбором или собственным оповещением. Исключённые перечислены и возвращаются одним нажатием.",
-    "zh-Hant": "可用首領列（首領分頁）或新增提醒中的新按鈕排除首領：即使開啟世界首領車隊、快速選擇或它自己的提醒，也不會出現在計時、圖示和提醒中。已排除的首領會列出，點擊即可重新加入。",
-    "zh-Hans": "可用首领行（首领分页）或添加提醒中的新按钮排除首领：即使开启世界首领车队、快速选择或它自己的提醒，也不会出现在计时、图标和提醒中。已排除的首领会列出，点击即可重新加入。"
   }
 ]

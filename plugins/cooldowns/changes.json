@@ -63,18 +63,5 @@
     "ru": "Звуки готовности и озвучка названий теперь звучат во время игры и в Linux: задержанная проверка, пока игра на переднем плане, больше их не пропускает.",
     "zh-Hant": "在 Linux 上遊玩時也會播放技能就緒音效與名稱語音：遊戲在前景時延遲的檢查不再略過它們。",
     "zh-Hans": "在 Linux 上游玩时也会播放技能就绪音效与名称语音：游戏在前台时延迟的检查不再跳过它们。"
-  },
-  {
-    "version": "0.3.1",
-    "en": "A hotkey for Next preset: set it in Settings → Keybinds, under Plugins (meter 2.1.10 or later).",
-    "ko": "다음 프리셋 단축키: 설정 → 단축키의 플러그인에서 지정하세요 (미터 2.1.10 이상).",
-    "ja": "「次のプリセット」のホットキー：設定 → キー割り当ての「プラグイン」で設定できます（メーター2.1.10以降）。",
-    "de": "Ein Tastenkürzel für „Nächste Vorlage“: festlegen unter Einstellungen → Tastenbelegung, bei Plugins (Meter 2.1.10 oder neuer).",
-    "fr": "Un raccourci pour Préréglage suivant : à choisir dans Paramètres → Raccourcis, sous Plugins (compteur 2.1.10 ou plus récent).",
-    "es": "Un atajo para Siguiente ajuste: asígnalo en Ajustes → Atajos de teclado, en Plugins (medidor 2.1.10 o posterior).",
-    "pt": "Um atalho para Próxima predefinição: defina em Configurações → Atalhos de teclado, em Plugins (medidor 2.1.10 ou mais recente).",
-    "ru": "Горячая клавиша для «Следующий набор»: задайте её в Настройки → Горячие клавиши, в разделе «Плагины» (метр 2.1.10 или новее).",
-    "zh-Hant": "「下一個預設組合」快捷鍵：在「設定 → 快捷鍵」的「外掛程式」中設定（計量器 2.1.10 以上）。",
-    "zh-Hans": "“下一个预设方案”快捷键：在“设置 → 快捷键”的“插件”中设置（计量器 2.1.10 及以上）。"
   }
 ]
