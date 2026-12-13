@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.7.1",
+    "en": "Arena match found uses the sound options: the Volume slider (70 % while it is at 0), and your own sound file in Your own sounds.",
+    "ko": "투기장 매칭 알림이 소리 설정을 따릅니다: 음량 슬라이더(0일 때는 70%)와 '내 소리'의 소리 파일.",
+    "ja": "闘技場のマッチング通知が音の設定に従います：音量スライダー（0のときは70%）と「自分の音」の音声ファイル。",
+    "de": "Arena-Match gefunden nutzt die Toneinstellungen: den Lautstärkeregler (70 %, solange er auf 0 steht) und deine eigene Tondatei unter Eigene Töne.",
+    "fr": "Match d'arène trouvé suit les réglages de son : le curseur Volume (70 % s'il est à 0) et votre propre fichier son dans Vos propres sons.",
+    "es": "Partida de arena encontrada usa las opciones de sonido: el control de Volumen (70 % si está en 0) y tu propio archivo en Tus propios sonidos.",
+    "pt": "Partida de arena encontrada usa as opções de som: o controle de Volume (70% se estiver em 0) e seu próprio arquivo em Seus próprios sons.",
+    "ru": "Уведомление о матче на арене использует настройки звука: ползунок громкости (70 %, если он на 0) и ваш звуковой файл в разделе «Свои звуки».",
+    "zh-Hant": "找到競技場對戰的提示改用聲音設定：音量滑桿（為 0 時用 70%），以及「自己的聲音」中的音效檔。",
+    "zh-Hans": "找到竞技场对战的提示改用声音设置：音量滑块（为 0 时用 70%），以及“自己的声音”中的音效文件。"
+  },
+  {
     "version": "0.7.0",
     "en": "Arena match found: an option (Settings, off at first) plays a sound and shows a popup when Arena of Solitude or Co-operation finds you a match, for when you're tabbed out or crafting.",
     "ko": "투기장 매칭 완료: 고독·협력의 투기장 매칭이 잡히면 소리와 팝업으로 알려 주는 옵션(설정, 처음에는 꺼짐). 다른 창을 보거나 제작 중일 때 유용합니다.",
@@ -50,18 +63,5 @@
     "ru": "Длинная история смертей продолжает сохраняться: у предела хранилища метра первыми удаляются самые старые смерти.",
     "zh-Hant": "死亡紀錄很長時也能繼續儲存：接近計量器的儲存上限時，最早的死亡紀錄會先被刪除。",
     "zh-Hans": "死亡记录很长时也能继续保存：接近计量器的存储上限时，最早的死亡记录会先被删除。"
-  },
-  {
-    "version": "0.5.0",
-    "en": "Your own sounds: choose a sound file for a kill, an assist, a spree and a death in Settings, played instead of the built-in sound. The spree sound plays from the streak you pick.",
-    "ko": "내 소리: 설정에서 처치, 어시스트, 연속 처치, 사망에 쓸 소리 파일을 고르면 기본 소리 대신 재생됩니다. 연속 처치 소리는 고른 연속 횟수부터 납니다.",
-    "ja": "自分のサウンド：設定でキル、アシスト、連続キル、デスの音声ファイルを選ぶと、標準の音の代わりに鳴ります。連続キル音は選んだ連続数から鳴ります。",
-    "de": "Eigene Sounds: Wähle in den Einstellungen eine Sounddatei für Kill, Assist, Serie und Tod; sie spielt statt des Standard-Sounds. Der Serien-Sound spielt ab der gewählten Serie.",
-    "fr": "Vos propres sons : choisissez dans les Paramètres un fichier son pour un abattage, une assistance, une série et une mort, joué à la place du son intégré. Le son de série se joue à partir de la série choisie.",
-    "es": "Tus propios sonidos: elige en Ajustes un archivo de sonido para una baja, una asistencia, una racha y una muerte, que suena en lugar del sonido integrado. El sonido de racha suena desde la racha que elijas.",
-    "pt": "Seus próprios sons: escolha nas Configurações um arquivo de som para abate, assistência, sequência e morte, tocado no lugar do som padrão. O som de sequência toca a partir da sequência escolhida.",
-    "ru": "Свои звуки: выберите в настройках звуковой файл для убийства, помощи, серии и смерти — он играет вместо встроенного звука. Звук серии играет с выбранной длины серии.",
-    "zh-Hant": "自訂音效：在設定中為擊殺、助攻、連殺和死亡選擇音訊檔，取代內建音效播放。連殺音效從你選擇的連殺次數開始播放。",
-    "zh-Hans": "自定义音效：在设置中为击杀、助攻、连杀和死亡选择音频文件，取代内置音效播放。连杀音效从你选择的连杀次数开始播放。"
   }
 ]

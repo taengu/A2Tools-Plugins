@@ -1,10 +1,10 @@
 // PvP Tracker's own sounds: a sound file the player chose for a kill, an
-// assist, a spree or a death, played instead of the built-in notes. Which one
+// assist, a spree, a death or an arena match found, played instead of the built-in notes. Which one
 // an event plays, and how a file is kept in the plugin's storage (each value
 // there is at most 1 MB, so a file is kept in pieces). No page code here, so
 // it can be tried on its own.
 globalThis.KdaSounds = (() => {
-  const SLOTS = ["kill", "assist", "spree", "death"];
+  const SLOTS = ["kill", "assist", "spree", "death", "arena"];
   const MAX_BYTES = 4 * 1024 * 1024;
   // Base64 characters per stored piece: well under the 1 MB a value may be.
   const PIECE = 750_000;
@@ -20,7 +20,7 @@ globalThis.KdaSounds = (() => {
       if (has.spree && streak >= spreeAt) return "spree";
       return has.kill ? "kill" : null;
     }
-    if (kind === "assist" || kind === "death") return has[kind] ? kind : null;
+    if (kind === "assist" || kind === "death" || kind === "arena") return has[kind] ? kind : null;
     return null;
   }
 

@@ -648,9 +648,12 @@ function arenaChime() {
   try {
     audio ||= new AudioContext();
     if (audio.state !== "running") audio.resume().catch(() => {});
-    // Three rising pairs: unlike any kill sound, and loud enough even with
-    // those at 0 (it is its own setting).
-    const volume = 0.5 * ((kdaPrefs.volume || 70) / 100);
+    // The Volume slider's level, or 70 % where it is at 0 (the kill sounds
+    // off): a match found must be heard. The player's own sound for it when
+    // they chose one, else three rising pairs, unlike any kill sound.
+    const level = (kdaPrefs.volume || 70) / 100;
+    if (Snd.slotFor("arena", 0, kdaPrefs.spreeAt, clipBuffers)) return playClip("arena", level);
+    const volume = 0.5 * level;
     for (const at of [0, 0.7, 1.4]) {
       for (const [freq, start] of [[880, 0], [1318.5, 0.16]]) {
         const osc = audio.createOscillator();
@@ -716,14 +719,14 @@ let clipPlaying = null;
 let clipSlot = null;
 const decode = (bytes) => new OfflineAudioContext(1, 1, 44100).decodeAudioData(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
 
-function playClip(slot) {
+function playClip(slot, volume = kdaPrefs.volume / 100) {
   const buffer = clipBuffers[slot];
   if (!buffer) return;
   try { clipPlaying?.stop(); } catch {}
   const src = audio.createBufferSource();
   const gain = audio.createGain();
   src.buffer = buffer;
-  gain.gain.value = kdaPrefs.volume / 100;
+  gain.gain.value = volume;
   src.connect(gain).connect(audio.destination);
   src.onended = () => { if (clipPlaying === src) clipPlaying = null; };
   src.start();
