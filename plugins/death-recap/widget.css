@@ -93,3 +93,7 @@ body { display: flex; align-items: center; justify-content: center; }
 .card[data-style="strip"] .killedBy { background: #ef8a8a; color: #1a0f10; font-weight: 700; border-radius: 999px; padding: 2px 9px; }
 .card[data-style="strip"] .name { font-size: 16px; }
 .card[data-style="strip"] .dps, .card[data-style="strip"] .fight { display: none; }
+/* An arena match found: the title and a line, with the accent on its edge. */
+.card.arena .stats, .card.arena .extra { display: none; }
+.card.arena { border-left: 4px solid #f2c94c; }
+.card.arena .name { color: #f2c94c; }

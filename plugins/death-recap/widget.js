@@ -8,6 +8,20 @@ a2.on("widget", (d) => {
   if (!d) return;
   card.dataset.style = d.style || "toast";
   document.documentElement.style.setProperty("--scale", String(d.scale || 1));
+  // An arena match found: a title and a line, nothing of a death's.
+  card.classList.toggle("arena", d.kind === "arena");
+  if (d.kind === "arena") {
+    for (const icon of document.querySelectorAll(".classIcon")) icon.hidden = true;
+    $(".dismiss").setAttribute("aria-label", d.hideLabel || "Hide");
+    $(".dismiss").title = d.hideLabel || "Hide";
+    $(".killedBy").textContent = "";
+    $(".name").textContent = d.title;
+    $(".assistCount").textContent = "";
+    $(".sub").textContent = d.sub;
+    card.hidden = false;
+    reportArea();
+    return;
+  }
   for (const icon of document.querySelectorAll(".classIcon")) {
     const shown = !!d.icon && d.icon === `icons/${icon.dataset.class}.png`;
     icon.hidden = !shown;

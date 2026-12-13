@@ -1,10 +1,10 @@
 {
   "id": "death-recap",
   "name": "PvP Tracker",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "apiVersion": 2,
   "author": "A2 Tools, Nullception",
-  "description": "Your kills, deaths and assists against players, with a sound for each kill that climbs as you chain them (or your own sound files for a kill, an assist, a spree and a death), the Abyss Points you earn in the Abyss and the week's against their cap, your place and points in the Abyss and Arena rankings, and the players you killed or helped kill; and after a player kills you, who they were (name, legion, server, class, level, combat power and gear score) and what they did to you, in a popup and a history with tallies by player, legion and server. Who killed you is shown only after you die.",
+  "description": "Your kills, deaths and assists against players, with a sound for each kill that climbs as you chain them (or your own sound files for a kill, an assist, a spree and a death), the Abyss Points you earn in the Abyss and the week's against their cap, your place and points in the Abyss and Arena rankings, a sound and popup when an arena match is found, and the players you killed or helped kill; and after a player kills you, who they were (name, legion, server, class, level, combat power and gear score) and what they did to you, in a popup and a history with tallies by player, legion and server. Who killed you is shown only after you die.",
   "permissions": [
     "storage",
     "window",
@@ -12,7 +12,8 @@
     "events:death-recap",
     "events:kda",
     "screenshot",
-    "decoder:own-ranking"
+    "decoder:own-ranking",
+    "decoder:arena-queue"
   ],
   "decoders": [
     {
@@ -84,6 +85,21 @@
         {
           "name": "grade",
           "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "arena-queue",
+      "opcode": "0F E3",
+      "immediate": true,
+      "fields": [
+        {
+          "name": "arena",
+          "type": "u32"
+        },
+        {
+          "name": "state",
+          "type": "u8"
         }
       ]
     }

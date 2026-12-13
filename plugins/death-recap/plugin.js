@@ -433,7 +433,7 @@ let kdaWords = globalThis.KDA_UI.en;
 const KDA_STALE_MS = 5_000;
 // Off at first: Death Recap's players never asked for sounds or a window
 // opening by itself, so these wait to be turned on in Settings.
-const kdaPrefs = { volume: 0, assistSound: true, deathSound: false, abyssPopup: false, spreeAt: globalThis.KdaSounds.SPREE_DEFAULT };
+const kdaPrefs = { volume: 0, assistSound: true, deathSound: false, abyssPopup: false, arenaAlert: false, spreeAt: globalThis.KdaSounds.SPREE_DEFAULT };
 let kdaState = kdaFresh();
 // Kept apart from the counts: the reset clears those, not this.
 let kdaVictims = kdaFreshVictims();
@@ -608,7 +608,7 @@ K(".kdaVolume").addEventListener("input", (e) => {
   kdaPrefs.volume = Number(e.target.value);
   kdaSavePrefs();
 });
-for (const [cls, key] of [["kdaAssistSound", "assistSound"], ["kdaDeathSound", "deathSound"], ["kdaAbyssPopup", "abyssPopup"]]) {
+for (const [cls, key] of [["kdaAssistSound", "assistSound"], ["kdaDeathSound", "deathSound"], ["kdaAbyssPopup", "abyssPopup"], ["kdaArenaAlert", "arenaAlert"]]) {
   K(`.${cls}`).addEventListener("change", (e) => {
     kdaPrefs[key] = e.target.checked;
     kdaSavePrefs();
@@ -629,6 +629,82 @@ for (const [label, kind, streak] of [["1", "kill", 1], ["2", "kill", 2], ["3", "
   });
   K(".kdaTests").append(b);
 }
+
+// ----- Arena match found -----
+// The game's queue state for the arenas (decoder "arena-queue", 0F E3):
+// { arena: 1 Solitude, 2 Co-operation; state: 2 queued, 3 match found,
+// 0 out of the queue }. Seen 2026-12-13: entered, found 1.1 s later, then 0
+// when the match fell through; Co-operation's match found not seen yet, its
+// queue reads the same. A sound and the popup on 3, for a player tabbed out
+// or crafting; gone when the state changes or after ARENA_POPUP_S.
+const ARENA_NAMES = { 1: "rankSolo", 2: "rankCoop" };
+const ARENA_POPUP_S = 20;
+// Older than this, an event is the meter's replay for a window opened since.
+const ARENA_STALE_MS = 15_000;
+let arenaShown = false;
+let arenaTimer = null;
+
+function arenaChime() {
+  try {
+    audio ||= new AudioContext();
+    if (audio.state !== "running") audio.resume().catch(() => {});
+    // Three rising pairs: unlike any kill sound, and loud enough even with
+    // those at 0 (it is its own setting).
+    const volume = 0.5 * ((kdaPrefs.volume || 70) / 100);
+    for (const at of [0, 0.7, 1.4]) {
+      for (const [freq, start] of [[880, 0], [1318.5, 0.16]]) {
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        const t = audio.currentTime + at + start;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(volume, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+        osc.connect(gain).connect(audio.destination);
+        osc.start(t);
+        osc.stop(t + 0.4);
+      }
+    }
+  } catch (e) {
+    console.warn(e);
+  }
+}
+
+async function arenaPopup(arena) {
+  const [w, hgt] = POPUP_SIZE.toast;
+  const scale = Number(prefs.size) || 1;
+  await a2.widgets.open("popup", { width: Math.round(w * scale), height: Math.round(hgt * scale) }).catch(() => {});
+  popupNow = { kind: "arena", style: "toast", scale, title: kdaWords.arenaFound, sub: [kdaWords[ARENA_NAMES[arena]], kdaWords.arenaHint].filter(Boolean).join(" · "), hideLabel: words.hide };
+  await a2.widgets.send("popup", popupNow).catch(() => {});
+  arenaShown = true;
+  clearTimeout(popupTimer);
+  clearTimeout(arenaTimer);
+  arenaTimer = setTimeout(arenaDone, ARENA_POPUP_S * 1000);
+}
+
+async function arenaDone() {
+  clearTimeout(arenaTimer);
+  if (!arenaShown) return;
+  arenaShown = false;
+  if (popupNow?.kind === "arena") await closePopup();
+}
+
+a2.on("decoded:arena-queue", (d, meta) => {
+  const at = Number(meta?.at) || Date.now();
+  if (Date.now() - at > ARENA_STALE_MS) return;
+  if (Number(d?.state) !== 3) {
+    arenaDone();
+    return;
+  }
+  if (!kdaPrefs.arenaAlert || !ARENA_NAMES[Number(d.arena)]) return;
+  arenaChime();
+  arenaPopup(Number(d.arena));
+});
+K(".kdaArenaTest").addEventListener("click", () => {
+  arenaChime();
+  arenaPopup(1);
+});
 
 // ----- The player's own sounds (kill, assist, spree, death) -----
 // A chosen file is kept in the plugin's storage in pieces (KdaSounds) and
@@ -796,6 +872,7 @@ K(".kdaSpreeAt").addEventListener("change", (e) => {
   K(".kdaAssistSound").checked = kdaPrefs.assistSound;
   K(".kdaDeathSound").checked = kdaPrefs.deathSound;
   K(".kdaAbyssPopup").checked = kdaPrefs.abyssPopup;
+  K(".kdaArenaAlert").checked = kdaPrefs.arenaAlert;
   kdaTranslate(lang);
   kdaTick();
   setInterval(kdaTick, 1000);

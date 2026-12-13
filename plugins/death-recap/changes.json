@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.7.0",
+    "en": "Arena match found: an option (Settings, off at first) plays a sound and shows a popup when Arena of Solitude or Co-operation finds you a match, for when you're tabbed out or crafting.",
+    "ko": "투기장 매칭 완료: 고독·협력의 투기장 매칭이 잡히면 소리와 팝업으로 알려 주는 옵션(설정, 처음에는 꺼짐). 다른 창을 보거나 제작 중일 때 유용합니다.",
+    "ja": "闘技場のマッチング成立：孤独・協力の闘技場でマッチングが成立すると、音とポップアップで知らせるオプション（設定、最初はオフ）。別のウィンドウを見ているときや製作中に。",
+    "de": "Arena-Match gefunden: Eine Option (Einstellungen, anfangs aus) spielt einen Ton und zeigt ein Popup, wenn die Arena der Einsamkeit oder der Kooperation ein Match findet, praktisch, wenn du in einem anderen Fenster bist oder herstellst.",
+    "fr": "Match d'arène trouvé : une option (Paramètres, désactivée au départ) joue un son et affiche un popup quand l'Arène de la solitude ou de la coopération vous trouve un match, utile si vous êtes sur une autre fenêtre ou en artisanat.",
+    "es": "Partida de arena encontrada: una opción (Ajustes, desactivada al principio) reproduce un sonido y muestra un aviso cuando la Arena de la soledad o de cooperación te encuentra partida, útil si estás en otra ventana o fabricando.",
+    "pt": "Partida de arena encontrada: uma opção (Configurações, desligada no início) toca um som e mostra um aviso quando a Arena da Solidão ou da Cooperação encontra uma partida, útil se você estiver em outra janela ou fabricando.",
+    "ru": "Матч на арене найден: опция (Настройки, сначала выключена) играет звук и показывает окно, когда арена одиночества или сотрудничества находит матч — удобно, если вы в другом окне или заняты созданием.",
+    "zh-Hant": "找到競技場對戰：新選項（設定，預設關閉）在孤獨或協力競技場找到對戰時播放聲音並彈出視窗，適合切到其他視窗或正在製作時。",
+    "zh-Hans": "找到竞技场对战：新选项（设置，默认关闭）在孤独或协力竞技场找到对战时播放声音并弹窗，适合切到其他窗口或正在制作时。"
+  },
+  {
     "version": "0.6.1",
     "en": "New class emblems.",
     "ko": "새 직업 문장.",
@@ -50,18 +63,5 @@
     "ru": "Свои звуки: выберите в настройках звуковой файл для убийства, помощи, серии и смерти — он играет вместо встроенного звука. Звук серии играет с выбранной длины серии.",
     "zh-Hant": "自訂音效：在設定中為擊殺、助攻、連殺和死亡選擇音訊檔，取代內建音效播放。連殺音效從你選擇的連殺次數開始播放。",
     "zh-Hans": "自定义音效：在设置中为击杀、助攻、连杀和死亡选择音频文件，取代内置音效播放。连杀音效从你选择的连杀次数开始播放。"
-  },
-  {
-    "version": "0.4.1",
-    "en": "Server names as the game has them: the newest servers' new names in every region (Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir), and server names in Japanese and Russian.",
-    "ko": "서버 이름을 게임과 같게 표시합니다: 모든 지역의 최신 서버 새 이름(Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir), 일본어와 러시아어 서버 이름.",
-    "ja": "サーバー名をゲームと同じ表記に：全地域の最新サーバーの新しい名前（ガウス、ラムアタン、アグニター、アティエル、タッシン、ヒルラドル）と、日本語・ロシア語のサーバー名。",
-    "de": "Servernamen wie im Spiel: die neuen Namen der neuesten Server in jeder Region (Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir) und Servernamen auf Japanisch und Russisch.",
-    "fr": "Noms des serveurs comme dans le jeu : les nouveaux noms des serveurs les plus récents dans chaque région (Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir), et les noms en japonais et en russe.",
-    "es": "Nombres de servidor como en el juego: los nuevos nombres de los servidores más recientes en cada región (Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir) y los nombres en japonés y ruso.",
-    "pt": "Nomes dos servidores como no jogo: os novos nomes dos servidores mais recentes em cada região (Gauss, Lamuatan, Agnita, Atiel, Tassin, Heladrir) e os nomes em japonês e russo.",
-    "ru": "Названия серверов как в игре: новые названия новейших серверов во всех регионах (Гаус, Ламуатан, Агнита, Атиэль, Тассин, Хеладрир) и названия на японском и русском.",
-    "zh-Hant": "伺服器名稱與遊戲一致：各地區最新伺服器的新名稱（Gauss、Lamuatan、Agnita、Atiel、Tassin、Heladrir），以及日文與俄文伺服器名稱。",
-    "zh-Hans": "服务器名称与游戏一致：各地区最新服务器的新名称（Gauss、Lamuatan、Agnita、Atiel、Tassin、Heladrir），以及日文和俄文服务器名称。"
   }
 ]
