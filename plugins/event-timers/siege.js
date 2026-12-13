@@ -111,8 +111,27 @@ const SIEGE_SLOW_MS = 5 * 60_000;
 // Cores are shown while the siege is on, or reported this recently.
 const CORES_FRESH_S = 3 * 3600;
 
-// What is known: artifact id -> { owner, at (unix s) }, and the site's cores.
-const siege = { holders: new Map(), cores: {}, readAt: 0, server: 0 };
+// What is known: artifact id -> { owner, at (unix s) }, and the site's cores;
+// sides: the servers on each Abyss side (abyssPairing), { 1: [ids], 2: [ids] }.
+const siege = { holders: new Map(), cores: {}, readAt: 0, server: 0, sides: null };
+
+// The holders the game names are sides, side 1 shown as Elyos and side 2 as
+// Asmodian, but two servers of one faction can be paired, one of them then
+// on side 1: Asmodians read "Elyos" for their own artifacts (Catson,
+// 2026-12). In such a pairing each side goes by its servers' names; null
+// when the pairing is across factions or not known.
+const siegeServerName = (id) => {
+  const names = SERVERS[String(id)];
+  return names ? names[language] || names.en : `#${id}`;
+};
+function sideNames() {
+  const s = siege.sides;
+  if (!s?.[1]?.length || !s?.[2]?.length || ![...s[1], ...s[2]].includes(serverId())) return null;
+  const race = (id) => String(id)[0];
+  const all = [...s[1], ...s[2]];
+  if (!all.every((id) => race(id) === race(all[0]))) return null;
+  return { elyos: s[1].map(siegeServerName).join(" / "), asmodian: s[2].map(siegeServerName).join(" / ") };
+}
 
 const siegeOn = (now) => {
   const s = typeof pinState === "function" ? pinState("artifact", now) : null;
@@ -149,6 +168,15 @@ if (typeof a2.on === "function") {
   a2.on("abyss", (d) => {
     if (!d) return;
     takeHolders(d.artifacts, d.observedAt);
+    renderSiege();
+  });
+  a2.on("abyssPairing", (d) => {
+    const sides = { 1: [], 2: [] };
+    for (const x of Array.isArray(d?.servers) ? d.servers : []) {
+      const id = Number(x?.server);
+      if (id && (x.side === 1 || x.side === 2)) sides[x.side].push(id);
+    }
+    siege.sides = sides[1].length && sides[2].length ? sides : null;
     renderSiege();
   });
 }
@@ -203,7 +231,8 @@ function renderSiege() {
   box.replaceChildren();
   const head = document.createElement("h2");
   head.className = "group siegeHead";
-  head.textContent = `${u.title} · ${u.score(elyos, asmodian)}`;
+  const names = sideNames();
+  head.textContent = `${u.title} · ${names ? `${names.elyos} ${elyos} – ${asmodian} ${names.asmodian}` : u.score(elyos, asmodian)}`;
   box.append(head);
   for (const { layer, rows } of layers) {
     const map = document.createElement("div");
@@ -218,7 +247,7 @@ function renderSiege() {
       name.textContent = siegeName(r.key);
       const owner = document.createElement("span");
       owner.className = "siegeOwner";
-      owner.textContent = u[r.owner] || u.none;
+      owner.textContent = names?.[r.owner] || u[r.owner] || u.none;
       row.append(name, owner);
       if (on || r.core) {
         const core = document.createElement("span");

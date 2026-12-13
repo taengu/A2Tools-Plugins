@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.10",
+    "en": "Artifact Siege: when your server is paired with one of the same faction, each side shows its servers' names instead of Elyos and Asmodian.",
+    "ko": "아티팩트 공성전: 같은 진영의 서버와 매칭되면 천족·마족 대신 각 진영의 서버 이름을 표시합니다.",
+    "ja": "アーティファクト攻城戦：同じ種族のサーバーとマッチングされた場合、天族・魔族の代わりに各陣営のサーバー名を表示します。",
+    "de": "Artefakt-Belagerung: Ist dein Server mit einem derselben Fraktion gepaart, zeigt jede Seite die Namen ihrer Server statt Elyos und Asmodier.",
+    "fr": "Siège des artefacts : quand votre serveur est apparié à un serveur de la même faction, chaque camp affiche le nom de ses serveurs au lieu d'Élyséens et Asmodiens.",
+    "es": "Asedio de artefactos: si tu servidor se empareja con uno de la misma facción, cada bando muestra el nombre de sus servidores en lugar de Elyos y Asmodianos.",
+    "pt": "Cerco de Artefatos: quando seu servidor é pareado com um da mesma facção, cada lado mostra o nome dos seus servidores em vez de Elyos e Asmodianos.",
+    "ru": "Осада артефактов: если ваш сервер в паре с сервером той же расы, для каждой стороны показываются названия её серверов вместо элийцев и асмодиан.",
+    "zh-Hant": "神器攻城戰：當你的伺服器與同種族的伺服器配對時，各陣營改為顯示其伺服器名稱，而非天族與魔族。",
+    "zh-Hans": "神器攻城战：当你的服务器与同种族的服务器配对时，各阵营改为显示其服务器名称，而非天族与魔族。"
+  },
+  {
     "version": "0.9.9",
     "en": "Lighter: a due event's icon and row move for a few seconds, then stay highlighted, instead of moving until it starts. Starts faster: the built-in voice loads only when it's used.",
     "ko": "더 가벼워짐: 곧 시작할 이벤트의 아이콘과 줄은 몇 초 움직인 뒤 강조된 채로 멈춥니다. 시작할 때까지 계속 움직이지 않습니다. 더 빠른 시작: 내장 음성은 사용할 때만 불러옵니다.",
