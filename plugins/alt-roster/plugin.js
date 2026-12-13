@@ -649,7 +649,8 @@ const CONTENT = [
 const ROSTER_ENTRIES = CONTENT.filter((c) => c.name === "nightmare" || c.name === "ascension");
 const ROSTER_DUTY = CONTENT.find((c) => c.name === "duty");
 // A content row's name: a dungeon's from the game's map names.
-const contentName = (c) => (c.label != null ? shopText(c.label) : c.name.startsWith("dungeon:") ? t.dungeons[c.name.slice(8)] : t.names[c.name]);
+// A Sanctuary's final boss goes by the boss's name (sanctuaryBossName).
+const contentName = (c) => (c.bossOf ? sanctuaryBossName(c.bossOf) : c.label != null ? shopText(c.label) : c.name.startsWith("dungeon:") ? t.dungeons[c.name.slice(8)] : t.names[c.name]);
 // The Other tab: weekly limits from the shop and the crafting window. id:
 // "shop:<item>" or "craft:<recipe>" (as the meter names them, 2026-10-25:
 // the server's Odyle Energy craft 1, 2, 3 and the character's 0 to 1, as the
@@ -809,7 +810,7 @@ function renderContent() {
       }
       const tr = el("tr", rowHidden || groupHidden ? "isHidden" : null);
       const name = el("td");
-      const label = c.bossOf ? sanctuaryBossName(c.bossOf) : contentName(c);
+      const label = contentName(c);
       const cName = el("div", c.bossOf ? "cName cNameBoss" : "cName", label);
       cName.append(hideButton(rowKey, rowHidden));
       if (c.name === "odyleCraft" || c.name === "buyOdyle") cName.prepend(odyleIcon());
@@ -1151,8 +1152,9 @@ function extrasOf(ch, now, entries) {
       const n = held.adds[c.id];
       if (!n) continue;
       const chip = el("span", "facet held");
-      chip.append(el("b", null, t.short[c.name] || t.names[c.name]), el("span", "v", `+${fmt.format(n)}`));
-      chip.title = t.tipTickets(t.names[c.name], fmt.format(n));
+      // contentName: the bosses' entries have no t.names of their own.
+      chip.append(el("b", null, t.short[c.name] || contentName(c)), el("span", "v", `+${fmt.format(n)}`));
+      chip.title = t.tipTickets(contentName(c), fmt.format(n));
       tickets.append(chip);
     }
     if (held.chests) {
