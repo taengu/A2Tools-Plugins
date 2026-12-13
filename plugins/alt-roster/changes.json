@@ -1,14 +1,14 @@
 [
   {
     "version": "1.4.37",
-    "en": "Choose whether the main tab shows each character's Nightmare and Ascension Trial, and each server's Daily Duties completed today with how many characters have reported (all off to start). Content names the Sanctuaries' final bosses: Eternal Ludra, Terminator Bargott, Kaldrix.",
+    "en": "The main tab can show each character's Nightmare and Ascension Trial, and each server's Daily Duties done today with how many characters reported (all off at first). Content names the Sanctuaries' final bosses: Eternal Ludra, Terminator Bargott, Kaldrix.",
     "ko": "메인 탭에 캐릭터별 악몽과 각성전, 서버별 오늘 완료한 일일 임무(보고한 캐릭터 수 포함)를 표시할지 선택할 수 있습니다(처음에는 모두 꺼짐). 콘텐츠 탭에 성역의 최종 보스 이름을 표시합니다: 영겁의 루드라, 중합체 바고트, 칼드릭스.",
     "ja": "メインタブに、キャラクターごとの悪夢と覚醒戦、サーバーごとの今日完了したデイリー任務（報告済みキャラクター数つき）を表示するか選べます（最初はすべてオフ）。コンテンツタブに聖域の最終ボス名を表示します：永劫のルドラ、重合体バゴット、カルドリックス。",
-    "de": "Wähle, ob der Hauptreiter Albtraum und Aszensusritus jedes Charakters sowie die heute erledigten Täglichen Pflichten jedes Servers zeigt, mit der Zahl der Charaktere, die gemeldet haben (anfangs alles aus). Inhalte nennt die Endbosse der Heiligtümer: Ludra der Ewigkeit, Polymerbargott, Kaldrix.",
-    "fr": "Choisissez si l'onglet principal affiche Cauchemar et Épreuve d'Éveil pour chaque personnage, et les Missions quotidiennes terminées aujourd'hui par serveur avec le nombre de personnages ayant signalé (tout désactivé au départ). Contenu nomme les boss finaux des sanctuaires : Ludra de perpétuité, Bargott polymère, Kaldrix.",
-    "es": "Elige si la pestaña principal muestra Pesadilla y Prueba de ascenso de cada personaje, y los Deberes diarios completados hoy en cada servidor con cuántos personajes han informado (todo desactivado al principio). Contenido nombra a los jefes finales de los santuarios: Ludra de la eternidad, Bargott polímero, Kaldrix.",
-    "pt": "Escolha se a aba principal mostra Pesadelo e Rito de Ascensão de cada personagem, e os Deveres diários concluídos hoje em cada servidor com quantos personagens já informaram (tudo desligado no início). Conteúdo nomeia os chefes finais dos santuários: Ludra da Eternidade, Bargott Polímero, Kaldrix.",
-    "ru": "Можно выбрать, показывать ли на главной вкладке Кошмары и Битву пробуждения каждого персонажа, а также выполненные сегодня ежедневные поручения каждого сервера с числом отчитавшихся персонажей (сначала всё выключено). Во вкладке контента названы финальные боссы святилищ: Рудра веков, Полимерный Багот, Калдрикс.",
+    "de": "Der Hauptreiter kann Albtraum und Aszensusritus je Charakter sowie die heute erledigten Täglichen Pflichten je Server zeigen (anfangs aus). Inhalte nennt die Endbosse der Heiligtümer: Ludra der Ewigkeit, Polymerbargott, Kaldrix.",
+    "fr": "L'onglet principal peut afficher Cauchemar et Épreuve d'Éveil par personnage, et les Missions quotidiennes du jour par serveur (désactivé au départ). Contenu nomme les boss finaux des sanctuaires : Ludra de perpétuité, Bargott polymère, Kaldrix.",
+    "es": "La pestaña principal puede mostrar Pesadilla y Prueba de ascenso por personaje, y los Deberes diarios de hoy por servidor (desactivado al principio). Contenido nombra a los jefes finales: Ludra de la eternidad, Bargott polímero, Kaldrix.",
+    "pt": "A aba principal pode mostrar Pesadelo e Rito de Ascensão por personagem, e os Deveres diários de hoje por servidor (desligado no início). Conteúdo nomeia os chefes finais: Ludra da Eternidade, Bargott Polímero, Kaldrix.",
+    "ru": "Главная вкладка может показывать Кошмары и Битву пробуждения у каждого персонажа и сегодняшние ежедневные поручения по серверам (сначала выключено). Во вкладке контента — финальные боссы святилищ: Рудра веков, Полимерный Багот, Калдрикс.",
     "zh-Hant": "可選擇主分頁是否顯示每個角色的惡夢與覺醒戰，以及每個伺服器今天完成的每日任務與已回報的角色數（預設全部關閉）。內容分頁改為顯示聖域最終首領的名稱：永劫盧德萊、聚合物巴考特、凱德利斯。",
     "zh-Hans": "可选择主分页是否显示每个角色的恶梦与觉醒战，以及每个服务器今天完成的每日任务与已回报的角色数（默认全部关闭）。内容分页改为显示圣域最终首领的名称：永劫卢德莱、聚合物巴考特、凯德利斯。"
   },
