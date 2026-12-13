@@ -791,9 +791,20 @@ function renderMarket() {
     && !boughtCount(now) && !boughtCount(now, "skin") && !boughtCount(now, "theostone");
   if (view !== "market") return;
   const counts = { pets: pets.length, skin: skins.length, theostone: stones.length };
+  // Of those, the ones you don't own yet; none shown while that isn't known
+  // (no Closet or Theostone list since this character's login).
+  const unowned = {
+    pets: pets.filter((g) => petOf(g.pet).level === 0).length,
+    skin: closetSkins() ? skins.filter((g) => ownsItem(g) === false).length : null,
+    theostone: ownedNow()?.stones ? stones.filter((g) => ownsItem(g) === false).length : null,
+  };
   for (const b of els.marketTabs.querySelectorAll("[data-mt]")) {
-    b.setAttribute("aria-selected", String(b.dataset.mt === prefs.marketTab));
-    b.querySelector(".n").textContent = counts[b.dataset.mt] ? String(counts[b.dataset.mt]) : "";
+    const mt = b.dataset.mt;
+    b.setAttribute("aria-selected", String(mt === prefs.marketTab));
+    b.querySelector(".n").textContent = counts[mt] ? String(counts[mt]) : "";
+    const miss = counts[mt] && unowned[mt] ? unowned[mt] : 0;
+    b.querySelector(".miss").textContent = miss ? `(${miss})` : "";
+    b.title = miss ? `${miss} of ${counts[mt]} you don't own yet` : "";
   }
   if (prefs.marketTab !== "pets") {
     const list = prefs.marketTab === "skin" ? skins : stones;

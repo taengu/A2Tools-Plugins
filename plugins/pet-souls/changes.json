@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.15",
+    "en": "Black Market: each tab also shows, in brackets, how many of its items you don't own yet.",
+    "ko": "암시장: 각 탭에 아직 보유하지 않은 품목 수가 괄호 안에 함께 표시됩니다.",
+    "ja": "闇市場：各タブに、まだ持っていない品の数も括弧内に表示されます。",
+    "de": "Schwarzmarkt: Jeder Reiter zeigt in Klammern auch, wie viele seiner Waren du noch nicht besitzt.",
+    "fr": "Marché noir : chaque onglet indique aussi, entre parenthèses, combien de ses articles vous ne possédez pas encore.",
+    "es": "Mercado negro: cada pestaña muestra también, entre paréntesis, cuántos de sus artículos aún no tienes.",
+    "pt": "Mercado Negro: cada aba também mostra, entre parênteses, quantos dos seus itens você ainda não tem.",
+    "ru": "Чёрный рынок: на каждой вкладке в скобках также показано, сколько её товаров у вас ещё нет.",
+    "zh-Hant": "黑市：每個分頁也會在括號中顯示你尚未擁有的物品數量。",
+    "zh-Hans": "黑市：每个分页也会在括号中显示你尚未拥有的物品数量。"
+  },
+  {
     "version": "0.8.14",
     "en": "Lighter: the pet list is built only while you can see it.",
     "ko": "더 가벼워짐: 펫 목록은 보일 때만 만들어집니다.",

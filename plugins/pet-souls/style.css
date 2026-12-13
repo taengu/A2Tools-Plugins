@@ -1263,6 +1263,8 @@ body.marketOnly .nearby {
 .marketTabs button:hover { color: #fff; }
 .marketTabs button[aria-selected="true"] { background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 600; }
 .marketTabs .n { color: rgba(255, 255, 255, 0.45); font-weight: 400; font-variant-numeric: tabular-nums; }
+/* How many of them you don't own yet (Catson, 2026-12). */
+.marketTabs .miss { margin-left: 3px; color: var(--accent); font-weight: 400; font-variant-numeric: tabular-nums; }
 .marketList .itemBadge { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; font-weight: 700; font-size: 13px;
   color: var(--gc); background: color-mix(in srgb, var(--gc) 16%, rgba(0, 0, 0, 0.25)); border: 1px solid color-mix(in srgb, var(--gc) 40%, transparent); }
 /* The game's grade colours: white Common, green Rare, blue Epic, yellow Unique. */
