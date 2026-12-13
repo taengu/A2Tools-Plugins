@@ -275,10 +275,12 @@ def check(folder):
         check_decoders(name, decoder.get("fields", []))
         if not isinstance(decoder.get("immediate", False), bool):
             fail(name, f"decoder {decoder.get('name')}: \"immediate\" must be true or false")
-        if "self" in decoder:
-            numbers = {f.get("name") for f in decoder.get("fields", []) if f.get("type") in {"u16", "u32", "u64", "varint"}}
-            if decoder["self"] not in numbers:
-                fail(name, f"decoder {decoder.get('name')}: \"self\" must name one of its number fields")
+        # "self": your own entity; "npc": a monster's; "party": yours or a
+        # party member's (npc and party: meter 2.1.25, ignored before).
+        numbers = {f.get("name") for f in decoder.get("fields", []) if f.get("type") in {"u16", "u32", "u64", "varint"}}
+        for key in ("self", "npc", "party"):
+            if key in decoder and decoder[key] not in numbers:
+                fail(name, f"decoder {decoder.get('name')}: \"{key}\" must name one of its number fields")
     check_hotkeys(name, manifest)
 
     changes = check_changes(name, folder, manifest)
