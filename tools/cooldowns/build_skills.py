@@ -38,6 +38,13 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "plugins" / "cooldowns"
+
+# Markers the game keeps off its buff bar that players still want timed, by
+# the skill (group) they belong to: named and drawn as that skill. Judgment's
+# window (122400071): the skills that open Judgment put it on for 2 or 3 s,
+# and with Judgment's "Remove cooldown" speciality that window is what
+# counts (Hirai, 2026-12-14).
+SHOWN_MARKERS = {122400071: 12240000}
 LANGS = ["en", "ko", "ja", "de", "fr", "es", "pt", "ru", "zh-Hant", "zh-Hans"]
 CLASSES = {"GLADIATOR": ("11", "GL"), "TEMPLAR": ("12", "TE"), "ASSASSIN": ("13", "AS"), "RANGER": ("14", "RA"),
            "SORCERER": ("15", "SO"), "ELEMENTALIST": ("16", "EL"), "CLERIC": ("17", "CL"), "CHANTER": ("18", "CH"),
@@ -213,6 +220,9 @@ def main():
         icon = PINNED.get(skill - skill % 10000) or stem(r["AbnormalIcon"])
         icons.add(icon)
         buffs[str(r["ID"]["Value"])] = {"icon": icon, "n": n}
+    for a, group in SHOWN_MARKERS.items():
+        skill = next(s for c in classes.values() for s in c["skills"] if s["g"] == group)
+        buffs[str(a)] = {"icon": skill["icon"], "n": skill["n"]}
 
     # Names repeat a lot among buffs (ranks of one buff): keep each set once.
     texts, index = [], {}

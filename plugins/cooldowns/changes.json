@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.8",
+    "en": "Templar: Judgment's window (the 2 or 3 s some skills open it for) can be shown on the buff bar and on the skill: tick Judgment on the Buffs tab.",
+    "ko": "수호성: 일부 스킬이 심판을 2초 또는 3초 동안 열어 주는 시간을 버프 바와 스킬 위에 표시할 수 있습니다. 버프 탭에서 심판을 체크하세요.",
+    "ja": "守護星：一部のスキルが審判を2秒または3秒開く時間を、バフバーとスキル上に表示できます。バフタブで審判にチェックを入れてください。",
+    "de": "Templer: Das Fenster für Urteil (die 2 oder 3 s, die manche Fertigkeiten es öffnen) kann in der Buffleiste und auf der Fertigkeit erscheinen: Urteil im Reiter Buffs anhaken.",
+    "fr": "Templier : la fenêtre de Jugement (les 2 ou 3 s pendant lesquelles certaines compétences l'ouvrent) peut s'afficher dans la barre de buffs et sur la compétence : cochez Jugement dans l'onglet Buffs.",
+    "es": "Templario: la ventana de Juicio (los 2 o 3 s que algunas habilidades la abren) puede mostrarse en la barra de buffs y sobre la habilidad: marca Juicio en la pestaña Buffs.",
+    "pt": "Templário: a janela de Julgamento (os 2 ou 3 s em que algumas habilidades o liberam) pode aparecer na barra de buffs e na habilidade: marque Julgamento na aba Buffs.",
+    "ru": "Страж: окно «Суд» (2 или 3 с, на которые его открывают некоторые умения) можно показать на панели баффов и на умении: отметьте «Суд» на вкладке баффов.",
+    "zh-Hant": "守護星：部分技能開放審判的 2 或 3 秒時間，可顯示在增益列與技能上：在增益分頁勾選審判。",
+    "zh-Hans": "守护星：部分技能开放审判的 2 或 3 秒时间，可显示在增益栏与技能上：在增益分页勾选审判。"
+  },
+  {
     "version": "0.3.7",
     "en": "A specialisation that removes a skill's cooldown (Judgment, Overhead Slam, Upward Strike, Dark Crush) no longer shows a cooldown.",
     "ko": "스킬의 재사용 대기시간을 없애는 특화(심판, 내려찍기, 올려치기, 암격쇄)는 더 이상 재사용 대기시간을 표시하지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Любой бафф можно закрепить отдельным виджетом в любом месте. Баффы под полосами HP идут влево, вправо, вверх или вниз, с ограничением их числа. У баффов с одинаковым именем видно умение, которое их даёт, или их id. Новые виджеты больше не открываются пустыми в старых версиях метра.",
     "zh-Hant": "任何增益都能單獨固定成小工具，放在任何位置。HP 條下方的增益可向左、右、上、下排列，並限制顯示數量。同名增益會顯示給予它的技能或其 ID。舊版計量器上新開的小工具不再是空的。",
     "zh-Hans": "任何增益都能单独固定成小部件，放在任意位置。HP 条下方的增益可向左、右、上、下排列，并限制显示数量。同名增益会显示给予它的技能或其 ID。旧版计量器上新开的小部件不再是空的。"
-  },
-  {
-    "version": "0.3.2",
-    "en": "Ready sounds and spoken names play during play on Linux too: a check delayed while the game is in front no longer skips them.",
-    "ko": "Linux에서도 플레이 중에 준비 소리와 음성 이름이 재생됩니다. 게임이 앞에 있는 동안 확인이 늦어져도 더 이상 건너뛰지 않습니다.",
-    "ja": "Linux でもプレイ中にスキル準備の音と読み上げが鳴るようになりました。ゲームが前面にある間に確認が遅れても飛ばされません。",
-    "de": "Bereit-Sounds und gesprochene Namen spielen auch unter Linux während des Spiels: Eine verzögerte Prüfung, während das Spiel vorne ist, überspringt sie nicht mehr.",
-    "fr": "Les sons de disponibilité et les noms lus se jouent aussi en jeu sous Linux : une vérification retardée pendant que le jeu est au premier plan ne les saute plus.",
-    "es": "Los sonidos de listo y los nombres hablados suenan también durante la partida en Linux: una comprobación retrasada con el juego en primer plano ya no los omite.",
-    "pt": "Os sons de pronto e os nomes falados tocam também durante o jogo no Linux: uma verificação atrasada com o jogo em primeiro plano não os pula mais.",
-    "ru": "Звуки готовности и озвучка названий теперь звучат во время игры и в Linux: задержанная проверка, пока игра на переднем плане, больше их не пропускает.",
-    "zh-Hant": "在 Linux 上遊玩時也會播放技能就緒音效與名稱語音：遊戲在前景時延遲的檢查不再略過它們。",
-    "zh-Hans": "在 Linux 上游玩时也会播放技能就绪音效与名称语音：游戏在前台时延迟的检查不再跳过它们。"
   }
 ]

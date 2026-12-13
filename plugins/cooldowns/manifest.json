@@ -1,7 +1,7 @@
 {
   "id": "cooldowns",
   "name": "Cooldowns",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "apiVersion": 2,
   "author": "A2 Tools",
   "description": "Your skill cooldowns and buffs on bars of your own over the game (square or round icons, or timer bars), with presets per class, crowd control on you as a banner, your HP and mana, and a sound or your skill's name spoken when one is ready.",
@@ -22,7 +22,18 @@
   "hotkeys": [
     {
       "id": "next-preset",
-      "label": { "en": "Next preset", "ko": "다음 프리셋", "ja": "次のプリセット", "de": "Nächste Vorlage", "fr": "Préréglage suivant", "es": "Siguiente ajuste", "pt": "Próxima predefinição", "ru": "Следующий набор", "zh-Hant": "下一個預設組合", "zh-Hans": "下一个预设方案" },
+      "label": {
+        "en": "Next preset",
+        "ko": "다음 프리셋",
+        "ja": "次のプリセット",
+        "de": "Nächste Vorlage",
+        "fr": "Préréglage suivant",
+        "es": "Siguiente ajuste",
+        "pt": "Próxima predefinição",
+        "ru": "Следующий набор",
+        "zh-Hant": "下一個預設組合",
+        "zh-Hans": "下一个预设方案"
+      },
       "default": ""
     }
   ],
@@ -31,20 +42,50 @@
       "name": "skill-used",
       "opcode": "01 38",
       "immediate": true,
-      "fields": [ { "type": "skip:3" }, { "name": "skill", "type": "u32" } ]
+      "fields": [
+        {
+          "type": "skip:3"
+        },
+        {
+          "name": "skill",
+          "type": "u32"
+        }
+      ]
     },
     {
       "name": "skill-released",
       "opcode": "1E 38",
       "immediate": true,
-      "fields": [ { "type": "skip:3" }, { "name": "skill", "type": "u32" } ]
+      "fields": [
+        {
+          "type": "skip:3"
+        },
+        {
+          "name": "skill",
+          "type": "u32"
+        }
+      ]
     },
     {
       "name": "cooldowns",
       "opcode": "47 38",
       "immediate": true,
       "fields": [
-        { "name": "skills", "type": "list", "count": "u8", "fields": [ { "name": "group", "type": "u32" }, { "name": "ms", "type": "varint" } ] }
+        {
+          "name": "skills",
+          "type": "list",
+          "count": "u8",
+          "fields": [
+            {
+              "name": "group",
+              "type": "u32"
+            },
+            {
+              "name": "ms",
+              "type": "varint"
+            }
+          ]
+        }
       ]
     },
     {
@@ -53,10 +94,45 @@
       "self": "entity",
       "immediate": true,
       "fields": [
-        { "name": "entity", "type": "varint" }, { "type": "skip:1" }, { "name": "flags", "type": "u8" },
-        { "name": "instance", "type": "varint" }, { "name": "abnormal", "type": "u32" },
-        { "name": "length", "type": "u64" }, { "name": "end", "type": "u64" },
-        { "name": "caster", "type": "varint" }, { "name": "level", "type": "u8" }, { "name": "skill", "type": "u32" }
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "type": "skip:1"
+        },
+        {
+          "name": "flags",
+          "type": "u8"
+        },
+        {
+          "name": "instance",
+          "type": "varint"
+        },
+        {
+          "name": "abnormal",
+          "type": "u32"
+        },
+        {
+          "name": "length",
+          "type": "u64"
+        },
+        {
+          "name": "end",
+          "type": "u64"
+        },
+        {
+          "name": "caster",
+          "type": "varint"
+        },
+        {
+          "name": "level",
+          "type": "u8"
+        },
+        {
+          "name": "skill",
+          "type": "u32"
+        }
       ]
     },
     {
@@ -65,9 +141,30 @@
       "self": "entity",
       "immediate": true,
       "fields": [
-        { "name": "entity", "type": "varint" }, { "name": "flags", "type": "u8" },
-        { "name": "instance", "type": "varint" }, { "name": "abnormal", "type": "u32" },
-        { "name": "length", "type": "u64" }, { "name": "end", "type": "u64" }
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "name": "flags",
+          "type": "u8"
+        },
+        {
+          "name": "instance",
+          "type": "varint"
+        },
+        {
+          "name": "abnormal",
+          "type": "u32"
+        },
+        {
+          "name": "length",
+          "type": "u64"
+        },
+        {
+          "name": "end",
+          "type": "u64"
+        }
       ]
     },
     {
@@ -76,8 +173,22 @@
       "self": "entity",
       "immediate": true,
       "fields": [
-        { "name": "entity", "type": "varint" }, { "name": "count", "type": "u8" },
-        { "name": "kind", "type": "u8" }, { "name": "instance", "type": "varint" }
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "name": "count",
+          "type": "u8"
+        },
+        {
+          "name": "kind",
+          "type": "u8"
+        },
+        {
+          "name": "instance",
+          "type": "varint"
+        }
       ]
     },
     {
@@ -86,8 +197,29 @@
       "self": "entity",
       "immediate": true,
       "fields": [
-        { "name": "entity", "type": "varint" }, { "name": "head", "type": "u8" },
-        { "name": "values", "type": "list", "count": "u8", "fields": [ { "name": "type", "type": "u8" }, { "name": "value", "type": "u32" } ] }
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "name": "head",
+          "type": "u8"
+        },
+        {
+          "name": "values",
+          "type": "list",
+          "count": "u8",
+          "fields": [
+            {
+              "name": "type",
+              "type": "u8"
+            },
+            {
+              "name": "value",
+              "type": "u32"
+            }
+          ]
+        }
       ]
     }
   ],
