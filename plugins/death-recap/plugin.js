@@ -632,12 +632,15 @@ for (const [label, kind, streak] of [["1", "kill", 1], ["2", "kill", 2], ["3", "
 
 // ----- Arena match found -----
 // The game's queue state for the arenas (decoder "arena-queue", 0F E3):
-// { arena: 1 Solitude, 2 Co-operation; state: 2 queued, 3 match found,
-// 0 out of the queue }. Seen 2026-12-13: entered, found 1.1 s later, then 0
-// when the match fell through; Co-operation's match found not seen yet, its
-// queue reads the same. A sound and the popup on 3, for a player tabbed out
-// or crafting; gone when the state changes or after ARENA_POPUP_S.
-const ARENA_NAMES = { 1: "rankSolo", 2: "rankCoop" };
+// { arena: 1 Solitude, 2 Co-operation, 3 Tactics (the game's
+// ARENA_TYPE_SINGLE, TEAM, STRATEGY); state: 2 queued, 3 match found, 4 once
+// the match goes ahead, 0 out of the queue }. Seen 2026-12-13: entered, found
+// 1.1 s later, then 0 when the match fell through; 2026-12-14 (Catson,
+// Tactics): queued, found 2.4 s later, 4 sixteen seconds after that.
+// Co-operation's match found not seen yet, its queue reads the same. A sound
+// and the popup on 3, for a player tabbed out or crafting; gone when the
+// state changes or after ARENA_POPUP_S.
+const ARENA_NAMES = { 1: "rankSolo", 2: "rankCoop", 3: "rankTactics" };
 const ARENA_POPUP_S = 20;
 // Older than this, an event is the meter's replay for a window opened since.
 const ARENA_STALE_MS = 15_000;
