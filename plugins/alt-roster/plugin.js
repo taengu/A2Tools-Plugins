@@ -137,7 +137,10 @@ a2.on("character", (c) => {
   // Only once the server is known: a meter started before the game says the
   // last name played before it knows where, and that made a second, empty
   // character of it (#122).
-  if (!c?.name || !c.serverId || !realName(c.name)) return;
+  if (!c?.name || !c.serverId || !realName(c.name)) {
+    globalThis.RosterProgress?.character(null, c);
+    return;
+  }
   const key = `${c.name}@${c.serverId ?? ""}`;
   // Played again: no longer removed.
   if (state.prefs.removed?.[key]) delete state.prefs.removed[key];
@@ -257,6 +260,7 @@ a2.on("character", (c) => {
   // doesn't write storage again.
   if (key !== current || Date.now() - (ch.seen || 0) > 300_000) ch.seen = Date.now();
   current = key;
+  globalThis.RosterProgress?.character(key, c);
   if (achvHeld && key !== achvHeld.was) fileHeld(key);
   if (rewardsHeld && key !== rewardsHeld.was) fileRewards(key);
   save();
@@ -400,6 +404,7 @@ function corridors(ch) {
 }
 
 a2.on("game", ({ running }) => {
+  globalThis.RosterProgress?.game(running);
   gameRunning = !!running;
   if (!gameRunning && current && state.chars[current]) state.chars[current].seen = Date.now();
   if (!gameRunning) current = null;
@@ -527,6 +532,7 @@ function visibleCharacter({ key, ch }) {
 const sameServer = (a, b) => (serverGroupId(a) ?? a) === (serverGroupId(b) ?? b);
 
 function render() {
+  if (state.prefs.tab === "progress") return RosterProgress.render();
   // The Duty tab draws itself (duty.js).
   if (state.prefs.tab === "duty") return;
   if (state.prefs.tab === "achv") {
@@ -976,10 +982,14 @@ ${t.tipSaid(ago(seen.at, now), 0)}` : t.tipCubes;
 }
 
 function showTab(tab) {
-  state.prefs.tab = ["content", "other", "duty", "achv"].includes(tab) ? tab : "roster";
+  if (tab === "progress" && !globalThis.RosterProgress) tab = "roster";
+  state.prefs.tab = ["content", "other", "duty", "achv", "progress"].includes(tab) ? tab : "roster";
   const duty = state.prefs.tab === "duty";
   const achv = state.prefs.tab === "achv";
-  const table = state.prefs.tab !== "roster" && !achv;
+  const progress = state.prefs.tab === "progress";
+  document.body.classList.toggle("tab-progress", progress);
+  $(".progressView").hidden = !progress;
+  const table = state.prefs.tab !== "roster" && !achv && !progress;
   document.body.classList.toggle("tab-content", table);
   document.body.classList.toggle("tab-duty", duty);
   document.body.classList.toggle("tab-achv", achv);
@@ -988,7 +998,11 @@ function showTab(tab) {
   achvKey = "";
   globalThis.RosterDuty?.show(duty);
   for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", String(b.dataset.tab === state.prefs.tab));
+  revealTab();
   render();
+}
+function revealTab() {
+  document.querySelector('.tabs [aria-selected="true"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
 }
 $(".tabs").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-tab]");
@@ -1311,6 +1325,7 @@ $(".list").addEventListener("click", (e) => {
     // A second click within 3 s removes it.
     const button = e.target.closest(".remove");
     if (button.classList.contains("confirm")) {
+      globalThis.RosterProgress?.remove(li.dataset.key);
       delete state.chars[li.dataset.key];
       // Kept removed: not brought back by the meter's character sheets.
       (state.prefs.removed ||= {})[li.dataset.key] = Date.now();
@@ -1318,7 +1333,7 @@ $(".list").addEventListener("click", (e) => {
       render();
     } else {
       button.classList.add("confirm");
-      button.textContent = t.removeConfirm;
+      button.textContent = globalThis.RosterProgress?.has(li.dataset.key) ? t.progress.remove : t.removeConfirm;
       setTimeout(() => render(), 3000);
     }
   }
@@ -1990,8 +2005,9 @@ $(".alertTest").addEventListener("click", () => {
 // The page's fixed words (index.html), in the meter's language.
 function applyLanguage() {
   document.documentElement.lang = lang;
-  const tabs = { roster: t.tabRoster, content: t.tabContent, other: t.tabOther, duty: t.duty?.tab ?? UI.en.duty.tab, achv: t.tabAchv };
+  const tabs = { roster: t.tabRoster, content: t.tabContent, other: t.tabOther, duty: t.duty?.tab ?? UI.en.duty.tab, achv: t.tabAchv, progress: t.progress.tab };
   for (const b of document.querySelectorAll(".tabs button")) b.textContent = tabs[b.dataset.tab];
+  revealTab();
   $(".refillLabel").textContent = t.nextRefill;
   $(".achvWhoLabel span").textContent = t.achvWho;
   $(".achvSearch").placeholder = t.achvSearch;
@@ -2099,6 +2115,7 @@ function applyLanguage() {
   $(".showKeys").checked = state.prefs.showKeys;
   for (const input of rosterContentControls) input.checked = state.prefs.rosterContent[input.dataset.rosterContent];
   document.body.classList.toggle("hideKeys", !state.prefs.showKeys);
+  globalThis.RosterProgress?.start(() => ({ keys: Object.keys(state.chars), current, lang, t, fmt }), Object.keys(state.prefs.removed || {}));
   showTab(state.prefs.tab);
   a2.ready();
   sheetsReady = true;
@@ -2118,6 +2135,7 @@ function applyLanguage() {
     // between asks).
     const playing = state.chars[current];
     if (playing && state.servers[playing.serverId ?? ""]?.siege?.next <= Date.now()) askSiege(playing.serverId);
+    globalThis.RosterProgress?.tick();
     if (!document.querySelector(".remove.confirm")) render();
     checkAlerts();
   }, 30_000);

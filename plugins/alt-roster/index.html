@@ -12,6 +12,7 @@
       <button type="button" role="tab" data-tab="duty">Duty</button>
       <button type="button" role="tab" data-tab="other">Other</button>
       <button type="button" role="tab" data-tab="achv">Achievements</button>
+      <button type="button" role="tab" id="progress-tab" aria-controls="progress-panel" data-tab="progress">Progress</button>
     </nav>
     <header class="top">
       <div class="refill">
@@ -160,6 +161,48 @@
       <div class="achvScroll"><div class="achvList"></div></div>
       <p class="achvEmpty" hidden></p>
     </section>
+    <section class="progressView" id="progress-panel" role="tabpanel" aria-labelledby="progress-tab" hidden>
+      <div class="pLine">
+        <select class="pWho"></select>
+        <button data-action="history" data-word="history" aria-expanded="false"></button>
+      </div>
+      <div class="pLine"><span class="pStatus" role="status"></span><button data-action="retry" data-word="retry" hidden></button></div>
+      <div class="pManage" hidden>
+        <p data-word="retention"></p>
+        <div class="pLine">
+          <button data-action="pause"></button>
+          <button data-action="one" data-word="one"></button>
+          <button data-action="all" data-word="all"></button>
+        </div>
+        <div class="pConfirm" hidden>
+          <strong></strong>
+          <label><input type="checkbox" /><span data-word="goals"></span></label>
+          <div class="pLine"><button data-action="erase" data-word="erase"></button><button data-action="cancel" data-word="cancel"></button></div>
+        </div>
+      </div>
+      <div class="pData" hidden>
+        <div class="pMetrics"><button data-metric="0"></button><button data-metric="1"></button><button data-metric="2"></button></div>
+        <div class="pStamp"></div>
+        <div class="pCompare"></div>
+        <div class="pLine">
+          <button data-range="7"></button><button data-range="30"></button><button data-range="90"></button>
+          <button data-action="table" data-word="table"></button>
+        </div>
+        <div class="pPlot">
+          <svg viewBox="0 0 540 108" preserveAspectRatio="none" tabindex="0" role="img"></svg>
+          <div class="pAxis"></div>
+          <div class="pLine"><button data-action="prev">‹</button><output></output><button data-action="next">›</button></div>
+        </div>
+        <table hidden><thead><tr><th data-word="day"></th><th></th></tr></thead><tbody></tbody></table>
+        <div class="pEmpty"></div>
+        <div class="pLine"><span class="pGoal"></span><button data-action="edit" data-word="edit"></button></div>
+        <form class="pLine" hidden>
+          <label><span data-word="goal"></span> <input type="text" inputmode="numeric" pattern="[0-9]+" maxlength="16" required /></label>
+          <button data-word="save"></button><button type="button" data-action="dismiss" data-word="cancel"></button>
+        </form>
+        <details><summary data-word="milestones"></summary><ol></ol></details>
+      </div>
+    </section>
     <script src="/_sdk/a2.js"></script>
     <script src="sounds.js"></script>
     <script src="servers.js"></script>
@@ -172,6 +215,9 @@
     <script src="duty-icons.js"></script>
     <script src="duty-logic.js"></script>
     <script src="duty.js"></script>
+    <script src="progress-logic.js"></script>
+    <script src="progress-store.js"></script>
+    <script src="progress.js"></script>
     <script src="plugin.js"></script>
   </body>
 </html>
