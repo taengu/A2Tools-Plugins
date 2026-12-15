@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.16",
+    "en": "Closed or put away after a Black Market or farming pop-up, the window stays closed instead of reopening a few seconds later.",
+    "ko": "암시장이나 파밍 팝업 후 창을 닫거나 치워도 몇 초 뒤 다시 열리지 않고 닫힌 채로 있습니다.",
+    "ja": "闇市場やファーミングのポップアップ後にウィンドウを閉じたりしまったりすると、数秒後に再び開かず閉じたままになります。",
+    "de": "Nach einem Schwarzmarkt- oder Farm-Pop-up bleibt das Fenster geschlossen, wenn du es schließt oder wegräumst, statt sich nach ein paar Sekunden wieder zu öffnen.",
+    "fr": "Fermée ou rangée après une fenêtre surgissante du Marché noir ou de farm, la fenêtre reste fermée au lieu de se rouvrir quelques secondes plus tard.",
+    "es": "Cerrada o apartada tras un aviso del Mercado negro o de farmeo, la ventana se queda cerrada en lugar de volver a abrirse unos segundos después.",
+    "pt": "Fechada ou guardada após um pop-up do Mercado Negro ou de farm, a janela fica fechada em vez de reabrir alguns segundos depois.",
+    "ru": "Закрытое или убранное после всплывающего окна Чёрного рынка или фарма окно остаётся закрытым, а не открывается снова через несколько секунд.",
+    "zh-Hant": "黑市或刷怪彈出視窗後，關閉或收起的視窗會保持關閉，不再於幾秒後重新開啟。",
+    "zh-Hans": "黑市或刷怪弹出窗口后，关闭或收起的窗口会保持关闭，不再于几秒后重新打开。"
+  },
+  {
     "version": "0.8.15",
     "en": "Black Market: each tab also shows, in brackets, how many of its items you don't own yet.",
     "ko": "암시장: 각 탭에 아직 보유하지 않은 품목 수가 괄호 안에 함께 표시됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Вкладка «Кина»: кинары и очки Бездны в час за сеанс и за последний час, а также журнал трат кинаров, очков Бездны и других валют: сколько, когда, что пришло или ушло вместе с тратой и на какой карте вы были.",
     "zh-Hant": "基納分頁：本次連線與最近 1 小時的每小時基納與深淵點數，以及基納、深淵點數與其他貨幣的支出紀錄：金額、時間、一併獲得或用掉的物品，以及當時所在地圖。",
     "zh-Hans": "基纳分页：本次连线与最近 1 小时的每小时基纳与深渊点数，以及基纳、深渊点数与其他货币的支出记录：金额、时间、一并获得或用掉的物品，以及当时所在地图。"
-  },
-  {
-    "version": "0.8.11",
-    "en": "The Black Market window no longer keeps reopening after you leave the shop: each tab's stock opens it once.",
-    "ko": "상점을 나간 뒤 암시장 창이 계속 다시 열리지 않습니다. 탭별 상품마다 한 번만 열립니다.",
-    "ja": "ショップを出た後にブラックマーケットのウィンドウが何度も開かなくなりました。各タブの品揃えごとに一度だけ開きます。",
-    "de": "Das Schwarzmarkt-Fenster öffnet sich nach dem Verlassen des Ladens nicht mehr immer wieder: Das Angebot jedes Reiters öffnet es einmal.",
-    "fr": "La fenêtre du Marché noir ne se rouvre plus sans cesse après avoir quitté la boutique : le stock de chaque onglet l’ouvre une fois.",
-    "es": "La ventana del Mercado negro ya no se vuelve a abrir una y otra vez al salir de la tienda: el surtido de cada pestaña la abre una vez.",
-    "pt": "A janela do Mercado Negro não reabre mais sem parar depois que você sai da loja: o estoque de cada aba a abre uma vez.",
-    "ru": "Окно чёрного рынка больше не открывается снова и снова после выхода из лавки: товары каждой вкладки открывают его один раз.",
-    "zh-Hant": "離開商店後，黑市視窗不再一直重新開啟：每個分頁的商品只會開啟一次。",
-    "zh-Hans": "离开商店后，黑市窗口不再一直重新打开：每个分页的商品只会打开一次。"
   }
 ]

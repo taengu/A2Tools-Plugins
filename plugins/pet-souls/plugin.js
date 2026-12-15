@@ -284,6 +284,10 @@ function petListShown() {
 a2.on("visible", (shown) => {
   toldView = true;
   onView = shown !== false;
+  // Closed or put away while popped (Black Market or farming): back to the
+  // whole window. Left popped, it kept fitting itself to the pop-up every
+  // 1-30 s, and docked each fit reopened the dock (meters to 2.1.24).
+  if (!onView && view !== "full") showFull();
   petListShown();
 });
 setTimeout(() => {
