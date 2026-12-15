@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.12",
+    "en": "A world boss being fought is announced without \"go join\": the banner and the voice say only that it is being fought.",
+    "ko": "전투 중인 월드 보스 알림에서 \"지금 합류하세요\"를 뺐습니다. 배너와 음성은 전투 중이라는 것만 알립니다.",
+    "ja": "戦闘中のワールドボスの通知から「参加しよう」を外しました。バナーと音声は戦闘中であることだけを伝えます。",
+    "de": "Ein bekämpfter Weltboss wird ohne \"mach mit\" gemeldet: Banner und Stimme sagen nur, dass er bekämpft wird.",
+    "fr": "Un boss mondial en combat est annoncé sans « rejoignez le combat » : la bannière et la voix disent seulement qu'il est attaqué.",
+    "es": "Un jefe mundial en combate se anuncia sin «¡únete!»: el aviso y la voz solo dicen que lo están atacando.",
+    "pt": "Um chefe mundial em combate é anunciado sem \"junte-se\": o aviso e a voz dizem só que ele está sendo atacado.",
+    "ru": "О мировом боссе в бою теперь сообщается без «присоединяйтесь»: баннер и голос говорят только, что его атакуют.",
+    "zh-Hant": "世界首領戰鬥中的提醒不再說「快去加入」：橫幅與語音只說明正在戰鬥。",
+    "zh-Hans": "世界首领战斗中的提醒不再说“快去加入”：横幅与语音只说明正在战斗。"
+  },
+  {
     "version": "0.9.11",
     "en": "Dimensional Invasion: once it opens, the timer and the alert name which one (Beritra Air Raid, Accursed Sword or Incursion of the Spirits).",
     "ko": "차원 침공: 열리면 타이머와 알림에 어떤 침공인지(브리트라 공습, 저주받은 검, 정령의 습격) 표시합니다.",
@@ -50,18 +63,5 @@
     "ru": "Щелчок по значку оповещения останавливает звук (как правый щелчок). Новое: «Закрепить на месте» (Настройки, под «Зафиксировать значки»): значки нельзя перетащить, но по ним можно щёлкнуть.",
     "zh-Hant": "點擊提醒圖示即可停止音效（與右鍵相同）。新增：固定位置（設定中「鎖定圖示」下方）—圖示無法拖曳，但仍可點擊。",
     "zh-Hans": "点击提醒图标即可停止音效（与右键相同）。新增：固定位置（设置中「锁定图标」下方）—图标无法拖动，但仍可点击。"
-  },
-  {
-    "version": "0.9.7",
-    "en": "Settings lists the last ten errors with their times, and with meter 2.1.18 they go in the meter's log too, so a report shows why the countdowns stopped.",
-    "ko": "설정에 최근 오류 10개가 시간과 함께 표시되며, 미터 2.1.18부터는 미터 로그에도 기록되어 카운트다운이 멈춘 이유를 보고서에서 확인할 수 있습니다.",
-    "ja": "設定に直近10件のエラーが時刻つきで表示され、メーター 2.1.18 以降はメーターのログにも記録されるので、カウントダウンが止まった理由をレポートで確認できます。",
-    "de": "Die Einstellungen zeigen die letzten zehn Fehler mit Uhrzeit; ab Meter 2.1.18 stehen sie auch im Meter-Log, damit ein Bericht zeigt, warum die Countdowns stehen blieben.",
-    "fr": "Les paramètres listent les dix dernières erreurs avec leur heure ; avec le meter 2.1.18, elles vont aussi dans son journal, pour qu'un rapport montre pourquoi les comptes à rebours se sont arrêtés.",
-    "es": "Los ajustes muestran los últimos diez errores con su hora y, con el medidor 2.1.18, también van a su registro, para que un informe muestre por qué se detuvieron las cuentas atrás.",
-    "pt": "As configurações mostram os dez últimos erros com o horário e, com o medidor 2.1.18, eles também vão para o registro dele, para que um relatório mostre por que as contagens pararam.",
-    "ru": "В настройках видны последние десять ошибок со временем, а с метром 2.1.18 они попадают и в его журнал, чтобы по отчёту было видно, почему остановились отсчёты.",
-    "zh-Hant": "設定會列出最近十個錯誤及其時間；搭配 2.1.18 的計量器，也會寫入計量器的記錄檔，讓回報能看出倒數為何停止。",
-    "zh-Hans": "设置会列出最近十个错误及其时间；配合 2.1.18 的计量器，也会写入计量器的日志，让报告能看出倒计时为何停止。"
   }
 ]

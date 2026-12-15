@@ -579,7 +579,7 @@ const SPOKEN = {
   opened: "is open now",
   bossSoon: (n) => (n === 1 ? "back in 1 minute" : `back in ${n} minutes`),
   bossNow: "is back",
-  fought: "is being fought, go join!",
+  fought: "is being fought",
 };
 
 // A boss's nearest teleport (teleports.js, from the game's map data), shown
