@@ -24,7 +24,7 @@ const nextOf = (ev, zone, at) => {
 };
 ${part}
 ${showing}
-globalThis.api = { showingOf, noteListening, opened, setClock: (k) => { clockKnown = k; },
+globalThis.api = { showingOf, noteListening, opened, openedKinds, invasionKindOf, setClock: (k) => { clockKnown = k; },
   set: (n, c, g) => { now = n; character = c; gameRunning = g; } };`, context);
 const { api } = context;
 const ev = { id: "invasion-elyos", side: "elyos" };
@@ -57,4 +57,20 @@ test("not listening (game closed), a slot stays a chance", () => {
   api.noteListening();
   api.set(S + 120_000, null, false);
   assert.deepEqual(plain(api.showingOf(ev, "UTC", S + 120_000)), { start: S, end: S + 180_000, opened: false });
+});
+
+test("the announced id names the invasion", () => {
+  assert.equal(api.invasionKindOf(120101), 1); // Beritra Air Raid
+  assert.equal(api.invasionKindOf(120201), 2); // Accursed Sword
+  assert.equal(api.invasionKindOf(120301), 3); // Incursion of the Spirits (2026-12-16 01:30, 01 60 03 EDAB07 01)
+  assert.equal(api.invasionKindOf(220301), 3);
+  api.set(S - 600_000, { name: "A" }, true);
+  api.noteListening();
+  api.opened.elyos.push(S + 1_000);
+  api.openedKinds.set(`elyos@${S + 1_000}`, 3);
+  api.set(S + 90_000, { name: "A" }, true);
+  assert.deepEqual(plain(api.showingOf(ev, "UTC", S + 90_000)), { start: S, end: S + 180_000, opened: true, kind: 3 });
+  assert.deepEqual(plain(api.showingOf({ id: "invasion-asmodian", side: "asmodian" }, "UTC", S + 90_000)).kind, undefined);
+  api.opened.elyos.length = 0;
+  api.openedKinds.clear();
 });

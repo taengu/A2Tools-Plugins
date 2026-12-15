@@ -261,6 +261,28 @@ const chanceWords = () => CHANCE[language] || CHANCE.en;
 // didn't open. Not listening, it stays a chance.
 const OPENED_SIDE = { 12: "elyos", 22: "asmodian" };
 const opened = { elyos: [], asmodian: [] }; // window starts announced (ms)
+// Which invasion opened, from the announced id's third digit (120101, 220101:
+// Beritra Air Raid; x20201: Accursed Sword; x20301: Incursion of the Spirits;
+// the game's reward mails pair them so). Names from the game's L10N
+// (STR_CONTENTS_TITLE_FE_INVASION / _BROKENSWORD / _SPIRIT; zh-Hant from TW).
+const INVASION_KINDS = {
+  1: { en: "Beritra Air Raid", ko: "브리트라 공습", ja: "ベリトラ空襲", de: "Beritra-Luftangriff", fr: "Attaque aérienne de Beritra",
+       es: "Asalto Aéreo de Beritra", pt: "Assalto Aéreo de Beritra", ru: "Воздушный налет Бритры", "zh-Hant": "布里特拉空襲", "zh-Hans": "布里特拉空袭" },
+  2: { en: "Accursed Sword", ko: "저주받은 검", ja: "呪われた剣", de: "Verfluchtes Schwert", fr: "Épée maudite",
+       es: "Espada Maldita", pt: "Espada Amaldiçoada", ru: "Проклятый меч", "zh-Hant": "被詛咒的劍", "zh-Hans": "被诅咒的剑" },
+  3: { en: "Incursion of the Spirits", ko: "정령의 습격", ja: "精霊の襲撃", de: "Überfall der Naturgeister", fr: "Attaque des esprits",
+       es: "Asalto de Espíritus", pt: "Assalto dos Espíritos", ru: "Нападение духов", "zh-Hant": "精靈的襲擊", "zh-Hans": "精灵的袭击" },
+};
+const openedKinds = new Map(); // `${side}@${start}` -> 1..3
+const invasionKindOf = (event) => Math.floor(Number(event) / 100) % 100;
+const kindName = (kind) => (INVASION_KINDS[kind] ? INVASION_KINDS[kind][language] || INVASION_KINDS[kind].en : "");
+function openedKindAt(ev, start) {
+  for (const [key, kind] of openedKinds) {
+    const [side, t] = key.split("@");
+    if (side === ev.side && Math.abs(Number(t) - start) < 120_000) return kind;
+  }
+  return 0;
+}
 let listeningSince = 0;
 const listening = () => character && gameRunning !== false;
 function noteListening() {
@@ -286,7 +308,8 @@ function showingOf(ev, zone, now) {
     const after = nextOf(ev, zone, next.end + 1);
     return after && { ...after, skipped: true };
   }
-  return { ...next, opened: openedAt(ev, next.start) };
+  const kind = openedKindAt(ev, next.start);
+  return { ...next, opened: openedAt(ev, next.start), ...(kind ? { kind } : {}) };
 }
 
 // The alerts' words, in each of the meter's languages.
@@ -1302,7 +1325,7 @@ function renderSchedule(list, events, now, { hideable, actions = false }) {
       soon: next.start - now <= SOON_MS,
       countdown: isChance(ev)
         ? running
-          ? `${next.opened ? enterWord() : chanceWords().open} · ${words.left(span(next.end - now))}`
+          ? `${next.kind ? `${kindName(next.kind)} · ` : ""}${next.opened ? enterWord() : chanceWords().open} · ${words.left(span(next.end - now))}`
           : `${next.skipped ? chanceWords().missed : chanceWords().possible} · ${words.in(span(next.start - now))}`
         : running ? `${ev.enter ? enterWord() : words.now} · ${words.left(span(next.end - now))}` : words.in(span(next.start - now)),
       at: fmt.format(new Date(next.start)),
@@ -2769,6 +2792,9 @@ a2.on("decoded:timed-event", (d) => {
   const start = Number(d.windowStart) || Number(d.start);
   if (!side || !(start > 0)) return;
   opened[side] = [...opened[side].filter((t) => serverNow() - t < 6 * 3_600_000), start];
+  for (const key of openedKinds.keys()) if (serverNow() - Number(key.split("@")[1]) > 6 * 3_600_000) openedKinds.delete(key);
+  const kind = invasionKindOf(d.event);
+  if (INVASION_KINDS[kind]) openedKinds.set(`${side}@${start}`, kind);
   const ev = EVENTS.find((e) => isChance(e) && e.side === side);
   const key = `${side}@${start}`;
   if (ev && ev.id in prefs.alerts && !toldOpen.has(key)) {
@@ -2777,7 +2803,7 @@ a2.on("decoded:timed-event", (d) => {
     const lead = Number(prefs.alerts[ev.id]);
     if (lead >= 0) {
       toldOpen.add(key);
-      const name = text(ev.name);
+      const name = kindName(kind) || text(ev.name);
       const announceOpen = (id, message, k, parts) => {
         if (typeof pinnedIconOnly === "function" && pinnedIconOnly(id)) soundAlert(k);
         else alertBanner(message, { key: k });
