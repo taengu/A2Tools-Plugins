@@ -3,9 +3,52 @@
 // strip. A click opens the plugin's window; a press that moves drags it.
 const $ = (s) => document.querySelector(s);
 const card = $(".card");
+const pin = $(".pin");
+// The target pin and the popup share this page; the widget's name says which.
+const isPin = a2.widget.name === "target";
+if (isPin) document.body.classList.add("pinPage");
+const box = isPin ? pin : card;
+
+// The pin: the player you have selected, or nothing (it lets clicks through).
+let pinShown = null;
+let editing = false;
+const PIN_SAMPLE = { side: "enemy", name: "NotYourSnack", icon: "icons/gladiator.png", className: "", level: "Lv 45", cp: "170.7k", gs: "2,783" };
+function renderPin(d) {
+  if (d && !d.hide) pinShown = d;
+  else if (d?.hide) pinShown = null;
+  const show = pinShown || (editing ? PIN_SAMPLE : null);
+  if (!show) {
+    pin.hidden = true;
+    reportArea();
+    return;
+  }
+  pin.dataset.side = show.side || "";
+  for (const icon of document.querySelectorAll(".pinIcon")) {
+    const on = !!show.icon && show.icon === `icons/${icon.dataset.class}.png`;
+    icon.hidden = !on;
+    icon.alt = on ? show.className || "" : "";
+  }
+  $(".pinName").textContent = show.name;
+  $(".pinLevel").textContent = show.level || "";
+  $(".pinCp").textContent = show.cp;
+  $(".pinCpBox").title = show.cpLabel || "";
+  $(".pinGs").textContent = show.gs;
+  $(".pinGsBox").title = show.gsLabel || "";
+  pin.title = [show.className, show.legion, show.server].filter(Boolean).join(" · ");
+  pin.hidden = false;
+  reportArea();
+}
+a2.on("layout", (e) => {
+  editing = !!e?.editing;
+  if (isPin) renderPin(null);
+});
 
 a2.on("widget", (d) => {
   if (!d) return;
+  if (isPin) {
+    renderPin(d);
+    return;
+  }
   card.dataset.style = d.style || "toast";
   document.documentElement.style.setProperty("--scale", String(d.scale || 1));
   // An arena match found: a title and a line, nothing of a death's.
@@ -47,10 +90,14 @@ a2.on("widget", (d) => {
   reportArea();
 });
 
-// Only the card takes the mouse.
+// Only the card takes the mouse; nothing does while it is hidden.
 function reportArea() {
+  if (box.hidden && typeof a2.widget.areas === "function") {
+    a2.widget.areas([]).catch(() => {});
+    return;
+  }
   if (typeof a2.widget.area !== "function") return;
-  const r = card.getBoundingClientRect();
+  const r = box.getBoundingClientRect();
   a2.widget.area({ x: Math.max(0, Math.floor(r.left)), y: Math.max(0, Math.floor(r.top)), width: Math.ceil(r.width), height: Math.ceil(r.height) }).catch(() => {});
 }
 addEventListener("resize", reportArea);
@@ -62,7 +109,7 @@ $(".dismiss").addEventListener("click", (e) => {
   e.stopPropagation();
   a2.widget.post({ dismiss: true }).catch(() => {});
 });
-card.addEventListener("mousedown", (e) => {
+box.addEventListener("mousedown", (e) => {
   if (e.button !== 0 || e.target.closest(".dismiss")) return;
   e.preventDefault();
   press = { x: e.screenX, y: e.screenY };

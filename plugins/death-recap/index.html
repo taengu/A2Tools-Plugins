@@ -79,6 +79,15 @@
       </select>
     </label>
     <p class="note" data-t="popupHelp">Drag the popup to move it. Click it to open this window.</p>
+    <label class="row">
+      <span data-t="targetPin">Target's gear score and combat power</span>
+      <select class="targetPin">
+        <option value="players" data-t="pinPlayers">Any player</option>
+        <option value="enemies" data-t="pinEnemies">Enemies only</option>
+        <option value="off" data-t="pinOff">Off</option>
+      </select>
+    </label>
+    <p class="note" data-t="pinHelp">Shown beside the game's target at the top of the screen. Drag it to move it.</p>
     <div class="kdaSettings">
       <label class="row"><span data-k="volume">Volume</span> <input type="range" class="kdaVolume" min="0" max="100" step="5" /></label>
       <label class="row"><span data-k="assistSound">Assist sound</span> <input type="checkbox" class="kdaAssistSound" /></label>
@@ -102,7 +111,7 @@
       <button type="button" class="test" data-t="test">Show a test popup</button>
       <button type="button" class="clear danger" data-t="clear">Clear history</button>
     </div>
-    <p class="note" data-t="note">Only after a death: nothing is shown about players while you live.</p>
+    <p class="note" data-t="note">Who killed you shows only after a death.</p>
   </main>
   <script src="/_sdk/a2.js"></script>
   <script src="icons.js"></script>

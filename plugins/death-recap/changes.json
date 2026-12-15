@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.0",
+    "en": "Target pin: the combat power and gear score of the player you select, beside the game's target at the top of the screen. For any player, enemies only, or off (Settings). Needs meter 2.1.25.",
+    "ko": "대상 핀: 선택한 플레이어의 전투력과 장비 점수를 화면 위쪽, 게임의 대상 옆에 표시합니다. 모든 플레이어, 적만, 끔 중에서 고를 수 있습니다(설정). 미터 2.1.25가 필요합니다.",
+    "ja": "ターゲットピン：選択したプレイヤーの戦闘力と装備スコアを、画面上部のゲームのターゲット表示の横に出します。すべてのプレイヤー・敵のみ・オフから選べます（設定）。メーター2.1.25が必要です。",
+    "de": "Ziel-Pin: Kampfkraft und Ausrüstungswert des ausgewählten Spielers, oben am Bildschirm neben dem Ziel des Spiels. Für alle Spieler, nur Feinde oder aus (Einstellungen). Benötigt Meter 2.1.25.",
+    "fr": "Épingle de cible : la puissance de combat et le score d'équipement du joueur sélectionné, à côté de la cible du jeu en haut de l'écran. Pour tous les joueurs, les ennemis seulement, ou désactivée (Paramètres). Nécessite le meter 2.1.25.",
+    "es": "Pin del objetivo: el poder de combate y la puntuación de equipo del jugador seleccionado, junto al objetivo del juego arriba en la pantalla. Para cualquier jugador, solo enemigos o desactivado (Ajustes). Requiere el medidor 2.1.25.",
+    "pt": "Pin do alvo: o poder de combate e a pontuação de equipamento do jogador selecionado, ao lado do alvo do jogo no topo da tela. Para qualquer jogador, só inimigos ou desligado (Configurações). Requer o medidor 2.1.25.",
+    "ru": "Метка цели: боевая мощь и оценка снаряжения выбранного игрока рядом с целью в игре, вверху экрана. Для любых игроков, только врагов или выключено (Настройки). Нужен метр 2.1.25.",
+    "zh-Hant": "目標圖釘：在畫面上方、遊戲目標旁顯示你選取的玩家的戰鬥力與裝備評分。可選任何玩家、僅敵人或關閉（設定）。需要計量器 2.1.25。",
+    "zh-Hans": "目标图钉：在屏幕上方、游戏目标旁显示你选中的玩家的战斗力和装备评分。可选任何玩家、仅敌人或关闭（设置）。需要计量器 2.1.25。"
+  },
+  {
     "version": "0.7.2",
     "en": "Arena match found also for the Arena of Tactics.",
     "ko": "전략의 투기장에서도 투기장 매칭 알림이 옵니다.",
@@ -50,18 +63,5 @@
     "ru": "Новые эмблемы классов.",
     "zh-Hant": "新的職業紋章。",
     "zh-Hans": "新的职业纹章。"
-  },
-  {
-    "version": "0.6.0",
-    "en": "Rankings in the PvP tab: your place and points in the Abyss, Arena of Solitude and Arena of Cooperation rankings, with the points gained since the reset, as the game's Ranking window last showed them.",
-    "ko": "PvP 탭의 랭킹: 어비스, 고독의 투기장, 협력의 투기장 랭킹에서 내 순위와 점수, 초기화 후 얻은 점수를 게임의 랭킹 창에 마지막으로 표시된 대로 보여 줍니다.",
-    "ja": "PvPタブにランキング：アビス、孤独の闘技場、協力の闘技場のランキングでの順位とポイント、リセット後に得たポイントを、ゲームのランキング画面に最後に表示された値で表示します。",
-    "de": "Ranglisten im PvP-Tab: dein Platz und deine Punkte in den Ranglisten von Abyss, Arena der Stille und Arena der Kooperation, mit den seit dem Zurücksetzen gewonnenen Punkten, so wie das Ranglisten-Fenster des Spiels sie zuletzt zeigte.",
-    "fr": "Classements dans l’onglet PvP : votre rang et vos points dans les classements des Abysses, de l’Arène de solitude et de l’Arène de coopération, avec les points gagnés depuis la réinitialisation, tels que la fenêtre Classement du jeu les a affichés en dernier.",
-    "es": "Clasificaciones en la pestaña PvP: tu puesto y tus puntos en las clasificaciones del Abismo, la Arena de Soledad y la Arena de Cooperación, con los puntos ganados desde el reinicio, tal como los mostró por última vez la ventana de Clasificación del juego.",
-    "pt": "Rankings na aba PvP: sua posição e seus pontos nos rankings do Abismo, da Arena da Solidão e da Arena da Cooperação, com os pontos ganhos desde o reinício, como a janela de Ranking do jogo os mostrou pela última vez.",
-    "ru": "Рейтинги во вкладке PvP: ваше место и очки в рейтингах Бездны, Арены одиночества и Арены сотрудничества и очки, набранные после сброса, как их в последний раз показало окно рейтинга в игре.",
-    "zh-Hant": "PvP 分頁新增排名：你在深淵、孤獨競技場與協力競技場排名中的名次與分數，以及重設後獲得的分數，依遊戲排名視窗最後一次顯示的數值。",
-    "zh-Hans": "PvP 页新增排名：你在深渊、孤独竞技场与协力竞技场排名中的名次与分数，以及重置后获得的分数，依游戏排名窗口最后一次显示的数值。"
   }
 ]

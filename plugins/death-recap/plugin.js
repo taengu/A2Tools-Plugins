@@ -21,7 +21,7 @@ const el = (tag, cls, text) => {
 };
 const L = globalThis.RecapLogic;
 
-const DEFAULTS = { style: "toast", hideAfter: 10, size: "1" };
+const DEFAULTS = { style: "toast", hideAfter: 10, size: "1", targetPin: "players" };
 let prefs = { ...DEFAULTS };
 let history = [];
 let tab = "pvp";
@@ -320,6 +320,83 @@ async function showPopup(h) {
   if (secs > 0) popupTimer = setTimeout(closePopup, secs * 1000);
 }
 
+// ----- The target pin -----
+
+// The player you have selected (meter 2.1.25 on, "target"): their class,
+// level, combat power and gear score in a small widget at the top of the
+// screen, beside where the game shows its target. Shown for players only;
+// for enemies only, or not at all, as set.
+const PIN_SIZE = [300, 58]; // CSS px, with room for its shadow
+let pinNow = null;
+let pinOpen = false;
+let target = null;
+
+function pinData(t) {
+  return {
+    kind: "target",
+    side: t.side || "",
+    name: t.name || "",
+    icon: classFile(t.class),
+    className: className(t.class),
+    level: t.level ? words.lv(t.level) : "",
+    legion: t.legion || "",
+    server: serverName(t.serverId),
+    cp: t.combatPower ? L.cpText(t.combatPower, lang) : "–",
+    cpLabel: words.cp,
+    gs: num(t.gearScore),
+    gsLabel: words.gs,
+  };
+}
+
+const pinWanted = (t) =>
+  prefs.targetPin !== "off" && !!t?.player && !!(t.combatPower || t.gearScore) && (prefs.targetPin !== "enemies" || t.side === "enemy");
+
+// Its first place: left of the game's target bar, which sits centred at the
+// top of the screen about 0.35 of the screen's height wide (measured on the
+// game at 1434 px high), its name about 3% down. Moved by the player, it
+// stays where they put it.
+async function placePinFirst() {
+  if (await a2.storage.get("targetPinPlaced").catch(() => true)) return;
+  if (typeof a2.widgets.place !== "function") return;
+  const dpr = window.devicePixelRatio || 1;
+  const s = window.screen || {};
+  const width = (s.width || 1920) * dpr;
+  const height = (s.height || 1080) * dpr;
+  const left = (s.left ?? s.availLeft ?? 0) * dpr;
+  const top = (s.top ?? s.availTop ?? 0) * dpr;
+  const pinWidth = PIN_SIZE[0] * dpr;
+  const x = Math.round(left + width / 2 - height * 0.185 - pinWidth);
+  const y = Math.round(top + height * 0.018);
+  await a2.widgets.place("target", { x: Math.max(left, x), y }).catch(() => {});
+  await a2.storage.set("targetPinPlaced", true).catch(() => {});
+}
+
+async function showPin(t) {
+  target = t;
+  if (!pinWanted(t)) {
+    if (pinNow) {
+      pinNow = null;
+      a2.widgets.send("target", { kind: "target", hide: true }).catch(() => {});
+    }
+    return;
+  }
+  if (!pinOpen) {
+    await a2.widgets.open("target", { width: PIN_SIZE[0], height: PIN_SIZE[1] }).catch(() => {});
+    pinOpen = true;
+    await placePinFirst();
+  }
+  pinNow = pinData(t);
+  a2.widgets.send("target", pinNow).catch(() => {});
+}
+
+async function closePin() {
+  pinNow = null;
+  pinOpen = false;
+  await a2.widgets.close("target").catch(() => {});
+}
+
+a2.on("target", (t) => showPin(t));
+
 // A made-up death to place the popup by, when none is kept yet.
 const SAMPLE = {
   at: Date.now(), name: "NotYourSnack", serverId: 2304, legion: "DISSONATA", class: "gladiator", level: 45, gs: 2783, cp: 170738, rank: 10,
@@ -339,7 +416,12 @@ a2.on("deathRecap", async (recap) => {
   render();
   showPopup(history[0]);
 });
-a2.on("widget-message", async ({ data }) => {
+a2.on("widget-message", async ({ name, data }) => {
+  if (name === "target") {
+    if (data?.hello) a2.widgets.send("target", pinNow || { kind: "target", hide: true }).catch(() => {});
+    else if (data?.open) a2.window?.show?.();
+    return;
+  }
   if (data?.dismiss) {
     await closePopup();
     return;
@@ -360,6 +442,7 @@ a2.on("language", (code) => {
   translate();
   kdaTranslate(lang);
   render();
+  if (pinNow) showPin(target);
 });
 
 for (const b of document.querySelectorAll(".tabs [role=tab]")) b.addEventListener("click", () => setTab(b.dataset.tab));
@@ -389,11 +472,15 @@ for (const b of document.querySelectorAll(".tallyBy button")) {
     renderTally();
   });
 }
-for (const key of ["style", "hideAfter", "size"]) {
+for (const key of ["style", "hideAfter", "size", "targetPin"]) {
   $(`.${key}`).addEventListener("change", async () => {
     prefs[key] = key === "hideAfter" ? Number($(`.${key}`).value) : $(`.${key}`).value;
     await a2.storage.set("prefs", prefs).catch(() => {});
     if (prefs.style === "off") closePopup();
+    if (key === "targetPin") {
+      if (prefs.targetPin === "off") closePin();
+      else showPin(target);
+    }
   });
 }
 $(".test").addEventListener("click", () => {
@@ -891,6 +978,7 @@ K(".kdaSpreeAt").addEventListener("change", (e) => {
   $(".style").value = prefs.style;
   $(".hideAfter").value = String(prefs.hideAfter);
   $(".size").value = String(prefs.size);
+  $(".targetPin").value = prefs.targetPin;
   translate();
   setTab("pvp");
   // Only now the meter hands over the events it kept: the saved counts are in.

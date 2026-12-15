@@ -80,6 +80,7 @@ A plugin runs in a sandboxed frame with no network, no access to the meter, and 
 | `events:loot-rolls` | See Dice Roll loot: the item, who rolled what, and who won it |
 | `events:black-market` | See the Black Cloud Merchants' stock when the player opens their shop |
 | `events:kda` | Count the player's kills, assists and deaths against players, naming the players they kill or help kill |
+| `events:target` | See whom the player has targeted: a player's name, class, level, gear score and combat power (meter 2.1.25 on) |
 | `events:death-recap` | After a player kills the player: who they were and the damage they did |
 | `feed:boss-timers` | Read the field boss timers and Abyss siege state players share through a2tools.app |
 | `fps` | Show the game's frame rate (on Windows, the meter asks to run as administrator for it) |

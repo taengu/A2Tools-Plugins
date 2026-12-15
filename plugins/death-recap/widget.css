@@ -97,3 +97,33 @@ body { display: flex; align-items: center; justify-content: center; }
 .card.arena .stats, .card.arena .extra { display: none; }
 .card.arena { border-left: 4px solid #f2c94c; }
 .card.arena .name { color: #f2c94c; }
+
+/* The target pin: right-aligned in its window, beside the game's target bar,
+   so a longer name grows away from it. Its left edge says the side. */
+body.pinPage { justify-content: flex-end; padding-right: 4px; box-sizing: border-box; }
+.pin {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 292px;
+  padding: 5px 10px 5px 7px;
+  background: #0e1420;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid #8fa3b8;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+.pin[data-side="enemy"] { border-left-color: #ef6b6b; }
+.pin[data-side="ally"] { border-left-color: #6fd08c; }
+.pinIcon { width: 34px; height: 34px; flex: 0 0 auto; }
+.pinBody { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pinTitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pinName { font-family: "Bahnschrift", "Segoe UI", sans-serif; font-weight: 600; font-size: 15px; }
+.pin[data-side="enemy"] .pinName { color: #ffb3b3; }
+.pinLevel { font-size: 12px; color: #b8c4d2; }
+.pinStats { display: flex; align-items: center; gap: 12px; white-space: nowrap; font-weight: 700; font-size: 14px; }
+.pinStats img { height: 16px; width: auto; vertical-align: middle; margin-right: 4px; }
+.pinCp { color: #4fe8f2; }
+.pinGs { color: #f1e9d6; }

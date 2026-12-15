@@ -73,6 +73,8 @@ a2.ready()                            // once your handlers are set: queued even
 "lootRoll"         // Dice Roll loot: open, rolls, passes, winner                 (events:loot-rolls)
 "blackMarket"      // the Black Cloud Merchants' stock when a tab opens           (events:black-market)
 "kda"              // kill, assist, death, Abyss Points, Abyss entered/left       (events:kda)
+"target"           // what you selected: { entityId, player, name, class, level, gearScore,
+                   //   combatPower, legion, serverId, abyssGrade, side } (events:target, meter 2.1.25 on)
 "deathRecap"       // who killed you and what they did                            (events:death-recap)
 "bossMap" "bossLive" "abyss"  // field boss timers, Abyss artifacts               (feed:boss-timers)
 "fps"              // after a2.watchFps(true)                                     (fps)
