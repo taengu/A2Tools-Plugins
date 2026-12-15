@@ -4,6 +4,10 @@
 // 2026-10-20):
 //   01 38  you used a skill: its id (a variant of the skill, e.g. 14060010 for
 //          base 14060000; the base is the cooldown's group).
+//   02 38  a skill cast, yours only (the meter passes on no one else's): your
+//          skills' are 01 38's again, so only a passive's proc is taken from
+//          it (skills.js proc: Blood Absorption's heal at 50% HP, 11730008,
+//          which no 01 38 or cooldown list ever names).
 //   47 38  cooldowns: a list of (group, ms left). One entry when something
 //          changed a cooldown (a reset reads 0), the first of them after a
 //          use giving the whole cooldown; for some classes every group at
@@ -24,6 +28,7 @@
 // (not those cooldown reduction leaves alone, skills.js noCdr). A held skill
 // (skills.js held) sends no 01 38: its cooldown starts with its first 47 38
 // entry. A variant with charges (skills.js ch) is counted down per charge.
+// A passive's proc (skills.js proc) is timed like a skill, from its cast.
 const $ = (s) => document.querySelector(s);
 const DATA = window.COOLDOWN_DATA || { classes: {}, buffs: {} };
 // Crowd control (debuffs by kind) and buff stack limits (controls.js).
@@ -37,13 +42,14 @@ for (const [cls, c] of Object.entries(DATA.classes || {})) {
 }
 // The skills a class lists: none under 1.5 s (Dodge, a held skill's later
 // stages), and one of each name, the longest (Cold Storm's 8 s and 0.3 s
-// follow-ups share its name).
+// follow-ups share its name). A passive's proc is a name of its own: Blood
+// Absorption's 60 s heal mustn't take the place of the 40 s skill.
 const LISTED = {};
 for (const [cls, c] of Object.entries(DATA.classes || {})) {
   const byName = new Map();
   for (const s of c.skills || []) {
     if (s.cd < 1500) continue;
-    const name = s.n?.en || s.g;
+    const name = `${s.proc ? "proc:" : ""}${s.n?.en || s.g}`;
     const had = byName.get(name);
     if (!had || s.cd > had.cd) byName.set(name, s);
   }
@@ -51,6 +57,10 @@ for (const [cls, c] of Object.entries(DATA.classes || {})) {
   LISTED[cls] = (c.skills || []).filter((s) => keep.has(s));
 }
 const listed = (g) => (LISTED[SKILLS.get(g)?.cls] || []).some((s) => s.g === g);
+
+// A passive's procs (skills.js proc): the proc's skill id -> the passive's id.
+const PROCS = new Map();
+for (const s of SKILLS.values()) for (const id of s.proc || []) PROCS.set(id, s.g);
 
 const groupOf = (skill) => {
   const v = DATA.variants && DATA.variants[skill];
@@ -379,6 +389,9 @@ function onSkill(data, at) {
   if (!g) return;
   const s = SKILLS.get(g);
   if (!s.cd) return;
+  // A passive's cooldown is its proc's: its other triggered skills (Blood
+  // Absorption's heal on every hit, 11730007) don't start it.
+  if (s.proc && !s.proc.includes(Number(data.skill))) return;
   took(g, at);
   // Its specialisations, which the cast names: a change of them is a new
   // cooldown, so what was learnt of the old one goes.
@@ -451,6 +464,13 @@ function onSkill(data, at) {
   live.cd.set(g, { start: at, end: at + cooldownOf(g) });
   saveMine();
   changed();
+}
+
+// A cast of yours (02 38): a passive's proc starts its cooldown, as a use.
+// Every other skill's use came as an 01 38 already.
+function onCast(data, at) {
+  const id = Number(data.skill);
+  if (PROCS.has(id)) onSkill({ skill: id }, at);
 }
 
 function onCooldowns(data, at) {
@@ -1413,8 +1433,8 @@ function renderSkills() {
       };
       return row({
         id: `s${g}`, icon: s.icon, name: skillName(g),
-        time: ch ? `${ch.max} × ≈ ${seconds(ch.per)}` : `${measured || hasCdr() ? "" : "≈ "}${seconds(cooldownOf(g))}`,
-        timeTitle: ch ? words.base : measured ? words.learned : hasCdr() ? words.sheet : words.base,
+        time: ch ? `${ch.max} × ≈ ${seconds(ch.per)}` : `${measured || hasCdr() || s.proc ? "" : "≈ "}${seconds(cooldownOf(g))}`,
+        timeTitle: s.proc ? words.proc : ch ? words.base : measured ? words.learned : hasCdr() ? words.sheet : words.base,
         shown: o.show, onShow: (on) => set("show", on),
         options: [
           barChoice(skillBarId(o), (v) => set("bar", v)),
@@ -1721,6 +1741,7 @@ const atOf = (meta) => (meta && typeof meta.at === "number" ? meta.at : Date.now
 a2.on("decoded:skill-used", (d, meta) => onSkill(d, atOf(meta)));
 // A held skill's release (a Cleric's Bolt: 1E 38, never an 01 38) is its use.
 a2.on("decoded:skill-released", (d, meta) => onSkill(d, atOf(meta)));
+a2.on("decoded:skill-cast", (d, meta) => onCast(d, atOf(meta)));
 a2.on("decoded:cooldowns", (d, meta) => onCooldowns(d, atOf(meta)));
 a2.on("decoded:buff-added", (d, meta) => onBuffAdded(d, atOf(meta)));
 a2.on("decoded:buff-changed", (d, meta) => onBuffChanged(d, atOf(meta)));

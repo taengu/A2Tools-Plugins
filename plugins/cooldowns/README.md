@@ -18,15 +18,18 @@ The game works cooldowns out itself, so nothing in its traffic says how long a s
 | Opcode | What it is |
 | --- | --- |
 | `01 38` | You used a skill: its id (a variant of the skill; its cooldown group is the base, see `skills.js` `variants`). |
+| `02 38` | A skill cast, yours only (`"self": "caster"`): `<caster varint> 00 <skill u32>`. Your skills come as `01 38` too, so only a passive's proc is taken from it (`skills.js` `proc`): it sends no `01 38` and no list entry. |
 | `47 38` | Cooldowns: a list of (group, ms left). One entry when something changed a cooldown (0: it was reset); every group at once now and then. |
 | `2A 38`, `2B 38`, `2C 38` | A buff on you added, changed, removed (`capture/abnormal.rs` in the meter has the layout). Debuffs come too: those in `controls.js` are crowd control. A stacking buff is one instance per stack; its stacks are the live ones, its limit at most. |
 | `00 8D` | Your resources: `<entity> <head> <n> (<type u8> <value u32>)*`, type = EResource + 1 (HP 1, MP 2, FP 6, their maximums 8, 9, 13), in hundredths. Head 1 a change, head 3 the whole sheet at login, the only one with the maximums: they are kept per character and raised to any value above them (`capture/flight_power.rs` in the meter). |
 
 A skill starts at the game's base time (Skill table `NeedCoolTime`, shown with ≈). Whenever a full list arrives, the time since you used a skill plus the time it has left is its real cooldown, with your cooldown reduction in it (a Sorcerer's 60 s skills ran 27.8 s). The median of the last five is kept, per character. A measurement is dropped when the skill was reset meanwhile, or was used again without `01 38` (not every use sends it: the list then shows it ready, or with more left than it should have). Skills not yet measured scale by how far the measured ones are below base.
 
+A passive's proc with a cooldown of its own is a skill too, under the passive's id: Blood Absorption's heal at 50% HP (Gladiator, 11730008) has 60 s, from its cast. Its time is the table's (a TriggerSkill effect's third value), which cooldown reduction leaves alone (`noCdr`). Which passives are listed is `PROCS` in `build_skills.py`, each checked in a capture first.
+
 ## Data
 
-`skills.js` and `icons/` are built by `tools/cooldowns/build_skills.py` from the game's Skill and SkillAbnormal tables and the meter's skill and buff names:
+`skills.js` and `icons/` are built by `tools/cooldowns/build_skills.py` from the game's Skill, SkillAbnormal and SkillAbnormalEffect tables and the meter's skill and buff names:
 
 ```
 python tools/cooldowns/build_skills.py --tables <extractor>/Output/AION2/Content/Data/Table

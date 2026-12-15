@@ -1,7 +1,7 @@
 {
   "id": "cooldowns",
   "name": "Cooldowns",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "apiVersion": 2,
   "author": "A2 Tools",
   "description": "Your skill cooldowns and buffs on bars of your own over the game (square or round icons, or timer bars), with presets per class, crowd control on you as a banner, your HP and mana, and a sound or your skill's name spoken when one is ready.",
@@ -12,6 +12,7 @@
     "events:character",
     "decoder:skill-used",
     "decoder:skill-released",
+    "decoder:skill-cast",
     "decoder:cooldowns",
     "decoder:buff-added",
     "decoder:buff-changed",
@@ -59,6 +60,25 @@
       "fields": [
         {
           "type": "skip:3"
+        },
+        {
+          "name": "skill",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "skill-cast",
+      "opcode": "02 38",
+      "self": "caster",
+      "immediate": true,
+      "fields": [
+        {
+          "name": "caster",
+          "type": "varint"
+        },
+        {
+          "type": "skip:1"
         },
         {
           "name": "skill",

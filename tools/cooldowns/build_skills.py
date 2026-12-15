@@ -14,6 +14,8 @@ Reads (client tables under AION2/Content/Data/Table):
                       and each variant's own cooldown where its specialisations change
                       it (Power of the Storm 120 s, its variants 90 s)
   SkillAbnormal.json  buffs: AbnormalType Buff with bAbnormalIconView
+  SkillAbnormalEffect.json  the procs of the passives in PROCS: a TriggerSkill*
+                      effect's proc skill and its cooldown
 Names come from the meter's own translations (src/data/i18n/skills and
 abnormals, by id); buffs have no Chinese, so they fall back to English.
 
@@ -75,6 +77,19 @@ SWAPPED = {"ICON_GL_SKILL_024": "ICON_GL_SKILL_040", "ICON_GL_SKILL_040": "ICON_
 PINNED = {17270000: "ICON_CL_SKILL_026", 17280000: "ICON_CL_SKILL_027",
           17290000: "ICON_CL_SKILL_028", 17300000: "ICON_CL_SKILL_029",
           17770000: "ICON_CL_SKILL_Passive_006", 17790000: "ICON_GL_SKILL_Passive_009"}
+# Passives whose proc has a cooldown of its own, timed like a skill under the
+# passive's id: a TriggerSkill* effect of its abnormal (SkillAbnormalEffect)
+# names the proc's skill and, as its third value, the proc's cooldown in ms.
+# The proc's cast (02 38, your own entity, the proc's skill id; never an
+# 01 38, never in the cooldown list) starts it. Cooldown reduction leaves a
+# proc's cooldown alone: a Cleric's 5 s procs (17800001) came 5.1 s apart at
+# the least under a -6.7% sheet. Listed by hand, each checked in a capture
+# first, and only procs of PROC_MIN_MS and more (the 1 s on-hit ones aren't
+# worth a bar):
+# - Blood Absorption (Gladiator): the 41% HP heal at 50% HP or less,
+#   11730008, 60 s (Hirai, 2026-12-16).
+PROCS = {11730000}
+PROC_MIN_MS = 10000
 
 
 def rows(tables, name):
@@ -208,6 +223,32 @@ def main():
             s["held"] = True
         classes[prefix]["skills"].append(s)
 
+    # Passives' procs (PROCS): the passive's own id, name and icon, the
+    # proc's cooldown, and the proc skill ids whose cast starts it.
+    triggers = {}  # abnormal id -> [(proc skill id, ms)]
+    for r in rows(args.tables, "SkillAbnormalEffect.json"):
+        v = r.get("Values") or []
+        if r["AbnormalEffectType"].startswith("EAbnormalEffectType::TriggerSkill") and len(v) >= 3:
+            try:
+                triggers.setdefault(r["AbnormalId"]["Value"], []).append((int(v[0]), int(v[2])))
+            except ValueError:
+                pass
+    for pid in sorted(PROCS):
+        r = by_id[pid]
+        m = re.match(r"STR_SKILL_PC_([A-Z]+)_", r["SkillString_Key"])
+        prefix, _ = CLASSES[m.group(1)]
+        found = [t for e in r.get("SkillEffectTimeDataList") or []
+                 for t in triggers.get(e["SkillEffectGroupId"]["Value"], []) if t[1] >= PROC_MIN_MS]
+        n = named(skill_names, str(pid))
+        if not found or not n:
+            print(f"no proc or name: {pid}", file=sys.stderr)
+            continue
+        icon = PINNED.get(pid) or stem(r["SkillIcon"])
+        icons.add(icon)
+        classes[prefix]["skills"].append({"g": pid, "cd": max(ms for _, ms in found), "icon": icon, "n": n,
+                                          "noCdr": True, "proc": sorted({sid for sid, _ in found})})
+        classes[prefix]["skills"].sort(key=lambda s: s["g"])
+
     buff_names = names(args.meter, "abnormals")
     buffs = {}
     for r in rows(args.tables, "SkillAbnormal.json"):
@@ -279,7 +320,8 @@ def main():
           "// cd = the table's base cooldown in ms, icon = a key of COOLDOWN_ICONS (icons.js), n = names;\n"
           "// where the tables have them: ch = {skill id: [charges, ms per charge]} (the variants with\n"
           "// charges), vc = {skill id: ms} (a variant whose specialisations change the cooldown),\n"
-          "// noCdr = cooldown reduction doesn't apply, held = a held (charged) skill.\n"
+          "// noCdr = cooldown reduction doesn't apply, held = a held (charged) skill,\n"
+          "// proc = a passive's proc: the skill ids whose cast (02 38) starts its cooldown.\n"
           "// variants: skill ids whose group isn't id - id % 10000. buffs[abnormal]: t indexes buffNames.\n"
           "window.COOLDOWN_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
     (OUT / "skills.js").write_text(js, encoding="utf-8", newline="\n")

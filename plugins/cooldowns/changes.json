@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.9",
+    "en": "Gladiator: Blood Absorption's heal at 50% HP shows its 60 s cooldown from when it triggers. Tick the passive Blood Absorption on the Skills tab.",
+    "ko": "검성: 피의 흡수가 HP 50%에서 회복할 때부터 60초 재사용 대기시간을 표시합니다. 스킬 탭에서 패시브 피의 흡수를 체크하세요.",
+    "ja": "グラディエーター：血の吸収がHP50%で回復した時から、60秒の再使用時間を表示します。スキルタブでパッシブの血の吸収にチェックを入れてください。",
+    "de": "Gladiator: Die Heilung von Blutabsorption bei 50% LP zeigt ihre Abklingzeit von 60 s ab dem Auslösen. Die passive Blutabsorption im Reiter Fertigkeiten anhaken.",
+    "fr": "Gladiateur : le soin de Drain de sang à 50 % de PV affiche son temps de recharge de 60 s dès qu'il se déclenche. Cochez le Drain de sang passif dans l'onglet Compétences.",
+    "es": "Gladiador: la curación de Absorción de sangre al 50% de PV muestra su reutilización de 60 s desde que se activa. Marca la Absorción de sangre pasiva en la pestaña Habilidades.",
+    "pt": "Gladiador: a cura de Absorção de Sangue com 50% de PV mostra a recarga de 60 s a partir de quando é ativada. Marque a Absorção de Sangue passiva na aba Habilidades.",
+    "ru": "Гладиатор: лечение «Вампира» при 50% HP показывает откат 60 с с момента срабатывания. Отметьте пассивный «Вампир» на вкладке умений.",
+    "zh-Hant": "劍聖：血之吸收在 HP 50% 時的治療，自觸發起顯示 60 秒冷卻。在技能分頁勾選被動的血之吸收。",
+    "zh-Hans": "剑圣：血之吸收在 HP 50% 时的治疗，自触发起显示 60 秒冷却。在技能分页勾选被动的血之吸收。"
+  },
+  {
     "version": "0.3.8",
     "en": "Templar: Judgment's window (the 2 or 3 s some skills open it for) can be shown on the buff bar and on the skill: tick Judgment on the Buffs tab.",
     "ko": "수호성: 일부 스킬이 심판을 2초 또는 3초 동안 열어 주는 시간을 버프 바와 스킬 위에 표시할 수 있습니다. 버프 탭에서 심판을 체크하세요.",
@@ -50,18 +63,5 @@
     "ru": "На вас: полоса HP показывает ваше HP, полоса MP — ману (раньше полоса HP показывала ману). Для HP нужен метр 2.1.13.",
     "zh-Hant": "自身：HP 條顯示你的 HP，MP 條顯示你的魔力（之前 HP 條顯示的是魔力）。HP 需要 2.1.13 版計量器。",
     "zh-Hans": "自身：HP 条显示你的 HP，MP 条显示你的魔力（之前 HP 条显示的是魔力）。HP 需要 2.1.13 版计量器。"
-  },
-  {
-    "version": "0.3.3",
-    "en": "Pin any buff as its own widget to place anywhere. The buffs under your HP bars can go left, right, up or down, with a limit on how many show. Buffs sharing a name show the skill that gives them, or their id. New widgets no longer open empty on older meters.",
-    "ko": "버프를 각각 따로 고정해 원하는 곳에 둘 수 있습니다. HP 바 아래 버프는 왼쪽, 오른쪽, 위, 아래로 놓을 수 있고 표시 수를 제한할 수 있습니다. 이름이 같은 버프에는 주는 스킬이나 ID가 표시됩니다. 이전 미터에서 새 위젯이 비어 열리지 않습니다.",
-    "ja": "バフを個別にウィジェットとして固定し、好きな場所に置けるようになりました。HPバー下のバフは左・右・上・下に並べられ、表示数を制限できます。同じ名前のバフには付与するスキルかIDが表示されます。古いメーターで新しいウィジェットが空で開かなくなりました。",
-    "de": "Jeder Buff lässt sich einzeln als Widget anheften und frei platzieren. Die Buffs unter den HP-Balken gehen nach links, rechts, oben oder unten, mit einer Höchstzahl. Gleichnamige Buffs zeigen die Fertigkeit, die sie gibt, oder ihre ID. Neue Widgets öffnen auf älteren Metern nicht mehr leer.",
-    "fr": "Épinglez un buff comme widget à part, à placer où vous voulez. Les buffs sous les barres de PV vont à gauche, à droite, en haut ou en bas, avec un maximum. Les buffs de même nom montrent la compétence qui les donne, ou leur id. Les nouveaux widgets ne s'ouvrent plus vides sur les anciens meters.",
-    "es": "Fija cualquier mejora como widget propio, donde quieras. Las mejoras bajo las barras de PV van a la izquierda, derecha, arriba o abajo, con un máximo. Las mejoras con el mismo nombre muestran la habilidad que las da, o su id. Los widgets nuevos ya no se abren vacíos en medidores antiguos.",
-    "pt": "Fixe qualquer buff como widget próprio e coloque-o onde quiser. Os buffs sob as barras de HP vão para a esquerda, direita, cima ou baixo, com um máximo a mostrar. Buffs de mesmo nome mostram a habilidade que os dá, ou o id. Widgets novos não abrem mais vazios em medidores antigos.",
-    "ru": "Любой бафф можно закрепить отдельным виджетом в любом месте. Баффы под полосами HP идут влево, вправо, вверх или вниз, с ограничением их числа. У баффов с одинаковым именем видно умение, которое их даёт, или их id. Новые виджеты больше не открываются пустыми в старых версиях метра.",
-    "zh-Hant": "任何增益都能單獨固定成小工具，放在任何位置。HP 條下方的增益可向左、右、上、下排列，並限制顯示數量。同名增益會顯示給予它的技能或其 ID。舊版計量器上新開的小工具不再是空的。",
-    "zh-Hans": "任何增益都能单独固定成小部件，放在任意位置。HP 条下方的增益可向左、右、上、下排列，并限制显示数量。同名增益会显示给予它的技能或其 ID。旧版计量器上新开的小部件不再是空的。"
   }
 ]
