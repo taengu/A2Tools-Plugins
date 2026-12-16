@@ -1,7 +1,8 @@
 # Mantra Watch
 
-For Chanters. A small window with your mantras (Sprint Mantra, Undefeated
-Mantra): a green dot while one runs, and how many party members it reaches
+For Chanters. A small window with your Undefeated Mantra (Sprint Mantra was
+one until the 2026-12-16 patch made it Tempest's Call, a timed buff on you
+alone, so it is no longer watched): a green dot while one runs, and how many party members it reaches
 (+3). Green means your aura is currently observed, including pulses on allies.
 Blue means another Chanter supplies the effect on you while your own activity
 is not observed; your own toggle state remains unknown. If neither is
@@ -31,7 +32,7 @@ the meter knows isn't a Chanter there is no alert at all.
   yours reach the own-activity channel. A separate `self: on` decoder observes
   incoming coverage on you from another Chanter; it does not add your own uptime
   or party reach. A kind with bit 2 (the skill is there; `13` in the
-  captures), `q` 2, skills 1816xxxx and 1819xxxx.
+  captures), `q` 2, skills 1819xxxx.
   A gap of 2.2 s without either own activity or received coverage can alert.
   This is observed effect coverage, not authoritative toggle state.
 - `04 38`, a hit (`self: actor`): the start of the record (target, flags,

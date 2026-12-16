@@ -7,9 +7,11 @@
   // bit 2 says the record carries its skill (13 in the captures; a renewal
   // with another bit set is still a tick), and `q` 2 that it is re-applied
   // (0 is an effect left where it landed).
-  // Mantras are skills 1816xxxx (Sprint) and 1819xxxx (Undefeated); the last
-  // digits are the skill's level.
-  const MANTRAS = [1816, 1819];
+  // The mantra is Undefeated Mantra, skills 1819xxxx; the last digits are the
+  // skill's level. Sprint Mantra (1816xxxx) was one until the 2026-12-16 patch
+  // made it Tempest's Call, a timed buff on the caster alone (no toggle, no
+  // ticks on the party).
+  const MANTRAS = [1819];
   const mantraOf = (skill) => (MANTRAS.includes(Math.floor(skill / 10_000)) ? Math.floor(skill / 10_000) : null);
   function tickOf(d) {
     if (!d || !Number.isInteger(d.kind) || !(d.kind & 0x02) || d.q !== 2

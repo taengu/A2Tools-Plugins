@@ -106,7 +106,7 @@ function runtime() {
   const update = () => intervals[0]();
   const banner = () => elements.get(".banner");
   const row = (mantra) =>
-    elements.get(".mantras").children[mantra === 1816 ? 0 : 1];
+    elements.get(".mantras").children[0];
   return {
     context,
     elements,
@@ -126,11 +126,11 @@ test("own mantra pulses reaching an ally remain active when another Chanter supp
   const h = runtime();
   await h.flush();
   await h.emit("character", { name: "Tester", serverId: 1, class: "호법성" });
-  for (const mantra of [1816, 1819]) await h.packet(h.tick(mantra));
+  for (const mantra of [1819]) await h.packet(h.tick(mantra));
   await h.hit();
   for (const at of [BASE + 1000, BASE + 2000, BASE + 3000]) {
     h.setTime(at);
-    for (const mantra of [1816, 1819]) {
+    for (const mantra of [1819]) {
       await h.packet(h.tick(mantra, 2, 1));
       await h.packet(h.tick(mantra, 1, 2));
     }
@@ -139,24 +139,24 @@ test("own mantra pulses reaching an ally remain active when another Chanter supp
   }
   assert.equal(h.banner().hidden, true);
   assert.equal(h.shows.length, 0);
-  for (const mantra of [1816, 1819])
+  for (const mantra of [1819])
     assert.equal(h.row(mantra).flags.get("on"), true);
 });
 test("another Chanter covering you suppresses false off alarms without claiming your own toggle is on", async () => {
   const h = runtime();
   await h.flush();
   await h.emit("character", { name: "Tester", serverId: 1, class: "호법성" });
-  for (const mantra of [1816, 1819]) await h.packet(h.tick(mantra));
+  for (const mantra of [1819]) await h.packet(h.tick(mantra));
   await h.hit();
   for (const at of [BASE + 1000, BASE + 2000, BASE + 3000]) {
     h.setTime(at);
-    for (const mantra of [1816, 1819]) await h.packet(h.tick(mantra, 1, 2));
+    for (const mantra of [1819]) await h.packet(h.tick(mantra, 1, 2));
     await h.hit();
     h.update();
   }
   assert.equal(h.banner().hidden, true);
   assert.equal(h.shows.length, 0);
-  for (const mantra of [1816, 1819]) {
+  for (const mantra of [1819]) {
     assert.equal(h.row(mantra).flags.get("on"), false);
     assert.equal(h.row(mantra).flags.get("covered"), true);
     assert.match(
@@ -170,30 +170,30 @@ test("a genuine loss still alerts once, and a returned own pulse restores the gr
   const h = runtime();
   await h.flush();
   await h.emit("character", { name: "Tester", serverId: 1, class: "호법성" });
-  await h.packet(h.tick(1816));
+  await h.packet(h.tick(1819));
   await h.hit();
   h.setTime(BASE + 2300);
   await h.hit();
   h.update();
   assert.equal(h.banner().hidden, false);
-  assert.match(h.banner().textContent, /Sprint Mantra is off!/);
+  assert.match(h.banner().textContent, /Undefeated Mantra is off!/);
   assert.equal(h.shows.length, 1);
   h.update();
   assert.equal(h.shows.length, 1);
   h.setTime(BASE + 2400);
-  await h.packet(h.tick(1816, 2, 1));
+  await h.packet(h.tick(1819, 2, 1));
   h.update();
   assert.equal(h.banner().hidden, true);
-  assert.equal(h.row(1816).flags.get("on"), true);
+  assert.equal(h.row(1819).flags.get("on"), true);
 });
 test("peer coverage expires normally and cannot hide a later genuine observation gap", async () => {
   const h = runtime();
   await h.flush();
   await h.emit("character", { name: "Tester", serverId: 1, class: "호법성" });
-  await h.packet(h.tick(1816));
+  await h.packet(h.tick(1819));
   await h.hit();
   h.setTime(BASE + 1000);
-  await h.packet(h.tick(1816, 1, 2));
+  await h.packet(h.tick(1819, 1, 2));
   h.setTime(BASE + 3000);
   await h.hit();
   h.update();
@@ -207,65 +207,65 @@ test("a peer aura on someone else cannot enter the self coverage channel", async
   const h = runtime();
   await h.flush();
   await h.emit("character", { name: "Tester", serverId: 1, class: "호법성" });
-  await h.packet(h.tick(1816));
+  await h.packet(h.tick(1819));
   await h.hit();
   h.setTime(BASE + 3000);
-  await h.packet(h.tick(1816, 3, 2));
+  await h.packet(h.tick(1819, 3, 2));
   await h.hit();
   h.update();
   assert.equal(h.banner().hidden, false);
-  assert.equal(h.row(1816).flags.get("covered"), false);
+  assert.equal(h.row(1819).flags.get("covered"), false);
 });
 test("peer-only coverage never becomes your own activity, reach or fight uptime", async () => {
   const h = runtime();
   await h.flush();
   await h.emit("character", { name: "Tester", serverId: 1, class: "호법성" });
-  await h.packet(h.tick(1816, 1, 2));
+  await h.packet(h.tick(1819, 1, 2));
   await h.hit();
   for (const at of [BASE + 1000, BASE + 2000, BASE + 3000]) {
     h.setTime(at);
-    await h.packet(h.tick(1816, 1, 2));
+    await h.packet(h.tick(1819, 1, 2));
     await h.hit();
   }
-  assert.equal(h.row(1816).flags.get("on"), false);
-  assert.equal(h.row(1816).flags.get("covered"), true);
-  assert.equal(h.row(1816).querySelector(".reach").textContent, "");
-  assert.match(h.elements.get(".fight").textContent, /0% · 0%/);
+  assert.equal(h.row(1819).flags.get("on"), false);
+  assert.equal(h.row(1819).flags.get("covered"), true);
+  assert.equal(h.row(1819).querySelector(".reach").textContent, "");
+  assert.match(h.elements.get(".fight").textContent, /· 0%$/);
 });
-test("covering one mantra never masks the loss of the other", async () => {
-  const h = runtime();
-  await h.flush();
-  await h.emit("character", { name: "Tester", serverId: 1, class: "호법성" });
-  for (const mantra of [1816, 1819]) await h.packet(h.tick(mantra));
-  await h.hit();
-  for (const at of [BASE + 1000, BASE + 2000, BASE + 3000]) {
-    h.setTime(at);
-    await h.packet(h.tick(1816, 1, 2));
-    await h.hit();
-  }
-  assert.equal(h.banner().hidden, false);
-  assert.match(h.banner().textContent, /Undefeated/);
-  assert.doesNotMatch(h.banner().textContent, /Sprint/);
-});
-test("stale, missing, future and old out-of-order peer records cannot postpone a loss", async () => {
+test("Tempest's Call (1816, Sprint Mantra before the 2026-12-16 patch) is no mantra: no row, no alert", async () => {
   const h = runtime();
   await h.flush();
   await h.emit("character", { name: "Tester", serverId: 1, class: "호법성" });
   await h.packet(h.tick(1816));
   await h.hit();
+  for (const at of [BASE + 1000, BASE + 2000, BASE + 3000]) {
+    h.setTime(at);
+    await h.hit();
+  }
+  assert.equal(h.elements.get(".mantras").children.length, 1);
+  assert.equal(h.row(1819).flags.get("on"), false);
+  assert.equal(h.banner().hidden, true);
+  assert.equal(h.shows.length, 0);
+});
+test("stale, missing, future and old out-of-order peer records cannot postpone a loss", async () => {
+  const h = runtime();
+  await h.flush();
+  await h.emit("character", { name: "Tester", serverId: 1, class: "호법성" });
+  await h.packet(h.tick(1819));
+  await h.hit();
   h.setTime(BASE + 3000);
   for (const at of [undefined, NaN, BASE + 3001, BASE - 3000]) {
     if (at === undefined)
-      await h.emit("decoded:mantra-cover", h.tick(1816, 1, 2), NaN);
-    else await h.emit("decoded:mantra-cover", h.tick(1816, 1, 2), at);
+      await h.emit("decoded:mantra-cover", h.tick(1819, 1, 2), NaN);
+    else await h.emit("decoded:mantra-cover", h.tick(1819, 1, 2), at);
   }
   await h.hit();
   h.update();
   assert.equal(h.banner().hidden, false);
-  await h.packet(h.tick(1816, 1, 2));
+  await h.packet(h.tick(1819, 1, 2));
   assert.equal(h.banner().hidden, true);
   h.setTime(BASE + 3100);
-  await h.packet(h.tick(1816, 1, 2), BASE + 1000);
+  await h.packet(h.tick(1819, 1, 2), BASE + 1000);
   h.update();
   assert.equal(h.banner().hidden, true);
 });
@@ -273,14 +273,14 @@ test("changing characters clears peer coverage and rejects delayed previous-char
   const h = runtime();
   await h.flush();
   await h.emit("character", { name: "Tester", serverId: 1, class: "호법성" });
-  await h.packet(h.tick(1816, 1, 2));
+  await h.packet(h.tick(1819, 1, 2));
   h.setTime(BASE + 1000);
   await h.emit("character", { name: "Other", serverId: 1, class: "호법성" });
-  await h.packet(h.tick(1816, 1, 2), BASE);
-  await h.packet(h.tick(1816, 1, 1), BASE);
+  await h.packet(h.tick(1819, 1, 2), BASE);
+  await h.packet(h.tick(1819, 1, 1), BASE);
   h.update();
-  assert.equal(h.row(1816).flags.get("covered"), false);
-  assert.equal(h.row(1816).flags.get("on"), false);
+  assert.equal(h.row(1819).flags.get("covered"), false);
+  assert.equal(h.row(1819).flags.get("on"), false);
 });
 test("the ownership channels stay separately scoped to self caster and self recipient", () => {
   const m = JSON.parse(read("manifest.json"));

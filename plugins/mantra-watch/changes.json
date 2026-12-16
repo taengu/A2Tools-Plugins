@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.1.5",
+    "en": "Watches Undefeated Mantra only: the December 16 patch made Sprint Mantra into Tempest's Call, a timed buff on you alone, so it is no longer a mantra to keep up.",
+    "ko": "불패의 진언만 감시합니다. 12월 16일 패치로 질주의 진언이 폭풍의 주문(나에게만 거는 시간제 버프)이 되어 더 이상 유지할 진언이 아닙니다.",
+    "ja": "不敗のマントラのみを監視します。12月16日のパッチで疾走のマントラが暴風の呪文（自分だけにかかる時間制バフ）になり、維持するマントラではなくなりました。",
+    "de": "Beobachtet nur noch Invokation der Unbesiegbarkeit: Mit dem Patch vom 16. Dezember wurde Invokation des Sprints zu Sturmzauber, einem zeitlich begrenzten Buff nur auf dir.",
+    "fr": "Surveille uniquement le Mantra d'invincibilité : le patch du 16 décembre a fait du Mantra de sprint l'Appel de la tempête, un buff temporaire sur vous seul.",
+    "es": "Vigila solo la Proclama del invicto: el parche del 16 de diciembre convirtió la Proclama de esprint en Hechizo de tormenta, un beneficio temporal solo para ti.",
+    "pt": "Vigia só o Mantra do Imbatível: o patch de 16 de dezembro transformou o Mantra da Disparada em Feitiço da Tempestade, um buff temporário só em você.",
+    "ru": "Следит только за «Песнью непобедимости»: патч 16 декабря превратил «Заклятие ускорения» в «Заклинание урагана», временный бафф только на вас.",
+    "zh-Hant": "只監視不敗真言：12 月 16 日改版將疾走真言改為暴風咒語，只作用於自己的限時增益，不再是需要維持的真言。",
+    "zh-Hans": "只监视不败真言：12 月 16 日更新将疾走真言改为暴风咒语，只作用于自己的限时增益，不再是需要维持的真言。"
+  },
+  {
     "version": "0.1.4",
     "en": "Avoids false off alerts near other Chanters. Your pulses reaching allies count as activity; mantras received from another Chanter show separate coverage without claiming your own toggle is on.",
     "ko": "다른 호법성 근처에서 잘못된 꺼짐 알림이 뜨지 않도록 수정했습니다. 아군에게 닿은 내 진언도 활성 증거로 사용하며, 다른 호법성이 주는 효과는 내 토글이 켜졌다고 단정하지 않고 별도로 표시합니다.",

@@ -1,10 +1,10 @@
 {
   "id": "mantra-watch",
   "name": "Mantra Watch",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "apiVersion": 2,
   "author": "Nullception",
-  "description": "For Chanters: your mantras on or off, how many party members they reach, an alert the moment one drops in a fight, and each fight's uptime.",
+  "description": "For Chanters: your Undefeated Mantra on or off, how many party members it reaches, an alert the moment it drops in a fight, and each fight's uptime.",
   "permissions": [
     "storage",
     "events:character",

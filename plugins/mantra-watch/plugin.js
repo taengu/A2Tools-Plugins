@@ -1,21 +1,21 @@
-// Mantra Watch: your mantras on or off, how many party members each reaches,
-// an alert the moment one drops in a fight, and each fight's uptime.
+// Mantra Watch: your Undefeated Mantra on or off, how many party members it
+// reaches, an alert the moment it drops in a fight, and each fight's uptime.
 const { MANTRAS, tickOf, isFightHit, Fight, TICK_MS, DROP_MS, FIGHT_IDLE_MS, MIN_FIGHT_MS, LANDED_QUIET_MS, LOAD_QUIET_MS, BEFORE_FIGHT_MS } =
   globalThis.MantraLogic;
 const $ = (sel, root = document) => root.querySelector(sel);
 
 // The mantras' names in the meter's languages, from its skill list.
 const NAMES = {
-  de: { 1816: "Invokation des Sprints", 1819: "Invokation der Unbesiegbarkeit" },
-  en: { 1816: "Sprint Mantra", 1819: "Undefeated Mantra" },
-  es: { 1816: "Proclama de esprint", 1819: "Proclama del invicto" },
-  fr: { 1816: "Mantra de sprint", 1819: "Mantra d'invincibilité" },
-  ja: { 1816: "疾走のマントラ", 1819: "不敗のマントラ" },
-  ko: { 1816: "질주의 진언", 1819: "불패의 진언" },
-  pt: { 1816: "Mantra da Disparada", 1819: "Mantra do Imbatível" },
-  ru: { 1816: "Заклятие ускорения", 1819: "Песнь непобедимости" },
-  "zh-Hans": { 1816: "疾走真言", 1819: "不败真言" },
-  "zh-Hant": { 1816: "疾走真言", 1819: "不敗真言" },
+  de: { 1819: "Invokation der Unbesiegbarkeit" },
+  en: { 1819: "Undefeated Mantra" },
+  es: { 1819: "Proclama del invicto" },
+  fr: { 1819: "Mantra d'invincibilité" },
+  ja: { 1819: "不敗のマントラ" },
+  ko: { 1819: "불패의 진언" },
+  pt: { 1819: "Mantra do Imbatível" },
+  ru: { 1819: "Песнь непобедимости" },
+  "zh-Hans": { 1819: "不败真言" },
+  "zh-Hant": { 1819: "不敗真言" },
 };
 let lang = "en";
 const nameOf = (m) => (NAMES[lang] || NAMES.en)[m];
