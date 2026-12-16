@@ -85,13 +85,44 @@ test("05 switches and renames stay separate", () => {
   assert.deepEqual(copy(data.records.map(r => [r.key, L.latest(r, 0)[0]])), [[A, 1010], [B, 1500], [C, 1030]]);
 });
 
-test("06 exact day/week/month endpoints without nearest fallback", () => {
+test("06 exact day/week/month baselines take precedence", () => {
   const data = L.empty();
   for (const [n, v] of [[30, 900], [7, 1050], [1, 1190], [0, 1200]]) add(data, v, T - n * D);
   const r = data.records[0], deltas = () => copy(L.comparisons(r, 0).map(x => x.delta));
   assert.deepEqual(deltas(), [10, 150, 300]);
-  r.days.splice(2, 1);
-  assert.deepEqual(deltas(), [null, 150, 300]);
+});
+
+test("day 9 uses day 1 for both day 8 and day 2 without filling gaps", () => {
+  const data = L.empty();
+  add(data, 900, T);
+  add(data, 1200, T + 8 * D);
+  const before = copy(data);
+  const [daily, weekly, monthly] = L.comparisons(data.records[0], 0);
+  assert.deepEqual([daily.start, weekly.start], [L.day(T) + 7 * D, L.day(T) + D]);
+  assert.deepEqual([daily.delta, weekly.delta, monthly.delta], [300, 300, null]);
+  assert.deepEqual(copy(data), before);
+});
+
+test("each metric uses its own latest observation and skips unrelated rows", () => {
+  const data = L.empty();
+  add(data, [900, 100, null], T - 12 * D);
+  add(data, [950, null, null], T - 9 * D);
+  add(data, [null, 120, null], T - 8 * D);
+  add(data, [null, null, 41], T - 7 * D);
+  add(data, [980, null, 42], T - 2 * D);
+  add(data, [null, 150, null], T - D);
+  add(data, [1000, null, null], T);
+  const deltas = i => copy(L.comparisons(data.records[0], i).map(x => x.delta));
+  assert.deepEqual(deltas(0), [20, 50, null]);
+  assert.deepEqual(deltas(1), [30, 30, null]);
+  assert.deepEqual(deltas(2), [1, null, null]);
+});
+
+test("a missing baseline never borrows a later observation", () => {
+  const data = L.empty();
+  add(data, 900, T - 6 * D);
+  add(data, 1000, T);
+  assert.deepEqual(copy(L.comparisons(data.records[0], 0).map(x => x.delta)), [100, null, null]);
 });
 
 test("07 previous month clamps at February 28 or 29", () => {
@@ -101,6 +132,26 @@ test("07 previous month clamps at February 28 or 29", () => {
     add(data, 999, Date.UTC(year, 2, 31, 7));
     assert.equal(L.comparisons(data.records[0], 0)[2].delta, -1);
   }
+});
+
+test("previous month uses the last retained value before a clamped boundary", () => {
+  const data = L.empty();
+  add(data, 900, Date.UTC(2024, 1, 27, 12));
+  add(data, 950, Date.UTC(2024, 2, 1, 7));
+  add(data, 1000, Date.UTC(2024, 2, 31, 7));
+  const monthly = L.comparisons(data.records[0], 0)[2];
+  assert.equal(monthly.start, Date.UTC(2024, 1, 29, 7));
+  assert.equal(monthly.delta, 100);
+});
+
+test("the oldest retained baseline stops qualifying when it expires", () => {
+  const data = L.empty();
+  add(data, 900, T - 89 * D);
+  add(data, 1000, T);
+  const deltas = () => copy(L.comparisons(data.records[0], 0).map(x => x.delta));
+  assert.deepEqual(deltas(), [100, 100, 100]);
+  assert.equal(L.expire(data, T + D), true);
+  assert.deepEqual(deltas(), [null, null, null]);
 });
 
 test("08 timer cannot refresh a stale value or fabricate GS", async () => {

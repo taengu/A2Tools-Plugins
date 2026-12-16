@@ -37,10 +37,18 @@
     };
   }
 
-  function latest(record, i) {
+  function latestOnOrBefore(record, metricIndex, start) {
     const rows = record?.days || [];
-    for (let j = rows.length - 1; j >= 0; j--) if (rows[j][i + 1]) return rows[j][i + 1];
+    // A newer row may contain only other metrics.
+    for (let j = rows.length - 1; j >= 0; j--) {
+      const row = rows[j];
+      if (row[0] <= start && row[metricIndex + 1]) return row[metricIndex + 1];
+    }
     return null;
+  }
+
+  function latest(record, i) {
+    return latestOnOrBefore(record, i, Infinity);
   }
 
   function comparisons(record, i) {
@@ -50,7 +58,7 @@
     const y = d.getUTCFullYear(), m = d.getUTCMonth();
     const date = Math.min(d.getUTCDate(), new Date(Date.UTC(y, m, 0)).getUTCDate());
     return [end - DAY, end - 7 * DAY, Date.UTC(y, m - 1, date, 7)].map(start => {
-      const before = record.days.find(row => row[0] === start)?.[i + 1];
+      const before = latestOnOrBefore(record, i, start);
       return { start, end, delta: before ? pair[0] - before[0] : null };
     });
   }
