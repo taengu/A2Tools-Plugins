@@ -21,7 +21,7 @@ const el = (tag, cls, text) => {
 };
 const L = globalThis.RecapLogic;
 
-const DEFAULTS = { style: "toast", hideAfter: 10, size: "1", targetPin: "players" };
+const DEFAULTS = { style: "toast", hideAfter: 10, size: "1", targetPin: "players", popupOpacity: 100, pinOpacity: 50 };
 let prefs = { ...DEFAULTS };
 let history = [];
 let tab = "pvp";
@@ -267,6 +267,7 @@ function popupData(h) {
   return {
     style: prefs.style,
     scale: Number(prefs.size),
+    opacity: Number(prefs.popupOpacity ?? 100) / 100,
     killedBy: words.killedBy,
     name: h.name,
     icon: classFile(h.class),
@@ -339,6 +340,9 @@ function pinData(t) {
     icon: classFile(t.class),
     className: className(t.class),
     level: t.level ? words.lv(t.level) : "",
+    // Their Abyss rank in its place, the level only when it isn't known.
+    rank: rankName(t.abyssGrade, lang),
+    opacity: Number(prefs.pinOpacity ?? 50) / 100,
     legion: t.legion || "",
     server: serverName(t.serverId),
     cp: t.combatPower ? L.cpText(t.combatPower, lang) : "–",
@@ -353,22 +357,26 @@ const pinWanted = (t) =>
 
 // Its first place: left of the game's target bar, which sits centred at the
 // top of the screen about 0.35 of the screen's height wide (measured on the
-// game at 1434 px high), its name about 3% down. Moved by the player, it
+// game at 1434 px high), its name about 3% down, on the game's screen (the
+// meter says which: this window may be on another). Moved by the player, it
 // stays where they put it.
 async function placePinFirst() {
-  if (await a2.storage.get("targetPinPlaced").catch(() => true)) return;
+  if (await a2.storage.get("targetPinOnGame").catch(() => true)) return;
   if (typeof a2.widgets.place !== "function") return;
-  const dpr = window.devicePixelRatio || 1;
+  const game = typeof a2.widgets.screen === "function" ? await a2.widgets.screen().catch(() => null) : null;
+  const dpr = game?.scale || window.devicePixelRatio || 1;
   const s = window.screen || {};
-  const width = (s.width || 1920) * dpr;
-  const height = (s.height || 1080) * dpr;
-  const left = (s.left ?? s.availLeft ?? 0) * dpr;
-  const top = (s.top ?? s.availTop ?? 0) * dpr;
+  const width = game?.width || (s.width || 1920) * dpr;
+  const height = game?.height || (s.height || 1080) * dpr;
+  const left = game ? game.x : (s.left ?? s.availLeft ?? 0) * dpr;
+  const top = game ? game.y : (s.top ?? s.availTop ?? 0) * dpr;
   const pinWidth = PIN_SIZE[0] * dpr;
   const x = Math.round(left + width / 2 - height * 0.185 - pinWidth);
   const y = Math.round(top + height * 0.018);
   await a2.widgets.place("target", { x: Math.max(left, x), y }).catch(() => {});
-  await a2.storage.set("targetPinPlaced", true).catch(() => {});
+  // Kept as placed only when the meter said where the game is: otherwise
+  // this was a guess, made again next time.
+  if (game) await a2.storage.set("targetPinOnGame", true).catch(() => {});
 }
 
 async function showPin(t) {
@@ -381,9 +389,11 @@ async function showPin(t) {
     return;
   }
   if (!pinOpen) {
+    // Placed before it opens (a widget not open yet opens where it was
+    // placed), so it never shows first on another screen.
+    await placePinFirst();
     await a2.widgets.open("target", { width: PIN_SIZE[0], height: PIN_SIZE[1] }).catch(() => {});
     pinOpen = true;
-    await placePinFirst();
   }
   pinNow = pinData(t);
   a2.widgets.send("target", pinNow).catch(() => {});
@@ -471,6 +481,20 @@ for (const b of document.querySelectorAll(".tallyBy button")) {
     tallyBy = b.dataset.by;
     renderTally();
   });
+}
+// The backgrounds' opacity (0-100, in steps of 10): the card behind the
+// text, never the text or icons. Shown on the widget as it is dragged.
+for (const key of ["popupOpacity", "pinOpacity"]) {
+  $(`.${key}`).addEventListener("input", () => {
+    prefs[key] = Number($(`.${key}`).value);
+    $(`.${key}Out`).textContent = `${prefs[key]}%`;
+    if (key === "pinOpacity" && pinNow) showPin(target);
+    if (key === "popupOpacity" && popupNow) {
+      popupNow = { ...popupNow, opacity: prefs.popupOpacity / 100 };
+      a2.widgets.send("popup", popupNow).catch(() => {});
+    }
+  });
+  $(`.${key}`).addEventListener("change", () => a2.storage.set("prefs", prefs).catch(() => {}));
 }
 for (const key of ["style", "hideAfter", "size", "targetPin"]) {
   $(`.${key}`).addEventListener("change", async () => {
@@ -979,6 +1003,10 @@ K(".kdaSpreeAt").addEventListener("change", (e) => {
   $(".hideAfter").value = String(prefs.hideAfter);
   $(".size").value = String(prefs.size);
   $(".targetPin").value = prefs.targetPin;
+  for (const key of ["popupOpacity", "pinOpacity"]) {
+    $(`.${key}`).value = String(prefs[key]);
+    $(`.${key}Out`).textContent = `${prefs[key]}%`;
+  }
   translate();
   setTab("pvp");
   // Only now the meter hands over the events it kept: the saved counts are in.

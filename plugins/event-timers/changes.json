@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.13",
+    "en": "An opened Dimensional Invasion's pin says which one, short enough to fit: \"DI: Spirits\", \"DI: Sword\" or \"DI: Air Raid\".",
+    "ko": "열린 차원 침공의 핀이 어떤 침공인지 짧게 표시합니다: \"차원 침공: 정령\", \"차원 침공: 저주받은 검\", \"차원 침공: 공습\".",
+    "ja": "開放された次元侵攻のピンに、どの侵攻かを短く表示します：「次元侵攻: 精霊」「次元侵攻: 呪われた剣」「次元侵攻: 空襲」。",
+    "de": "Der Pin einer geöffneten Dimensionalen Invasion zeigt kurz, welche es ist: \"DI: Geister\", \"DI: Schwert\" oder \"DI: Luftangriff\".",
+    "fr": "L'épingle d'une Invasion dimensionnelle ouverte indique brièvement laquelle : « ID : Esprits », « ID : Épée » ou « ID : Raid aérien ».",
+    "es": "El pin de una Invasión dimensional abierta indica brevemente cuál es: «ID: Espíritus», «ID: Espada» o «ID: Asalto aéreo».",
+    "pt": "O pin de uma Invasão Dimensional aberta diz brevemente qual é: \"ID: Espíritos\", \"ID: Espada\" ou \"ID: Assalto aéreo\".",
+    "ru": "Метка открытого вторжения кратко показывает, какое оно: «Вторжение: Духи», «Вторжение: Меч» или «Вторжение: Налёт».",
+    "zh-Hant": "已開啟的次元進攻圖釘會簡短顯示是哪一種：「次元進攻: 精靈」、「次元進攻: 被詛咒的劍」或「次元進攻: 空襲」。",
+    "zh-Hans": "已开启的次元进攻图钉会简短显示是哪一种：“次元进攻: 精灵”、“次元进攻: 被诅咒的剑”或“次元进攻: 空袭”。"
+  },
+  {
     "version": "0.9.12",
     "en": "A world boss being fought is announced without \"go join\": the banner and the voice say only that it is being fought.",
     "ko": "전투 중인 월드 보스 알림에서 \"지금 합류하세요\"를 뺐습니다. 배너와 음성은 전투 중이라는 것만 알립니다.",
@@ -50,18 +63,5 @@
     "ru": "Легче: значок и строка наступающего события двигаются несколько секунд, затем остаются подсвеченными, а не двигаются до начала. Быстрее запуск: встроенный голос загружается только при использовании.",
     "zh-Hant": "更輕量：即將開始的活動圖示與列會動幾秒，之後保持醒目顯示，不再一直動到開始。 啟動更快：內建語音只在使用時載入。",
     "zh-Hans": "更轻量：即将开始的活动图标与行会动几秒，之后保持醒目显示，不再一直动到开始。 启动更快：内置语音只在使用时加载。"
-  },
-  {
-    "version": "0.9.8",
-    "en": "A click on an alert's icon stops its sound (as a right-click does). New: Fixed in place (Settings, under Lock icons): the icons can't be dragged but still take clicks.",
-    "ko": "알림 아이콘을 클릭하면 소리가 멈춥니다(오른쪽 클릭처럼). 새 기능: 위치 고정(설정, 아이콘 잠금 아래) — 아이콘을 끌어서 옮길 수 없지만 클릭은 됩니다.",
-    "ja": "通知のアイコンをクリックすると音が止まります（右クリックと同じ）。新機能：位置を固定（設定の「アイコンをロック」の下）— アイコンはドラッグで動かせませんが、クリックはできます。",
-    "de": "Ein Klick auf das Symbol eines Alarms stoppt seinen Ton (wie ein Rechtsklick). Neu: Fest an der Stelle (Einstellungen, unter Symbole sperren): Symbole lassen sich nicht ziehen, nehmen aber Klicks an.",
-    "fr": "Un clic sur l'icône d'une alerte coupe son son (comme un clic droit). Nouveau : Fixées sur place (Réglages, sous Verrouiller les icônes) : les icônes ne se déplacent plus mais restent cliquables.",
-    "es": "Un clic en el icono de una alerta detiene su sonido (como el clic derecho). Nuevo: Fijos en su sitio (Ajustes, bajo Bloquear los iconos): los iconos no se arrastran pero sí se pueden pulsar.",
-    "pt": "Um clique no ícone de um alerta para o som (como o clique direito). Novo: Fixos no lugar (Configurações, abaixo de Travar os ícones): os ícones não se arrastam, mas aceitam cliques.",
-    "ru": "Щелчок по значку оповещения останавливает звук (как правый щелчок). Новое: «Закрепить на месте» (Настройки, под «Зафиксировать значки»): значки нельзя перетащить, но по ним можно щёлкнуть.",
-    "zh-Hant": "點擊提醒圖示即可停止音效（與右鍵相同）。新增：固定位置（設定中「鎖定圖示」下方）—圖示無法拖曳，但仍可點擊。",
-    "zh-Hans": "点击提醒图标即可停止音效（与右键相同）。新增：固定位置（设置中「锁定图标」下方）—图标无法拖动，但仍可点击。"
   }
 ]

@@ -26,6 +26,7 @@ globalThis.RECAP_UI = {
     note: "Who killed you shows only after a death.",
     targetPin: "Target's gear score and combat power", pinPlayers: "Any player", pinEnemies: "Enemies only", pinOff: "Off",
     pinHelp: "Shown beside the game's target at the top of the screen. Drag it to move it.",
+    popupOpacity: "Popup background", pinOpacity: "Target pin background",
   },
   ko: {
     tabLast: "최근 사망", tabHistory: "기록", tabTally: "집계", tabSettings: "설정",
@@ -51,6 +52,7 @@ globalThis.RECAP_UI = {
     note: "처치한 플레이어는 사망한 뒤에만 표시됩니다.",
     targetPin: "대상의 장비 점수와 전투력", pinPlayers: "모든 플레이어", pinEnemies: "적만", pinOff: "끔",
     pinHelp: "화면 위쪽, 게임의 대상 옆에 표시됩니다. 끌어서 옮길 수 있습니다.",
+    popupOpacity: "알림 배경", pinOpacity: "대상 핀 배경",
   },
   ja: {
     tabLast: "直近の死亡", tabHistory: "履歴", tabTally: "集計", tabSettings: "設定",
@@ -76,6 +78,7 @@ globalThis.RECAP_UI = {
     note: "倒した相手は死亡した後だけ表示されます。",
     targetPin: "ターゲットの装備スコアと戦闘力", pinPlayers: "すべてのプレイヤー", pinEnemies: "敵のみ", pinOff: "オフ",
     pinHelp: "画面上部、ゲームのターゲット表示の横に出ます。ドラッグで移動できます。",
+    popupOpacity: "通知の背景", pinOpacity: "ターゲットピンの背景",
   },
   de: {
     tabLast: "Letzter Tod", tabHistory: "Verlauf", tabTally: "Statistik", tabSettings: "Einstellungen",
@@ -101,6 +104,7 @@ globalThis.RECAP_UI = {
     note: "Wer dich getötet hat, erscheint erst nach einem Tod.",
     targetPin: "Ausrüstungswert und Kampfkraft des Ziels", pinPlayers: "Alle Spieler", pinEnemies: "Nur Feinde", pinOff: "Aus",
     pinHelp: "Oben am Bildschirm neben dem Ziel des Spiels. Zum Verschieben ziehen.",
+    popupOpacity: "Hintergrund des Pop-ups", pinOpacity: "Hintergrund des Ziel-Pins",
   },
   fr: {
     tabLast: "Dernière mort", tabHistory: "Historique", tabTally: "Bilan", tabSettings: "Réglages",
@@ -126,6 +130,7 @@ globalThis.RECAP_UI = {
     note: "Qui vous a tué ne s'affiche qu'après une mort.",
     targetPin: "Score d'équipement et puissance de combat de la cible", pinPlayers: "Tous les joueurs", pinEnemies: "Ennemis seulement", pinOff: "Désactivé",
     pinHelp: "Affiché à côté de la cible du jeu, en haut de l'écran. Faites-le glisser pour le déplacer.",
+    popupOpacity: "Fond de la fenêtre surgissante", pinOpacity: "Fond de l'épingle de cible",
   },
   es: {
     tabLast: "Última muerte", tabHistory: "Historial", tabTally: "Recuento", tabSettings: "Ajustes",
@@ -151,6 +156,7 @@ globalThis.RECAP_UI = {
     note: "Quién te mató solo se muestra después de morir.",
     targetPin: "Puntuación de equipo y poder de combate del objetivo", pinPlayers: "Cualquier jugador", pinEnemies: "Solo enemigos", pinOff: "Desactivado",
     pinHelp: "Se muestra junto al objetivo del juego, arriba en la pantalla. Arrástralo para moverlo.",
+    popupOpacity: "Fondo del aviso", pinOpacity: "Fondo del pin del objetivo",
   },
   pt: {
     tabLast: "Última morte", tabHistory: "Histórico", tabTally: "Contagem", tabSettings: "Configurações",
@@ -176,6 +182,7 @@ globalThis.RECAP_UI = {
     note: "Quem te matou só aparece depois de uma morte.",
     targetPin: "Pontuação de equipamento e poder de combate do alvo", pinPlayers: "Qualquer jogador", pinEnemies: "Só inimigos", pinOff: "Desligado",
     pinHelp: "Aparece ao lado do alvo do jogo, no topo da tela. Arraste para mover.",
+    popupOpacity: "Fundo do pop-up", pinOpacity: "Fundo do pin do alvo",
   },
   ru: {
     tabLast: "Последняя смерть", tabHistory: "История", tabTally: "Итоги", tabSettings: "Настройки",
@@ -201,6 +208,7 @@ globalThis.RECAP_UI = {
     note: "Кто вас убил, показывается только после смерти.",
     targetPin: "Оценка снаряжения и боевая мощь цели", pinPlayers: "Любой игрок", pinEnemies: "Только враги", pinOff: "Выкл.",
     pinHelp: "Показывается рядом с целью в игре, вверху экрана. Перетащите, чтобы переместить.",
+    popupOpacity: "Фон всплывающего окна", pinOpacity: "Фон метки цели",
   },
   "zh-Hans": {
     tabLast: "最近一次死亡", tabHistory: "历史", tabTally: "统计", tabSettings: "设置",
@@ -226,6 +234,7 @@ globalThis.RECAP_UI = {
     note: "击杀你的玩家只在死亡之后显示。",
     targetPin: "目标的装备评分和战斗力", pinPlayers: "任何玩家", pinEnemies: "仅敌人", pinOff: "关闭",
     pinHelp: "显示在屏幕上方、游戏目标旁边。拖动即可移动。",
+    popupOpacity: "弹窗背景", pinOpacity: "目标图钉背景",
   },
   "zh-Hant": {
     tabLast: "最近一次死亡", tabHistory: "歷史", tabTally: "統計", tabSettings: "設定",
@@ -251,6 +260,7 @@ globalThis.RECAP_UI = {
     note: "擊殺你的玩家只在死亡之後顯示。",
     targetPin: "目標的裝備評分與戰鬥力", pinPlayers: "任何玩家", pinEnemies: "僅敵人", pinOff: "關閉",
     pinHelp: "顯示在畫面上方、遊戲目標旁邊。拖曳即可移動。",
+    popupOpacity: "彈出視窗背景", pinOpacity: "目標圖釘背景",
   },
 };
 globalThis.RECAP_CLASSES = {

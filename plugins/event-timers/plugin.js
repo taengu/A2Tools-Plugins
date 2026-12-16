@@ -273,6 +273,18 @@ const INVASION_KINDS = {
   3: { en: "Incursion of the Spirits", ko: "정령의 습격", ja: "精霊の襲撃", de: "Überfall der Naturgeister", fr: "Attaque des esprits",
        es: "Asalto de Espíritus", pt: "Assalto dos Espíritos", ru: "Нападение духов", "zh-Hant": "精靈的襲擊", "zh-Hans": "精灵的袭击" },
 };
+// The pin's short form, where the full name doesn't fit: "DI: Spirits".
+const INVASION_SHORT = {
+  en: ["DI", "Air Raid", "Sword", "Spirits"], ko: ["차원 침공", "공습", "저주받은 검", "정령"],
+  ja: ["次元侵攻", "空襲", "呪われた剣", "精霊"], de: ["DI", "Luftangriff", "Schwert", "Geister"],
+  fr: ["ID", "Raid aérien", "Épée", "Esprits"], es: ["ID", "Asalto aéreo", "Espada", "Espíritus"],
+  pt: ["ID", "Assalto aéreo", "Espada", "Espíritos"], ru: ["Вторжение", "Налёт", "Меч", "Духи"],
+  "zh-Hant": ["次元進攻", "空襲", "被詛咒的劍", "精靈"], "zh-Hans": ["次元进攻", "空袭", "被诅咒的剑", "精灵"],
+};
+const invasionPinName = (kind) => {
+  const w = INVASION_SHORT[language] || INVASION_SHORT.en;
+  return w[kind] ? `${w[0]}: ${w[kind]}` : "";
+};
 const openedKinds = new Map(); // `${side}@${start}` -> 1..3
 const invasionKindOf = (event) => Math.floor(Number(event) / 100) % 100;
 const kindName = (kind) => (INVASION_KINDS[kind] ? INVASION_KINDS[kind][language] || INVASION_KINDS[kind].en : "");

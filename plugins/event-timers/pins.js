@@ -242,7 +242,8 @@ function pinState(id, now) {
   if (!tz && !ev.utc) return { name: text(ev.name), kind: ev.kind === "boss" ? "boss" : "event", start: null, running: false, end: null };
   const next = (typeof showingOf === "function" ? showingOf : nextOf)(ev, tz || "UTC", now);
   return {
-    name: text(ev.name),
+    // An invasion that opened says which, short enough for the pin.
+    name: (next?.kind && typeof invasionPinName === "function" && invasionPinName(next.kind)) || text(ev.name),
     kind: ev.kind === "boss" ? "boss" : "event",
     start: next ? next.start : null,
     end: next ? next.end : null,

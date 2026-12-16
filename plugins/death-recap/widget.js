@@ -12,7 +12,7 @@ const box = isPin ? pin : card;
 // The pin: the player you have selected, or nothing (it lets clicks through).
 let pinShown = null;
 let editing = false;
-const PIN_SAMPLE = { side: "enemy", name: "NotYourSnack", icon: "icons/gladiator.png", className: "", level: "Lv 45", cp: "170.7k", gs: "2,783" };
+const PIN_SAMPLE = { side: "enemy", name: "NotYourSnack", icon: "icons/gladiator.png", className: "", level: "Lv 45", rank: "", cp: "170.7k", gs: "2,783" };
 function renderPin(d) {
   if (d && !d.hide) pinShown = d;
   else if (d?.hide) pinShown = null;
@@ -23,13 +23,14 @@ function renderPin(d) {
     return;
   }
   pin.dataset.side = show.side || "";
+  pin.style.setProperty("--bg-a", String(show.opacity ?? 1));
   for (const icon of document.querySelectorAll(".pinIcon")) {
     const on = !!show.icon && show.icon === `icons/${icon.dataset.class}.png`;
     icon.hidden = !on;
     icon.alt = on ? show.className || "" : "";
   }
   $(".pinName").textContent = show.name;
-  $(".pinLevel").textContent = show.level || "";
+  $(".pinLevel").textContent = show.rank || show.level || "";
   $(".pinCp").textContent = show.cp;
   $(".pinCpBox").title = show.cpLabel || "";
   $(".pinGs").textContent = show.gs;
@@ -50,6 +51,7 @@ a2.on("widget", (d) => {
     return;
   }
   card.dataset.style = d.style || "toast";
+  card.style.setProperty("--bg-a", String(d.opacity ?? 1));
   document.documentElement.style.setProperty("--scale", String(d.scale || 1));
   // An arena match found: a title and a line, nothing of a death's.
   card.classList.toggle("arena", d.kind === "arena");

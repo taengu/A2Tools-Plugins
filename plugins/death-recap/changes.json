@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.1",
+    "en": "Target pin: shows the target's Abyss rank, hides when they leave your view, and first opens on the game's screen. The pin and the death popup each have a background opacity slider (Settings); text and icons stay solid.",
+    "ko": "대상 핀: 대상의 어비스 계급을 표시하고, 대상이 시야에서 벗어나면 숨겨지며, 처음에는 게임이 있는 화면에 열립니다. 핀과 사망 알림에 각각 배경 불투명도 슬라이더가 있습니다(설정). 글자와 아이콘은 그대로입니다.",
+    "ja": "ターゲットピン：ターゲットのアビス階級を表示し、視界から外れると隠れ、最初はゲームのある画面に開きます。ピンと死亡通知にそれぞれ背景の不透明度スライダーがあります（設定）。文字とアイコンはそのままです。",
+    "de": "Ziel-Pin: zeigt den Abyss-Rang des Ziels, verschwindet, wenn es aus deiner Sicht geht, und öffnet sich zuerst auf dem Bildschirm des Spiels. Pin und Tod-Pop-up haben je einen Regler für die Deckkraft des Hintergrunds (Einstellungen); Text und Symbole bleiben voll sichtbar.",
+    "fr": "Épingle de cible : affiche le rang abyssal de la cible, se masque quand elle sort de votre vue et s'ouvre d'abord sur l'écran du jeu. L'épingle et la fenêtre de mort ont chacune un curseur d'opacité du fond (Paramètres) ; le texte et les icônes restent opaques.",
+    "es": "Pin del objetivo: muestra el rango del Abismo del objetivo, se oculta cuando sale de tu vista y se abre primero en la pantalla del juego. El pin y el aviso de muerte tienen cada uno un control de opacidad del fondo (Ajustes); el texto y los iconos no cambian.",
+    "pt": "Pin do alvo: mostra a patente do Abismo do alvo, some quando ele sai da sua visão e abre primeiro na tela do jogo. O pin e o pop-up de morte têm cada um um controle de opacidade do fundo (Configurações); texto e ícones não mudam.",
+    "ru": "Метка цели: показывает ранг Бездны цели, скрывается, когда цель уходит из вида, и сначала открывается на экране игры. У метки и окна смерти свой ползунок прозрачности фона (Настройки); текст и значки остаются непрозрачными.",
+    "zh-Hant": "目標圖釘：顯示目標的深淵階級，目標離開視野時隱藏，並先在遊戲所在的螢幕開啟。圖釘與死亡彈窗各有背景不透明度滑桿（設定）；文字與圖示保持不變。",
+    "zh-Hans": "目标图钉：显示目标的深渊军衔，目标离开视野时隐藏，并先在游戏所在的屏幕打开。图钉和死亡弹窗各有背景不透明度滑块（设置）；文字和图标保持不变。"
+  },
+  {
     "version": "0.8.0",
     "en": "Target pin: the combat power and gear score of the player you select, beside the game's target at the top of the screen. For any player, enemies only, or off (Settings). Needs meter 2.1.25.",
     "ko": "대상 핀: 선택한 플레이어의 전투력과 장비 점수를 화면 위쪽, 게임의 대상 옆에 표시합니다. 모든 플레이어, 적만, 끔 중에서 고를 수 있습니다(설정). 미터 2.1.25가 필요합니다.",
@@ -50,18 +63,5 @@
     "ru": "Матч на арене найден: опция (Настройки, сначала выключена) играет звук и показывает окно, когда арена одиночества или сотрудничества находит матч — удобно, если вы в другом окне или заняты созданием.",
     "zh-Hant": "找到競技場對戰：新選項（設定，預設關閉）在孤獨或協力競技場找到對戰時播放聲音並彈出視窗，適合切到其他視窗或正在製作時。",
     "zh-Hans": "找到竞技场对战：新选项（设置，默认关闭）在孤独或协力竞技场找到对战时播放声音并弹窗，适合切到其他窗口或正在制作时。"
-  },
-  {
-    "version": "0.6.1",
-    "en": "New class emblems.",
-    "ko": "새 직업 문장.",
-    "ja": "新しいクラスの紋章。",
-    "de": "Neue Klassen-Embleme.",
-    "fr": "Nouveaux emblèmes de classe.",
-    "es": "Nuevos emblemas de clase.",
-    "pt": "Novos emblemas de classe.",
-    "ru": "Новые эмблемы классов.",
-    "zh-Hant": "新的職業紋章。",
-    "zh-Hans": "新的职业纹章。"
   }
 ]

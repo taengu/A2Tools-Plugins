@@ -146,6 +146,10 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--a2-accent,
 
 /* Settings */
 .settings .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 34px; }
+/* The opacity sliders: a fixed width each, and their percentage too (same-width
+   digits), so the slider doesn't shift as 90% becomes 100% while dragged. */
+.settings .row .popupOpacity, .settings .row .pinOpacity { flex: 0 0 150px; margin-left: auto; }
+.settings .row output { flex: 0 0 4.5ch; text-align: right; font-variant-numeric: tabular-nums; }
 .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
 .buttons button {
   font: inherit;

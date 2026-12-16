@@ -78,6 +78,11 @@
         <option value="1.5" data-t="large">Large</option>
       </select>
     </label>
+    <label class="row">
+      <span data-t="popupOpacity">Popup background</span>
+      <input type="range" class="popupOpacity" min="0" max="100" step="10" list="opacityTicks" />
+      <output class="popupOpacityOut"></output>
+    </label>
     <p class="note" data-t="popupHelp">Drag the popup to move it. Click it to open this window.</p>
     <label class="row">
       <span data-t="targetPin">Target's gear score and combat power</span>
@@ -87,6 +92,12 @@
         <option value="off" data-t="pinOff">Off</option>
       </select>
     </label>
+    <label class="row">
+      <span data-t="pinOpacity">Target pin background</span>
+      <input type="range" class="pinOpacity" min="0" max="100" step="10" list="opacityTicks" />
+      <output class="pinOpacityOut"></output>
+    </label>
+    <datalist id="opacityTicks"><option value="0"></option><option value="10"></option><option value="20"></option><option value="30"></option><option value="40"></option><option value="50"></option><option value="60"></option><option value="70"></option><option value="80"></option><option value="90"></option><option value="100"></option></datalist>
     <p class="note" data-t="pinHelp">Shown beside the game's target at the top of the screen. Drag it to move it.</p>
     <div class="kdaSettings">
       <label class="row"><span data-k="volume">Volume</span> <input type="range" class="kdaVolume" min="0" max="100" step="5" /></label>
