@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.17",
+    "en": "Spending log: names for the December 16 patch's currencies and chests (Growth Support coins, Festival Coin, Festive Bell, Ancient Spirit and Cradle of Nihility chests) and the game's updated translations.",
+    "ko": "소비 기록: 12월 16일 패치의 화폐와 상자 이름(성장 지원 주화, 축제 주화, 축제의 종, 고대 정령·무의 요람 상자)과 게임의 갱신된 번역.",
+    "ja": "支出ログ：12月16日のパッチの通貨と箱の名前（成長サポートコイン、フェスティバルコイン、祝祭の鐘、古代精霊・無の揺りかごの箱）とゲームの更新された翻訳。",
+    "de": "Ausgabenprotokoll: Namen der Währungen und Truhen des Patches vom 16. Dezember (Wachstumshilfe-Münzen, Festmünze, Festglocke, Truhen der Wiege des Nichts) und aktualisierte Übersetzungen.",
+    "fr": "Journal des dépenses : noms des monnaies et coffres du patch du 16 décembre (pièces d'aide à la progression, pièce et cloche de fête, coffres du Berceau du Néant) et traductions mises à jour.",
+    "es": "Registro de gastos: nombres de monedas y cofres del parche del 16 de diciembre (monedas de apoyo al crecimiento, moneda y campana festivas, cofres de la Cuna de la Nada) y traducciones actualizadas.",
+    "pt": "Registro de gastos: nomes de moedas e baús do patch de 16 de dezembro (moedas de apoio ao crescimento, moeda e sino festivos, baús do Berço do Vazio) e traduções atualizadas.",
+    "ru": "Журнал расходов: названия валют и сундуков патча 16 декабря (монеты поддержки развития, праздничные монета и колокол, сундуки Колыбели небытия) и обновлённые переводы.",
+    "zh-Hant": "花費紀錄：12 月 16 日改版的貨幣與箱子名稱（成長支援硬幣、慶典硬幣、慶典之鐘、無之搖籃箱子）與遊戲更新的翻譯。",
+    "zh-Hans": "花费记录：12 月 16 日更新的货币与箱子名称（成长支援硬币、庆典硬币、庆典之钟、无之摇篮箱子）与游戏更新的翻译。"
+  },
+  {
     "version": "0.8.16",
     "en": "Closed or put away after a Black Market or farming pop-up, the window stays closed instead of reopening a few seconds later.",
     "ko": "암시장이나 파밍 팝업 후 창을 닫거나 치워도 몇 초 뒤 다시 열리지 않고 닫힌 채로 있습니다.",
@@ -50,18 +63,5 @@
     "ru": "Очки Бездны в час: одни и те же очки больше не учитываются заново после каждого убийства (могло показывать больше миллиона меньше чем за час).",
     "zh-Hant": "每小時深淵點數：不再於每次擊殺後重複計算相同點數（先前可能在不到一小時內顯示超過一百萬）。",
     "zh-Hans": "每小时深渊点数：不再在每次击杀后重复计算相同点数（之前可能在不到一小时内显示超过一百万）。"
-  },
-  {
-    "version": "0.8.12",
-    "en": "Kinah tab: Kinah and Abyss Points per hour this session and over the last hour, and a spending log for Kinah, Abyss Points and the other currencies: how much, when, what came or went with it, and the map you were on.",
-    "ko": "키나 탭: 이번 세션과 최근 1시간의 시간당 키나·어비스 포인트, 그리고 키나·어비스 포인트·기타 재화의 지출 기록(얼마를, 언제, 함께 얻거나 사용한 아이템, 당시 지역).",
-    "ja": "キナタブ：今回のセッションと直近1時間の1時間あたりのキナとアビスポイント、そしてキナ・アビスポイント・その他の通貨の支出記録（金額、時刻、一緒に入手・使用したアイテム、そのときのマップ）。",
-    "de": "Kinah-Reiter: Kinah und Abysspunkte pro Stunde in dieser Sitzung und in der letzten Stunde, dazu ein Ausgabenprotokoll für Kinah, Abysspunkte und die anderen Währungen: wie viel, wann, was dabei kam oder ging, und die Karte, auf der du warst.",
-    "fr": "Onglet Kinah : kinah et points d'Abysse par heure sur la session et la dernière heure, et un journal des dépenses en kinah, points d'Abysse et autres monnaies : combien, quand, ce qui est venu ou parti avec, et la carte où vous étiez.",
-    "es": "Pestaña Kinah: kinah y puntos de Abismo por hora en la sesión y en la última hora, y un registro de gastos de kinah, puntos de Abismo y las demás monedas: cuánto, cuándo, lo que llegó o se fue con ello y el mapa donde estabas.",
-    "pt": "Aba Kinah: kinah e pontos do Abismo por hora na sessão e na última hora, e um registro de gastos de kinah, pontos do Abismo e das outras moedas: quanto, quando, o que veio ou foi junto e o mapa onde você estava.",
-    "ru": "Вкладка «Кина»: кинары и очки Бездны в час за сеанс и за последний час, а также журнал трат кинаров, очков Бездны и других валют: сколько, когда, что пришло или ушло вместе с тратой и на какой карте вы были.",
-    "zh-Hant": "基納分頁：本次連線與最近 1 小時的每小時基納與深淵點數，以及基納、深淵點數與其他貨幣的支出紀錄：金額、時間、一併獲得或用掉的物品，以及當時所在地圖。",
-    "zh-Hans": "基纳分页：本次连线与最近 1 小时的每小时基纳与深渊点数，以及基纳、深渊点数与其他货币的支出记录：金额、时间、一并获得或用掉的物品，以及当时所在地图。"
   }
 ]

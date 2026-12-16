@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.1.4",
+    "en": "Names for the December 16 patch's items (461 new): Fist weapons, the Leaping Daeva and Soaring Daeva gear and more, and the game's updated translations.",
+    "ko": "12월 16일 패치 아이템 이름(461개 추가): 권갑 무기, 도약하는 데바·비상하는 데바 장비 등과 게임의 갱신된 번역.",
+    "ja": "12月16日のパッチのアイテム名（461件追加）：拳甲武器、跳躍するディーヴァ・飛翔するディーヴァの装備などと、ゲームの更新された翻訳。",
+    "de": "Namen der Gegenstände des Patches vom 16. Dezember (461 neu): Faustwaffen, die Ausrüstung des aufstrebenden Daeva und des Aufstiegsdaeva und mehr, dazu die aktualisierten Übersetzungen.",
+    "fr": "Noms des objets du patch du 16 décembre (461 nouveaux) : gantelets, équipement du Daeva bondissant et du Daeva planant, etc., et traductions mises à jour.",
+    "es": "Nombres de los objetos del parche del 16 de diciembre (461 nuevos): guanteletes, el equipo de Daeva en ascenso y de Daeva de altos vuelos y más, y traducciones actualizadas.",
+    "pt": "Nomes dos itens do patch de 16 de dezembro (461 novos): manoplas, o equipamento do Daeva Proeminente e do Daeva da Elevação e mais, e as traduções atualizadas.",
+    "ru": "Названия предметов патча 16 декабря (461 новый): боевые перчатки, снаряжение жаждущих и парящего даэва и другое, и обновлённые переводы.",
+    "zh-Hant": "12 月 16 日改版道具名稱（新增 461 件）：拳甲武器、新的成長裝備等，以及遊戲更新的翻譯。",
+    "zh-Hans": "12 月 16 日更新道具名称（新增 461 件）：拳甲武器、新的成长装备等，以及游戏更新的翻译。"
+  },
+  {
     "version": "0.1.3",
     "en": "Lighter: the on-screen timer updates only when its text changes.",
     "ko": "더 가벼워짐: 화면 타이머는 글자가 바뀔 때만 갱신됩니다.",

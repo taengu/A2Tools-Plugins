@@ -1,14 +1,14 @@
 [
   {
     "version": "0.3.11",
-    "en": "Cooldowns as the December 16 patch changed them: Ruinous Blow has 2 charges, Zikel's Blessing is 60 s, and Focused Block, Judgment, Ambush and others match the game. New buffs: Ranger's Inspiration and Gladiator's Furor (was Prepare for Battle). Sprint Mantra is now Tempest's Call.",
-    "ko": "12월 16일 패치로 바뀐 재사용 대기시간: 파멸의 맹타 2회 충전, 지켈의 축복 60초, 집중 막기, 심판, 기습 등이 게임과 같습니다. 새 버프: 궁성의 감응, 검성의 광분(이전 전투준비). 질주의 진언은 이제 폭풍의 주문입니다.",
-    "ja": "12月16日のパッチで変わった再使用時間：破滅の猛打は2チャージ、ジケルの祝福は60秒、集中ガード、審判、奇襲などもゲームと同じです。新しいバフ：レンジャーのInspiration、グラディエーターの狂奔（旧・戦闘準備）。疾走のマントラは暴風の呪文になりました。",
-    "de": "Abklingzeiten wie nach dem Patch vom 16. Dezember: Verheerender Schlag hat 2 Ladungen, Zikels Segen 60 s, Fokussierter Block, Urteil, Hinterhalt und weitere wie im Spiel. Neue Buffs: Inspiration des Jägers und Toberei des Gladiators (vorher Kampfbereitschaft). Invokation des Sprints heißt jetzt Sturmzauber.",
-    "fr": "Temps de recharge du patch du 16 décembre : Coup féroce anéantissant a 2 charges, Bénédiction de Zikel 60 s, Blocage ciblé, Jugement, Attaque surprise et d'autres comme dans le jeu. Nouveaux buffs : Inspiration du Rôdeur et Frénésie du Gladiateur (anciennement Préparation au combat). Mantra de sprint s'appelle désormais Appel de la tempête.",
-    "es": "Reutilizaciones del parche del 16 de diciembre: Embestida de perdición tiene 2 cargas, Bendición de Zikel 60 s, y Bloqueo concentrado, Juicio, Emboscada y otras como en el juego. Nuevos beneficios: Inspiration del Ranger y Furor del Gladiador (antes Sangría). Proclama de esprint ahora es Hechizo de tormenta.",
-    "pt": "Recargas do patch de 16 de dezembro: Golpe Feroz da Perdição tem 2 cargas, Bênção de Zikel 60 s, e Bloqueio Concentrado, Julgamento, Emboscada e outras como no jogo. Novos buffs: Inspiration do Arqueiro e Furor do Gladiador (antes Preparar Combate). Mantra da Disparada agora é Feitiço da Tempestade.",
-    "ru": "Откаты по патчу 16 декабря: у «Резни» 2 заряда, «Благословение Джикела» 60 с, «Концентрация на блоке», «Суд», «Внезапное нападение» и другие как в игре. Новые баффы: Inspiration стрелка и «Сумашествие» гладиатора (раньше «Подготовка к бою»). «Заклятие ускорения» теперь «Заклинание урагана».",
+    "en": "Cooldowns as the December 16 patch set them: Ruinous Blow 2 charges, Zikel's Blessing 60 s, Focused Block, Judgment, Ambush and more. New buffs: Ranger's Inspiration, Gladiator's Furor (was Prepare for Battle). Sprint Mantra is now Tempest's Call.",
+    "ko": "12월 16일 패치의 재사용 대기시간: 파멸의 맹타 2회 충전, 지켈의 축복 60초, 집중 막기, 심판, 기습 등. 새 버프: 궁성의 감응, 검성의 광분(이전 전투준비). 질주의 진언은 이제 폭풍의 주문입니다.",
+    "ja": "12月16日のパッチの再使用時間：破滅の猛打は2チャージ、ジケルの祝福は60秒、集中ガード、審判、奇襲など。新しいバフ：レンジャーのInspiration、グラディエーターの狂奔（旧・戦闘準備）。疾走のマントラは暴風の呪文に。",
+    "de": "Abklingzeiten nach dem Patch vom 16. Dezember: Verheerender Schlag 2 Ladungen, Zikels Segen 60 s und weitere. Neue Buffs: Inspiration (Waldläufer), Toberei (Gladiator, vorher Kampfbereitschaft). Invokation des Sprints heißt jetzt Sturmzauber.",
+    "fr": "Recharges du patch du 16 décembre : Coup féroce anéantissant 2 charges, Bénédiction de Zikel 60 s, etc. Nouveaux buffs : Inspiration (Rôdeur), Frénésie (Gladiateur, ex-Préparation au combat). Mantra de sprint devient Appel de la tempête.",
+    "es": "Reutilizaciones del parche del 16 de diciembre: Embestida de perdición 2 cargas, Bendición de Zikel 60 s y más. Nuevos beneficios: Inspiration (Ranger), Furor (Gladiador, antes Sangría). Proclama de esprint ahora es Hechizo de tormenta.",
+    "pt": "Recargas do patch de 16 de dezembro: Golpe Feroz da Perdição 2 cargas, Bênção de Zikel 60 s e mais. Novos buffs: Inspiration (Arqueiro), Furor (Gladiador, antes Preparar Combate). Mantra da Disparada agora é Feitiço da Tempestade.",
+    "ru": "Откаты по патчу 16 декабря: у «Резни» 2 заряда, «Благословение Джикела» 60 с и другие. Новые баффы: Inspiration (стрелок), «Сумашествие» (гладиатор, раньше «Подготовка к бою»). «Заклятие ускорения» теперь «Заклинание урагана».",
     "zh-Hant": "12 月 16 日改版後的冷卻：破滅猛擊 2 次充能、吉凱爾祝福 60 秒，集中格擋、審判、突襲等與遊戲一致。新增增益：弓聖的感應、劍聖的狂奔（原戰鬥準備）。疾走真言改名為暴風咒語。",
     "zh-Hans": "12 月 16 日更新后的冷却：破灭猛击 2 次充能、吉凯尔祝福 60 秒，集中格挡、审判、突袭等与游戏一致。新增增益：弓圣的感应、剑圣的狂奔（原战斗准备）。疾走真言改名为暴风咒语。"
   },

@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.40",
+    "en": "Duty tab: the Brawler's Fist rewards from the December 16 patch are named.",
+    "ko": "의뢰 탭: 12월 16일 패치의 권성 권갑 보상 이름을 표시합니다.",
+    "ja": "デューティタブ：12月16日のパッチで追加されたファイターの拳甲報酬の名前を表示します。",
+    "de": "Reiter Pflichten: Die Faust-Belohnungen des Faustkämpfers aus dem Patch vom 16. Dezember haben Namen.",
+    "fr": "Onglet Devoirs : les récompenses de poing du Pugiliste du patch du 16 décembre sont nommées.",
+    "es": "Pestaña Deberes: las recompensas de puño del Luchador del parche del 16 de diciembre tienen nombre.",
+    "pt": "Aba Deveres: as recompensas de punho do Lutador do patch de 16 de dezembro têm nome.",
+    "ru": "Вкладка поручений: награды-кастеты Кулачника из патча 16 декабря подписаны.",
+    "zh-Hant": "任務分頁：顯示 12 月 16 日改版拳聖拳甲獎勵的名稱。",
+    "zh-Hans": "任务分页：显示 12 月 16 日更新拳圣拳甲奖励的名称。"
+  },
+  {
     "version": "1.4.39",
     "en": "Russian: the Brawler class is now Кулачник, as the game names it.",
     "ko": "러시아어: 권성이 게임과 같이 Кулачник로 표시됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Удалённый персонаж больше не возвращается из сохранённых метром листов персонажей, если вы снова им не играете. Кнопка удаления теперь непрозрачная.",
     "zh-Hant": "移除的角色會保持移除：除非再次遊玩，否則不會從計量器儲存的角色資料中回來。移除按鈕改為不透明。",
     "zh-Hans": "移除的角色会保持移除：除非再次游玩，否则不会从计量器保存的角色资料中回来。移除按钮改为不透明。"
-  },
-  {
-    "version": "1.4.35",
-    "en": "Characters made from a browser window's title (\"TIMERS — Dashboard … - Google Chrome\"), which older meters took for the game, are removed and no longer added.",
-    "ko": "이전 미터가 게임으로 착각한 브라우저 창 제목(\"TIMERS — Dashboard … - Google Chrome\")으로 만들어진 캐릭터를 삭제하고 더 이상 추가하지 않습니다.",
-    "ja": "古いメーターがゲームと誤認したブラウザのウィンドウ名（\"TIMERS — Dashboard … - Google Chrome\"）から作られたキャラクターを削除し、今後は追加しません。",
-    "de": "Charaktere aus dem Titel eines Browserfensters („TIMERS — Dashboard … - Google Chrome“), das ältere Meter für das Spiel hielten, werden entfernt und nicht mehr angelegt.",
-    "fr": "Les personnages créés à partir du titre d'une fenêtre de navigateur (« TIMERS — Dashboard … - Google Chrome »), que d'anciens compteurs prenaient pour le jeu, sont supprimés et ne sont plus ajoutés.",
-    "es": "Se eliminan y ya no se añaden los personajes creados a partir del título de una ventana del navegador («TIMERS — Dashboard … - Google Chrome»), que medidores antiguos tomaban por el juego.",
-    "pt": "Personagens criados a partir do título de uma janela do navegador (\"TIMERS — Dashboard … - Google Chrome\"), que medidores antigos confundiam com o jogo, são removidos e não são mais adicionados.",
-    "ru": "Персонажи, созданные из заголовка окна браузера («TIMERS — Dashboard … - Google Chrome»), которое старые версии метра принимали за игру, удалены и больше не добавляются.",
-    "zh-Hant": "舊版計量器誤認為遊戲的瀏覽器視窗標題（\"TIMERS — Dashboard … - Google Chrome\"）所產生的角色已移除，且不再新增。",
-    "zh-Hans": "旧版计量器误认为游戏的浏览器窗口标题（\"TIMERS — Dashboard … - Google Chrome\"）所产生的角色已移除，且不再添加。"
   }
 ]

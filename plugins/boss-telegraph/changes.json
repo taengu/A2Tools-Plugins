@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.2.7",
+    "en": "Boss and dungeon names and lines in the game's updated translations from the December 16 patch.",
+    "ko": "12월 16일 패치에서 바뀐 보스·던전 이름과 대사 번역을 반영했습니다.",
+    "ja": "12月16日のパッチで更新されたボス名・ダンジョン名・台詞の翻訳を反映しました。",
+    "de": "Boss- und Dungeonnamen und Sätze in den aktualisierten Übersetzungen des Patches vom 16. Dezember.",
+    "fr": "Noms des boss et des donjons et répliques selon les traductions mises à jour du patch du 16 décembre.",
+    "es": "Nombres de jefes y mazmorras y frases con las traducciones actualizadas del parche del 16 de diciembre.",
+    "pt": "Nomes de chefes e masmorras e falas com as traduções atualizadas do patch de 16 de dezembro.",
+    "ru": "Имена боссов, названия подземелий и реплики в обновлённых переводах патча 16 декабря.",
+    "zh-Hant": "依 12 月 16 日改版更新的翻譯顯示首領、副本名稱與台詞。",
+    "zh-Hans": "按 12 月 16 日更新后的翻译显示首领、副本名称与台词。"
+  },
+  {
     "version": "0.2.6",
     "en": "Much lighter in crowds: with meter 2.1.25 or later, only monsters' casts and buffs reach the plugin, plus buffs on you and your party. Abyss and field boss crowds no longer slow the meter down. Calls work as before.",
     "ko": "군중 속에서 훨씬 가벼워졌습니다: 미터 2.1.25 이상에서는 몬스터의 시전과 버프, 그리고 나와 파티원의 버프만 플러그인에 전달됩니다. 어비스와 필드 보스의 인파가 더 이상 미터를 느리게 하지 않습니다. 알림은 이전과 같습니다.",
@@ -50,18 +63,5 @@
     "ru": "Быстрее запуск: встроенный голос загружается только при использовании. Экранный блок отдыхает, пока ничего не отсчитывается.",
     "zh-Hant": "啟動更快：內建語音只在使用時載入。 沒有倒數時，畫面上的方塊會暫停更新。",
     "zh-Hans": "启动更快：内置语音只在使用时加载。 没有倒数时，屏幕上的方块会暂停更新。"
-  },
-  {
-    "version": "0.2.2",
-    "en": "Look → Theme: Clean (new default), Minimal, Light, High contrast (the old look) or Custom colours. Colours you had changed are kept as Custom.",
-    "ko": "모양 → 테마: 깔끔하게(새 기본값), 최소, 밝게, 고대비(이전 모습), 직접 고른 색. 바꿔 둔 색은 '직접 고른 색'으로 유지됩니다.",
-    "ja": "見た目 → テーマ：すっきり（新しい既定）、ミニマル、ライト、高コントラスト（以前の見た目）、カスタムカラー。変更していた色はカスタムとして残ります。",
-    "de": "Aussehen → Design: Klar (neuer Standard), Minimal, Hell, Hoher Kontrast (das alte Aussehen) oder Eigene Farben. Geänderte Farben bleiben als Eigene Farben erhalten.",
-    "fr": "Apparence → Thème : Épuré (nouveau par défaut), Minimal, Clair, Contraste élevé (l'ancien style) ou Couleurs personnalisées. Vos couleurs modifiées sont gardées.",
-    "es": "Aspecto → Tema: Limpio (nuevo predeterminado), Mínimo, Claro, Alto contraste (el aspecto anterior) o Colores propios. Los colores que cambiaste se conservan.",
-    "pt": "Aparência → Tema: Limpo (novo padrão), Mínimo, Claro, Alto contraste (o visual anterior) ou Cores próprias. As cores que você mudou são mantidas.",
-    "ru": "Вид → Тема: Чистая (новая по умолчанию), Минимальная, Светлая, Высокая контрастность (прежний вид) или Свои цвета. Изменённые вами цвета сохраняются.",
-    "zh-Hant": "外觀 → 主題：簡潔（新預設）、極簡、淺色、高對比（原本的樣子）或自訂顏色。改過的顏色會保留為自訂顏色。",
-    "zh-Hans": "外观 → 主题：简洁（新默认）、极简、浅色、高对比（原来的样子）或自定义颜色。改过的颜色会保留为自定义颜色。"
   }
 ]
