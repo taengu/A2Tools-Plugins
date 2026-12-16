@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.12",
+    "en": "Fixed after the December 16 patch: your skills' cooldowns start again when you use them, and Hide outside combat keeps the bar up while you use any skill. The game stopped sending the message the plugin read for this.",
+    "ko": "12월 16일 패치 이후 문제 수정: 스킬을 사용하면 다시 재사용 대기시간이 시작되고, 전투 중이 아닐 때 숨기기에서 어떤 스킬을 쓰든 바가 유지됩니다. 게임이 플러그인이 읽던 메시지를 더 이상 보내지 않았습니다.",
+    "ja": "12月16日のパッチ後の不具合を修正：スキル使用時に再び再使用時間が始まり、「戦闘外は隠す」でもスキルを使っている間はバーが表示されます。ゲームがプラグインの読んでいた通知を送らなくなっていました。",
+    "de": "Nach dem Patch vom 16. Dezember behoben: Abklingzeiten starten wieder beim Einsatz, und „Außerhalb des Kampfes ausblenden“ zeigt die Leiste, solange du Fertigkeiten einsetzt. Das Spiel sendet die bisher gelesene Meldung nicht mehr.",
+    "fr": "Corrigé après le patch du 16 décembre : les temps de recharge repartent à l'utilisation, et « Masquer hors combat » garde la barre tant que vous utilisez des compétences. Le jeu n'envoie plus le message que le plugin lisait.",
+    "es": "Corregido tras el parche del 16 de diciembre: las reutilizaciones vuelven a empezar al usar la habilidad, y «Ocultar fuera de combate» mantiene la barra mientras usas habilidades. El juego dejó de enviar el mensaje que leía el plugin.",
+    "pt": "Corrigido após o patch de 16 de dezembro: as recargas voltam a começar ao usar a habilidade, e \"Ocultar fora de combate\" mantém a barra enquanto você usa habilidades. O jogo parou de enviar a mensagem que o plugin lia.",
+    "ru": "Исправлено после патча 16 декабря: откаты снова запускаются при использовании умений, а «Скрывать вне боя» держит панель, пока вы применяете умения. Игра перестала отправлять сообщение, которое читал плагин.",
+    "zh-Hant": "修正 12 月 16 日改版後的問題：使用技能時會再次開始冷卻，「非戰鬥時隱藏」在使用任何技能時都會保留列。遊戲不再傳送外掛原本讀取的訊息。",
+    "zh-Hans": "修正 12 月 16 日更新后的问题：使用技能时会再次开始冷却，“非战斗时隐藏”在使用任何技能时都会保留栏。游戏不再发送插件原本读取的消息。"
+  },
+  {
     "version": "0.3.11",
     "en": "Cooldowns as the December 16 patch set them: Ruinous Blow 2 charges, Zikel's Blessing 60 s, Focused Block, Judgment, Ambush and more. New buffs: Ranger's Inspiration, Gladiator's Furor (was Prepare for Battle). Sprint Mantra is now Tempest's Call.",
     "ko": "12월 16일 패치의 재사용 대기시간: 파멸의 맹타 2회 충전, 지켈의 축복 60초, 집중 막기, 심판, 기습 등. 새 버프: 궁성의 감응, 검성의 광분(이전 전투준비). 질주의 진언은 이제 폭풍의 주문입니다.",
@@ -50,18 +63,5 @@
     "ru": "Страж: окно «Суд» (2 или 3 с, на которые его открывают некоторые умения) можно показать на панели баффов и на умении: отметьте «Суд» на вкладке баффов.",
     "zh-Hant": "守護星：部分技能開放審判的 2 或 3 秒時間，可顯示在增益列與技能上：在增益分頁勾選審判。",
     "zh-Hans": "守护星：部分技能开放审判的 2 或 3 秒时间，可显示在增益栏与技能上：在增益分页勾选审判。"
-  },
-  {
-    "version": "0.3.7",
-    "en": "A specialisation that removes a skill's cooldown (Judgment, Overhead Slam, Upward Strike, Dark Crush) no longer shows a cooldown.",
-    "ko": "스킬의 재사용 대기시간을 없애는 특화(심판, 내려찍기, 올려치기, 암격쇄)는 더 이상 재사용 대기시간을 표시하지 않습니다.",
-    "ja": "スキルの再使用時間をなくす特化（審判、打ち下ろし、叩き上げ、岩撃砕）は、再使用時間を表示しなくなりました。",
-    "de": "Eine Spezialisierung, die die Abklingzeit einer Fertigkeit entfernt (Urteil, Abwärtsschlag, Aufwärtsschlag, Finsterbruch), zeigt keine Abklingzeit mehr an.",
-    "fr": "Une spécialisation qui supprime le temps de recharge d'une compétence (Jugement, Fracas, Coup montant, Coup ombreux) n'affiche plus de temps de recharge.",
-    "es": "Una especialización que elimina el tiempo de reutilización de una habilidad (Juicio, Punzada descendente, Golpeo elevado, Fractura sombría) ya no muestra tiempo de reutilización.",
-    "pt": "Uma especialização que remove a recarga de uma habilidade (Julgamento, Esmagada Descendente, Ataque Ascendente, Esmagamento Sombrio) não mostra mais recarga.",
-    "ru": "Специализация, убирающая перезарядку умения (Суд, Разящий удар, Апперкот, Удар скалы), больше не показывает перезарядку.",
-    "zh-Hant": "移除技能冷卻時間的特化（審判、下鑿擊、上擊、闇擊碎）不再顯示冷卻時間。",
-    "zh-Hans": "移除技能冷却时间的特化（审判、下凿击、上击、暗击碎）不再显示冷却时间。"
   }
 ]

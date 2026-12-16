@@ -466,11 +466,35 @@ function onSkill(data, at) {
   changed();
 }
 
-// A cast of yours (02 38): a passive's proc starts its cooldown, as a use.
-// Every other skill's use came as an 01 38 already.
+// A cast of yours (02 38). Since the 2026-12-16 patch the game no longer
+// sends 01 38 for your own skills, so this is the use: it starts the
+// cooldown and counts as activity. A toggle's casts (Undefeated Mantra) tick
+// every second while it is on: no use and no activity. One use reported
+// twice (01 38 and 02 38, should the game send both again) counts once.
+const lastUse = new Map(); // skill id -> when its use was last taken
+function freshUse(id, at) {
+  const was = lastUse.get(id);
+  lastUse.set(id, at);
+  return !(was !== undefined && Math.abs(at - was) < 400);
+}
 function onCast(data, at) {
   const id = Number(data.skill);
-  if (PROCS.has(id)) onSkill({ skill: id }, at);
+  if (!Number.isSafeInteger(id) || id <= 0) return;
+  if (PROCS.has(id)) {
+    if (freshUse(id, at)) onSkill({ skill: id }, at);
+    return;
+  }
+  // A use names the skill with its specialisations (last digit 0, as every
+  // 01 38 did); other casts are its triggered parts (Spinning Strike's
+  // 18290007 after 18290150) or passives' hits.
+  if (id % 10 !== 0) return;
+  const g = groupOf(id);
+  if (g && SKILLS.get(g).toggle) return;
+  if (!freshUse(id, at)) return;
+  if (g) onSkill({ skill: id }, at);
+  // A skill without a cooldown (a filler) is still a fight.
+  lastSkillAt = Math.max(lastSkillAt, at);
+  if (away) checkAway();
 }
 
 function onCooldowns(data, at) {
@@ -1738,9 +1762,15 @@ fillVoices();
 // ---- The meter -------------------------------------------------------------
 
 const atOf = (meta) => (meta && typeof meta.at === "number" ? meta.at : Date.now());
-a2.on("decoded:skill-used", (d, meta) => onSkill(d, atOf(meta)));
+a2.on("decoded:skill-used", (d, meta) => {
+  const at = atOf(meta);
+  if (freshUse(Number(d.skill), at)) onSkill(d, at);
+});
 // A held skill's release (a Cleric's Bolt: 1E 38, never an 01 38) is its use.
-a2.on("decoded:skill-released", (d, meta) => onSkill(d, atOf(meta)));
+a2.on("decoded:skill-released", (d, meta) => {
+  const at = atOf(meta);
+  if (freshUse(Number(d.skill), at)) onSkill(d, at);
+});
 a2.on("decoded:skill-cast", (d, meta) => onCast(d, atOf(meta)));
 a2.on("decoded:cooldowns", (d, meta) => onCooldowns(d, atOf(meta)));
 a2.on("decoded:buff-added", (d, meta) => onBuffAdded(d, atOf(meta)));

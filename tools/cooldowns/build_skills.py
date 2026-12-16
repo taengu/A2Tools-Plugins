@@ -221,6 +221,10 @@ def main():
             s["noCdr"] = True
         if group in held:
             s["held"] = True
+        # A toggle (Undefeated Mantra): while on, the game reports a cast of
+        # it (02 38) every second, which is no use of it.
+        if any((r.get("ToggleOnAbnormalId") or {}).get("Value") for r in members):
+            s["toggle"] = True
         classes[prefix]["skills"].append(s)
 
     # Passives' procs (PROCS): the passive's own id, name and icon, the
@@ -320,7 +324,8 @@ def main():
           "// cd = the table's base cooldown in ms, icon = a key of COOLDOWN_ICONS (icons.js), n = names;\n"
           "// where the tables have them: ch = {skill id: [charges, ms per charge]} (the variants with\n"
           "// charges), vc = {skill id: ms} (a variant whose specialisations change the cooldown),\n"
-          "// noCdr = cooldown reduction doesn't apply, held = a held (charged) skill,\n"
+          "// noCdr = cooldown reduction doesn't apply, held = a held (charged) skill, toggle = it\n"
+          "// switches an endless buff on (its casts tick every second while that is on),\n"
           "// proc = a passive's proc: the skill ids whose cast (02 38) starts its cooldown.\n"
           "// variants: skill ids whose group isn't id - id % 10000. buffs[abnormal]: t indexes buffNames.\n"
           "window.COOLDOWN_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
@@ -331,6 +336,7 @@ def main():
     print("with charges:", {s["g"]: sorted({tuple(v) for v in s["ch"].values()}) for s in every if "ch" in s})
     print("noCdr:", [s["g"] for s in every if s.get("noCdr")])
     print("held:", [s["g"] for s in every if s.get("held")])
+    print("toggle:", [s["g"] for s in every if s.get("toggle")])
     print("variants (group != id - id % 10000):", len(variants), dict(list(sorted(variants.items()))[:10]))
     print("buffs:", len(buffs), "name sets:", len(texts))
     print("icons:", len(have), "missing:", lost)

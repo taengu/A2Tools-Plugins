@@ -23,7 +23,7 @@ function plugin() {
     prefs.combatOnly = true;
     prefs.combatAfter = 10;
     globalThis.api = {
-      onSkill, onCooldowns, onBuffAdded, onBuffChanged, onBuffRemoved, live,
+      onSkill, onCast, onCooldowns, onBuffAdded, onBuffChanged, onBuffRemoved, live,
       skill: (g) => SKILLS.get(g),
       longSkill: [...SKILLS.values()].find((s) => s.cls === "18" && s.cd >= 30000 && !s.ch && !s.held).g,
       buff: (name) => Number(Object.keys(DATA.buffs).find((id) => DATA.buffNames[DATA.buffs[id].t]?.en === name)),
@@ -48,6 +48,22 @@ for (const [name, skill] of [["Tempest's Call", 18160000], ["Undefeated Mantra",
     assert.equal(p.live.buffs.get(1).end, 22000, "the Mantra remains active while the bar is away");
   });
 }
+
+test("your casts keep the bar awake (no 01 38 since the 2026-12-16 patch), a filler's too, but not a toggle's ticks", () => {
+  const p = plugin();
+  // Undefeated Mantra ticks a cast every second while it is on: no activity.
+  for (let t = 1000; t <= 12000; t += 1000) p.onCast({ caster: 7, skill: 18190041 }, t);
+  p.at(12000);
+  assert.equal(p.state().lastSkillAt, 0);
+  // A filler with no cooldown (18010450) is a fight.
+  p.onCast({ caster: 7, skill: 18010450 }, 12500);
+  p.at(13000);
+  assert.equal(p.state().lastSkillAt, 12500);
+  assert.equal(p.state().away, false);
+  // A triggered part (last digit not 0) is not a press.
+  p.onCast({ caster: 7, skill: 18370047 }, 14000);
+  assert.equal(p.state().lastSkillAt, 12500);
+});
 
 test("buff applications, removals and endless buff markers are not skill activity", () => {
   const p = plugin();
