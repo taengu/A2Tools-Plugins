@@ -574,3 +574,46 @@ body.tab-achv > :not(.tabs):not(.achvView):not(script) { display: none !importan
 .dutyBoard.noLabels .dutyChosen .dutyChipName { display: none; }
 .dutyBoard.noLabels .dutyChosen .dutyChip { padding: 1px; }
 .dutyRwNone { opacity: 0.6; font-style: italic; }
+
+/* Keep every tab reachable in a narrow dock. */
+.tabs { flex: none; max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: thin; }
+.tabs button { white-space: nowrap; }
+body.tab-progress > :not(.tabs):not(.progressView):not(script) { display: none !important; }
+.progressView { min-height: 0; overflow: auto; overflow-wrap: anywhere; padding: 2px; font-variant-numeric: tabular-nums; }
+.progressView :focus-visible, .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.progressView button { min-height: 26px; cursor: pointer; padding: 3px 8px; max-width: 100%; }
+.progressView button:disabled { opacity: .5; cursor: default; }
+.progressView button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); }
+.pLine { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pWho, .pGoal, .pStatus { flex: 1; min-width: 0; }
+.pStatus { color: var(--full); font-size: 12px; }
+.pStatus:not(:empty) { margin-top: 6px; }
+.pData, .pManage, .pConfirm { display: grid; gap: 7px; margin-top: 8px; grid-template-columns: minmax(0, 1fr); }
+.pManage, .pPlot { background: var(--line); border-radius: 6px; padding: 6px; }
+.pManage p { margin: 0; font-size: 12px; }
+.pConfirm strong, .progressView [data-action=erase] { color: #ffb3b3; }
+.pMetrics, .pCompare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.pMetrics button, .pCompare div { text-align: left; padding: 4px 7px; min-width: 0; }
+.pMetrics b, .pCompare b { display: block; font-size: 16px; }
+.pMetrics small, .pCompare small, .pStamp { color: var(--text); opacity: .76; font-size: 11px; }
+.pCompare div { border-left: 2px solid var(--line); font-size: 12px; }
+.pCompare b { display: inline; margin-left: 4px; font-size: 13px; }
+.pCompare small { display: block; }
+.pPlot svg { width: 100%; height: 108px; display: block; color: var(--accent); cursor: crosshair; }
+.pAxis { display: flex; justify-content: space-between; font-size: 10px; opacity: .74; }
+.pPlot output { flex: 1; text-align: center; }
+.pPlot button { min-width: 32px; }
+.progressView [data-action=table] { margin-left: auto; }
+.progressView table { width: 100%; text-align: left; table-layout: fixed; }
+.progressView td { border-top: 1px solid var(--line); }
+.progressView form input { width: 10em; max-width: 90%; }
+.progressView summary { cursor: pointer; color: var(--accent); }
+.progressView ol { padding-left: 22px; }
+@media (max-width: 520px) {
+  .pMetrics button, .pCompare div { padding: 4px; }
+  .pMetrics b { font-size: 14px; }
+  .pPlot svg { height: 90px; }
+  .pLine { gap: 4px; }
+  .progressView button { padding-inline: 5px; }
+}
+.compact .pPlot svg { height: 86px; }

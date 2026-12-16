@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.38",
+    "en": "New Progress tab: each character's combat power, gear score and level over time, with the change since yesterday, last week and last month, and targets to aim for. Kept on your PC only, 90 days. By denatril.",
+    "ko": "새 성장 탭: 캐릭터별 전투력, 장비 점수, 레벨의 변화를 기록하고 어제, 지난주, 지난달 대비 변화와 목표를 보여 줍니다. PC에만 90일간 저장됩니다. 제작: denatril.",
+    "ja": "新しい成長タブ：キャラクターごとの戦闘力、装備スコア、レベルの推移を記録し、昨日・先週・先月からの変化と目標を表示します。PCにのみ90日間保存されます。作成：denatril。",
+    "de": "Neuer Reiter Fortschritt: Kampfkraft, Ausrüstungswert und Stufe jedes Charakters im Verlauf, mit der Änderung seit gestern, letzter Woche und letztem Monat, und Ziele. Nur auf deinem PC gespeichert, 90 Tage. Von denatril.",
+    "fr": "Nouvel onglet Progression : puissance de combat, score d'équipement et niveau de chaque personnage dans le temps, avec l'évolution depuis hier, la semaine et le mois derniers, et des objectifs. Gardé sur votre PC uniquement, 90 jours. Par denatril.",
+    "es": "Nueva pestaña Progreso: poder de combate, puntuación de equipo y nivel de cada personaje a lo largo del tiempo, con el cambio desde ayer, la semana y el mes pasados, y objetivos. Solo se guarda en tu PC, 90 días. Por denatril.",
+    "pt": "Nova aba Progresso: poder de combate, pontuação de equipamento e nível de cada personagem ao longo do tempo, com a mudança desde ontem, a semana e o mês passados, e metas. Guardado só no seu PC, 90 dias. Por denatril.",
+    "ru": "Новая вкладка «Прогресс»: боевая мощь, оценка снаряжения и уровень каждого персонажа со временем, с изменением за день, неделю и месяц, и цели. Хранится только на вашем ПК, 90 дней. Автор: denatril.",
+    "zh-Hant": "新增「成長」分頁：記錄每個角色的戰鬥力、裝備分數與等級變化，顯示與昨天、上週、上個月相比的差異，並可設定目標。僅儲存在你的電腦上，保留 90 天。作者：denatril。",
+    "zh-Hans": "新增“成长”标签页：记录每个角色的战斗力、装备评分和等级变化，显示与昨天、上周、上个月相比的差异，并可设定目标。仅保存在你的电脑上，保留 90 天。作者：denatril。"
+  },
+  {
     "version": "1.4.37",
     "en": "The main tab can show each character's Nightmare and Ascension Trial, and each server's Daily Duties done today with how many characters reported (all off at first). Content names the Sanctuaries' final bosses: Eternal Ludra, Terminator Bargott, Kaldrix.",
     "ko": "메인 탭에 캐릭터별 악몽과 각성전, 서버별 오늘 완료한 일일 임무(보고한 캐릭터 수 포함)를 표시할지 선택할 수 있습니다(처음에는 모두 꺼짐). 콘텐츠 탭에 성역의 최종 보스 이름을 표시합니다: 영겁의 루드라, 중합체 바고트, 칼드릭스.",
