@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.11",
+    "en": "Cooldowns as the December 16 patch changed them: Ruinous Blow has 2 charges, Zikel's Blessing is 60 s, and Focused Block, Judgment, Ambush and others match the game. New buffs: Ranger's Inspiration and Gladiator's Furor (was Prepare for Battle). Sprint Mantra is now Tempest's Call.",
+    "ko": "12월 16일 패치로 바뀐 재사용 대기시간: 파멸의 맹타 2회 충전, 지켈의 축복 60초, 집중 막기, 심판, 기습 등이 게임과 같습니다. 새 버프: 궁성의 감응, 검성의 광분(이전 전투준비). 질주의 진언은 이제 폭풍의 주문입니다.",
+    "ja": "12月16日のパッチで変わった再使用時間：破滅の猛打は2チャージ、ジケルの祝福は60秒、集中ガード、審判、奇襲などもゲームと同じです。新しいバフ：レンジャーのInspiration、グラディエーターの狂奔（旧・戦闘準備）。疾走のマントラは暴風の呪文になりました。",
+    "de": "Abklingzeiten wie nach dem Patch vom 16. Dezember: Verheerender Schlag hat 2 Ladungen, Zikels Segen 60 s, Fokussierter Block, Urteil, Hinterhalt und weitere wie im Spiel. Neue Buffs: Inspiration des Jägers und Toberei des Gladiators (vorher Kampfbereitschaft). Invokation des Sprints heißt jetzt Sturmzauber.",
+    "fr": "Temps de recharge du patch du 16 décembre : Coup féroce anéantissant a 2 charges, Bénédiction de Zikel 60 s, Blocage ciblé, Jugement, Attaque surprise et d'autres comme dans le jeu. Nouveaux buffs : Inspiration du Rôdeur et Frénésie du Gladiateur (anciennement Préparation au combat). Mantra de sprint s'appelle désormais Appel de la tempête.",
+    "es": "Reutilizaciones del parche del 16 de diciembre: Embestida de perdición tiene 2 cargas, Bendición de Zikel 60 s, y Bloqueo concentrado, Juicio, Emboscada y otras como en el juego. Nuevos beneficios: Inspiration del Ranger y Furor del Gladiador (antes Sangría). Proclama de esprint ahora es Hechizo de tormenta.",
+    "pt": "Recargas do patch de 16 de dezembro: Golpe Feroz da Perdição tem 2 cargas, Bênção de Zikel 60 s, e Bloqueio Concentrado, Julgamento, Emboscada e outras como no jogo. Novos buffs: Inspiration do Arqueiro e Furor do Gladiador (antes Preparar Combate). Mantra da Disparada agora é Feitiço da Tempestade.",
+    "ru": "Откаты по патчу 16 декабря: у «Резни» 2 заряда, «Благословение Джикела» 60 с, «Концентрация на блоке», «Суд», «Внезапное нападение» и другие как в игре. Новые баффы: Inspiration стрелка и «Сумашествие» гладиатора (раньше «Подготовка к бою»). «Заклятие ускорения» теперь «Заклинание урагана».",
+    "zh-Hant": "12 月 16 日改版後的冷卻：破滅猛擊 2 次充能、吉凱爾祝福 60 秒，集中格擋、審判、突襲等與遊戲一致。新增增益：弓聖的感應、劍聖的狂奔（原戰鬥準備）。疾走真言改名為暴風咒語。",
+    "zh-Hans": "12 月 16 日更新后的冷却：破灭猛击 2 次充能、吉凯尔祝福 60 秒，集中格挡、审判、突袭等与游戏一致。新增增益：弓圣的感应、剑圣的狂奔（原战斗准备）。疾走真言改名为暴风咒语。"
+  },
+  {
     "version": "0.3.10",
     "en": "Russian: the Brawler class is now Кулачник, as the game names it.",
     "ko": "러시아어: 권성이 게임과 같이 Кулачник로 표시됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Специализация, убирающая перезарядку умения (Суд, Разящий удар, Апперкот, Удар скалы), больше не показывает перезарядку.",
     "zh-Hant": "移除技能冷卻時間的特化（審判、下鑿擊、上擊、闇擊碎）不再顯示冷卻時間。",
     "zh-Hans": "移除技能冷却时间的特化（审判、下凿击、上击、暗击碎）不再显示冷却时间。"
-  },
-  {
-    "version": "0.3.6",
-    "en": "Starts faster: the built-in voice loads only when it's used. Its on-screen box rests while nothing counts down.",
-    "ko": "더 빠른 시작: 내장 음성은 사용할 때만 불러옵니다. 카운트다운이 없을 때 화면 상자가 쉬어 갑니다.",
-    "ja": "起動が速く：内蔵音声は使うときだけ読み込みます。 カウントダウンがない間は画面の表示が休みます。",
-    "de": "Startet schneller: Die eingebaute Stimme lädt erst, wenn sie gebraucht wird. Die Bildschirmanzeige ruht, solange nichts herunterzählt.",
-    "fr": "Démarre plus vite : la voix intégrée ne se charge que lorsqu'elle sert. L'affichage à l'écran se repose quand rien ne décompte.",
-    "es": "Arranca más rápido: la voz integrada solo se carga cuando se usa. La caja en pantalla descansa mientras nada cuenta atrás.",
-    "pt": "Inicia mais rápido: a voz embutida só carrega quando é usada. A caixa na tela descansa enquanto nada está em contagem.",
-    "ru": "Быстрее запуск: встроенный голос загружается только при использовании. Экранный блок отдыхает, пока ничего не отсчитывается.",
-    "zh-Hant": "啟動更快：內建語音只在使用時載入。 沒有倒數時，畫面上的方塊會暫停更新。",
-    "zh-Hans": "启动更快：内置语音只在使用时加载。 没有倒数时，屏幕上的方块会暂停更新。"
   }
 ]
