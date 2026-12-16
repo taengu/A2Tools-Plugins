@@ -32,7 +32,7 @@ function plugin() {
   return { ...context.api, at(time) { now = time; for (const callback of intervals) callback(); } };
 }
 
-for (const [name, skill] of [["Sprint Mantra", 18160000], ["Undefeated Mantra", 18190000]]) {
+for (const [name, skill] of [["Tempest's Call", 18160000], ["Undefeated Mantra", 18190000]]) {
   test(`${name} staying active and refreshing does not extend the ten-second idle timer`, () => {
     const p = plugin();
     p.onSkill({ skill }, 1000);
@@ -52,7 +52,7 @@ for (const [name, skill] of [["Sprint Mantra", 18160000], ["Undefeated Mantra", 
 test("buff applications, removals and endless buff markers are not skill activity", () => {
   const p = plugin();
   p.onSkill({ skill: 18160000 }, 1000);
-  p.onBuffAdded({ instance: 1, abnormal: p.buff("Sprint Mantra"), flags: 0, length: 10000, end: SERVER_OFFSET + 18000 }, 8000);
+  p.onBuffAdded({ instance: 1, abnormal: p.buff("Tempest's Call"), flags: 0, length: 10000, end: SERVER_OFFSET + 18000 }, 8000);
   p.onBuffRemoved({ instance: 1 }, 9000);
   p.onBuffAdded({ instance: 2, abnormal: 42, flags: 0, length: 1e15, end: 1e15 }, 10000);
   p.at(11250);

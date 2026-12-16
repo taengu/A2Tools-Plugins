@@ -164,6 +164,15 @@ def main():
                 rolled.add(x["ItemName"])
         quests[str(qid)] = [grade(q.get("Grade")), n or {}, fixed]
 
+    # Rewards an earlier build listed stay listed while the Item table has them:
+    # a board saved before a patch still shows them (Season 1's challenge
+    # tickets, 503700032-36, left the slot packages on 2026-12-16).
+    if a.out.exists():
+        m = re.search(r"DUTY_REWARDS = (\[[^\]]*\])", a.out.read_text(encoding="utf-8"))
+        for item_id in json.loads(m.group(1)) if m else []:
+            if item_id in by_id:
+                wanted.add(by_id[item_id]["Name"])
+
     item_names = {}
     for name in sorted(wanted):
         it = by_name.get(name)

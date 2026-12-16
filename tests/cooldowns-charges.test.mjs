@@ -131,13 +131,14 @@ test("Recuperation restores each charge in 15 seconds despite inferred ordinary 
   assert.equal(draw(31000).hidden, true);
 });
 
-test("Recuperation keeps the shorter charge interval of its 12-second variants", () => {
+test("Recuperation keeps the shorter charge interval of its 11-second variants", () => {
+  // 12 s before the 2026-12-16 patch, 11 s since (Skill: AutoLoadTimeList).
   const p = engine({ 18290000: 24000 });
   p.onSkill({ skill: 18120150 }, 1000);
   const slot = p.slots().skills.find((s) => s.key === "s18120000");
-  assert.equal(slot.chPer, 12000);
+  assert.equal(slot.chPer, 11000);
   const draw = icon(slot);
-  assert.equal(draw(1000).text, "12");
+  assert.equal(draw(1000).text, "11");
   assert.equal(draw(11000).charges, "1");
   assert.equal(draw(13000).charges, "2");
 });
