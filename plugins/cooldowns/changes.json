@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.10",
+    "en": "Russian: the Brawler class is now Кулачник, as the game names it.",
+    "ko": "러시아어: 권성이 게임과 같이 Кулачник로 표시됩니다.",
+    "ja": "ロシア語：ファイターをゲームと同じ Кулачник と表示します。",
+    "de": "Russisch: Faustkämpfer heißt jetzt Кулачник, wie im Spiel.",
+    "fr": "Russe : le Pugiliste s'appelle désormais Кулачник, comme dans le jeu.",
+    "es": "Ruso: el Luchador ahora se llama Кулачник, como en el juego.",
+    "pt": "Russo: o Lutador agora se chama Кулачник, como no jogo.",
+    "ru": "Мастер кулака теперь называется Кулачник, как в игре.",
+    "zh-Hant": "俄語：拳聖依遊戲名稱顯示為 Кулачник。",
+    "zh-Hans": "俄语：拳圣按游戏名称显示为 Кулачник。"
+  },
+  {
     "version": "0.3.9",
     "en": "Gladiator: Blood Absorption's heal at 50% HP shows its 60 s cooldown from when it triggers. Tick the passive Blood Absorption on the Skills tab.",
     "ko": "검성: 피의 흡수가 HP 50%에서 회복할 때부터 60초 재사용 대기시간을 표시합니다. 스킬 탭에서 패시브 피의 흡수를 체크하세요.",
@@ -50,18 +63,5 @@
     "ru": "Быстрее запуск: встроенный голос загружается только при использовании. Экранный блок отдыхает, пока ничего не отсчитывается.",
     "zh-Hant": "啟動更快：內建語音只在使用時載入。 沒有倒數時，畫面上的方塊會暫停更新。",
     "zh-Hans": "启动更快：内置语音只在使用时加载。 没有倒数时，屏幕上的方块会暂停更新。"
-  },
-  {
-    "version": "0.3.5",
-    "en": "On you: the HP bar shows your HP and the MP bar your mana (the HP bar showed your mana). Your HP needs meter 2.1.13.",
-    "ko": "내 상태: HP 바는 HP를, MP 바는 마나를 보여 줍니다 (그동안 HP 바에 마나가 표시되었습니다). HP는 미터 2.1.13이 필요합니다.",
-    "ja": "自分：HPバーがHPを、MPバーがマナを表示するようになりました（これまではHPバーにマナが表示されていました）。HPにはメーター 2.1.13 が必要です。",
-    "de": "Bei dir: Der HP-Balken zeigt deine HP, der MP-Balken dein Mana (der HP-Balken zeigte dein Mana). Deine HP brauchen Meter 2.1.13.",
-    "fr": "Sur vous : la barre de PV affiche vos PV et celle de PM votre mana (la barre de PV affichait votre mana). Vos PV demandent le meter 2.1.13.",
-    "es": "Sobre ti: la barra de PV muestra tus PV y la de PM tu maná (la barra de PV mostraba tu maná). Tus PV requieren el medidor 2.1.13.",
-    "pt": "Em você: a barra de HP mostra seu HP e a de MP sua mana (a barra de HP mostrava sua mana). Seu HP requer o medidor 2.1.13.",
-    "ru": "На вас: полоса HP показывает ваше HP, полоса MP — ману (раньше полоса HP показывала ману). Для HP нужен метр 2.1.13.",
-    "zh-Hant": "自身：HP 條顯示你的 HP，MP 條顯示你的魔力（之前 HP 條顯示的是魔力）。HP 需要 2.1.13 版計量器。",
-    "zh-Hans": "自身：HP 条显示你的 HP，MP 条显示你的魔力（之前 HP 条显示的是魔力）。HP 需要 2.1.13 版计量器。"
   }
 ]

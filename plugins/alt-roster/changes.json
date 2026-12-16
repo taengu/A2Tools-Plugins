@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.39",
+    "en": "Russian: the Brawler class is now Кулачник, as the game names it.",
+    "ko": "러시아어: 권성이 게임과 같이 Кулачник로 표시됩니다.",
+    "ja": "ロシア語：ファイターをゲームと同じ Кулачник と表示します。",
+    "de": "Russisch: Faustkämpfer heißt jetzt Кулачник, wie im Spiel.",
+    "fr": "Russe : le Pugiliste s'appelle désormais Кулачник, comme dans le jeu.",
+    "es": "Ruso: el Luchador ahora se llama Кулачник, como en el juego.",
+    "pt": "Russo: o Lutador agora se chama Кулачник, como no jogo.",
+    "ru": "Мастер кулака теперь называется Кулачник, как в игре.",
+    "zh-Hant": "俄語：拳聖依遊戲名稱顯示為 Кулачник。",
+    "zh-Hans": "俄语：拳圣按游戏名称显示为 Кулачник。"
+  },
+  {
     "version": "1.4.38",
     "en": "New Progress tab: each character's combat power, gear score and level over time, with the change since yesterday, last week and last month, and targets to aim for. Kept on your PC only, 90 days. By denatril.",
     "ko": "새 성장 탭: 캐릭터별 전투력, 장비 점수, 레벨의 변화를 기록하고 어제, 지난주, 지난달 대비 변화와 목표를 보여 줍니다. PC에만 90일간 저장됩니다. 제작: denatril.",
@@ -50,18 +63,5 @@
     "ru": "Персонажи, созданные из заголовка окна браузера («TIMERS — Dashboard … - Google Chrome»), которое старые версии метра принимали за игру, удалены и больше не добавляются.",
     "zh-Hant": "舊版計量器誤認為遊戲的瀏覽器視窗標題（\"TIMERS — Dashboard … - Google Chrome\"）所產生的角色已移除，且不再新增。",
     "zh-Hans": "旧版计量器误认为游戏的浏览器窗口标题（\"TIMERS — Dashboard … - Google Chrome\"）所产生的角色已移除，且不再添加。"
-  },
-  {
-    "version": "1.4.34",
-    "en": "New class emblems. The Abyss Corridors note under a character's name is in its faction's colour while it has corridors to run: Elyos blue, Asmodian violet.",
-    "ko": "새 직업 문장. 캐릭터 이름 아래 어비스 회랑 표시는 남은 회랑이 있을 때 진영 색으로 표시됩니다: 천족은 파란색, 마족은 보라색.",
-    "ja": "新しいクラスの紋章。キャラクター名の下のアビス回廊の表示は、残りの回廊がある間はその陣営の色になります：天族は青、魔族は紫。",
-    "de": "Neue Klassen-Embleme. Der Hinweis zu den Abyss-Korridoren unter dem Namen eines Charakters erscheint in der Farbe seiner Fraktion, solange noch Korridore offen sind: Elyos blau, Asmodier violett.",
-    "fr": "Nouveaux emblèmes de classe. La mention des Couloirs abyssaux sous le nom d'un personnage prend la couleur de sa faction tant qu'il lui reste des couloirs : bleu Élyséen, violet Asmodien.",
-    "es": "Nuevos emblemas de clase. La nota de Corredores del Abismo bajo el nombre de un personaje aparece en el color de su facción mientras le queden corredores: azul elyos, violeta asmodiano.",
-    "pt": "Novos emblemas de classe. A nota dos Corredores do Abismo sob o nome de um personagem aparece na cor da sua facção enquanto houver corredores por fazer: azul elyos, violeta asmodiano.",
-    "ru": "Новые эмблемы классов. Отметка о Коридорах Бездны под именем персонажа окрашена в цвет его фракции, пока остаются коридоры: элийцы синим, асмодиане фиолетовым.",
-    "zh-Hant": "新的職業紋章。角色名稱下的深淵迴廊標示在仍有迴廊可進行時以其陣營顏色顯示：天族藍色、魔族紫色。",
-    "zh-Hans": "新的职业纹章。角色名称下的深渊回廊标示在仍有回廊可进行时以其阵营颜色显示：天族蓝色、魔族紫色。"
   }
 ]

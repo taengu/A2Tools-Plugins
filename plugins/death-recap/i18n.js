@@ -271,7 +271,7 @@ globalThis.RECAP_CLASSES = {
   fr: ["Gladiateur", "Templier", "Assassin", "Rôdeur", "Sorcier", "Spiritualiste", "Clerc", "Aède", "Pugiliste"],
   es: ["Gladiador", "Templario", "Sicario", "Ranger", "Hechicero", "Espiritualista", "Clérigo", "Conjurador", "Luchador"],
   pt: ["Gladiador", "Templário", "Assassino", "Arqueiro", "Mago", "Espiritualista", "Clérigo", "Encantador", "Lutador"],
-  ru: ["Гладиатор", "Страж", "Убийца", "Стрелок", "Волшебник", "Заклинатель", "Целитель", "Чародей", "Мастер кулака"],
+  ru: ["Гладиатор", "Страж", "Убийца", "Стрелок", "Волшебник", "Заклинатель", "Целитель", "Чародей", "Кулачник"],
   "zh-Hans": ["剑圣", "守护圣", "杀圣", "弓圣", "魔道圣", "精灵圣", "治愈圣", "护法圣", "拳圣"],
   "zh-Hant": ["劍聖", "守護聖", "殺聖", "弓聖", "魔道聖", "精靈聖", "治癒聖", "護法聖", "拳聖"],
 };
