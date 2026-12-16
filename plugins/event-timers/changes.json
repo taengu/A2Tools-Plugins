@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.14",
+    "en": "Rebuilt from the December 16 patch's data: server names as the game spells them (Tahavatha, Kasaka, Gauss, Lamuatan and others), updated teleport names, and Boss requests from today's tables.",
+    "ko": "12월 16일 패치 데이터로 다시 만들었습니다: 게임과 같은 서버 이름, 갱신된 이동 장소 이름, 오늘 테이블 기준의 보스 의뢰.",
+    "ja": "12月16日のパッチのデータで再構築：ゲームと同じサーバー名、更新されたテレポート名、本日のテーブルに基づくボス依頼。",
+    "de": "Neu erstellt aus den Daten des Patches vom 16. Dezember: Servernamen wie im Spiel (Tahavatha, Kasaka, Gauss, Lamuatan u. a.), aktualisierte Teleportnamen und Boss-Aufträge aus den aktuellen Tabellen.",
+    "fr": "Reconstruit avec les données du patch du 16 décembre : noms de serveurs comme dans le jeu (Tahavatha, Kasaka, Gauss, Lamuatan…), noms de téléporteurs à jour et demandes de boss d'après les tables du jour.",
+    "es": "Reconstruido con los datos del parche del 16 de diciembre: nombres de servidor como en el juego (Tahavatha, Kasaka, Gauss, Lamuatan y otros), nombres de teletransporte actualizados y solicitudes de jefes de las tablas actuales.",
+    "pt": "Reconstruído com os dados do patch de 16 de dezembro: nomes de servidores como no jogo (Tahavatha, Kasaka, Gauss, Lamuatan e outros), nomes de teleporte atualizados e pedidos de chefes das tabelas atuais.",
+    "ru": "Пересобрано по данным патча 16 декабря: названия серверов как в игре (Tahavatha, Kasaka, Gauss, Lamuatan и другие), обновлённые названия телепортов и заказы на боссов по текущим таблицам.",
+    "zh-Hant": "以 12 月 16 日改版資料重建：伺服器名稱與遊戲一致、傳送點名稱更新，以及依今日資料表的首領委託。",
+    "zh-Hans": "以 12 月 16 日更新数据重建：服务器名称与游戏一致、传送点名称更新，以及按今日数据表的首领委托。"
+  },
+  {
     "version": "0.9.13",
     "en": "An opened Dimensional Invasion's pin says which one, short enough to fit: \"DI: Spirits\", \"DI: Sword\" or \"DI: Air Raid\".",
     "ko": "열린 차원 침공의 핀이 어떤 침공인지 짧게 표시합니다: \"차원 침공: 정령\", \"차원 침공: 저주받은 검\", \"차원 침공: 공습\".",
@@ -50,18 +63,5 @@
     "ru": "Осада артефактов: если ваш сервер в паре с сервером той же расы, для каждой стороны показываются названия её серверов вместо элийцев и асмодиан.",
     "zh-Hant": "神器攻城戰：當你的伺服器與同種族的伺服器配對時，各陣營改為顯示其伺服器名稱，而非天族與魔族。",
     "zh-Hans": "神器攻城战：当你的服务器与同种族的服务器配对时，各阵营改为显示其服务器名称，而非天族与魔族。"
-  },
-  {
-    "version": "0.9.9",
-    "en": "Lighter: a due event's icon and row move for a few seconds, then stay highlighted, instead of moving until it starts. Starts faster: the built-in voice loads only when it's used.",
-    "ko": "더 가벼워짐: 곧 시작할 이벤트의 아이콘과 줄은 몇 초 움직인 뒤 강조된 채로 멈춥니다. 시작할 때까지 계속 움직이지 않습니다. 더 빠른 시작: 내장 음성은 사용할 때만 불러옵니다.",
-    "ja": "軽量化：開始間近のイベントのアイコンと行は数秒動いた後、強調表示のまま止まります。開始まで動き続けません。 起動が速く：内蔵音声は使うときだけ読み込みます。",
-    "de": "Leichter: Symbol und Zeile eines fälligen Events bewegen sich ein paar Sekunden und bleiben dann hervorgehoben, statt sich bis zum Start zu bewegen. Startet schneller: Die eingebaute Stimme lädt erst, wenn sie gebraucht wird.",
-    "fr": "Plus léger : l'icône et la ligne d'un événement imminent bougent quelques secondes, puis restent en surbrillance, au lieu de bouger jusqu'au début. Démarre plus vite : la voix intégrée ne se charge que lorsqu'elle sert.",
-    "es": "Más ligero: el icono y la fila de un evento próximo se mueven unos segundos y luego quedan resaltados, en vez de moverse hasta que empiece. Arranca más rápido: la voz integrada solo se carga cuando se usa.",
-    "pt": "Mais leve: o ícone e a linha de um evento próximo se movem por alguns segundos e depois ficam destacados, em vez de se mover até ele começar. Inicia mais rápido: a voz embutida só carrega quando é usada.",
-    "ru": "Легче: значок и строка наступающего события двигаются несколько секунд, затем остаются подсвеченными, а не двигаются до начала. Быстрее запуск: встроенный голос загружается только при использовании.",
-    "zh-Hant": "更輕量：即將開始的活動圖示與列會動幾秒，之後保持醒目顯示，不再一直動到開始。 啟動更快：內建語音只在使用時載入。",
-    "zh-Hans": "更轻量：即将开始的活动图标与行会动几秒，之后保持醒目显示，不再一直动到开始。 启动更快：内置语音只在使用时加载。"
   }
 ]

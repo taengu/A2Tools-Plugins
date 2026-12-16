@@ -729,12 +729,10 @@ const SERVERS = {
   "zh-Hant": "納尼亞"
  },
  "1111": {
-  "de": "Tahavatha",
-  "en": "Tahabata",
-  "es": "Tahavatha",
+  "en": "Tahavatha",
+  "fr": "Tahabata",
   "ja": "タハバタ",
   "ko": "타하바타",
-  "pt": "Tahavatha",
   "ru": "Тахабата",
   "zh-Hant": "塔哈巴達"
  },
@@ -760,9 +758,8 @@ const SERVERS = {
   "zh-Hant": "達彌努"
  },
  "1115": {
-  "de": "Kaka",
-  "en": "Kasika",
-  "es": "Kasaka",
+  "en": "Kasaka",
+  "fr": "Kasika",
   "ja": "カザク",
   "ko": "카사카",
   "pt": "Kassaka",
@@ -807,19 +804,16 @@ const SERVERS = {
   "zh-Hant": "提亞馬特"
  },
  "1121": {
-  "en": "Poeta",
-  "fr": "Poéta",
-  "ja": "ポエタ",
-  "ko": "포에타",
-  "ru": "Фоэта",
-  "zh-Hant": "波伊塔"
+  "en": "Gauss",
+  "ja": "ガウス",
+  "ko": "가우스",
+  "ru": "Гаус"
  },
  "1122": {
-  "en": "Verteron",
-  "ja": "ベルテロン",
-  "ko": "베르테론",
-  "ru": "Бертрон",
-  "zh-Hant": "斐爾特朗"
+  "en": "Lamuatan",
+  "ja": "ラムアタン",
+  "ko": "라무아탄",
+  "ru": "Рамуатана"
  },
  "1123": {
   "en": "Nathara",
@@ -1090,12 +1084,10 @@ const SERVERS = {
   "zh-Hant": "納尼亞"
  },
  "1211": {
-  "de": "Tahavatha",
-  "en": "Tahabata",
-  "es": "Tahavatha",
+  "en": "Tahavatha",
+  "fr": "Tahabata",
   "ja": "タハバタ",
   "ko": "타하바타",
-  "pt": "Tahavatha",
   "ru": "Тахабата",
   "zh-Hant": "塔哈巴達"
  },
@@ -1121,9 +1113,8 @@ const SERVERS = {
   "zh-Hant": "達彌努"
  },
  "1215": {
-  "de": "Kaka",
-  "en": "Kasika",
-  "es": "Kasaka",
+  "en": "Kasaka",
+  "fr": "Kasika",
   "ja": "カザク",
   "ko": "카사카",
   "pt": "Kassaka",
@@ -1168,19 +1159,16 @@ const SERVERS = {
   "zh-Hant": "提亞馬特"
  },
  "1221": {
-  "en": "Poeta",
-  "fr": "Poéta",
-  "ja": "ポエタ",
-  "ko": "포에타",
-  "ru": "Фоэта",
-  "zh-Hant": "波伊塔"
+  "en": "Gauss",
+  "ja": "ガウス",
+  "ko": "가우스",
+  "ru": "Гаус"
  },
  "1222": {
-  "en": "Verteron",
-  "ja": "ベルテロン",
-  "ko": "베르테론",
-  "ru": "Бертрон",
-  "zh-Hant": "斐爾特朗"
+  "en": "Lamuatan",
+  "ja": "ラムアタン",
+  "ko": "라무아탄",
+  "ru": "Рамуатана"
  },
  "1223": {
   "en": "Nathara",
@@ -1451,12 +1439,10 @@ const SERVERS = {
   "zh-Hant": "納尼亞"
  },
  "1311": {
-  "de": "Tahavatha",
-  "en": "Tahabata",
-  "es": "Tahavatha",
+  "en": "Tahavatha",
+  "fr": "Tahabata",
   "ja": "タハバタ",
   "ko": "타하바타",
-  "pt": "Tahavatha",
   "ru": "Тахабата",
   "zh-Hant": "塔哈巴達"
  },
@@ -1482,9 +1468,8 @@ const SERVERS = {
   "zh-Hant": "達彌努"
  },
  "1315": {
-  "de": "Kaka",
-  "en": "Kasika",
-  "es": "Kasaka",
+  "en": "Kasaka",
+  "fr": "Kasika",
   "ja": "カザク",
   "ko": "카사카",
   "pt": "Kassaka",
@@ -1529,19 +1514,16 @@ const SERVERS = {
   "zh-Hant": "提亞馬特"
  },
  "1321": {
-  "en": "Poeta",
-  "fr": "Poéta",
-  "ja": "ポエタ",
-  "ko": "포에타",
-  "ru": "Фоэта",
-  "zh-Hant": "波伊塔"
+  "en": "Gauss",
+  "ja": "ガウス",
+  "ko": "가우스",
+  "ru": "Гаус"
  },
  "1322": {
-  "en": "Verteron",
-  "ja": "ベルテロン",
-  "ko": "베르테론",
-  "ru": "Бертрон",
-  "zh-Hant": "斐爾特朗"
+  "en": "Lamuatan",
+  "ja": "ラムアタン",
+  "ko": "라무아탄",
+  "ru": "Рамуатана"
  },
  "1323": {
   "en": "Nathara",
@@ -1812,12 +1794,10 @@ const SERVERS = {
   "zh-Hant": "納尼亞"
  },
  "1411": {
-  "de": "Tahavatha",
-  "en": "Tahabata",
-  "es": "Tahavatha",
+  "en": "Tahavatha",
+  "fr": "Tahabata",
   "ja": "タハバタ",
   "ko": "타하바타",
-  "pt": "Tahavatha",
   "ru": "Тахабата",
   "zh-Hant": "塔哈巴達"
  },
@@ -1843,9 +1823,8 @@ const SERVERS = {
   "zh-Hant": "達彌努"
  },
  "1415": {
-  "de": "Kaka",
-  "en": "Kasika",
-  "es": "Kasaka",
+  "en": "Kasaka",
+  "fr": "Kasika",
   "ja": "カザク",
   "ko": "카사카",
   "pt": "Kassaka",
@@ -1890,19 +1869,16 @@ const SERVERS = {
   "zh-Hant": "提亞馬特"
  },
  "1421": {
-  "en": "Poeta",
-  "fr": "Poéta",
-  "ja": "ポエタ",
-  "ko": "포에타",
-  "ru": "Фоэта",
-  "zh-Hant": "波伊塔"
+  "en": "Gauss",
+  "ja": "ガウス",
+  "ko": "가우스",
+  "ru": "Гаус"
  },
  "1422": {
-  "en": "Verteron",
-  "ja": "ベルテロン",
-  "ko": "베르테론",
-  "ru": "Бертрон",
-  "zh-Hant": "斐爾特朗"
+  "en": "Lamuatan",
+  "ja": "ラムアタン",
+  "ko": "라무아탄",
+  "ru": "Рамуатана"
  },
  "1423": {
   "en": "Nathara",
@@ -2173,12 +2149,10 @@ const SERVERS = {
   "zh-Hant": "納尼亞"
  },
  "1511": {
-  "de": "Tahavatha",
-  "en": "Tahabata",
-  "es": "Tahavatha",
+  "en": "Tahavatha",
+  "fr": "Tahabata",
   "ja": "タハバタ",
   "ko": "타하바타",
-  "pt": "Tahavatha",
   "ru": "Тахабата",
   "zh-Hant": "塔哈巴達"
  },
@@ -2204,9 +2178,8 @@ const SERVERS = {
   "zh-Hant": "達彌努"
  },
  "1515": {
-  "de": "Kaka",
-  "en": "Kasika",
-  "es": "Kasaka",
+  "en": "Kasaka",
+  "fr": "Kasika",
   "ja": "カザク",
   "ko": "카사카",
   "pt": "Kassaka",
@@ -2251,19 +2224,16 @@ const SERVERS = {
   "zh-Hant": "提亞馬特"
  },
  "1521": {
-  "en": "Poeta",
-  "fr": "Poéta",
-  "ja": "ポエタ",
-  "ko": "포에타",
-  "ru": "Фоэта",
-  "zh-Hant": "波伊塔"
+  "en": "Gauss",
+  "ja": "ガウス",
+  "ko": "가우스",
+  "ru": "Гаус"
  },
  "1522": {
-  "en": "Verteron",
-  "ja": "ベルテロン",
-  "ko": "베르테론",
-  "ru": "Бертрон",
-  "zh-Hant": "斐爾特朗"
+  "en": "Lamuatan",
+  "ja": "ラムアタン",
+  "ko": "라무아탄",
+  "ru": "Рамуатана"
  },
  "1523": {
   "en": "Nathara",
@@ -2609,32 +2579,31 @@ const SERVERS = {
   "zh-Hant": "因得納赫"
  },
  "2121": {
-  "en": "Ishalgen",
-  "ja": "イスハルゲン",
-  "ko": "이스할겐",
-  "ru": "Исхальген",
-  "zh-Hant": "伊斯夏爾肯"
- },
- "2122": {
-  "en": "Altgard",
-  "ja": "アルトガルド",
-  "ko": "알트가르드",
-  "ru": "Альтгард",
-  "zh-Hant": "亞爾特蓋德"
- },
- "2123": {
   "en": "Agnita",
   "ja": "アグニター",
   "ko": "아그니타",
   "ru": "Агнита",
   "zh-Hant": "阿克尼塔"
  },
- "2124": {
+ "2122": {
   "en": "Atiel",
   "ja": "アティエル",
   "ko": "아티엘",
   "ru": "Атиэль",
   "zh-Hant": "亞提埃爾"
+ },
+ "2123": {
+  "en": "Tassin",
+  "fr": "Tasin",
+  "ja": "タシン",
+  "ko": "타신",
+  "ru": "Тасин"
+ },
+ "2124": {
+  "en": "Heladrir",
+  "ja": "ヒルラドル",
+  "ko": "힐라드르",
+  "ru": "Хеладрир"
  },
  "2125": {
   "en": "Valdemar",
@@ -2964,32 +2933,31 @@ const SERVERS = {
   "zh-Hant": "因得納赫"
  },
  "2221": {
-  "en": "Ishalgen",
-  "ja": "イスハルゲン",
-  "ko": "이스할겐",
-  "ru": "Исхальген",
-  "zh-Hant": "伊斯夏爾肯"
- },
- "2222": {
-  "en": "Altgard",
-  "ja": "アルトガルド",
-  "ko": "알트가르드",
-  "ru": "Альтгард",
-  "zh-Hant": "亞爾特蓋德"
- },
- "2223": {
   "en": "Agnita",
   "ja": "アグニター",
   "ko": "아그니타",
   "ru": "Агнита",
   "zh-Hant": "阿克尼塔"
  },
- "2224": {
+ "2222": {
   "en": "Atiel",
   "ja": "アティエル",
   "ko": "아티엘",
   "ru": "Атиэль",
   "zh-Hant": "亞提埃爾"
+ },
+ "2223": {
+  "en": "Tassin",
+  "fr": "Tasin",
+  "ja": "タシン",
+  "ko": "타신",
+  "ru": "Тасин"
+ },
+ "2224": {
+  "en": "Heladrir",
+  "ja": "ヒルラドル",
+  "ko": "힐라드르",
+  "ru": "Хеладрир"
  },
  "2225": {
   "en": "Valdemar",
@@ -3319,32 +3287,31 @@ const SERVERS = {
   "zh-Hant": "因得納赫"
  },
  "2321": {
-  "en": "Ishalgen",
-  "ja": "イスハルゲン",
-  "ko": "이스할겐",
-  "ru": "Исхальген",
-  "zh-Hant": "伊斯夏爾肯"
- },
- "2322": {
-  "en": "Altgard",
-  "ja": "アルトガルド",
-  "ko": "알트가르드",
-  "ru": "Альтгард",
-  "zh-Hant": "亞爾特蓋德"
- },
- "2323": {
   "en": "Agnita",
   "ja": "アグニター",
   "ko": "아그니타",
   "ru": "Агнита",
   "zh-Hant": "阿克尼塔"
  },
- "2324": {
+ "2322": {
   "en": "Atiel",
   "ja": "アティエル",
   "ko": "아티엘",
   "ru": "Атиэль",
   "zh-Hant": "亞提埃爾"
+ },
+ "2323": {
+  "en": "Tassin",
+  "fr": "Tasin",
+  "ja": "タシン",
+  "ko": "타신",
+  "ru": "Тасин"
+ },
+ "2324": {
+  "en": "Heladrir",
+  "ja": "ヒルラドル",
+  "ko": "힐라드르",
+  "ru": "Хеладрир"
  },
  "2325": {
   "en": "Valdemar",
@@ -3674,32 +3641,31 @@ const SERVERS = {
   "zh-Hant": "因得納赫"
  },
  "2421": {
-  "en": "Ishalgen",
-  "ja": "イスハルゲン",
-  "ko": "이스할겐",
-  "ru": "Исхальген",
-  "zh-Hant": "伊斯夏爾肯"
- },
- "2422": {
-  "en": "Altgard",
-  "ja": "アルトガルド",
-  "ko": "알트가르드",
-  "ru": "Альтгард",
-  "zh-Hant": "亞爾特蓋德"
- },
- "2423": {
   "en": "Agnita",
   "ja": "アグニター",
   "ko": "아그니타",
   "ru": "Агнита",
   "zh-Hant": "阿克尼塔"
  },
- "2424": {
+ "2422": {
   "en": "Atiel",
   "ja": "アティエル",
   "ko": "아티엘",
   "ru": "Атиэль",
   "zh-Hant": "亞提埃爾"
+ },
+ "2423": {
+  "en": "Tassin",
+  "fr": "Tasin",
+  "ja": "タシン",
+  "ko": "타신",
+  "ru": "Тасин"
+ },
+ "2424": {
+  "en": "Heladrir",
+  "ja": "ヒルラドル",
+  "ko": "힐라드르",
+  "ru": "Хеладрир"
  },
  "2425": {
   "en": "Valdemar",
@@ -4029,32 +3995,31 @@ const SERVERS = {
   "zh-Hant": "因得納赫"
  },
  "2521": {
-  "en": "Ishalgen",
-  "ja": "イスハルゲン",
-  "ko": "이스할겐",
-  "ru": "Исхальген",
-  "zh-Hant": "伊斯夏爾肯"
- },
- "2522": {
-  "en": "Altgard",
-  "ja": "アルトガルド",
-  "ko": "알트가르드",
-  "ru": "Альтгард",
-  "zh-Hant": "亞爾特蓋德"
- },
- "2523": {
   "en": "Agnita",
   "ja": "アグニター",
   "ko": "아그니타",
   "ru": "Агнита",
   "zh-Hant": "阿克尼塔"
  },
- "2524": {
+ "2522": {
   "en": "Atiel",
   "ja": "アティエル",
   "ko": "아티엘",
   "ru": "Атиэль",
   "zh-Hant": "亞提埃爾"
+ },
+ "2523": {
+  "en": "Tassin",
+  "fr": "Tasin",
+  "ja": "タシン",
+  "ko": "타신",
+  "ru": "Тасин"
+ },
+ "2524": {
+  "en": "Heladrir",
+  "ja": "ヒルラドル",
+  "ko": "힐라드르",
+  "ru": "Хеладрир"
  },
  "2525": {
   "en": "Valdemar",
@@ -4343,7 +4308,7 @@ const EVENT_TEXT = {
   "ja": "守護神将ナフマ",
   "ko": "수호신장 나흐마",
   "pt": "Senhor Guardião Nahma",
-  "ru": "Лорд-хранитель Нахма",
+  "ru": "Страж Нахма",
   "zh-Hans": "守护神将纳赫玛",
   "zh-Hant": "守護神將納赫瑪"
  },
@@ -4389,7 +4354,7 @@ const EVENT_TEXT = {
   "ja": "秘伝のカルカ",
   "ko": "비전의 카루카",
   "pt": "Visionário Karuka",
-  "ru": "Визионер Карука",
+  "ru": "Всевидящая Карука",
   "zh-Hans": "秘传卡鲁卡",
   "zh-Hant": "祕傳卡魯卡"
  },
@@ -4449,7 +4414,7 @@ const EVENT_TEXT = {
   "ja": "参謀官ルサナ",
   "ko": "참모관 르사나",
   "pt": "Assessor Resana",
-  "ru": "Советник Рсан",
+  "ru": "Советник Рсана",
   "zh-Hans": "参谋官勒沙纳",
   "zh-Hant": "參謀官勒沙納"
  },
@@ -4461,7 +4426,7 @@ const EVENT_TEXT = {
   "ja": "総監督官ヌタ",
   "ko": "총감독관 누타",
   "pt": "Supervisor Geral Nutah",
-  "ru": "Главный надзиратель Нута",
+  "ru": "Надзиратель Нута",
   "zh-Hans": "总监督官努塔",
   "zh-Hant": "總監督官努塔"
  },
@@ -4497,7 +4462,7 @@ const EVENT_TEXT = {
   "ja": "沈黙のタルタン",
   "ko": "침묵의 타르탄",
   "pt": "Dartan do Silêncio",
-  "ru": "Немая Тартан",
+  "ru": "Молчаливая Тартана",
   "zh-Hans": "沉默塔尔坦",
   "zh-Hant": "沉默塔爾坦"
  },
@@ -4521,7 +4486,7 @@ const EVENT_TEXT = {
   "ja": "軍団長ラグタ",
   "ko": "군단장 라그타",
   "pt": "Brigadeiro Lagta",
-  "ru": "Глава армии Рагт",
+  "ru": "Генерал Рагта",
   "zh-Hans": "军团长拉格塔",
   "zh-Hant": "軍團長拉格塔"
  },
@@ -4626,7 +4591,7 @@ const EVENT_TEXT = {
   "ja": "黒き戦士アエド",
   "ko": "검은 전사 아에드",
   "pt": "Guerreiro Negro Aed",
-  "ru": "Черный Воин Аэд",
+  "ru": "Темный Воин Аэд",
   "zh-Hans": "黑色战士阿埃德",
   "zh-Hant": "黑色戰士阿埃德"
  },
@@ -4638,7 +4603,7 @@ const EVENT_TEXT = {
   "ja": "処刑者バルシエン",
   "ko": "처형자 바르시엔",
   "pt": "Carrasco Barthien",
-  "ru": "Палач Варсиен",
+  "ru": "Безжалостная Варсиенна",
   "zh-Hans": "处刑者巴尔西恩",
   "zh-Hant": "處刑者巴爾西恩"
  },
@@ -4841,7 +4806,7 @@ const EVENT_TEXT = {
   "ja": "幻夢のカシア",
   "ko": "환몽의 카시아",
   "pt": "Kasia do Sonho Ilusório",
-  "ru": "Касия фантазии",
+  "ru": "Касия Грез",
   "zh-Hans": "幻梦卡西亚",
   "zh-Hant": "幻夢卡西亞"
  },
@@ -4908,7 +4873,7 @@ const EVENT_TEXT = {
  "String_STR_Map_Abyss_Reshanta_A_body": {
   "de": "Chaotische Untere Ebene von Reshanta",
   "en": "Chaotic Lower Reshanta",
-  "es": "Reshanta Inferior del Caos",
+  "es": "Piso Inferior de la Reshanta del Caos",
   "fr": "Reshanta Inférieur du Chaos",
   "ja": "混沌のエレシュランタ下層",
   "ko": "혼돈의 에레슈란타 하층",

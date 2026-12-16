@@ -4,6 +4,19 @@
 // spawner, per side: tp = the teleport list's number (absent where it says
 // nothing), name = TELEPORT_TEXT key, dist = metres to the spawn point.
 const TELEPORTS = {
+ "boss-king": [
+  {
+   "asmodian": {
+    "dist": 171,
+    "name": "1061010"
+   },
+   "boss": "String_STR_M_AR1_WSA_ELEKING_01_V02_001_body",
+   "elyos": {
+    "dist": 201,
+    "name": "1061005"
+   }
+  }
+ ],
  "boss-nahma": [
   {
    "asmodian": {
@@ -505,18 +518,6 @@ const TELEPORTS = {
     "tp": 40
    }
   }
- ],
- "field:2001": [
-  {
-   "asmodian": {
-    "dist": 171,
-    "name": "1061010"
-   },
-   "elyos": {
-    "dist": 201,
-    "name": "1061005"
-   }
-  }
  ]
 };
 const TELEPORT_TEXT = {
@@ -524,7 +525,7 @@ const TELEPORT_TEXT = {
   "de": "Wachposten in den Sümpfen",
   "en": "Marsh Outpost",
   "es": "Puesto de Vigilancia de la Ciénaga",
-  "fr": "Poste de surveillance du marais",
+  "fr": "Poste de Surveillance du Marais",
   "ja": "沼地の監視所",
   "ko": "늪지 감시초소",
   "pt": "Posto de Vigilância do Pântano",
@@ -536,7 +537,7 @@ const TELEPORT_TEXT = {
   "de": "Küstenquartier",
   "en": "Coastal Camp",
   "es": "Cuartel Costero",
-  "fr": "Caserne côtière",
+  "fr": "Caserne Côtière",
   "ja": "海岸幕舎",
   "ko": "해안 막사",
   "pt": "Barraca Costeira",
@@ -560,7 +561,7 @@ const TELEPORT_TEXT = {
   "de": "Verlassene Brisenwind-Außenstelle",
   "en": "Abandoned Wind Breeze Office",
   "es": "Delegación de la Brisa Abandonada",
-  "fr": "Annexe abandonnée de Brise Légère",
+  "fr": "Annexe Abandonnée de Brise Légère",
   "ja": "捨てられたそよ風分所",
   "ko": "버려진 산들바람 분소",
   "pt": "Filial Abandonada da Brisa",
@@ -580,23 +581,11 @@ const TELEPORT_TEXT = {
   "zh-Hans": "南部树古车站",
   "zh-Hant": "南部樹古車站"
  },
- "1051027": {
-  "de": "Lagerplatz in der Schlucht",
-  "en": "Canyon Campsite",
-  "es": "Campamento del Cañón",
-  "fr": "Campement du Canyon",
-  "ja": "峡谷の野営地",
-  "ko": "협곡 야영지",
-  "pt": "Acampamento do Desfiladeiro",
-  "ru": "Лагерь ущелья",
-  "zh-Hans": "峡谷营地",
-  "zh-Hant": "峽谷營地"
- },
  "1051031": {
   "de": "Rast der Fronarbeiter",
   "en": "Laborer's Rest Stop",
   "es": "Albergue de Obreros",
-  "fr": "Halte des ouvriers",
+  "fr": "Halte des Ouvriers",
   "ja": "労働者の休憩所",
   "ko": "노역꾼 쉼터",
   "pt": "Recanto dos Trabalhadores Escravos",
@@ -608,7 +597,7 @@ const TELEPORT_TEXT = {
   "de": "Drana-Transportposten",
   "en": "Drana Transport Hub",
   "es": "Puesto de Guardia de Transporte de Drana",
-  "fr": "Poste de transport de Drana",
+  "fr": "Poste de Transport de Drana",
   "ja": "ドラナ運搬哨所",
   "ko": "드라나 운반초소",
   "pt": "Posto de Transporte de Drana",
@@ -632,7 +621,7 @@ const TELEPORT_TEXT = {
   "de": "Eingestürzte Säule",
   "en": "Collapsed Pillar",
   "es": "Columna Derrumbada",
-  "fr": "Colonne effondrée",
+  "fr": "Colonne Effondrée",
   "ja": "崩れた柱",
   "ko": "무너진 기둥",
   "pt": "Pilar Desmoronado",
@@ -644,11 +633,11 @@ const TELEPORT_TEXT = {
   "de": "Nahid-Entsorgungsstätte",
   "en": "Nahid Disposal Plant",
   "es": "Planta de Desechos de Nahid",
-  "fr": "Site de traitement des déchets de Nahid",
+  "fr": "Site de Traitement des Déchets de Nahid",
   "ja": "ナヒード廃棄物処理場",
   "ko": "나히드 폐기물 처리장",
   "pt": "Usina de Resíduos de Nahid",
-  "ru": "Свалка Нахида",
+  "ru": "Очистные сооружения Нахида",
   "zh-Hans": "纳希德废弃物处理场",
   "zh-Hant": "納希德廢棄物處理場"
  },
@@ -740,7 +729,7 @@ const TELEPORT_TEXT = {
   "de": "Ruinen des alten Zumiontempels",
   "en": "Ancient Zumion Temple Site",
   "es": "Terreno del Antiguo Templo Divino de Zumion",
-  "fr": "Site du Temple ancien de Zumion",
+  "fr": "Site du Temple Ancien de Zumion",
   "ja": "旧ズミオン神殿跡",
   "ko": "옛 주미온 신전 터",
   "pt": "Terras do Antigo Templo Divino de Zumion",
@@ -764,7 +753,7 @@ const TELEPORT_TEXT = {
   "de": "Provisorischer Fluchtort",
   "en": "Temporary Retreat",
   "es": "Retiro Temporal",
-  "fr": "Refuge temporaire",
+  "fr": "Refuge Temporaire",
   "ja": "臨時の逃避先",
   "ko": "임시 도피처",
   "pt": "Retiro Temporário",
@@ -788,7 +777,7 @@ const TELEPORT_TEXT = {
   "de": "Vergessenes Krematorium",
   "en": "Neglected Crematorium",
   "es": "Crematorio Descuidado",
-  "fr": "Crématorium abandonné",
+  "fr": "Crématorium Abandonné",
   "ja": "放置された火葬場",
   "ko": "방치된 화장터",
   "pt": "Crematório Abandonado",
@@ -799,7 +788,7 @@ const TELEPORT_TEXT = {
  "1052013": {
   "de": "Rast der Elim",
   "en": "Elim's Rest",
-  "es": "Albergue de los Elim",
+  "es": "Albergue de Elim",
   "fr": "Halte d'Élim",
   "ja": "エリムの休憩所",
   "ko": "엘림의 쉼터",
@@ -845,10 +834,10 @@ const TELEPORT_TEXT = {
   "zh-Hant": "隱身洞穴"
  },
  "1052025": {
-  "de": "Statue des Siegreichen Daeva",
+  "de": "Steinstatue des Siegreichen Daeva",
   "en": "Victorious Daeva's Statue",
   "es": "Estatua del Daeva Victorioso",
-  "fr": "Statue de Daeva victorieux",
+  "fr": "Statue de Daeva Victorieux",
   "ja": "勝利したディーヴァの石像",
   "ko": "승전 데바의 석상",
   "pt": "Estátua do Daeva Vitorioso",
@@ -968,7 +957,7 @@ const TELEPORT_TEXT = {
   "de": "Eingestürzte Ruhmeshalle",
   "en": "Collapsed Hall of Fame",
   "es": "Salón del Honor Derrumbado",
-  "fr": "Hall de l'Honneur effondré",
+  "fr": "Hall de l'Honneur Effondré",
   "ja": "崩れた名誉の殿堂",
   "ko": "무너진 명예의 전당",
   "pt": "Salão da Fama Desmoronado",
@@ -1008,7 +997,7 @@ const TELEPORT_TEXT = {
   "ja": "西ラテスランの根",
   "ko": "라테스란의 서쪽 뿌리",
   "pt": "Raiz Oeste de Latesran",
-  "ru": "Западные корни Ратерана",
+  "ru": "База Теминона",
   "zh-Hans": "拉泰斯兰西方之根",
   "zh-Hant": "拉泰斯蘭西方之根"
  },
@@ -1020,7 +1009,7 @@ const TELEPORT_TEXT = {
   "ja": "東ラテスランの根",
   "ko": "라테스란의 동쪽 뿌리",
   "pt": "Raiz Leste de Latesran",
-  "ru": "Восточные корни Ратерана",
+  "ru": "База Фримума",
   "zh-Hans": "拉泰斯兰东方之根",
   "zh-Hant": "拉泰斯蘭東方之根"
  },
