@@ -177,6 +177,30 @@ function counting(now) {
 setInterval(() => {
   if (counting(Date.now())) tick();
 }, 100);
+// And at the moment the next time runs out, not up to 100 ms after it: a
+// skill shows ready when it is (Hirai).
+let edgeTimer = null;
+function nextEdge(now) {
+  let next = Infinity;
+  for (const s of slots) {
+    for (const t of [s.cdEnd, s.buffEnd, s.chMax ? s.chFull : 0]) if (t > now && t < next) next = t;
+  }
+  if (control?.cc?.end > now) next = Math.min(next, control.cc.end);
+  if (pin?.end > now) next = Math.min(next, pin.end);
+  return next;
+}
+function edgeSoon() {
+  clearTimeout(edgeTimer);
+  const now = Date.now();
+  const wait = nextEdge(now) - now;
+  if (wait < 100) edgeTimer = setTimeout(() => {
+    tick();
+    // The plugin's alerts, at the moment (its own timers run late hidden).
+    a2.widget?.post?.({ edge: true }).catch(() => {});
+    edgeSoon();
+  }, Math.max(0, wait) + 1);
+}
+setInterval(edgeSoon, 50);
 // Text set only when it differs: setting the same text still redid the layout.
 function setText(el, text) {
   if (el.textContent !== text) el.textContent = text;
@@ -319,8 +343,29 @@ function tickPin() {
   reportArea();
 }
 
+// Latency probe (a development meter, see plugin.js): from the record's read
+// to this bar drawing what it changed, the frame after it came.
+let probeDrawn = [];
+let probeTimer = null;
+let probeLast = null;
+function probeDraw(read) {
+  if (read === probeLast) return;
+  probeLast = read;
+  requestAnimationFrame(() => {
+    probeDrawn.push(Date.now() - read);
+    probeTimer ??= setInterval(() => {
+      if (!probeDrawn.length) return;
+      const s = probeDrawn.sort((a, b) => a - b);
+      const q = (f) => s[Math.min(s.length - 1, Math.floor(f * s.length))];
+      a2.log?.(`latency: read->drawn on a bar: n ${s.length} median ${q(0.5)} p95 ${q(0.95)} max ${s[s.length - 1]} ms`);
+      probeDrawn = [];
+    }, 15_000);
+  });
+}
+
 a2.on("widget", (d) => {
   if (!d) return;
+  if (typeof d.probe === "number") probeDraw(d.probe);
   if (d.kind === "control" || d.kind === "vitals" || d.kind === "pin") {
     if (mode !== d.kind) {
       mode = d.kind;

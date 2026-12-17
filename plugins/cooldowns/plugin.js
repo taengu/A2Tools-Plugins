@@ -510,23 +510,48 @@ function applyCuts(id, at) {
   if (!list) return;
   let any = false;
   for (const [delta, unit, groups] of list) {
-    for (const g of groups) {
-      const c = live.charges.get(g);
-      const cd = live.cd.get(g);
-      if (c && c.full > at) {
-        // The charge coming back, and every one after it, sooner.
-        const d = unit === "ratio" ? Math.round((nextCharge(c) - at) * delta / 10000) : delta;
-        c.full = Math.max(at, c.full + d);
-        chargesCooling(g, c, at, cd && cd.end > at ? cd.start : at);
-      } else if (!c && cd && cd.end > at) {
-        const d = unit === "ratio" ? Math.round((cd.end - at) * delta / 10000) : delta;
-        live.cd.set(g, { ...cd, end: Math.max(at, cd.end + d) });
-      } else {
-        continue;
-      }
-      // Not a time to learn the cooldown from.
-      live.changed.add(g);
-      any = true;
+    for (const g of groups) any = cutGroup(g, delta, unit, at) || any;
+  }
+  if (any) changed();
+}
+// One skill's time changed by `delta` ms, or (unit "ratio") that share of
+// what's left (10000 = all); for charges the next charge, and each after it.
+function cutGroup(g, delta, unit, at) {
+  const c = live.charges.get(g);
+  const cd = live.cd.get(g);
+  if (c && c.full > at) {
+    const d = unit === "ratio" ? Math.round((nextCharge(c) - at) * delta / 10000) : delta;
+    c.full = Math.max(at, c.full + d);
+    chargesCooling(g, c, at, cd && cd.end > at ? cd.start : at);
+  } else if (!c && cd && cd.end > at) {
+    const d = unit === "ratio" ? Math.round((cd.end - at) * delta / 10000) : delta;
+    live.cd.set(g, { ...cd, end: Math.max(at, cd.end + d) });
+  } else {
+    return false;
+  }
+  // Not a time to learn the cooldown from.
+  live.changed.add(g);
+  return true;
+}
+
+// A hit on you blocked or missed (the meter's combatEvent, 2.1.27 on): while
+// a buff of yours that shortens a cooldown on it is on you (skills.js
+// onEvent: Focused Block's 0.1 s off itself per block), at most once per its
+// gap. The game sends no new time for these skills with charges.
+const eventCutAt = new Map();
+function onCombatEvent(kind, at) {
+  const by = DATA.onEvent?.[kind];
+  if (!by) return;
+  const on = new Set();
+  for (const b of live.buffs.values()) if (b.end > at && b.raw != null) on.add(b.raw);
+  let any = false;
+  for (const [abnormal, list] of Object.entries(by)) {
+    if (!on.has(Number(abnormal))) continue;
+    for (const [delta, unit, groups, gap] of list) {
+      const key = `${abnormal}:${groups.join(",")}`;
+      if (gap && at - (eventCutAt.get(key) ?? -Infinity) < gap) continue;
+      eventCutAt.set(key, at);
+      for (const g of groups) any = cutGroup(g, delta, unit, at) || any;
     }
   }
   if (any) changed();
@@ -1257,7 +1282,10 @@ function onRoom(name, room, size) {
 // widget came up empty (meters before 2.1.12).
 const widgetSent = new Map();
 function sendWidget(name, data) {
-  widgetSent.set(name, data);
+  // Kept to send again to a widget that opens later: without the latency
+  // probe's time, which would be old by then.
+  const { probe: _probe, ...kept } = data;
+  widgetSent.set(name, kept);
   return a2.widgets.send(name, data).catch(() => {});
 }
 function onWidgetHello(name) {
@@ -1267,6 +1295,7 @@ function onWidgetHello(name) {
 
 function send() {
   if (!openNow.size) return;
+  const probeRead = probeTake();
   const { skills, buffs } = slots();
   const all = [...skills, ...buffs];
   for (const bar of barList()) {
@@ -1276,7 +1305,7 @@ function send() {
       numbers: !!bar.numbers, readyGlow: !!bar.readyGlow, glow: !!bar.glow, ring: bar.buffStyle === "ring", show: bar.skillsShow,
       style: bar.style || "square", numberAt: bar.numberAt, timerFill: bar.timerFill, away,
     };
-    sendWidget(bar.id, { look, slots: all.filter((slot) => slot.bar === bar.id), asked: asked.get(bar.id) });
+    sendWidget(bar.id, { look, slots: all.filter((slot) => slot.bar === bar.id), asked: asked.get(bar.id), ...(probeRead != null ? { probe: probeRead } : {}) });
   }
   sendControl();
   sendVitals();
@@ -1363,12 +1392,74 @@ function vitalsSoon() {
 // after the bar opens, and a bar sized for its first 2 or 3 icons wrapped
 // the rest until a setting changed (placeWidgets resizes only on a change).
 let sendSoon = null;
+// ---- Latency probe -------------------------------------------------------
+// Only with a development meter, whose events carry when they were sent
+// (`meta.sent`): how long from the meter reading a record to this page
+// having it, and to the widgets being sent what it changed; a line in the
+// meter's log every 15 s. Release meters send no `sent`: nothing runs.
+const probe = { on: false, read: [], hop: [], out: [], late: [], oldest: null, from: 0 };
+function probeEvent(meta) {
+  if (typeof meta?.sent !== "number" || typeof meta.at !== "number") return;
+  const now = Date.now();
+  if (!probe.on) {
+    probe.on = true;
+    probe.from = now;
+    setInterval(probeReport, 15_000);
+  }
+  probe.read.push(now - meta.at);
+  probe.hop.push(now - meta.sent);
+  // Timed to the widgets only if its handler changes something (changed(),
+  // in the same task): most records change nothing shown.
+  probe.current = meta.at;
+  queueMicrotask(() => { probe.current = null; });
+}
+function probeChanged() {
+  if (probe.current != null && (probe.oldest == null || probe.current < probe.oldest)) probe.oldest = probe.current;
+}
+// The oldest record behind what goes to the widgets now, and that wait.
+function probeTake() {
+  if (!probe.on || probe.oldest == null) return null;
+  const read = probe.oldest;
+  probe.oldest = null;
+  probe.out.push(Date.now() - read);
+  return read;
+}
+function spread(list) {
+  if (!list.length) return "none";
+  const s = [...list].sort((a, b) => a - b);
+  const q = (f) => s[Math.min(s.length - 1, Math.floor(f * s.length))];
+  return `n ${s.length} median ${q(0.5)} p95 ${q(0.95)} max ${s[s.length - 1]} ms`;
+}
+function probeReport() {
+  a2.log?.(`latency: read->page ${spread(probe.read)}; meter send->page ${spread(probe.hop)}; read->sent to widgets ${spread(probe.out)}; cooldown end->alert check ${spread(probe.late)}`);
+  probe.late = [];
+  probe.read = [];
+  probe.hop = [];
+  probe.out = [];
+}
+
+// What changed goes to the widgets as soon as the records already here are
+// read (a burst still goes as one): a message to itself, not a timer. The
+// page runs hidden, and a hidden page's timers are held to about once a
+// second: a 16 ms wait took 0.5-1 s in play (a Gladiator's fight replayed,
+// 2026-12-18), so a 3 s buff showed with 2.4 s left (Hirai).
+const sendKick = typeof MessageChannel === "function" ? new MessageChannel() : null;
+if (sendKick) sendKick.port1.onmessage = () => {
+  sendSoon = null;
+  placeWidgets();
+};
 function changed() {
+  probeChanged();
   if (sendSoon) return;
+  if (sendKick) {
+    sendSoon = true;
+    sendKick.port2.postMessage(0);
+    return;
+  }
   sendSoon = setTimeout(() => {
     sendSoon = null;
     placeWidgets();
-  }, 60);
+  }, 16);
 }
 
 // ---- Alerts ------------------------------------------------------------
@@ -1402,13 +1493,32 @@ const alerted = new Map();
 // played (#188). Event Timers, which catches up the same way, was heard.
 const READY_LATE_MS = 60_000;
 let lastAlertCheck = Date.now();
+// The alerts are checked every 250 ms, but the page runs hidden and its
+// timers are held to about once a second there: a skill's "ready" came up
+// to a second late. So they're checked too after a record comes (at most
+// every 50 ms; a message to itself, which isn't held) and when a bar
+// redraws as a time runs out (widget.js "edge": a shown widget's timers
+// keep time).
+const alertKick = typeof MessageChannel === "function" ? new MessageChannel() : null;
+let alertQueued = false;
+if (alertKick) alertKick.port1.onmessage = () => {
+  alertQueued = false;
+  checkAlerts();
+};
+function alertSoon() {
+  if (!alertKick || alertQueued || Date.now() - lastAlertCheck < 50) return;
+  alertQueued = true;
+  alertKick.port2.postMessage(0);
+}
 function checkAlerts() {
   const now = Date.now();
   const since = Math.min(lastAlertCheck, now - 3000);
+  const previous = lastAlertCheck;
   lastAlertCheck = now;
   let any = false;
   for (const [g, c] of live.cd) {
     if (c.end > now || c.end <= since - 250 || now - c.end > READY_LATE_MS) continue;
+    if (probe.on && c.end > previous) probe.late.push(now - c.end);
     const key = `g:${g}:${c.end}`;
     if (alerted.has(key)) continue;
     alerted.set(key, c.end + READY_LATE_MS);
@@ -1912,7 +2022,12 @@ fillVoices();
 
 // ---- The meter -------------------------------------------------------------
 
-const atOf = (meta) => (meta && typeof meta.at === "number" ? meta.at : Date.now());
+const atOf = (meta) => {
+  probeEvent(meta);
+  alertSoon();
+  return meta && typeof meta.at === "number" ? meta.at : Date.now();
+};
+
 a2.on("decoded:skill-used", (d, meta) => {
   const at = atOf(meta);
   if (freshUse(Number(d.skill), at)) onSkill(d, at);
@@ -1930,6 +2045,7 @@ a2.on("decoded:buff-removed", (d, meta) => onBuffRemoved(d, atOf(meta)));
 a2.on("decoded:debuff-added", (d, meta) => onDebuffAdded(d, atOf(meta)));
 a2.on("decoded:debuff-changed", (d, meta) => onDebuffChanged(d, atOf(meta)));
 a2.on("target", (t) => onTarget(t));
+a2.on("combatEvent", (e, meta) => onCombatEvent(e?.kind, atOf(meta)));
 a2.on("decoded:resources", (d) => onResources(d));
 a2.on("hp", (d) => onHp(d?.hp, d?.max));
 a2.on("character", (c) => loadCharacter(c));
@@ -1960,6 +2076,7 @@ a2.on("hotkey", (d) => {
 a2.on("widget-message", ({ name, data }) => {
   if (data && data.room) onRoom(name, data.room, data.asked);
   if (data && data.open) a2.window?.show?.();
+  if (data && data.edge) checkAlerts();
   // A widget's page has loaded: send it what it shows (widget.js; "ready"
   // from widgets of 0.3.2 and before).
   if (data && (data.hello || data.ready)) onWidgetHello(name);

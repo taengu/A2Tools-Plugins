@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.15",
+    "en": "Bars and alerts update at once: they could show up to a second late, so a 3 s buff appeared with 2.4 s left. Blocks and evades now take time off Focused Block, Shield of Protection, Focused Defense and Evasion Stance (meter 2.1.27 or later).",
+    "ko": "막대와 알림이 즉시 갱신: 최대 1초 늦게 표시되어 3초 버프가 2.4초 남은 상태로 나타나던 문제 수정. 막기와 회피가 집중 방어 등 해당 스킬의 재사용 대기시간을 줄이는 것도 반영(미터 2.1.27 이상).",
+    "ja": "バーと通知が即座に更新：最大1秒遅れて表示され、3秒のバフが残り2.4秒で出ていた問題を修正。ブロックと回避による該当スキルのクールタイム短縮も反映（メーター2.1.27以降）。",
+    "de": "Leisten und Hinweise sind sofort aktuell: Sie kamen bis zu einer Sekunde zu spät, ein 3-s-Buff erschien mit 2,4 s Rest. Blocken und Ausweichen verkürzen jetzt die passenden Abklingzeiten (Meter 2.1.27 oder neuer).",
+    "fr": "Barres et alertes à jour sans délai : elles pouvaient arriver jusqu'à une seconde en retard, un buff de 3 s apparaissait avec 2,4 s. Les blocages et esquives réduisent désormais les recharges concernées (mètre 2.1.27 ou plus).",
+    "es": "Barras y avisos al instante: podían llegar hasta un segundo tarde y un beneficio de 3 s aparecía con 2,4 s. Los bloqueos y esquivas ahora reducen las recargas correspondientes (medidor 2.1.27 o posterior).",
+    "pt": "Barras e alertas na hora: podiam chegar até um segundo atrasados, e um buff de 3 s aparecia com 2,4 s. Bloqueios e esquivas agora reduzem as recargas correspondentes (medidor 2.1.27 ou superior).",
+    "ru": "Полосы и оповещения обновляются сразу: раньше они могли опаздывать до секунды, и бафф на 3 с появлялся с 2,4 с. Блоки и уклонения теперь сокращают нужные перезарядки (метр 2.1.27 и новее).",
+    "zh-Hant": "技能列與提醒即時更新：先前可能晚到一秒，3秒的增益出現時只剩2.4秒。格擋與迴避現在會縮短相應技能的冷卻（需計量器2.1.27以上）。",
+    "zh-Hans": "技能栏与提醒即时更新：之前可能晚到一秒，3秒的增益出现时只剩2.4秒。格挡与闪避现在会缩短相应技能的冷却（需计量器2.1.27以上）。"
+  },
+  {
     "version": "0.3.14",
     "en": "Cooldowns that other skills shorten now count down right: Ruinous Blow, Judgment, Heart Gore, Recuperation, Healing Light and other skills with charges no longer show time left when they're back (stagger hits' 0.5 s, resets), from the game's own data for every class.",
     "ko": "다른 스킬이 줄이는 재사용 대기시간을 정확히 계산: 파멸의 맹타, 심판, 심장 찌르기, 쾌유의 주문, 치유의 빛 등 충전형 스킬이 돌아왔는데도 남은 시간이 보이던 문제 수정(경직 0.5초, 초기화). 모든 직업, 게임 데이터 기준.",
@@ -50,18 +63,5 @@
     "ru": "Откаты по патчу 16 декабря: у «Резни» 2 заряда, «Благословение Джикела» 60 с и другие. Новые баффы: Inspiration (стрелок), «Сумашествие» (гладиатор, раньше «Подготовка к бою»). «Заклятие ускорения» теперь «Заклинание урагана».",
     "zh-Hant": "12 月 16 日改版後的冷卻：破滅猛擊 2 次充能、吉凱爾祝福 60 秒，集中格擋、審判、突襲等與遊戲一致。新增增益：弓聖的感應、劍聖的狂奔（原戰鬥準備）。疾走真言改名為暴風咒語。",
     "zh-Hans": "12 月 16 日更新后的冷却：破灭猛击 2 次充能、吉凯尔祝福 60 秒，集中格挡、审判、突袭等与游戏一致。新增增益：弓圣的感应、剑圣的狂奔（原战斗准备）。疾走真言改名为暴风咒语。"
-  },
-  {
-    "version": "0.3.10",
-    "en": "Russian: the Brawler class is now Кулачник, as the game names it.",
-    "ko": "러시아어: 권성이 게임과 같이 Кулачник로 표시됩니다.",
-    "ja": "ロシア語：ファイターをゲームと同じ Кулачник と表示します。",
-    "de": "Russisch: Faustkämpfer heißt jetzt Кулачник, wie im Spiel.",
-    "fr": "Russe : le Pugiliste s'appelle désormais Кулачник, comme dans le jeu.",
-    "es": "Ruso: el Luchador ahora se llama Кулачник, como en el juego.",
-    "pt": "Russo: o Lutador agora se chama Кулачник, como no jogo.",
-    "ru": "Мастер кулака теперь называется Кулачник, как в игре.",
-    "zh-Hant": "俄語：拳聖依遊戲名稱顯示為 Кулачник。",
-    "zh-Hans": "俄语：拳圣按游戏名称显示为 Кулачник。"
   }
 ]
