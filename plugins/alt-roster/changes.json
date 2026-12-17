@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.41",
+    "en": "Copy build code: a second copy button gives each character's code for aion2maps.com's Build Analyzer (titles, wings, pets, Genus, combat power). Needs meter 2.1.27; titles and wings come with your next login.",
+    "ko": "빌드 코드 복사: 두 번째 복사 버튼으로 aion2maps.com 빌드 분석기용 코드(칭호, 날개, 펫, 종족 이해도, 전투력)를 복사. 미터 2.1.27 필요, 칭호와 날개는 다음 접속 때 추가.",
+    "ja": "ビルドコードのコピー：2つ目のコピーボタンでaion2maps.comのビルド分析用コード（称号、翼、ペット、種族理解度、戦闘力）をコピー。メーター2.1.27が必要、称号と翼は次のログインで入ります。",
+    "de": "Build-Code kopieren: ein zweiter Knopf kopiert den Code für den Build Analyzer von aion2maps.com (Titel, Flügel, Begleiter, Spezieskenntnis, Kampfkraft). Braucht Meter 2.1.27; Titel und Flügel kommen beim nächsten Einloggen.",
+    "fr": "Copier le code de build : un second bouton copie le code pour le Build Analyzer d'aion2maps.com (titres, ailes, familiers, Perception d'espèce, puissance). Meter 2.1.27 requis ; titres et ailes à la prochaine connexion.",
+    "es": "Copiar código de build: un segundo botón copia el código para el Build Analyzer de aion2maps.com (títulos, alas, mascotas, Comprensión de raza, poder). Requiere el medidor 2.1.27; títulos y alas llegan en el próximo inicio de sesión.",
+    "pt": "Copiar código de build: um segundo botão copia o código para o Build Analyzer do aion2maps.com (títulos, asas, mascotes, Compreensão do Tipo, poder). Requer o medidor 2.1.27; títulos e asas chegam no próximo login.",
+    "ru": "Копирование кода сборки: вторая кнопка копирует код для Build Analyzer на aion2maps.com (титулы, крылья, питомцы, Знание о видах, мощь). Нужен измеритель 2.1.27; титулы и крылья — при следующем входе.",
+    "zh-Hant": "複製配裝代碼：第二個複製按鈕可複製 aion2maps.com 配裝分析器用的代碼（稱號、翅膀、寵物、種族理解度、戰鬥力）。需要計量器2.1.27，稱號與翅膀於下次登入時加入。",
+    "zh-Hans": "复制配装代码：第二个复制按钮可复制 aion2maps.com 配装分析器用的代码（称号、翅膀、宠物、种族理解度、战斗力）。需要计量器2.1.27，称号与翅膀于下次登录时加入。"
+  },
+  {
     "version": "1.4.40",
     "en": "Duty tab: the Brawler's Fist rewards from the December 16 patch are named.",
     "ko": "의뢰 탭: 12월 16일 패치의 권성 권갑 보상 이름을 표시합니다.",
@@ -50,18 +63,5 @@
     "ru": "Главная вкладка может показывать Кошмары и Битву пробуждения у каждого персонажа и сегодняшние ежедневные поручения по серверам (сначала выключено). Во вкладке контента — финальные боссы святилищ: Рудра веков, Полимерный Багот, Калдрикс.",
     "zh-Hant": "可選擇主分頁是否顯示每個角色的惡夢與覺醒戰，以及每個伺服器今天完成的每日任務與已回報的角色數（預設全部關閉）。內容分頁改為顯示聖域最終首領的名稱：永劫盧德萊、聚合物巴考特、凱德利斯。",
     "zh-Hans": "可选择主分页是否显示每个角色的恶梦与觉醒战，以及每个服务器今天完成的每日任务与已回报的角色数（默认全部关闭）。内容分页改为显示圣域最终首领的名称：永劫卢德莱、聚合物巴考特、凯德利斯。"
-  },
-  {
-    "version": "1.4.36",
-    "en": "A character you remove stays removed: the meter's saved character sheets no longer bring it back, unless you play it again. The Remove button is solid, not see-through.",
-    "ko": "삭제한 캐릭터는 다시 나타나지 않습니다. 다시 플레이하지 않는 한 미터에 저장된 캐릭터 정보로 되돌아오지 않습니다. 삭제 버튼이 투명하지 않게 표시됩니다.",
-    "ja": "削除したキャラクターは削除されたままです。再びプレイしない限り、メーターに保存されたキャラクター情報から戻りません。削除ボタンは透けずに表示されます。",
-    "de": "Ein entfernter Charakter bleibt entfernt: Die gespeicherten Charakterbögen des Meters bringen ihn nicht mehr zurück, außer du spielst ihn wieder. Der Entfernen-Knopf ist deckend.",
-    "fr": "Un personnage supprimé le reste : les fiches enregistrées par le compteur ne le ramènent plus, sauf si vous le jouez à nouveau. Le bouton Supprimer est opaque.",
-    "es": "Un personaje que quitas sigue quitado: las fichas guardadas del medidor ya no lo traen de vuelta, salvo que lo vuelvas a jugar. El botón Quitar es opaco.",
-    "pt": "Um personagem removido continua removido: as fichas salvas do medidor não o trazem de volta, a menos que você o jogue de novo. O botão Remover é opaco.",
-    "ru": "Удалённый персонаж больше не возвращается из сохранённых метром листов персонажей, если вы снова им не играете. Кнопка удаления теперь непрозрачная.",
-    "zh-Hant": "移除的角色會保持移除：除非再次遊玩，否則不會從計量器儲存的角色資料中回來。移除按鈕改為不透明。",
-    "zh-Hans": "移除的角色会保持移除：除非再次游玩，否则不会从计量器保存的角色资料中回来。移除按钮改为不透明。"
   }
 ]

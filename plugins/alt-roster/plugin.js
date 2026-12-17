@@ -79,6 +79,10 @@ const kept = (prev, next) => (prev && same(prev, next) ? prev : next);
 const sheets = {};
 const COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 let copied = null;
+// The build code for aion2maps.com's Build Analyzer (meter 2.1.27 on, the
+// sheet's plannerCode): titles, wings, pets, Genus and combat power.
+const BUILD_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>';
+let copiedBuild = null;
 // Sheets that come before the saved list is read wait for it (start).
 let sheetsReady = false;
 let sheetsWaiting = null;
@@ -1242,6 +1246,15 @@ function rowOf(r, now, entries) {
 ${t.codeNoGenus}`;
     code.innerHTML = done ? "✓" : COPY_SVG;
     parts.push(code);
+    if (sheet.plannerCode) {
+      const built = copiedBuild?.key === r.key && Date.now() - copiedBuild.at < 2000;
+      const build = el("button", `copyCode copyBuild${built ? " done" : ""}`);
+      build.type = "button";
+      build.title = built ? t.buildCopied : sheet.titles && sheet.wings ? t.buildTip : `${t.buildTip}
+${t.buildMissing}`;
+      build.innerHTML = built ? "✓" : BUILD_SVG;
+      parts.push(build);
+    }
   }
   who.append(...parts, bell, remove);
 
@@ -1301,7 +1314,16 @@ $(".list").addEventListener("click", (e) => {
   if (!li) return;
   const ch = state.chars[li.dataset.key];
   if (!ch) return;
-  if (e.target.closest(".copyCode")) {
+  if (e.target.closest(".copyBuild")) {
+    const code = sheets[li.dataset.key]?.plannerCode;
+    if (!code) return;
+    copyText(code).then((ok) => {
+      if (!ok) return;
+      copiedBuild = { key: li.dataset.key, at: Date.now() };
+      render();
+      setTimeout(render, 2100);
+    });
+  } else if (e.target.closest(".copyCode")) {
     const sheet = sheets[li.dataset.key];
     if (!sheet) return;
     copyText(sheet.code).then((ok) => {
