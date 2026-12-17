@@ -786,10 +786,32 @@ if (synth) {
   else synth.onvoiceschanged = loadVoices;
 }
 setInterval(() => engine.tick(), 100);
+// The page runs hidden, and a hidden page's timers are held to about once a
+// second there: "safe" at a countdown's end and the order's follow-up came up
+// to a second late (Cooldowns' alerts measured 0.5-1 s, 2026-12-18). So the
+// engine ticks too after each record (a message to itself, which isn't held;
+// at most every 50 ms) and when the widget's countdown reaches an end (its
+// timers keep time: it's shown).
+const tickKick = typeof MessageChannel === "function" ? new MessageChannel() : null;
+let tickQueued = false;
+let lastKick = 0;
+if (tickKick) tickKick.port1.onmessage = () => {
+  tickQueued = false;
+  lastKick = Date.now();
+  engine.tick();
+};
+function tickSoon() {
+  if (!tickKick || tickQueued || Date.now() - lastKick < 50) return;
+  tickQueued = true;
+  tickKick.port2.postMessage(0);
+}
 
 // ---- The meter ---------------------------------------------------------
 
-const atOf = (meta) => (meta && typeof meta.at === "number" ? meta.at : Date.now());
+const atOf = (meta) => {
+  tickSoon();
+  return meta && typeof meta.at === "number" ? meta.at : Date.now();
+};
 // A map load is an encounter boundary even when its map ID is unchanged.
 // Only exact official dictionary values can supply an observed difficulty.
 // Region, category and stage remain explicit choices; HP is not registered.
@@ -830,6 +852,7 @@ a2.on("locked", (on) => {
 });
 a2.on("widget-message", ({ data }) => {
   if (data && data.open) a2.window?.show?.();
+  if (data && data.edge) engine.tick();
 });
 
 (async () => {

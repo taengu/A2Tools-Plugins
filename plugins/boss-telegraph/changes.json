@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.2.8",
+    "en": "\"Safe\" at a countdown's end and the follow-up advice are spoken on time: they could come up to a second late.",
+    "ko": "카운트다운이 끝날 때의 \"안전\" 알림과 후속 안내가 제때 나옵니다: 최대 1초 늦게 나올 수 있었습니다.",
+    "ja": "カウントダウン終了時の「安全」と続く案内が時間どおりに読み上げられます：最大1秒遅れることがありました。",
+    "de": "„Sicher“ am Ende eines Countdowns und der Folgehinweis kommen pünktlich: Sie konnten bis zu einer Sekunde zu spät kommen.",
+    "fr": "« Sûr » à la fin d'un compte à rebours et le conseil qui suit sont dits à temps : ils pouvaient arriver jusqu'à une seconde en retard.",
+    "es": "\"Seguro\" al final de una cuenta atrás y el consejo posterior se dicen a tiempo: podían llegar hasta un segundo tarde.",
+    "pt": "\"Seguro\" no fim de uma contagem e a orientação seguinte são ditos na hora: podiam chegar até um segundo atrasados.",
+    "ru": "«Безопасно» в конце отсчёта и следующая подсказка звучат вовремя: раньше они могли опаздывать до секунды.",
+    "zh-Hant": "倒數結束時的「安全」與後續提示準時播報：先前可能晚一秒。",
+    "zh-Hans": "倒数结束时的“安全”与后续提示准时播报：之前可能晚一秒。"
+  },
+  {
     "version": "0.2.7",
     "en": "Boss and dungeon names and lines in the game's updated translations from the December 16 patch.",
     "ko": "12월 16일 패치에서 바뀐 보스·던전 이름과 대사 번역을 반영했습니다.",
@@ -50,18 +63,5 @@
     "ru": "Исправлено: экранный блок застревал на образце. Закрепление, тест и перетаскивание снова работают.",
     "zh-Hant": "修正畫面上的方塊停在範例文字：鎖定、測試和拖曳恢復正常。",
     "zh-Hans": "修复屏幕上的方块停在示例文字：锁定、测试和拖动恢复正常。"
-  },
-  {
-    "version": "0.2.3",
-    "en": "Starts faster: the built-in voice loads only when it's used. Its on-screen box rests while nothing counts down.",
-    "ko": "더 빠른 시작: 내장 음성은 사용할 때만 불러옵니다. 카운트다운이 없을 때 화면 상자가 쉬어 갑니다.",
-    "ja": "起動が速く：内蔵音声は使うときだけ読み込みます。 カウントダウンがない間は画面の表示が休みます。",
-    "de": "Startet schneller: Die eingebaute Stimme lädt erst, wenn sie gebraucht wird. Die Bildschirmanzeige ruht, solange nichts herunterzählt.",
-    "fr": "Démarre plus vite : la voix intégrée ne se charge que lorsqu'elle sert. L'affichage à l'écran se repose quand rien ne décompte.",
-    "es": "Arranca más rápido: la voz integrada solo se carga cuando se usa. La caja en pantalla descansa mientras nada cuenta atrás.",
-    "pt": "Inicia mais rápido: a voz embutida só carrega quando é usada. A caixa na tela descansa enquanto nada está em contagem.",
-    "ru": "Быстрее запуск: встроенный голос загружается только при использовании. Экранный блок отдыхает, пока ничего не отсчитывается.",
-    "zh-Hant": "啟動更快：內建語音只在使用時載入。 沒有倒數時，畫面上的方塊會暫停更新。",
-    "zh-Hans": "启动更快：内置语音只在使用时加载。 没有倒数时，屏幕上的方块会暂停更新。"
   }
 ]

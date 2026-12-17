@@ -46,6 +46,7 @@ a2.on("decoded:party-hp", (d, meta) => {
   if (Date.now() - at > STALE_MS) return;
   const dropped = party.update(d, at, prefs.line);
   if (dropped && cleric) alert();
+  else if (cleric) warmSound();
   update();
 });
 
@@ -123,8 +124,14 @@ async function updatePin(members, low) {
   if (!pinOpen || size !== pinSize) {
     pinOpen = true;
     pinSize = size;
-    pinSent = "";
+    // The rows go with the opening, not after it: the meter keeps them for
+    // the pin's page, so it shows them as it appears (a round trip sooner).
+    const data = { rows, alerting: low.length > 0 };
+    pinSent = JSON.stringify(data);
+    const sent = a2.widgets.send(PIN, data).catch(() => {});
     await a2.widgets.open(PIN, { width: PIN_WIDTH, height }).catch(() => (pinOpen = false));
+    await sent;
+    return;
   }
   const data = { rows, alerting: low.length > 0 };
   const key = JSON.stringify(data);
@@ -202,6 +209,24 @@ function clip(base64) {
     clips.set(base64, audio.decodeAudioData(bytes.buffer));
   }
   return clips.get(base64);
+}
+// The sound made ready before it's needed: once someone is within 20 of the
+// line, the audio started and the clip decoded, so the alert only plays it
+// (starting audio and decoding after a quiet spell took a moment).
+function warmSound() {
+  if (!party.low(Math.min(100, prefs.line + 20)).length) return;
+  try {
+    audio ||= new AudioContext();
+    audioUsed();
+    if (!out) {
+      out = audio.createGain();
+      out.connect(audio.destination);
+      setVolume();
+    }
+    if (audio.state !== "running") audio.resume().catch(() => {});
+    const data = prefs.sound === "voice" ? globalThis.HEAL_VOICE : prefs.sound === "own" ? own?.data : null;
+    if (data) clip(data).catch(() => {});
+  } catch {}
 }
 function playSound(name) {
   const data = name === "voice" ? globalThis.HEAL_VOICE : name === "own" ? own?.data : null;

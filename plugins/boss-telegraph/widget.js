@@ -85,7 +85,14 @@ function render() {
   // the last ends; with none, nothing runs (it ran 10 a second, always).
   clearTimeout(countdown);
   const next = live.reduce((m, x) => Math.min(m, x.until), Infinity);
-  if (next < Infinity) countdown = setTimeout(render, Math.max(0, Math.min(100, next - now)));
+  // A countdown's end, for the plugin: its page's own timers run late
+  // hidden, and "safe" is said at the end (plugin.js tickSoon).
+  const edge = live.reduce((m, x) => (x.end > now && x.end < m ? x.end : m), Infinity);
+  const soonest = Math.min(next, edge);
+  if (soonest < Infinity) countdown = setTimeout(() => {
+    if (edge < Infinity && Date.now() >= edge) a2.widget?.post?.({ edge: true }).catch(() => {});
+    render();
+  }, Math.max(0, Math.min(100, soonest - now)));
 }
 let countdown = 0;
 

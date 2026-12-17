@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.3.4",
+    "en": "The alert sounds and shows sooner: its sound is made ready as a member nears the line, and the pin appears with their HP at once.",
+    "ko": "알림 소리와 표시가 더 빨라짐: 파티원이 기준선에 가까워지면 소리를 미리 준비하고, 핀이 체력과 함께 바로 나타납니다.",
+    "ja": "アラートの音と表示が速くなりました：メンバーがラインに近づくと音を準備し、ピンがHPと一緒にすぐ表示されます。",
+    "de": "Der Alarm ertönt und erscheint schneller: Der Ton wird vorbereitet, sobald sich ein Mitglied der Linie nähert, und die Anzeige erscheint gleich mit den LP.",
+    "fr": "L'alerte sonne et s'affiche plus tôt : le son est préparé dès qu'un membre approche du seuil, et l'épingle apparaît directement avec ses PV.",
+    "es": "La alerta suena y aparece antes: el sonido se prepara cuando un miembro se acerca al límite, y el pin aparece con su vida al instante.",
+    "pt": "O alerta toca e aparece mais cedo: o som é preparado quando um membro se aproxima da linha, e o pin aparece já com o HP.",
+    "ru": "Сигнал звучит и показывается быстрее: звук готовится, когда здоровье участника приближается к порогу, а панель сразу появляется с его HP.",
+    "zh-Hant": "警報聲與顯示更快：隊員接近警戒線時預先備好聲音，釘選視窗會直接帶著其HP出現。",
+    "zh-Hans": "警报声与显示更快：队员接近警戒线时预先备好声音，钉选窗口会直接带着其HP出现。"
+  },
+  {
     "version": "1.3.3",
     "en": "Lighter: a member under the line pulses three times, then stays red, instead of pulsing for as long as they stay low.",
     "ko": "더 가벼워짐: 기준 아래로 떨어진 파티원은 세 번 깜박인 뒤 빨간색으로 유지됩니다. 계속 깜박이지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Плавающая панель с классом, именем и HP каждого участника группы: всегда, только ниже порога или никогда (по умолчанию). Закреплённая пропускает клики в игру; расставьте её через «Изменить раскладку». Для имён нужен метр 2.1.18.",
     "zh-Hant": "遊戲上方的浮動釘選面板：每位隊員的職業、名稱與 HP，可設為一律顯示、僅在有人低於門檻時顯示，或不顯示（預設）。鎖定後點擊會穿透到遊戲；可用計量器的「編輯版面」擺放。名稱需要計量器 2.1.18。",
     "zh-Hans": "游戏上方的浮动钉选面板：每位队员的职业、名称与 HP，可设为始终显示、仅在有人低于阈值时显示，或不显示（默认）。锁定后点击会穿透到游戏；可用计量器的“编辑布局”摆放。名称需要计量器 2.1.18。"
-  },
-  {
-    "version": "1.2.5",
-    "en": "A larger settings button.",
-    "ko": "설정 버튼이 더 커졌습니다.",
-    "ja": "設定ボタンが大きくなりました。",
-    "de": "Größere Einstellungen-Schaltfläche.",
-    "fr": "Un bouton de paramètres plus grand.",
-    "es": "Botón de ajustes más grande.",
-    "pt": "Botão de configurações maior.",
-    "ru": "Кнопка настроек стала крупнее.",
-    "zh-Hant": "設定按鈕變大了。",
-    "zh-Hans": "设置按钮变大了。"
   }
 ]
