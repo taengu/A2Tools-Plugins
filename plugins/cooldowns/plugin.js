@@ -114,7 +114,7 @@ function byFamily(buffs) {
 
 // The look and the alerts, for every character.
 const DEFAULTS = {
-  show: true, autoAdd: true, ownBuffs: true,
+  show: true, autoAdd: true, ownBuffs: true, barOnly: true,
   layout: "combined", size: "42", direction: "right", perLine: 10, opacity: 100,
   numbers: true, readyGlow: true, sound: "chime", voice: false, lead: 3,
   combatOnly: false, combatAfter: 10,
@@ -205,6 +205,22 @@ let loadingCharacter = null;
 // The class the meter knows, over the one learnt from the last skill cast:
 // so the right skills show from login, before anything is cast (Hirai).
 // The cooldown reduction the meter read from the character's stats.
+// The skills on the game's skill bar (the meter's skillBar, from the
+// quick-slot list at login and map load; meter 2.1.27 on), as groups: with
+// "Only skills on your skill bar", a ticked skill in another loadout keeps
+// out of the overlay (Catson). Null until the meter says.
+let skillBar = null;
+function takeSkillBar(c) {
+  if (!Array.isArray(c?.skillBar)) return;
+  const next = new Set(c.skillBar.map((id) => groupOf(Number(id))).filter(Boolean));
+  if (skillBar && next.size === skillBar.size && [...next].every((g) => skillBar.has(g))) return;
+  skillBar = next;
+  if (prefs.barOnly) placeWidgets();
+}
+// A ticked skill shows unless that option is on and it is off the bar. A
+// passive's proc is never on the bar, so it always shows.
+const skillShown = (g, o) => !!o?.show
+  && !(prefs.barOnly && skillBar && !SKILLS.get(Number(g))?.proc && !skillBar.has(Number(g)));
 function takeCdr(c) {
   const v = c?.cooldownReduction;
   if (typeof v !== "number" || !Number.isFinite(v) || mine.cdr === v) return;
@@ -248,6 +264,7 @@ async function loadCharacter(c) {
     loadingCharacter = null;
     takeClass(c);
     takeCdr(c);
+    takeSkillBar(c);
     return;
   }
   const request = { key, character: c };
@@ -267,6 +284,7 @@ async function loadCharacter(c) {
   mine = fresh({ cls: null, skills: {}, buffs: {}, learned: {}, ...(stored || carried || {}) });
   takeClass(request.character);
   takeCdr(request.character);
+  takeSkillBar(request.character);
   for (const state of [live.cd, live.used, live.unsure, live.changed, live.charges, live.samples, live.early, live.buffs]) {
     state.clear();
   }
@@ -292,6 +310,10 @@ const live = {
   samples: new Map(), // group -> the last few measured cooldowns
   early: new Map(), // group -> the last early use's gap, not yet seen twice
   buffs: new Map(), // instance -> { a, raw, skill, start, end }; raw: its own id
+  // Your debuffs on others (debuff-added/-changed, caster you): "entity:instance"
+  // -> { entity, a, raw, start, end }; and what you have selected (events:target).
+  debuffs: new Map(),
+  target: null,
   clock: null, // the server's clock minus ours (buff ends are in its time)
   // Your resources as last read (00 8D): type -> value, in hundredths.
   res: new Map(),
@@ -605,8 +627,9 @@ function onBuffAdded(d, at) {
   const skill = d.flags & 2 ? groupOf(Number(d.skill)) : null;
   live.buffs.set(d.instance, { a, raw, skill, start: at, end: end - live.clock });
   // Only the buffs the game shows (skills.js has those): the rest are its
-  // own markers, with no name or icon.
-  if (!mine.buffs[a] && DATA.buffs?.[a]) {
+  // own markers, with no name or icon. A class's debuff on you (PvP) is not
+  // one of your buffs.
+  if (!mine.buffs[a] && DATA.buffs?.[a] && !DATA.buffs[a].d) {
     mine.buffs[a] = { show: false, seen: Date.now() };
     if (skill) mine.buffs[a].skill = skill;
     saveMine();
@@ -634,6 +657,67 @@ function onBuffChanged(d, at) {
   }
   else live.buffs.set(d.instance, { a: buffKey(Number(d.abnormal)), raw: Number(d.abnormal), skill: null, start: knownStart ? end - length : at, end });
   changed();
+}
+
+// ---- Your debuffs on your target (Catson, 2026-12-18) ----
+// What your skills put on others: 2A/2B 38 whose caster is you, by entity. A
+// bar with "Your debuffs on your target" shows the ones on what you have
+// selected. Their end comes from the records: removals aren't read (2C 38
+// names no caster, and reading every one in a crowd costs too much), so one
+// cleansed early runs out on its own.
+function onDebuffAdded(d, at) {
+  const entity = Number(d.entity);
+  if (!entity || entity === Number(d.caster) || Number(d.length) >= ENDLESS) return;
+  const end = Number(d.end);
+  const length = Number(d.length);
+  if (live.clock == null) live.clock = end - length - at;
+  const raw = Number(d.abnormal);
+  live.debuffs.set(`${entity}:${d.instance}`, { entity, a: buffKey(raw), raw, start: at, end: end - live.clock });
+  pruneDebuffs(at);
+  if (entity === live.target) debuffsChanged();
+}
+function onDebuffChanged(d, at) {
+  const entity = Number(d.entity);
+  if (!entity || entity === Number(d.caster) || Number(d.length) >= ENDLESS || live.clock == null) return;
+  const key = `${entity}:${d.instance}`;
+  const end = Number(d.end) - live.clock;
+  const length = Number(d.length);
+  const b = live.debuffs.get(key);
+  if (b) {
+    b.end = end;
+    if (length > 0) b.start = end - length;
+  } else {
+    const raw = Number(d.abnormal);
+    live.debuffs.set(key, { entity, a: buffKey(raw), raw, start: length > 0 ? end - length : at, end });
+  }
+  if (entity === live.target) debuffsChanged();
+}
+// Ended ones go once there are many (a long fight on many monsters).
+function pruneDebuffs(now) {
+  if (live.debuffs.size < 300) return;
+  for (const [key, b] of live.debuffs) if (b.end <= now) live.debuffs.delete(key);
+}
+function onTarget(t) {
+  const id = Number(t?.entityId) || null;
+  if (id === live.target) return;
+  live.target = id;
+  debuffsChanged();
+}
+// Your debuffs on your target now: one per debuff (its latest end), with stacks.
+function targetDebuffs(now = Date.now()) {
+  if (!live.target) return [];
+  const by = new Map();
+  const counts = new Map();
+  for (const b of live.debuffs.values()) {
+    if (b.entity !== live.target || b.end <= now || !DATA.buffs?.[b.a]) continue;
+    counts.set(b.raw, (counts.get(b.raw) || 0) + 1);
+    const cur = by.get(b.a);
+    if (!cur || cur.end < b.end) by.set(b.a, b);
+  }
+  return [...by.values()].map((b) => ({ ...b, stacks: stacksOf(counts, b.raw) }));
+}
+function debuffsChanged() {
+  if (barList().some((b) => b.targetDebuffs)) changed();
 }
 
 function onBuffRemoved(d, at) {
@@ -830,7 +914,7 @@ function slots() {
   const order = (LISTED[mine.cls] || []).map((s) => s.g);
   for (const g of order) {
     const o = mine.skills[g];
-    if (!o?.show) continue;
+    if (!skillShown(g, o)) continue;
     const c = live.cd.get(g);
     const b = onSkill.get(g);
     // Charges: the widget counts them against its clock (one back every
@@ -842,6 +926,19 @@ function slots() {
       buffStart: b?.start || 0, buffEnd: b?.end || 0, stacks: b ? stacksOf(counts, b.raw) : 0,
       ...(ch ? { chMax: ch.max, chPer: ch.per, chFull: ch.full } : {}),
     });
+  }
+  // Your debuffs on your target, on each bar set to show them.
+  const debuffBars = barList().filter((bar) => bar.targetDebuffs);
+  if (debuffBars.length) {
+    const on = targetDebuffs(now);
+    for (const bar of debuffBars) {
+      for (const b of on) {
+        buffs.push({
+          key: `d${b.a}`, icon: buffIcon(b.a), name: buffName(b.a), bar: bar.id, buff: true, always: false,
+          buffStart: b.start, buffEnd: b.end, stacks: b.stacks,
+        });
+      }
+    }
   }
   return { skills, buffs };
 }
@@ -888,6 +985,16 @@ function barList() {
   return Array.isArray(prefs.bars) && prefs.bars.length ? prefs.bars : legacyBars(prefs);
 }
 const barById = (id) => (id ? barList().find((b) => b.id === id) : null);
+// The widgets of bars no longer there, forgotten for good (meter 2.1.27 on):
+// the layout editor kept showing a removed bar as an empty outline, after a
+// restart too, for a week (Catson, 2026-12-18). The first bars were "bar", or
+// "skills" and "buffs"; the added ones "bar-2" and up.
+function forgetGoneBars() {
+  if (typeof a2?.widgets?.forget !== "function") return;
+  const have = new Set(barList().map((b) => b.id));
+  const ids = ["bar", "skills", "buffs", ...Array.from({ length: MAX_BARS + 2 }, (_, i) => `bar-${i + 2}`)];
+  for (const id of ids) if (!have.has(id)) a2.widgets.forget(id).catch(() => {});
+}
 // The bar a skill or buff is on: its own, else the one new ones go on (the
 // first bar where that bar was removed).
 const skillBarId = (o) => (barById(o?.bar) || barById(prefs.skillBar) || barById("skills") || barList()[0]).id;
@@ -1031,9 +1138,15 @@ async function reconcileWidgets() {
     // Each bar sized for every icon set to show on it.
     const counts = new Map();
     const add = (id) => counts.set(id, (counts.get(id) || 0) + 1);
-    for (const o of Object.values(mine.skills)) if (o.show) add(skillBarId(o));
+    for (const [g, o] of Object.entries(mine.skills)) if (skillShown(g, o)) add(skillBarId(o));
     for (const o of Object.values(mine.buffs)) if (o.show) add(buffBarId(o));
     for (const bar of barList()) {
+      // Room for your debuffs on your target: a line of them at least, so
+      // the bar doesn't open and close as they come and go.
+      if (bar.targetDebuffs) {
+        const room = Math.max(bar.style === "timer" ? 4 : Number(bar.perLine) || 1, targetDebuffs().length);
+        counts.set(bar.id, (counts.get(bar.id) || 0) + room);
+      }
       if (counts.get(bar.id)) want.set(bar.id, fitted(bar.id, counts.get(bar.id), bar));
     }
     for (const a of pinnedBuffs().slice(0, pinRoom())) want.set(`${PIN_PREFIX}${a}`, fitted(`${PIN_PREFIX}${a}`));
@@ -1303,7 +1416,7 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
 // The settings for every bar and character. A bar's own look is on the Bars
 // tab (barEls).
 const els = {
-  show: $(".show"), lock: $(".lock"), autoAdd: $(".autoAdd"), ownBuffs: $(".ownBuffs"),
+  show: $(".show"), lock: $(".lock"), autoAdd: $(".autoAdd"), barOnly: $(".barOnly"), ownBuffs: $(".ownBuffs"),
   sound: $(".sound"), voice: $(".voice"), lead: $(".lead"),
   combatOnly: $(".combatOnly"), combatAfter: $(".combatAfter"),
   volume: $(".volume"), voiceName: $(".voiceName"),
@@ -1326,6 +1439,7 @@ function translate() {
     if (text) el.textContent = text;
   }
   for (const el of document.querySelectorAll("[data-tp]")) el.placeholder = words[el.dataset.tp] || el.placeholder;
+  for (const el of document.querySelectorAll("[data-ttitle]")) el.title = words[el.dataset.ttitle] || el.title;
   const names = SOUND_NAMES[lang] || SOUND_NAMES.en;
   els.sound.replaceChildren(
     ...[...SOUND_ORDER, "off"].map((v) => Object.assign(document.createElement("option"), { value: v, textContent: v === "off" ? words.none : names[v] })),
@@ -1456,7 +1570,9 @@ function renderSkills() {
         else changed();
       };
       return row({
-        id: `s${g}`, icon: s.icon, name: skillName(g),
+        // A passive's proc beside the active skill of its name (Blood
+        // Absorption's 60 s heal by its 40 s skill) read as one skill twice.
+        id: `s${g}`, icon: s.icon, name: s.proc ? `${skillName(g)} (${words.passive || "Passive"})` : skillName(g),
         time: ch ? `${ch.max} × ≈ ${seconds(ch.per)}` : `${measured || hasCdr() || s.proc ? "" : "≈ "}${seconds(cooldownOf(g))}`,
         timeTitle: s.proc ? words.proc : ch ? words.base : measured ? words.learned : hasCdr() ? words.sheet : words.base,
         shown: o.show, onShow: (on) => set("show", on),
@@ -1590,7 +1706,7 @@ for (const [key, el] of Object.entries(barEls)) {
       return;
     }
     if (key === "style") renderBars();
-    if (["size", "direction", "perLine", "style", "timerWidth", "numberAt"].includes(key)) placeWidgets();
+    if (["size", "direction", "perLine", "style", "timerWidth", "numberAt", "targetDebuffs"].includes(key)) placeWidgets();
     else send();
   });
 }
@@ -1626,6 +1742,7 @@ $(".removeBar").addEventListener("click", () => {
   renderSkills();
   renderBuffs();
   placeWidgets();
+  forgetGoneBars();
 });
 
 // ---- Presets (the page) --------------------------------------------------------
@@ -1721,7 +1838,7 @@ for (const [key, el] of Object.entries(els)) {
     prefs[key] = v;
     if (el.type === "number") el.value = v;
     save();
-    if (["show", "skillBar", "buffBar", "ccShow", "ccSize", "vitals", "vitalsWidth", "vitalsThird", "vitalsBuffs", "vitalsBuffsDir", "vitalsBuffsMax"].includes(key)) placeWidgets();
+    if (["show", "barOnly", "skillBar", "buffBar", "ccShow", "ccSize", "vitals", "vitalsWidth", "vitalsThird", "vitalsBuffs", "vitalsBuffsDir", "vitalsBuffsMax"].includes(key)) placeWidgets();
     else if (["ownBuffs", "vitalsNumbers"].includes(key)) send();
     if (key === "volume") setSoundVolume(v);
     // A voice of the other type gives way to the first of this one.
@@ -1776,6 +1893,9 @@ a2.on("decoded:cooldowns", (d, meta) => onCooldowns(d, atOf(meta)));
 a2.on("decoded:buff-added", (d, meta) => onBuffAdded(d, atOf(meta)));
 a2.on("decoded:buff-changed", (d, meta) => onBuffChanged(d, atOf(meta)));
 a2.on("decoded:buff-removed", (d, meta) => onBuffRemoved(d, atOf(meta)));
+a2.on("decoded:debuff-added", (d, meta) => onDebuffAdded(d, atOf(meta)));
+a2.on("decoded:debuff-changed", (d, meta) => onDebuffChanged(d, atOf(meta)));
+a2.on("target", (t) => onTarget(t));
 a2.on("decoded:resources", (d) => onResources(d));
 a2.on("hp", (d) => onHp(d?.hp, d?.max));
 a2.on("character", (c) => loadCharacter(c));
@@ -1818,6 +1938,7 @@ a2.on("widget-message", ({ name, data }) => {
     prefs = migratePrefs(prefs);
     save();
   }
+  forgetGoneBars();
   const savedPresets = await a2.storage.get("presets").catch(() => null);
   if (savedPresets && typeof savedPresets === "object") presets = savedPresets;
   useSavedFits(await a2.storage.get("fits").catch(() => null));

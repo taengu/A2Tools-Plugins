@@ -32,7 +32,7 @@ function meter({ display = 1, text = 1, extra = 1.67, direction = "right", layou
   };
   const prefs = { show: true, layout, direction, size, perLine: 10 };
   const mine = { skills: {}, buffs: {} };
-  const context = vm.createContext({ prefs, mine, a2: { widgets, storage }, devicePixelRatio: display * text, send() {} });
+  const context = vm.createContext({ prefs, mine, a2: { widgets, storage }, devicePixelRatio: display * text, send() {}, skillShown: (g, o) => !!o?.show });
   vm.runInContext(`${placement}\ngameOpen = true; Object.assign(globalThis, { placeWidgets, onRoom, sizeFor, useSavedFits });`, context);
   const room = (name) => {
     const w = windows.get(name);

@@ -25,7 +25,7 @@ function bar({ scale = 1, layout = "combined", direction = "center" } = {}) {
   };
   const prefs = { show: true, layout, direction, size: "48", perLine: 6 };
   const mine = { skills: {}, buffs: {} };
-  const context = vm.createContext({ prefs, mine, a2: { widgets }, devicePixelRatio: scale, send() {} });
+  const context = vm.createContext({ prefs, mine, a2: { widgets }, devicePixelRatio: scale, send() {}, skillShown: (g, o) => !!o?.show });
   vm.runInContext(`${placement}\ngameOpen = true; globalThis.placeWidgets = placeWidgets;`, context);
   const shown = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [i, { show: true }]));
   return {

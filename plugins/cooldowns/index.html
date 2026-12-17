@@ -24,6 +24,7 @@
 
     <section class="pane" data-pane="skills">
       <label class="switch"><span data-t="autoAdd">Add skills as you use them</span><input type="checkbox" class="autoAdd" /></label>
+      <label class="switch" data-ttitle="barOnlyTip" title="Skills ticked here but not on the game's skill bar (another loadout) stay out of the overlay"><span data-t="barOnly">Only skills on your skill bar</span><input type="checkbox" class="barOnly" /></label>
       <input type="search" class="filter skillFilter" data-tp="filter" placeholder="Filter" />
       <ul class="list skillList"></ul>
       <p class="empty skillEmpty" data-t="classNone">Use a skill in game and your class's skills show here.</p>
@@ -102,6 +103,7 @@
       <label class="switch"><span data-t="numbers">Show seconds</span><input type="checkbox" data-bl="numbers" /></label>
       <label class="switch"><span data-t="readyGlow">Flash when ready</span><input type="checkbox" data-bl="readyGlow" /></label>
       <label class="switch"><span data-t="glow">Glow while ready</span><input type="checkbox" data-bl="glow" /></label>
+      <label class="switch" data-ttitle="targetDebuffsTip" title="Your skills' debuffs on what you have selected, with their time left"><span data-t="targetDebuffs">Your debuffs on your target</span><input type="checkbox" data-bl="targetDebuffs" /></label>
       <p class="note" data-t="barsNote">Each bar is a widget of its own: drag it where you want it. Pick each skill's and buff's bar on its tab.</p>
       <label class="row"><span data-t="skillBar">New skills go on</span><select class="skillBar"></select></label>
       <label class="row"><span data-t="buffBar">New buffs go on</span><select class="buffBar"></select></label>

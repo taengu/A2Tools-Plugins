@@ -1,7 +1,7 @@
 {
   "id": "cooldowns",
   "name": "Cooldowns",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "apiVersion": 2,
   "author": "A2 Tools",
   "description": "Your skill cooldowns and buffs on bars of your own over the game (square or round icons, or timer bars), with presets per class, crowd control on you as a banner, your HP and mana, and a sound or your skill's name spoken when one is ready.",
@@ -10,6 +10,7 @@
     "window",
     "widgets",
     "events:character",
+    "events:target",
     "decoder:skill-used",
     "decoder:skill-released",
     "decoder:skill-cast",
@@ -17,6 +18,8 @@
     "decoder:buff-added",
     "decoder:buff-changed",
     "decoder:buff-removed",
+    "decoder:debuff-added",
+    "decoder:debuff-changed",
     "decoder:resources",
     "hotkeys"
   ],
@@ -207,6 +210,89 @@
         },
         {
           "name": "instance",
+          "type": "varint"
+        }
+      ]
+    },
+    {
+      "name": "debuff-added",
+      "opcode": "2A 38",
+      "self": "caster",
+      "immediate": true,
+      "fields": [
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "type": "skip:1"
+        },
+        {
+          "name": "flags",
+          "type": "u8"
+        },
+        {
+          "name": "instance",
+          "type": "varint"
+        },
+        {
+          "name": "abnormal",
+          "type": "u32"
+        },
+        {
+          "name": "length",
+          "type": "u64"
+        },
+        {
+          "name": "end",
+          "type": "u64"
+        },
+        {
+          "name": "caster",
+          "type": "varint"
+        },
+        {
+          "name": "level",
+          "type": "u8"
+        },
+        {
+          "name": "skill",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "debuff-changed",
+      "opcode": "2B 38",
+      "self": "caster",
+      "immediate": true,
+      "fields": [
+        {
+          "name": "entity",
+          "type": "varint"
+        },
+        {
+          "name": "flags",
+          "type": "u8"
+        },
+        {
+          "name": "instance",
+          "type": "varint"
+        },
+        {
+          "name": "abnormal",
+          "type": "u32"
+        },
+        {
+          "name": "length",
+          "type": "u64"
+        },
+        {
+          "name": "end",
+          "type": "u64"
+        },
+        {
+          "name": "caster",
           "type": "varint"
         }
       ]

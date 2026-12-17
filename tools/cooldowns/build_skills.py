@@ -256,7 +256,11 @@ def main():
     buff_names = names(args.meter, "abnormals")
     buffs = {}
     for r in rows(args.tables, "SkillAbnormal.json"):
-        if r["AbnormalType"] != "EAbnormalType::Buff" or not r["bAbnormalIconView"] or not r["AbnormalIcon"]:
+        # Debuffs too, the ones a class's skills put on others (shown, named),
+        # marked "d": for the bar of your debuffs on your target (Catson,
+        # 2026-12-18). Not a buff of yours: the Buffs tab leaves them out.
+        debuff = r["AbnormalType"] == "EAbnormalType::DeBuff" and 11_000_000 <= r["ID"]["Value"] // 10 < 20_000_000
+        if (r["AbnormalType"] != "EAbnormalType::Buff" and not debuff) or not r["bAbnormalIconView"] or not r["AbnormalIcon"]:
             continue
         n = named(buff_names, str(r["ID"]["Value"]))
         if not n:
@@ -264,7 +268,7 @@ def main():
         skill = r["ID"]["Value"] // 10
         icon = PINNED.get(skill - skill % 10000) or stem(r["AbnormalIcon"])
         icons.add(icon)
-        buffs[str(r["ID"]["Value"])] = {"icon": icon, "n": n}
+        buffs[str(r["ID"]["Value"])] = {"icon": icon, "n": n, **({"d": 1} if debuff else {})}
     for a, group in SHOWN_MARKERS.items():
         skill = next(s for c in classes.values() for s in c["skills"] if s["g"] == group)
         buffs[str(a)] = {"icon": skill["icon"], "n": skill["n"]}

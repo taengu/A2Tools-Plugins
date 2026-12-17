@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.13",
+    "en": "Ticked skills not on your skill bar (another loadout) stay out of the overlay, on by default, from meter 2.1.27. New bar option \"Your debuffs on your target\": your skills' debuffs on what you have selected, with time left. Removed bars leave layout editing. Passives are marked.",
+    "ko": "스킬바에 없는 스킬(다른 구성)은 오버레이에 표시하지 않음, 기본으로 켜짐, 미터 2.1.27부터. 새 바 옵션 \"대상에게 건 내 약화 효과\": 선택한 대상에게 내 스킬이 건 약화 효과와 남은 시간. 삭제한 바가 레이아웃 편집에 남지 않음. 패시브 표시.",
+    "ja": "スキルバーにないスキル（別構成）はオーバーレイに出さない。既定でオン、メーター2.1.27から。新しいバー設定「ターゲットへの自分の弱体」：選択中の対象への自分の弱体と残り時間。削除したバーがレイアウト編集に残らない。パッシブを表示。",
+    "de": "Gewählte Skills, die nicht auf deiner Skillleiste liegen (anderes Loadout), bleiben aus dem Overlay, standardmäßig an, ab Meter 2.1.27. Neue Leistenoption „Deine Schwächungen auf dem Ziel\" mit Restzeit. Entfernte Leisten verschwinden aus dem Layout. Passive markiert.",
+    "fr": "Les compétences cochées absentes de ta barre (autre configuration) restent hors de l'overlay, activé par défaut, dès le meter 2.1.27. Nouvelle option « Tes affaiblissements sur ta cible », avec le temps restant. Les barres retirées quittent l'édition. Passifs marqués.",
+    "es": "Las habilidades marcadas que no están en tu barra (otra configuración) no salen en el overlay, activado por defecto, desde el medidor 2.1.27. Nueva opción «Tus perjuicios en tu objetivo», con su tiempo. Las barras quitadas salen de la edición. Pasivas marcadas.",
+    "pt": "Habilidades marcadas fora da sua barra (outra configuração) ficam fora do overlay, ligado por padrão, a partir do medidor 2.1.27. Nova opção \"Seus efeitos negativos no alvo\", com o tempo restante. Barras removidas saem da edição. Passivas marcadas.",
+    "ru": "Отмеченные умения не с вашей панели (другая сборка) не показываются в оверлее, включено по умолчанию, с измерителя 2.1.27. Новая опция «Ваши ослабления на цели» со временем. Удалённые панели уходят из редактора. Пассивки помечены.",
+    "zh-Hant": "不在技能欄上的已勾選技能（其他配置）不顯示在疊加層，預設開啟，自計量器2.1.27起。新欄位選項「你對目標的減益」：你的技能對所選目標的減益與剩餘時間。刪除的欄位不再留在版面編輯。標示被動。",
+    "zh-Hans": "不在技能栏上的已勾选技能（其他配置）不显示在叠加层，默认开启，自计量器2.1.27起。新栏位选项「你对目标的减益」：你的技能对所选目标的减益与剩余时间。删除的栏位不再留在版面编辑。标示被动。"
+  },
+  {
     "version": "0.3.12",
     "en": "Fixed after the December 16 patch: your skills' cooldowns start again when you use them, and Hide outside combat keeps the bar up while you use any skill. The game stopped sending the message the plugin read for this.",
     "ko": "12월 16일 패치 이후 문제 수정: 스킬을 사용하면 다시 재사용 대기시간이 시작되고, 전투 중이 아닐 때 숨기기에서 어떤 스킬을 쓰든 바가 유지됩니다. 게임이 플러그인이 읽던 메시지를 더 이상 보내지 않았습니다.",
@@ -50,18 +63,5 @@
     "ru": "Гладиатор: лечение «Вампира» при 50% HP показывает откат 60 с с момента срабатывания. Отметьте пассивный «Вампир» на вкладке умений.",
     "zh-Hant": "劍聖：血之吸收在 HP 50% 時的治療，自觸發起顯示 60 秒冷卻。在技能分頁勾選被動的血之吸收。",
     "zh-Hans": "剑圣：血之吸收在 HP 50% 时的治疗，自触发起显示 60 秒冷却。在技能分页勾选被动的血之吸收。"
-  },
-  {
-    "version": "0.3.8",
-    "en": "Templar: Judgment's window (the 2 or 3 s some skills open it for) can be shown on the buff bar and on the skill: tick Judgment on the Buffs tab.",
-    "ko": "수호성: 일부 스킬이 심판을 2초 또는 3초 동안 열어 주는 시간을 버프 바와 스킬 위에 표시할 수 있습니다. 버프 탭에서 심판을 체크하세요.",
-    "ja": "守護星：一部のスキルが審判を2秒または3秒開く時間を、バフバーとスキル上に表示できます。バフタブで審判にチェックを入れてください。",
-    "de": "Templer: Das Fenster für Urteil (die 2 oder 3 s, die manche Fertigkeiten es öffnen) kann in der Buffleiste und auf der Fertigkeit erscheinen: Urteil im Reiter Buffs anhaken.",
-    "fr": "Templier : la fenêtre de Jugement (les 2 ou 3 s pendant lesquelles certaines compétences l'ouvrent) peut s'afficher dans la barre de buffs et sur la compétence : cochez Jugement dans l'onglet Buffs.",
-    "es": "Templario: la ventana de Juicio (los 2 o 3 s que algunas habilidades la abren) puede mostrarse en la barra de buffs y sobre la habilidad: marca Juicio en la pestaña Buffs.",
-    "pt": "Templário: a janela de Julgamento (os 2 ou 3 s em que algumas habilidades o liberam) pode aparecer na barra de buffs e na habilidade: marque Julgamento na aba Buffs.",
-    "ru": "Страж: окно «Суд» (2 или 3 с, на которые его открывают некоторые умения) можно показать на панели баффов и на умении: отметьте «Суд» на вкладке баффов.",
-    "zh-Hant": "守護星：部分技能開放審判的 2 或 3 秒時間，可顯示在增益列與技能上：在增益分頁勾選審判。",
-    "zh-Hans": "守护星：部分技能开放审判的 2 或 3 秒时间，可显示在增益栏与技能上：在增益分页勾选审判。"
   }
 ]
