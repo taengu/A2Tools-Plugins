@@ -499,9 +499,43 @@ function freshUse(id, at) {
   lastUse.set(id, at);
   return !(was !== undefined && Math.abs(at - was) < 400);
 }
+// Cooldowns another skill's cast changes (skills.js cuts: the game's
+// DecreaseCooltime and IncreaseCooltime effects). Gladiator: each 11010047 and
+// 11420047 takes 1 s off Ruinous Blow, each 11280057 0.5 s off every Mastery
+// skill, one per hit. For a skill with charges the game sends no new time, so
+// Ruinous Blow showed 3-5 s still to go when it was back (Bkjvk, 2026-12-18);
+// for the others its 47 38 comes ~50 ms later with the same time, and wins.
+function applyCuts(id, at) {
+  const list = DATA.cuts?.[id];
+  if (!list) return;
+  let any = false;
+  for (const [delta, unit, groups] of list) {
+    for (const g of groups) {
+      const c = live.charges.get(g);
+      const cd = live.cd.get(g);
+      if (c && c.full > at) {
+        // The charge coming back, and every one after it, sooner.
+        const d = unit === "ratio" ? Math.round((nextCharge(c) - at) * delta / 10000) : delta;
+        c.full = Math.max(at, c.full + d);
+        chargesCooling(g, c, at, cd && cd.end > at ? cd.start : at);
+      } else if (!c && cd && cd.end > at) {
+        const d = unit === "ratio" ? Math.round((cd.end - at) * delta / 10000) : delta;
+        live.cd.set(g, { ...cd, end: Math.max(at, cd.end + d) });
+      } else {
+        continue;
+      }
+      // Not a time to learn the cooldown from.
+      live.changed.add(g);
+      any = true;
+    }
+  }
+  if (any) changed();
+}
+
 function onCast(data, at) {
   const id = Number(data.skill);
   if (!Number.isSafeInteger(id) || id <= 0) return;
+  applyCuts(id, at);
   if (PROCS.has(id)) {
     if (freshUse(id, at)) onSkill({ skill: id }, at);
     return;
