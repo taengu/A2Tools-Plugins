@@ -206,6 +206,16 @@ const chestOnly = (id) => {
   const src = PET_SOURCES[id];
   return !!src && !src.drops.length && src.chests.length > 0;
 };
+// A pet whose monsters are all on maps not open yet ("unreleased" in
+// sources.js) is left out, unless its souls come from chests too (the battle
+// pass's, and the Black Market sells them: Pretor Veil Administrator, Elite
+// Karnif, Elite Dratona), which makes it a chest-only pet, or you have
+// souls or levels in it already.
+const started = (id) => (state.levels[id] || 0) > 0 || (state.points[id] || 0) > 0;
+const unreleased = (id) => {
+  const src = PET_SOURCES[id];
+  return !!src?.unreleased && !src.chests.length && !started(id);
+};
 const genusName = (genus) => GENUS_NAMES[genus]?.[language] || GENUS_NAMES[genus]?.en || genus;
 
 const SORTS = {
@@ -304,8 +314,8 @@ function render() {
   // left out, as are pets only found on maps not open yet (the game lists
   // them anyway). A pet missing from PET_GENUS (newer than this plugin) stays in.
   const pinned = (prefs.pinned || []).map(String);
-  const pets = [...ids].filter((id) => PET_GENUS[id] !== "special" && !PET_SOURCES[id]?.unreleased)
-    .filter((id) => prefs.chestOnly || !chestOnly(id) || pinned.includes(id)).map(petOf);
+  const pets = [...ids].filter((id) => PET_GENUS[id] !== "special" && !unreleased(id))
+    .filter((id) => prefs.chestOnly || !chestOnly(id) || pinned.includes(id) || started(id)).map(petOf);
   const open = pets.filter((p) => p.level < MAX_LEVEL);
   const souls = open.reduce((n, p) => n + p.left, 0);
   // The souls still to go, large; the pets left beside them; under them a bar
@@ -1013,7 +1023,7 @@ const GENUS_COLOURS = { cogni: "#b99bff", fera: "#ff9f66", natura: "#74d99a", va
 // Metres per screen pixel, zoomed in to out.
 const ZOOMS = [0.5, 1, 2, 4, 8, 16];
 // A pet still to raise: below level 3, not special.
-const needs = (pet) => PET_GENUS[pet] !== "special" && !PET_SOURCES[pet]?.unreleased && (state.levels[pet] || 0) < MAX_LEVEL;
+const needs = (pet) => PET_GENUS[pet] !== "special" && !unreleased(pet) && (state.levels[pet] || 0) < MAX_LEVEL;
 // The pets still to raise that a monster drops souls for, fewest souls left first.
 const neededFrom = (npc) => (NPC_DROPS[npc]?.pets || []).filter(needs).map(petOf).sort((a, b) => a.left - b.left);
 const colourOf = (pets) => GENUS_COLOURS[pets[0]?.genus] || "#8fc2ff";

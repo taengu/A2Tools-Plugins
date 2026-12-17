@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.18",
+    "en": "Overview: Pretor Veil Administrator, Elite Karnif and Elite Dratona are listed again. Their monsters aren't out yet, but battle pass chests and the Black Market have their souls; any pet you have souls in always shows.",
+    "ko": "개요: 프렐 장막 관리자, 정예 칼니프, 정예 드라토나가 다시 표시됩니다. 몬스터는 아직 없지만 배틀 패스 상자와 암시장에서 영혼을 얻을 수 있으며, 영혼이 있는 펫은 항상 표시됩니다.",
+    "ja": "概要：プレル帳管理者、精鋭カルニフ、精鋭ドゥラトナが再び表示されます。モンスターはまだいませんが、バトルパスの箱と闇市場で魂が手に入ります。魂のあるペットは常に表示されます。",
+    "de": "Übersicht: Pretor-Schleierverwalter, Karnif (Elite) und Dratona (Elite) werden wieder gelistet. Ihre Monster gibt es noch nicht, aber Battle-Pass-Truhen und der Schwarzmarkt haben ihre Seelen; Begleiter mit Seelen erscheinen immer.",
+    "fr": "Aperçu : l'Intendant du voile de Pretor, Karnif d'élite et Dratona d'élite réapparaissent. Leurs monstres ne sont pas encore là, mais les coffres du passe de combat et le marché noir ont leurs âmes ; un familier avec des âmes s'affiche toujours.",
+    "es": "Resumen: Administrador del velo de Pretor, Karnif élite y Dratona de élite vuelven a aparecer. Sus monstruos aún no están, pero los cofres del pase de batalla y el mercado negro tienen sus almas; una mascota con almas siempre se muestra.",
+    "pt": "Visão geral: Gestor do Véu Pretor, Karnif de Elite e Dratona de Elite voltam à lista. Os monstros ainda não saíram, mas os baús do passe de batalha e o mercado negro têm as almas; um mascote com almas sempre aparece.",
+    "ru": "Обзор: снова видны Управляющий покрова фрэлов, Элитный каллиф и Элитный дратон. Их монстров ещё нет, но души есть в сундуках боевого пропуска и на чёрном рынке; питомец с душами показывается всегда.",
+    "zh-Hant": "總覽：普雷爾帳幕管理者、精銳劍齒豹、精銳德拉多納再次顯示。牠們的怪物尚未開放，但戰鬥通行證寶箱和黑市有牠們的靈魂；有靈魂的寵物一律顯示。",
+    "zh-Hans": "总览：普雷尔帐幕管理者、精锐剑齿豹、精锐德拉多纳再次显示。它们的怪物尚未开放，但战斗通行证宝箱和黑市有它们的灵魂；有灵魂的宠物一律显示。"
+  },
+  {
     "version": "0.8.17",
     "en": "Spending log: names for the December 16 patch's currencies and chests (Growth Support coins, Festival Coin, Festive Bell, Ancient Spirit and Cradle of Nihility chests) and the game's updated translations.",
     "ko": "소비 기록: 12월 16일 패치의 화폐와 상자 이름(성장 지원 주화, 축제 주화, 축제의 종, 고대 정령·무의 요람 상자)과 게임의 갱신된 번역.",
@@ -50,18 +63,5 @@
     "ru": "Легче: список питомцев строится, только когда он виден.",
     "zh-Hant": "更輕量：寵物列表只在看得到時才建立。",
     "zh-Hans": "更轻量：宠物列表只在看得到时才建立。"
-  },
-  {
-    "version": "0.8.13",
-    "en": "Abyss Points per hour: no longer counts the same points again after each kill (it could show over a million gained in under an hour).",
-    "ko": "시간당 어비스 포인트: 처치할 때마다 같은 포인트를 다시 세던 문제를 고쳤습니다 (한 시간도 안 돼 100만 이상으로 나올 수 있었습니다).",
-    "ja": "1時間あたりのアビスポイント：撃破のたびに同じポイントを数え直していた問題を修正しました（1時間足らずで100万以上と出ることがありました）。",
-    "de": "Abyss-Punkte pro Stunde: dieselben Punkte werden nicht mehr nach jedem Kill erneut gezählt (es konnten über eine Million in unter einer Stunde erscheinen).",
-    "fr": "Points abyssaux par heure : les mêmes points ne sont plus recomptés après chaque élimination (plus d'un million pouvait s'afficher en moins d'une heure).",
-    "es": "Puntos del Abismo por hora: ya no se vuelven a contar los mismos puntos tras cada baja (podía mostrar más de un millón en menos de una hora).",
-    "pt": "Pontos do Abismo por hora: os mesmos pontos não são mais contados de novo a cada abate (podia mostrar mais de um milhão em menos de uma hora).",
-    "ru": "Очки Бездны в час: одни и те же очки больше не учитываются заново после каждого убийства (могло показывать больше миллиона меньше чем за час).",
-    "zh-Hant": "每小時深淵點數：不再於每次擊殺後重複計算相同點數（先前可能在不到一小時內顯示超過一百萬）。",
-    "zh-Hans": "每小时深渊点数：不再在每次击杀后重复计算相同点数（之前可能在不到一小时内显示超过一百万）。"
   }
 ]
