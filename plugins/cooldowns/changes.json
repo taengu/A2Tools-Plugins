@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.16",
+    "en": "Stack counts now show for Furor (stacking since the December 16 update) and other buffs that were missing them: Insignia, Bloodlust, Frenzied Accord, Barrage, Chill, Flurry, Pulverize and more (thanks Hirai!)",
+    "ko": "광분(12월 16일 업데이트부터 중첩)과 중첩 수가 표시되지 않던 버프의 중첩 수 표시: 문양, 살의, 광란의 협약, 난사, 냉기, 연격, 파쇄 등 (Hirai 님 감사합니다!)",
+    "ja": "狂奔（12月16日のアップデートから重複）と、重複数が出ていなかったバフの重複数を表示：紋様、殺意、狂乱の協約、Barrage、冷気、連撃、破砕など（Hiraiさん、ありがとう！）",
+    "de": "Stapel werden jetzt für Toberei (stapelt seit dem Update vom 16. Dezember) und andere Buffs angezeigt, bei denen sie fehlten: Glyphe, Mordlust, Pakt der Raserei, Barrage, Frost, Trefferserie, Zerschmettern und mehr (danke Hirai!)",
+    "fr": "Les cumuls s'affichent pour Frénésie (cumulable depuis la mise à jour du 16 décembre) et les autres buffs où ils manquaient : Glyphe, Intention meurtrière, Pacte de frénésie, Barrage, Froid, Frappe successive, Fracture… (merci Hirai !)",
+    "es": "Ahora se ven las acumulaciones de Furor (acumula desde la actualización del 16 de diciembre) y de otros beneficios que no las mostraban: Insignia, Sed asesina, Acuerdo demente, Barrage, Frío, Aluvión, Pulverización y más (¡gracias Hirai!)",
+    "pt": "Agora aparecem os acúmulos de Furor (acumula desde a atualização de 16 de dezembro) e de outros buffs que não os mostravam: Insígnia, Sede Assassina, Acordo Delirante, Barrage, Gelo, Golpes Encadeados, Estilhaço e mais (valeu, Hirai!)",
+    "ru": "Теперь видно число стаков Сумашествия (складывается с обновления 16 декабря) и других баффов, где его не было: Эмблема, Жажда смерти, Пакт исступления, Barrage, Холод, Череда ударов и др. (спасибо, Hirai!)",
+    "zh-Hant": "顯示狂奔（12月16日更新起可疊加）及先前未顯示層數的增益層數：紋樣、殺意、狂亂協約、掃射、冷氣、連攻、破碎等（感謝 Hirai！）",
+    "zh-Hans": "显示狂奔（12月16日更新起可叠加）及此前未显示层数的增益层数：纹样、杀意、狂乱协约、扫射、冷气、连攻、破碎等（感谢 Hirai！）"
+  },
+  {
     "version": "0.3.15",
     "en": "Bars and alerts update at once: they could show up to a second late, so a 3 s buff appeared with 2.4 s left. Blocks and evades now take time off Focused Block, Shield of Protection, Focused Defense and Evasion Stance (meter 2.1.27 or later).",
     "ko": "막대와 알림이 즉시 갱신: 최대 1초 늦게 표시되어 3초 버프가 2.4초 남은 상태로 나타나던 문제 수정. 막기와 회피가 집중 방어 등 해당 스킬의 재사용 대기시간을 줄이는 것도 반영(미터 2.1.27 이상).",
@@ -50,18 +63,5 @@
     "ru": "Исправлено после патча 16 декабря: откаты снова запускаются при использовании умений, а «Скрывать вне боя» держит панель, пока вы применяете умения. Игра перестала отправлять сообщение, которое читал плагин.",
     "zh-Hant": "修正 12 月 16 日改版後的問題：使用技能時會再次開始冷卻，「非戰鬥時隱藏」在使用任何技能時都會保留列。遊戲不再傳送外掛原本讀取的訊息。",
     "zh-Hans": "修正 12 月 16 日更新后的问题：使用技能时会再次开始冷却，“非战斗时隐藏”在使用任何技能时都会保留栏。游戏不再发送插件原本读取的消息。"
-  },
-  {
-    "version": "0.3.11",
-    "en": "Cooldowns as the December 16 patch set them: Ruinous Blow 2 charges, Zikel's Blessing 60 s, Focused Block, Judgment, Ambush and more. New buffs: Ranger's Inspiration, Gladiator's Furor (was Prepare for Battle). Sprint Mantra is now Tempest's Call.",
-    "ko": "12월 16일 패치의 재사용 대기시간: 파멸의 맹타 2회 충전, 지켈의 축복 60초, 집중 막기, 심판, 기습 등. 새 버프: 궁성의 감응, 검성의 광분(이전 전투준비). 질주의 진언은 이제 폭풍의 주문입니다.",
-    "ja": "12月16日のパッチの再使用時間：破滅の猛打は2チャージ、ジケルの祝福は60秒、集中ガード、審判、奇襲など。新しいバフ：レンジャーのInspiration、グラディエーターの狂奔（旧・戦闘準備）。疾走のマントラは暴風の呪文に。",
-    "de": "Abklingzeiten nach dem Patch vom 16. Dezember: Verheerender Schlag 2 Ladungen, Zikels Segen 60 s und weitere. Neue Buffs: Inspiration (Waldläufer), Toberei (Gladiator, vorher Kampfbereitschaft). Invokation des Sprints heißt jetzt Sturmzauber.",
-    "fr": "Recharges du patch du 16 décembre : Coup féroce anéantissant 2 charges, Bénédiction de Zikel 60 s, etc. Nouveaux buffs : Inspiration (Rôdeur), Frénésie (Gladiateur, ex-Préparation au combat). Mantra de sprint devient Appel de la tempête.",
-    "es": "Reutilizaciones del parche del 16 de diciembre: Embestida de perdición 2 cargas, Bendición de Zikel 60 s y más. Nuevos beneficios: Inspiration (Ranger), Furor (Gladiador, antes Sangría). Proclama de esprint ahora es Hechizo de tormenta.",
-    "pt": "Recargas do patch de 16 de dezembro: Golpe Feroz da Perdição 2 cargas, Bênção de Zikel 60 s e mais. Novos buffs: Inspiration (Arqueiro), Furor (Gladiador, antes Preparar Combate). Mantra da Disparada agora é Feitiço da Tempestade.",
-    "ru": "Откаты по патчу 16 декабря: у «Резни» 2 заряда, «Благословение Джикела» 60 с и другие. Новые баффы: Inspiration (стрелок), «Сумашествие» (гладиатор, раньше «Подготовка к бою»). «Заклятие ускорения» теперь «Заклинание урагана».",
-    "zh-Hant": "12 月 16 日改版後的冷卻：破滅猛擊 2 次充能、吉凱爾祝福 60 秒，集中格擋、審判、突襲等與遊戲一致。新增增益：弓聖的感應、劍聖的狂奔（原戰鬥準備）。疾走真言改名為暴風咒語。",
-    "zh-Hans": "12 月 16 日更新后的冷却：破灭猛击 2 次充能、吉凯尔祝福 60 秒，集中格挡、审判、突袭等与游戏一致。新增增益：弓圣的感应、剑圣的狂奔（原战斗准备）。疾走真言改名为暴风咒语。"
   }
 ]
