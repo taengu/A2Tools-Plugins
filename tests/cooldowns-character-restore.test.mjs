@@ -84,3 +84,18 @@ test("an unknown server can keep its current settings when it becomes known", as
   assert.equal(h.key(), "Example@2");
   assert.equal(h.profile(), "old");
 });
+
+test("a meter started mid-game: the character it assumes loads, a nameless update alone does nothing", async () => {
+  const h = setup("?");
+  await h.load({ name: null, serverId: 0, assumed: null });
+  assert.equal(h.key(), "?");
+  const update = h.load({ name: null, serverId: 0, assumed: { name: "Mira", serverId: 2010 } });
+  await turn();
+  h.reads.get("Mira@2010")({ id: "mira" });
+  await update;
+  assert.equal(h.key(), "Mira@2010");
+  assert.equal(h.profile(), "mira");
+  // The game names them: the same character.
+  await h.load({ name: "Mira", serverId: 2010 });
+  assert.equal(h.key(), "Mira@2010");
+});

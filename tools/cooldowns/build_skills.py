@@ -8,7 +8,7 @@ Reads (client tables under AION2/Content/Data/Table):
                       NeedCoolTime > 0, grouped by GroupCoolTimeId (the id the server's
                       cooldown list, 47 38, names); cd from the group's base row.
                       Per group too: the variants with charges (AutoLoadType Time,
-                      AutoLoadCount 2-3: NeedCoolTime 0, each charge back after its
+                      AutoLoadCount 2-5: NeedCoolTime 0, each charge back after its
                       AutoLoadTimeList time), CoolTimeStat false (cooldown reduction
                       doesn't apply) and held skills (a ChargeId in SkillCharge.json),
                       and each variant's own cooldown where its specialisations change
@@ -247,7 +247,11 @@ def main():
         # Charges: no cooldown of its own (NeedCoolTime 0), each charge back
         # after its time (Healing Light 17100010: 3 x 6 s).
         times = r.get("AutoLoadTimeList") or []
-        stacked = r.get("AutoLoadType") == "ESkillAutoLoadType::Time" and 2 <= (r.get("AutoLoadCount") or 0) <= 3 and times
+        # Up to 5 since the 2026-12-16 client: Judgment's 5th speciality,
+        # once "Remove cooldown", is 5 charges (12240050), and 13350000's
+        # alike; with 2-3 only they fell to the free ones below and showed
+        # no charges.
+        stacked = r.get("AutoLoadType") == "ESkillAutoLoadType::Time" and 2 <= (r.get("AutoLoadCount") or 0) <= 5 and times
         if not r["NeedCoolTime"] and not stacked:
             sid = r["ID"]["Value"]
             if sid % 10 == 0 and r["GroupCoolTimeId"] != sid and r["GroupCoolTimeId"] == sid - sid % 10000:

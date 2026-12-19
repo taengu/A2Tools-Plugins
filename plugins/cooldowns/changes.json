@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.17",
+    "en": "\"Only skills on your skill bar\" works straight after the meter starts mid-game: it uses your last character's skill bar until you change map (meter 2.1.29); Judgment and Heart Gore show their 5 charges with the 5th speciality, which no longer removes the cooldown",
+    "ko": "게임 중에 미터를 시작해도 \"스킬바에 있는 스킬만\"이 바로 작동합니다: 지역을 이동할 때까지 마지막 캐릭터의 스킬바를 사용합니다 (미터 2.1.29); 5번째 특화를 선택한 심판과 심장 찌르기의 충전 5회 표시 (이제 재사용 대기시간을 없애지 않음)",
+    "ja": "ゲーム中にメーターを起動しても「スキルバーのスキルのみ」がすぐ働きます：マップを移動するまで最後のキャラクターのスキルバーを使います（メーター 2.1.29）。5番目の特化を選んだ審判と心臓突きのチャージ5回を表示（再使用時間をなくさなくなったため）",
+    "de": "„Nur Skills auf deiner Skillleiste“ wirkt sofort, wenn das Meter mitten im Spiel startet: Bis zum nächsten Kartenwechsel gilt die Skillleiste deines letzten Charakters (Meter 2.1.29); Urteil und Herzstoß zeigen mit der 5. Spezialisierung ihre 5 Ladungen (sie hebt die Abklingzeit nicht mehr auf)",
+    "fr": "« Seulement les compétences de ta barre » fonctionne dès que le meter démarre en cours de jeu : il prend la barre de ton dernier personnage jusqu'au prochain changement de carte (meter 2.1.29) ; Jugement et Coup au cœur affichent leurs 5 charges avec la 5e spécialisation, qui ne supprime plus le temps de recharge",
+    "es": "«Solo habilidades de tu barra» funciona en cuanto el medidor se inicia en plena partida: usa la barra de tu último personaje hasta que cambies de mapa (medidor 2.1.29); Juicio y Estocada al corazón muestran sus 5 cargas con la 5.ª especialización, que ya no quita el tiempo de reutilización",
+    "pt": "\"Só habilidades da sua barra\" funciona assim que o medidor inicia no meio do jogo: usa a barra do seu último personagem até você trocar de mapa (medidor 2.1.29); Julgamento e Estocada no Coração mostram as 5 cargas com a 5ª especialização, que não remove mais a recarga",
+    "ru": "«Только умения с панели» работает сразу после запуска метра посреди игры: до смены карты берётся панель вашего последнего персонажа (метр 2.1.29); Суд и Пронзание сердца показывают 5 зарядов с 5-й специализацией, которая больше не убирает перезарядку",
+    "zh-Hant": "遊戲中途啟動計量器時，「只顯示技能欄上的技能」也能立即生效：在切換地圖前使用你最後一個角色的技能欄（計量器 2.1.29）；選了第5個特化的審判與心臟刺擊顯示5次充能（該特化不再移除冷卻）",
+    "zh-Hans": "游戏中途启动计量器时，“只显示技能栏上的技能”也能立即生效：在切换地图前使用你最后一个角色的技能栏（计量器 2.1.29）；选了第5个特化的审判与心脏刺击显示5次充能（该特化不再移除冷却）"
+  },
+  {
     "version": "0.3.16",
     "en": "Stack counts now show for Furor (stacking since the December 16 update) and other buffs that were missing them: Insignia, Bloodlust, Frenzied Accord, Barrage, Chill, Flurry, Pulverize and more (thanks Hirai!)",
     "ko": "광분(12월 16일 업데이트부터 중첩)과 중첩 수가 표시되지 않던 버프의 중첩 수 표시: 문양, 살의, 광란의 협약, 난사, 냉기, 연격, 파쇄 등 (Hirai 님 감사합니다!)",
@@ -50,18 +63,5 @@
     "ru": "Отмеченные умения не с вашей панели (другая сборка) не показываются в оверлее, включено по умолчанию, с измерителя 2.1.27. Новая опция «Ваши ослабления на цели» со временем. Удалённые панели уходят из редактора. Пассивки помечены.",
     "zh-Hant": "不在技能欄上的已勾選技能（其他配置）不顯示在疊加層，預設開啟，自計量器2.1.27起。新欄位選項「你對目標的減益」：你的技能對所選目標的減益與剩餘時間。刪除的欄位不再留在版面編輯。標示被動。",
     "zh-Hans": "不在技能栏上的已勾选技能（其他配置）不显示在叠加层，默认开启，自计量器2.1.27起。新栏位选项「你对目标的减益」：你的技能对所选目标的减益与剩余时间。删除的栏位不再留在版面编辑。标示被动。"
-  },
-  {
-    "version": "0.3.12",
-    "en": "Fixed after the December 16 patch: your skills' cooldowns start again when you use them, and Hide outside combat keeps the bar up while you use any skill. The game stopped sending the message the plugin read for this.",
-    "ko": "12월 16일 패치 이후 문제 수정: 스킬을 사용하면 다시 재사용 대기시간이 시작되고, 전투 중이 아닐 때 숨기기에서 어떤 스킬을 쓰든 바가 유지됩니다. 게임이 플러그인이 읽던 메시지를 더 이상 보내지 않았습니다.",
-    "ja": "12月16日のパッチ後の不具合を修正：スキル使用時に再び再使用時間が始まり、「戦闘外は隠す」でもスキルを使っている間はバーが表示されます。ゲームがプラグインの読んでいた通知を送らなくなっていました。",
-    "de": "Nach dem Patch vom 16. Dezember behoben: Abklingzeiten starten wieder beim Einsatz, und „Außerhalb des Kampfes ausblenden“ zeigt die Leiste, solange du Fertigkeiten einsetzt. Das Spiel sendet die bisher gelesene Meldung nicht mehr.",
-    "fr": "Corrigé après le patch du 16 décembre : les temps de recharge repartent à l'utilisation, et « Masquer hors combat » garde la barre tant que vous utilisez des compétences. Le jeu n'envoie plus le message que le plugin lisait.",
-    "es": "Corregido tras el parche del 16 de diciembre: las reutilizaciones vuelven a empezar al usar la habilidad, y «Ocultar fuera de combate» mantiene la barra mientras usas habilidades. El juego dejó de enviar el mensaje que leía el plugin.",
-    "pt": "Corrigido após o patch de 16 de dezembro: as recargas voltam a começar ao usar a habilidade, e \"Ocultar fora de combate\" mantém a barra enquanto você usa habilidades. O jogo parou de enviar a mensagem que o plugin lia.",
-    "ru": "Исправлено после патча 16 декабря: откаты снова запускаются при использовании умений, а «Скрывать вне боя» держит панель, пока вы применяете умения. Игра перестала отправлять сообщение, которое читал плагин.",
-    "zh-Hant": "修正 12 月 16 日改版後的問題：使用技能時會再次開始冷卻，「非戰鬥時隱藏」在使用任何技能時都會保留列。遊戲不再傳送外掛原本讀取的訊息。",
-    "zh-Hans": "修正 12 月 16 日更新后的问题：使用技能时会再次开始冷却，“非战斗时隐藏”在使用任何技能时都会保留栏。游戏不再发送插件原本读取的消息。"
   }
 ]

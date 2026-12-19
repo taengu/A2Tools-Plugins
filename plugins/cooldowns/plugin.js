@@ -245,6 +245,11 @@ async function loadCharacter(c) {
   // That is no other character: what is shown stays. Taking it as one lost
   // the class and the ticked skills on entering a dungeon or the Shugo
   // Festival (Plexas, Hirai, 2026-10-22).
+  // A meter started mid-game names no one until a map load, but says whom
+  // it takes to be playing (the last played; meter 2.1.29 on): that one's
+  // setup and kept skill bar, so "Only skills on your skill bar" works
+  // from the start. The game's name replaces it.
+  if (c && !c.name && c.assumed?.name) c = { ...c, name: c.assumed.name, serverId: c.assumed.serverId };
   if (!c || !c.name) return;
   const serverOf = (key) => Number(key.slice(key.lastIndexOf("@") + 1)) || 0;
   // The same name with another server is the same character, its server
