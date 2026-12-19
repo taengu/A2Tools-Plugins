@@ -1,16 +1,16 @@
 [
   {
     "version": "0.3.17",
-    "en": "\"Only skills on your skill bar\" works straight after the meter starts mid-game: it uses your last character's skill bar until you change map (meter 2.1.29); Judgment and Heart Gore show their 5 charges with the 5th speciality, which no longer removes the cooldown",
-    "ko": "게임 중에 미터를 시작해도 \"스킬바에 있는 스킬만\"이 바로 작동합니다: 지역을 이동할 때까지 마지막 캐릭터의 스킬바를 사용합니다 (미터 2.1.29); 5번째 특화를 선택한 심판과 심장 찌르기의 충전 5회 표시 (이제 재사용 대기시간을 없애지 않음)",
-    "ja": "ゲーム中にメーターを起動しても「スキルバーのスキルのみ」がすぐ働きます：マップを移動するまで最後のキャラクターのスキルバーを使います（メーター 2.1.29）。5番目の特化を選んだ審判と心臓突きのチャージ5回を表示（再使用時間をなくさなくなったため）",
-    "de": "„Nur Skills auf deiner Skillleiste“ wirkt sofort, wenn das Meter mitten im Spiel startet: Bis zum nächsten Kartenwechsel gilt die Skillleiste deines letzten Charakters (Meter 2.1.29); Urteil und Herzstoß zeigen mit der 5. Spezialisierung ihre 5 Ladungen (sie hebt die Abklingzeit nicht mehr auf)",
-    "fr": "« Seulement les compétences de ta barre » fonctionne dès que le meter démarre en cours de jeu : il prend la barre de ton dernier personnage jusqu'au prochain changement de carte (meter 2.1.29) ; Jugement et Coup au cœur affichent leurs 5 charges avec la 5e spécialisation, qui ne supprime plus le temps de recharge",
-    "es": "«Solo habilidades de tu barra» funciona en cuanto el medidor se inicia en plena partida: usa la barra de tu último personaje hasta que cambies de mapa (medidor 2.1.29); Juicio y Estocada al corazón muestran sus 5 cargas con la 5.ª especialización, que ya no quita el tiempo de reutilización",
-    "pt": "\"Só habilidades da sua barra\" funciona assim que o medidor inicia no meio do jogo: usa a barra do seu último personagem até você trocar de mapa (medidor 2.1.29); Julgamento e Estocada no Coração mostram as 5 cargas com a 5ª especialização, que não remove mais a recarga",
-    "ru": "«Только умения с панели» работает сразу после запуска метра посреди игры: до смены карты берётся панель вашего последнего персонажа (метр 2.1.29); Суд и Пронзание сердца показывают 5 зарядов с 5-й специализацией, которая больше не убирает перезарядку",
-    "zh-Hant": "遊戲中途啟動計量器時，「只顯示技能欄上的技能」也能立即生效：在切換地圖前使用你最後一個角色的技能欄（計量器 2.1.29）；選了第5個特化的審判與心臟刺擊顯示5次充能（該特化不再移除冷卻）",
-    "zh-Hans": "游戏中途启动计量器时，“只显示技能栏上的技能”也能立即生效：在切换地图前使用你最后一个角色的技能栏（计量器 2.1.29）；选了第5个特化的审判与心脏刺击显示5次充能（该特化不再移除冷却）"
+    "en": "\"Only skills on your skill bar\" works straight after a mid-game meter start (meter 2.1.29); Judgment and Heart Gore show their 5 charges with the 5th speciality",
+    "ko": "게임 중 미터를 시작해도 \"스킬바에 있는 스킬만\"이 바로 작동 (미터 2.1.29); 5번째 특화의 심판과 심장 찌르기 충전 5회 표시",
+    "ja": "ゲーム中にメーターを起動しても「スキルバーのスキルのみ」がすぐ働きます（メーター 2.1.29）。5番目の特化の審判と心臓突きのチャージ5回を表示",
+    "de": "„Nur Skills auf deiner Skillleiste“ wirkt sofort nach einem Meter-Start mitten im Spiel (Meter 2.1.29); Urteil und Herzstoß zeigen mit der 5. Spezialisierung 5 Ladungen",
+    "fr": "« Seulement les compétences de ta barre » marche dès un démarrage du meter en jeu (meter 2.1.29) ; Jugement et Coup au cœur affichent 5 charges avec la 5e spécialisation",
+    "es": "«Solo habilidades de tu barra» funciona en cuanto el medidor se inicia en plena partida (medidor 2.1.29); Juicio y Estocada al corazón muestran 5 cargas con la 5.ª especialización",
+    "pt": "\"Só habilidades da sua barra\" funciona assim que o medidor inicia no meio do jogo (medidor 2.1.29); Julgamento e Estocada no Coração mostram 5 cargas com a 5ª especialização",
+    "ru": "«Только умения с панели» работает сразу после запуска метра посреди игры (метр 2.1.29); Суд и Пронзание сердца показывают 5 зарядов с 5-й специализацией",
+    "zh-Hant": "遊戲中途啟動計量器時「只顯示技能欄上的技能」也立即生效（計量器 2.1.29）；第5個特化的審判與心臟刺擊顯示5次充能",
+    "zh-Hans": "游戏中途启动计量器时“只显示技能栏上的技能”也立即生效（计量器 2.1.29）；第5个特化的审判与心脏刺击显示5次充能"
   },
   {
     "version": "0.3.16",
