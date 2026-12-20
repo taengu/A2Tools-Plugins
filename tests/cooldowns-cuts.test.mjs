@@ -37,15 +37,15 @@ test("the game's cuts are in skills.js", () => {
   assert.ok(mastery[2].includes(RUINOUS_BLOW) && mastery[2].includes(MASTERY_SKILL));
 });
 
-test("Sharp Strike's part brings Ruinous Blow's next charge back a second sooner", () => {
+test("Sharp Strike's part brings Ruinous Blow's charges back a second sooner (both used: the end of its lock, #229)", () => {
   const p = plugin();
   cast(p, 11100130, 10_000);
   cast(p, 11100130, 10_500);
   const c = p.live.charges.get(RUINOUS_BLOW);
   assert.ok(c, "Ruinous Blow has charges");
-  const before = p.nextCharge(c);
+  const before = p.nextCharge(c, 10_500);
   cast(p, 11010047, 11_000);
-  assert.equal(p.nextCharge(c), before - 1000);
+  assert.equal(p.nextCharge(c, 11_000), before - 1000);
   assert.equal(p.live.cd.get(RUINOUS_BLOW).end, before - 1000, "shown as cooling until then");
 });
 

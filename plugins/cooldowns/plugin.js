@@ -400,14 +400,19 @@ function took(g, at) {
 
 // Charges: how many are there at `t`, and when the first comes back with
 // none left.
-const chargesAt = (c, t) => c.max - Math.min(c.max, Math.ceil(Math.max(0, c.full - t) / c.per));
-const nextCharge = (c) => c.full - (c.max - 1) * c.per;
+// A skill whose charges' times differ (skills.js ch third 1: Ruinous Blow,
+// 20 s then 40 s) gives none back once the last is used until the whole
+// chain is done (c.lock, = c.full): the game showed 0 charges and 26 s where
+// one came back after 9 s here (issue #229). The others give them back one
+// by one from none too, as players' casts show.
+const chargesAt = (c, t) => (c.lock > t ? 0 : c.max - Math.min(c.max, Math.ceil(Math.max(0, c.full - t) / c.per)));
+const nextCharge = (c, t) => (c.lock > t ? c.lock : c.full - (c.max - 1) * c.per);
 function chargesCooling(g, c, at, start) {
   if (chargesAt(c, at) > 0) {
     const was = live.cd.get(g);
     if (was && was.end > at) live.cd.set(g, { ...was, end: at });
   } else {
-    live.cd.set(g, { start, end: nextCharge(c) });
+    live.cd.set(g, { start, end: nextCharge(c, at) });
   }
 }
 
@@ -453,6 +458,9 @@ function onSkill(data, at) {
     // not the reduction inferred from ordinary skill cooldowns.
     c.per = g === 18120000 ? ch[1] : scaled(g, ch[1]);
     c.full = Math.min(Math.max(c.full, at) + c.per, at + c.max * c.per);
+    // The last one used: none back until all are (a use while locked means
+    // the game let it, so the lock goes).
+    c.lock = ch[2] && chargesAt({ ...c, lock: 0 }, at) === 0 ? c.full : 0;
     live.charges.set(g, c);
     if (was !== `${c.max}/${c.per}`) renderSkills();
     live.used.set(g, at);
@@ -525,8 +533,9 @@ function cutGroup(g, delta, unit, at) {
   const c = live.charges.get(g);
   const cd = live.cd.get(g);
   if (c && c.full > at) {
-    const d = unit === "ratio" ? Math.round((nextCharge(c) - at) * delta / 10000) : delta;
+    const d = unit === "ratio" ? Math.round((nextCharge(c, at) - at) * delta / 10000) : delta;
     c.full = Math.max(at, c.full + d);
+    if (c.lock > at) c.lock = c.full;
     chargesCooling(g, c, at, cd && cd.end > at ? cd.start : at);
   } else if (!c && cd && cd.end > at) {
     const d = unit === "ratio" ? Math.round((cd.end - at) * delta / 10000) : delta;
@@ -604,6 +613,7 @@ function onCooldowns(data, at) {
       } else if (missing) {
         c.full = at + (missing - 1) * c.per;
       }
+      if (c.lock > at) c.lock = ms ? c.full : 0;
       chargesCooling(g, c, at, was && was.end > at ? was.start : at);
       if (!all) live.changed.add(g);
       continue;
@@ -988,7 +998,7 @@ function slots() {
       key: `s${g}`, icon: SKILLS.get(g).icon, name: skillName(g), bar: skillBarId(o), always: !!o.always,
       cdStart: c?.start || 0, cdEnd: c?.end || 0,
       buffStart: b?.start || 0, buffEnd: b?.end || 0, stacks: b ? stacksOf(counts, b.raw) : 0,
-      ...(ch ? { chMax: ch.max, chPer: ch.per, chFull: ch.full } : {}),
+      ...(ch ? { chMax: ch.max, chPer: ch.per, chFull: ch.full, chLock: ch.lock || 0 } : {}),
     });
   }
   // Your debuffs on your target, on each bar set to show them.

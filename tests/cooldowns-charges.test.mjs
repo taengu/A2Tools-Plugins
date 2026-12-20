@@ -167,3 +167,33 @@ test("ordinary Recuperation and other skills retain their cooldown reduction", (
   p.onSkill({ skill: 12110010 }, 1000);
   assert.equal(p.slots().skills.find((s) => s.key === "s12110000").chPer, 16000);
 });
+
+test("Ruinous Blow gives no charge back once both are used until the whole chain is done (#229)", () => {
+  // Its charges' times differ (20 s, then 40 s): the game showed 0 charges
+  // until first use + 2 charge times, where one came back after the first.
+  const p = engine();
+  const slot = () => p.slots().skills.find((s) => s.key === "s11100000");
+  p.onSkill({ skill: 11100340 }, 1000);
+  assert.equal(slot().chLock, 0, "one of two used: no lock");
+  assert.equal(icon(slot())(1000).charges, "1");
+  p.onSkill({ skill: 11100340 }, 11000);
+  assert.equal(slot().chLock, 41000);
+  assert.equal(slot().cdEnd, 41000, "the time shown runs to the end of the chain");
+  const draw = icon(slot());
+  assert.equal(draw(11000).charges, "");
+  assert.equal(draw(11000).text, "30");
+  assert.equal(draw(21500).charges, "", "no charge when the first recharge ends");
+  assert.equal(draw(21500).cooling, true);
+  assert.equal(draw(41000).charges, "2", "both back at the end");
+  assert.equal(draw(41000).cooling, false);
+});
+
+test("skills with equal charge times still give one back at a time from none", () => {
+  const p = engine();
+  const slot = () => p.slots().skills.find((s) => s.key === "s14090000");
+  p.onSkill({ skill: 14090140 }, 1000);
+  p.onSkill({ skill: 14090140 }, 2000);
+  assert.equal(slot().chLock, 0);
+  const draw = icon(slot());
+  assert.equal(draw(slot().cdEnd).charges, "1");
+});

@@ -78,7 +78,8 @@ function tick() {
     const buffing = s.buffEnd > now;
     // Charges (a skill's variant with them): how many there are now, one
     // back every chPer ms until chFull; the count shows while there are any.
-    const charges = s.chMax ? s.chMax - Math.min(s.chMax, Math.ceil(Math.max(0, s.chFull - now) / s.chPer)) : 0;
+    // None while locked (chLock: the last used, none back until all are).
+    const charges = !s.chMax || s.chLock > now ? 0 : s.chMax - Math.min(s.chMax, Math.ceil(Math.max(0, s.chFull - now) / s.chPer));
     const recharging = !!s.chMax && charges < s.chMax;
     // A skill can be usable while a spent charge is still coming back.
     // Show that next charge's timer without changing its ready-flash state.

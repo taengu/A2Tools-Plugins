@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.18",
+    "en": "Ruinous Blow: once both charges are used, it shows 0 charges and the time until the whole recharge is done, as the game does (it gave one back too early).",
+    "ko": "파멸의 맹타: 충전을 모두 사용하면 게임과 같이 충전 0과 전체 재충전이 끝날 때까지의 시간을 표시합니다(너무 일찍 1회를 되돌려 주던 문제).",
+    "ja": "破滅の猛打：チャージを両方使うと、ゲームと同じくチャージ0と全体の再チャージが終わるまでの時間を表示します（早すぎる1回分の回復を修正）。",
+    "de": "Verheerender Schlag: Sind beide Ladungen verbraucht, zeigt er wie im Spiel 0 Ladungen und die Zeit bis zum vollen Aufladen (er gab zu früh eine zurück).",
+    "fr": "Coup féroce anéantissant : une fois les deux charges utilisées, il affiche 0 charge et le temps jusqu'à la recharge complète, comme le jeu (il en rendait une trop tôt).",
+    "es": "Embestida de perdición: tras usar ambas cargas, muestra 0 cargas y el tiempo hasta la recarga completa, como el juego (devolvía una demasiado pronto).",
+    "pt": "Golpe Feroz da Perdição: depois de usar as duas cargas, mostra 0 cargas e o tempo até a recarga completa, como o jogo (devolvia uma cedo demais).",
+    "ru": "Резня: после использования обоих зарядов показывает 0 зарядов и время до полной перезарядки, как в игре (раньше заряд возвращался слишком рано).",
+    "zh-Hant": "破滅猛擊：兩次充能都用完後，會像遊戲一樣顯示 0 次充能與完全充能前的時間（之前太早返還一次）。",
+    "zh-Hans": "破灭猛击：两次充能都用完后，会像游戏一样显示 0 次充能与完全充能前的时间（之前太早返还一次）。"
+  },
+  {
     "version": "0.3.17",
     "en": "\"Only skills on your skill bar\" works straight after a mid-game meter start (meter 2.1.29); Judgment and Heart Gore show their 5 charges with the 5th speciality",
     "ko": "게임 중 미터를 시작해도 \"스킬바에 있는 스킬만\"이 바로 작동 (미터 2.1.29); 5번째 특화의 심판과 심장 찌르기 충전 5회 표시",
@@ -50,18 +63,5 @@
     "ru": "Перезарядки, которые сокращают другие умения, теперь считаются верно: Резня, Суд, Пронзание сердца, Заклинание выздоровления, Целительный свет и др. с зарядами больше не показывают время, когда готовы (0,5 с, сбросы). Все классы.",
     "zh-Hant": "其他技能縮短的冷卻時間現在正確倒數：破滅猛擊、審判、心臟刺擊、痊癒咒語、治癒之光等充能技能就緒時不再顯示剩餘時間（0.5秒、重置），依遊戲資料，所有職業。",
     "zh-Hans": "其他技能缩短的冷却时间现在正确倒数：破灭猛击、审判、心脏刺击、痊愈咒语、治愈之光等充能技能就绪时不再显示剩余时间（0.5秒、重置），依游戏资料，所有职业。"
-  },
-  {
-    "version": "0.3.13",
-    "en": "Ticked skills not on your skill bar (another loadout) stay out of the overlay, on by default, from meter 2.1.27. New bar option \"Your debuffs on your target\": your skills' debuffs on what you have selected, with time left. Removed bars leave layout editing. Passives are marked.",
-    "ko": "스킬바에 없는 스킬(다른 구성)은 오버레이에 표시하지 않음, 기본으로 켜짐, 미터 2.1.27부터. 새 바 옵션 \"대상에게 건 내 약화 효과\": 선택한 대상에게 내 스킬이 건 약화 효과와 남은 시간. 삭제한 바가 레이아웃 편집에 남지 않음. 패시브 표시.",
-    "ja": "スキルバーにないスキル（別構成）はオーバーレイに出さない。既定でオン、メーター2.1.27から。新しいバー設定「ターゲットへの自分の弱体」：選択中の対象への自分の弱体と残り時間。削除したバーがレイアウト編集に残らない。パッシブを表示。",
-    "de": "Gewählte Skills, die nicht auf deiner Skillleiste liegen (anderes Loadout), bleiben aus dem Overlay, standardmäßig an, ab Meter 2.1.27. Neue Leistenoption „Deine Schwächungen auf dem Ziel\" mit Restzeit. Entfernte Leisten verschwinden aus dem Layout. Passive markiert.",
-    "fr": "Les compétences cochées absentes de ta barre (autre configuration) restent hors de l'overlay, activé par défaut, dès le meter 2.1.27. Nouvelle option « Tes affaiblissements sur ta cible », avec le temps restant. Les barres retirées quittent l'édition. Passifs marqués.",
-    "es": "Las habilidades marcadas que no están en tu barra (otra configuración) no salen en el overlay, activado por defecto, desde el medidor 2.1.27. Nueva opción «Tus perjuicios en tu objetivo», con su tiempo. Las barras quitadas salen de la edición. Pasivas marcadas.",
-    "pt": "Habilidades marcadas fora da sua barra (outra configuração) ficam fora do overlay, ligado por padrão, a partir do medidor 2.1.27. Nova opção \"Seus efeitos negativos no alvo\", com o tempo restante. Barras removidas saem da edição. Passivas marcadas.",
-    "ru": "Отмеченные умения не с вашей панели (другая сборка) не показываются в оверлее, включено по умолчанию, с измерителя 2.1.27. Новая опция «Ваши ослабления на цели» со временем. Удалённые панели уходят из редактора. Пассивки помечены.",
-    "zh-Hant": "不在技能欄上的已勾選技能（其他配置）不顯示在疊加層，預設開啟，自計量器2.1.27起。新欄位選項「你對目標的減益」：你的技能對所選目標的減益與剩餘時間。刪除的欄位不再留在版面編輯。標示被動。",
-    "zh-Hans": "不在技能栏上的已勾选技能（其他配置）不显示在叠加层，默认开启，自计量器2.1.27起。新栏位选项「你对目标的减益」：你的技能对所选目标的减益与剩余时间。删除的栏位不再留在版面编辑。标示被动。"
   }
 ]

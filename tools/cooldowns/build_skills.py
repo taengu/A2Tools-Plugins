@@ -264,7 +264,10 @@ def main():
         if group != sid - sid % 10000:
             variants[sid] = group
         if stacked:
-            charges.setdefault(group, {})[str(sid)] = [r["AutoLoadCount"], int(times[0])]
+            # Unequal times (Ruinous Blow 20 s, 40 s): once the last charge
+            # is used, none comes back until the whole chain is done (the
+            # game showed 0 charges and 26 s, issue #229), so a third 1.
+            charges.setdefault(group, {})[str(sid)] = [r["AutoLoadCount"], int(times[0])] + ([1] if len({int(t) for t in times}) > 1 else [])
         # A held skill: its use sends no 01 38, only the cooldown list.
         if (r.get("ChargeId") or {}).get("Value") in charge_ids:
             held.add(group)
