@@ -14,7 +14,7 @@ function engine(learned = {}) {
   });
   vm.runInContext(`${source("skills.js")}\n${source("plugin.js").split("// ---- The page")[0]}
     function renderSkills() {}
-    globalThis.api = { onSkill, onCooldowns, slots, learn(values) { mine.learned = values; } };`, context);
+    globalThis.api = { onSkill, onCooldowns, onGameCharges, slots, learn(values) { mine.learned = values; } };`, context);
   context.api.learn(learned);
   return context.api;
 }
@@ -209,4 +209,43 @@ test("skills with equal charge times still give one back at a time from none", (
   assert.equal(slot().chLock, 0);
   const draw = icon(slot());
   assert.equal(draw(slot().cdEnd).charges, "1");
+});
+
+test("the game's own count from your casts replaces the tables' (meter 2.1.30 on)", () => {
+  const p = engine();
+  const slot = () => p.slots().skills.find((s) => s.key === "s12240000");
+  // Judgment, five charges: its cast says 4 left, the next in 6.5 s.
+  p.onSkill({ skill: 12240450 }, 1000);
+  p.onGameCharges(12240450, 4, 6500, 1000);
+  assert.equal(slot().chPer, 6500, "one whole charge's time, learnt from a use from all five");
+  assert.equal(slot().chFull, 7500, "4 of 5 left: all back with the next");
+  p.onSkill({ skill: 12240450 }, 2000);
+  p.onGameCharges(12240450, 3, 5500, 2000);
+  assert.equal(slot().chPer, 6500, "not from a use with one already coming");
+  assert.equal(slot().chFull, 2000 + 5500 + 6500);
+  assert.equal(icon(slot())(2000).charges, "3");
+});
+
+test("Ruinous Blow's lock is the game's time to its next charge", () => {
+  const p = engine();
+  const slot = () => p.slots().skills.find((s) => s.key === "s11100000");
+  p.onSkill({ skill: 11100340 }, 1000);
+  p.onGameCharges(11100340, 1, 18950, 1000);
+  p.onSkill({ skill: 11100340 }, 3109);
+  p.onGameCharges(11100340, 0, 35800, 3109);
+  assert.equal(slot().chLock, 38909);
+  assert.equal(slot().cdEnd, 38909);
+  assert.equal(icon(slot())(38909).charges, "1", "then one");
+  assert.equal(slot().chFull, 38909 + 18950);
+});
+
+test("a charge back (22 38) sets the count; all back clears the skill", () => {
+  const p = engine();
+  const slot = () => p.slots().skills.find((s) => s.key === "s17100000");
+  p.onSkill({ skill: 17100120 }, 1000);
+  p.onGameCharges(17100120, 2, 5600, 1000);
+  p.onGameCharges(17100120, 3, 0, 6605);
+  assert.equal(slot().chFull, 6605);
+  assert.equal(icon(slot())(6605).charges, "3");
+  p.onGameCharges(99999990, 1, 0, 7000); // a skill it doesn't know: nothing
 });

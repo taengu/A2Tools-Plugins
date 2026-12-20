@@ -454,11 +454,18 @@ function onSkill(data, at) {
   const ch = s.ch && s.ch[data.skill];
   if (ch) {
     const c = live.charges.get(g) || { full: 0 };
+    // The game's own time for a charge (onGameCharges), until the variant
+    // changes.
+    if (c.variant !== String(data.skill)) c.gamePer = 0;
+    c.variant = String(data.skill);
     const was = `${c.max}/${c.per}`;
     c.max = ch[0];
     // Recuperation's charges use the variant's reload time (15 or 12 s),
     // not the reduction inferred from ordinary skill cooldowns.
-    c.per = g === 18120000 ? ch[1] : scaled(g, ch[1]);
+    c.per = c.gamePer || (g === 18120000 ? ch[1] : scaled(g, ch[1]));
+    // All there before this use: the game's time to the next (skillCharges)
+    // is then one whole charge's.
+    c.fresh = !c.full || chargesAt(c, at) >= c.max;
     c.full = Math.min(Math.max(c.full, at) + c.per, at + c.max * c.per);
     // The last one used: none back for the rest of the charge coming plus
     // one more charge's time, then one, the rest a charge's time apart (a
@@ -553,6 +560,38 @@ function cutGroup(g, delta, unit, at) {
   // Not a time to learn the cooldown from.
   live.changed.add(g);
   return true;
+}
+
+// The game's own count (meter 2.1.30 on): each use of yours of a skill with
+// charges says how many are left and when the next is back (skillCharges,
+// from its 02 38), and each charge coming back says how many there are now
+// (22 38, only ever sent about your own). These replace what was worked out
+// from the tables, a lock included (the time to the next is its end).
+function onGameCharges(skill, left, nextMs, at) {
+  const g = groupOf(Number(skill));
+  const c = g && live.charges.get(g);
+  if (!c || !Number.isFinite(left)) return;
+  const n = Math.max(0, Math.min(c.max, left));
+  if (n >= c.max) {
+    c.full = at;
+    c.lock = 0;
+  } else if (nextMs > 0) {
+    // One whole charge's time, after a use from all there.
+    if (c.fresh && n === c.max - 1 && g !== 18120000) c.per = c.gamePer = nextMs;
+    const next = at + nextMs;
+    const locks = !!SKILLS.get(g).ch?.[c.variant ?? String(skill)]?.[2] || c.lock > at;
+    c.lock = n === 0 && locks ? next : 0;
+    c.full = n === 0 && locks ? next + (c.max - 1) * c.per : next + (c.max - n - 1) * c.per;
+  } else {
+    // A charge back with no time given: the next a whole charge away.
+    c.lock = 0;
+    c.full = at + (c.max - n) * c.per;
+  }
+  c.fresh = false;
+  const cd = live.cd.get(g);
+  chargesCooling(g, c, at, cd && cd.end > at ? cd.start : at);
+  live.changed.add(g);
+  changed();
 }
 
 // A hit on you blocked or missed (the meter's combatEvent, 2.1.27 on): while
@@ -2068,6 +2107,8 @@ a2.on("decoded:debuff-added", (d, meta) => onDebuffAdded(d, atOf(meta)));
 a2.on("decoded:debuff-changed", (d, meta) => onDebuffChanged(d, atOf(meta)));
 a2.on("target", (t) => onTarget(t));
 a2.on("combatEvent", (e, meta) => onCombatEvent(e?.kind, atOf(meta)));
+a2.on("skillCharges", (e, meta) => onGameCharges(e?.skill, Number(e?.charges), Number(e?.nextMs) || 0, Number(e?.at) || atOf(meta)));
+a2.on("decoded:charge-back", (d, meta) => onGameCharges(d.skill, Number(d.count), 0, atOf(meta)));
 a2.on("decoded:resources", (d) => onResources(d));
 a2.on("hp", (d) => onHp(d?.hp, d?.max));
 a2.on("character", (c) => loadCharacter(c));
