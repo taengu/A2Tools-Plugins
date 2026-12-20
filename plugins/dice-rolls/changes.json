@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.1.5",
+    "en": "The X on the card closes it again after a game menu was open.",
+    "ko": "게임 메뉴를 열었다 닫은 뒤에도 카드의 X로 카드를 닫을 수 있습니다.",
+    "ja": "ゲームのメニューを開いた後でも、カードの×でカードを閉じられるようになりました。",
+    "de": "Das X auf der Karte schließt sie wieder, auch nachdem ein Spielmenü offen war.",
+    "fr": "Le X de la carte la ferme de nouveau, même après l'ouverture d'un menu du jeu.",
+    "es": "La X de la tarjeta vuelve a cerrarla, también después de abrir un menú del juego.",
+    "pt": "O X do cartão volta a fechá-lo, mesmo depois de um menu do jogo ter sido aberto.",
+    "ru": "Крестик на карточке снова закрывает её, даже после открытия игрового меню.",
+    "zh-Hant": "開過遊戲選單後，卡片上的 X 也能關閉卡片了。",
+    "zh-Hans": "打开过游戏菜单后，卡片上的 X 也能关闭卡片了。"
+  },
+  {
     "version": "0.1.4",
     "en": "Names for the December 16 patch's items (461 new): Fist weapons, the Leaping Daeva and Soaring Daeva gear and more, and the game's updated translations.",
     "ko": "12월 16일 패치 아이템 이름(461개 추가): 권갑 무기, 도약하는 데바·비상하는 데바 장비 등과 게임의 갱신된 번역.",
@@ -50,18 +63,5 @@
     "ru": "Пока вы расставляете элементы через «Изменить раскладку» метра (метр 2.1.0 или новее), карточка показывает пример броска, чтобы её можно было разместить.",
     "zh-Hant": "使用計量器的「編輯版面」排列畫面時（需計量器 2.1.0 或更新版本），卡片會顯示範例擲骰，方便放置。",
     "zh-Hans": "使用计量器的「编辑布局」排列屏幕时（需计量器 2.1.0 或更新版本），卡片会显示示例掷骰，方便放置。"
-  },
-  {
-    "version": "0.1.0",
-    "en": "Dice Roll loot as it happens: the item, every roll highest first with yours marked, the time left and who won. On a card on screen, and in a history.",
-    "ko": "주사위 분배 전리품을 실시간으로 보여 줍니다: 아이템, 높은 순서의 모든 주사위 결과(내 결과 표시), 남은 시간, 획득자. 화면 카드와 기록으로 표시합니다.",
-    "ja": "ダイス分配の戦利品をリアルタイムで表示：アイテム、高い順の全員の出目（自分の出目に印）、残り時間、獲得者。画面のカードと履歴で。",
-    "de": "Würfel-Beute live: der Gegenstand, alle Würfe absteigend mit deinem markiert, die verbleibende Zeit und wer gewonnen hat. Auf einer Karte am Bildschirm und im Verlauf.",
-    "fr": "Le butin aux dés en direct : l'objet, chaque lancer du plus haut au plus bas avec le vôtre en évidence, le temps restant et le gagnant. Sur une carte à l'écran et dans un historique.",
-    "es": "El botín por dados en directo: el objeto, cada tirada de mayor a menor con la tuya marcada, el tiempo restante y quién ganó. En una tarjeta en pantalla y en un historial.",
-    "pt": "O saque por dados ao vivo: o item, cada rolagem da maior para a menor com a sua destacada, o tempo restante e quem ganhou. Num cartão na tela e num histórico.",
-    "ru": "Добыча по броску кубиков в реальном времени: предмет, все броски по убыванию с вашим отмеченным, оставшееся время и победитель. На карточке на экране и в истории.",
-    "zh-Hant": "即時顯示擲骰分配的戰利品：物品、由高到低的所有擲骰點數（標示你的點數）、剩餘時間與獲得者。顯示於畫面卡片與紀錄中。",
-    "zh-Hans": "实时显示掷骰分配的战利品：物品、由高到低的所有掷骰点数（标示你的点数）、剩余时间与获得者。显示于屏幕卡片与记录中。"
   }
 ]

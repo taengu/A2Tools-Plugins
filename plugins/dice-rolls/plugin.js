@@ -288,6 +288,10 @@ a2.on("widget-message", async ({ data }) => {
   }
   if (data.dismiss) {
     dismissed.add(data.dismiss);
+    // The card was clicked, so it is on screen, whatever cardOpen says: the
+    // meter could show it again after a game menu closed (meters before
+    // 2.1.30). Closed when nothing is left, opened (resized) otherwise.
+    cardOpen = true;
     updateCard();
     return;
   }
