@@ -90,24 +90,6 @@
       ]
     },
     {
-      "name": "charge-back",
-      "opcode": "22 38",
-      "immediate": true,
-      "fields": [
-        {
-          "type": "skip:1"
-        },
-        {
-          "name": "skill",
-          "type": "u32"
-        },
-        {
-          "name": "count",
-          "type": "u8"
-        }
-      ]
-    },
-    {
       "name": "cooldowns",
       "opcode": "47 38",
       "immediate": true,

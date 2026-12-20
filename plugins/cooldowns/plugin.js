@@ -564,9 +564,10 @@ function cutGroup(g, delta, unit, at) {
 
 // The game's own count (meter 2.1.30 on): each use of yours of a skill with
 // charges says how many are left and when the next is back (skillCharges,
-// from its 02 38), and each charge coming back says how many there are now
-// (22 38, only ever sent about your own). These replace what was worked out
-// from the tables, a lock included (the time to the next is its end).
+// from its 02 38). These replace what was worked out from the tables, a
+// lock included (the time to the next is its end). A charge coming back
+// (22 38, only ever sent about your own) would say so too, but reading it
+// needs a new decoder permission, and that holds the update for a prompt.
 function onGameCharges(skill, left, nextMs, at) {
   const g = groupOf(Number(skill));
   const c = g && live.charges.get(g);
@@ -2108,7 +2109,6 @@ a2.on("decoded:debuff-changed", (d, meta) => onDebuffChanged(d, atOf(meta)));
 a2.on("target", (t) => onTarget(t));
 a2.on("combatEvent", (e, meta) => onCombatEvent(e?.kind, atOf(meta)));
 a2.on("skillCharges", (e, meta) => onGameCharges(e?.skill, Number(e?.charges), Number(e?.nextMs) || 0, Number(e?.at) || atOf(meta)));
-a2.on("decoded:charge-back", (d, meta) => onGameCharges(d.skill, Number(d.count), 0, atOf(meta)));
 a2.on("decoded:resources", (d) => onResources(d));
 a2.on("hp", (d) => onHp(d?.hp, d?.max));
 a2.on("character", (c) => loadCharacter(c));

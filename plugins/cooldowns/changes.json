@@ -1,16 +1,16 @@
 [
   {
     "version": "0.3.20",
-    "en": "Skills with charges count as the game does: each use's charges left and time to the next come from the game itself (meter 2.1.30 or newer), and each charge coming back from the game too, cooldown cuts included.",
-    "ko": "충전형 스킬을 게임과 같이 셉니다: 사용할 때마다 남은 충전과 다음 충전까지의 시간을 게임에서 직접 받고(미터 2.1.30 이상), 충전이 돌아올 때도 게임에서 받아 재사용 시간 감소까지 반영합니다.",
-    "ja": "チャージ式スキルをゲームと同じように数えます：使用ごとの残りチャージと次のチャージまでの時間をゲームから直接受け取り（メーター2.1.30以降）、チャージの回復もゲームから受け取るので、クールタイム短縮も反映されます。",
-    "de": "Fähigkeiten mit Ladungen zählen wie im Spiel: Verbleibende Ladungen und die Zeit bis zur nächsten kommen bei jedem Einsatz vom Spiel selbst (Meter 2.1.30 oder neuer), ebenso jede zurückkehrende Ladung, Abklingzeitverkürzungen eingeschlossen.",
-    "fr": "Les compétences à charges sont comptées comme dans le jeu : les charges restantes et le temps avant la suivante viennent du jeu à chaque utilisation (compteur 2.1.30 ou plus récent), ainsi que chaque charge récupérée, réductions de recharge comprises.",
-    "es": "Las habilidades con cargas cuentan como en el juego: las cargas restantes y el tiempo hasta la siguiente llegan del propio juego en cada uso (medidor 2.1.30 o posterior), igual que cada carga recuperada, reducciones de reutilización incluidas.",
-    "pt": "Habilidades com cargas contam como no jogo: as cargas restantes e o tempo até a próxima vêm do próprio jogo a cada uso (medidor 2.1.30 ou mais recente), assim como cada carga recuperada, reduções de recarga incluídas.",
-    "ru": "Навыки с зарядами считаются как в игре: оставшиеся заряды и время до следующего приходят из самой игры при каждом применении (метр 2.1.30 или новее), как и каждый вернувшийся заряд, с учётом сокращений отката.",
-    "zh-Hant": "充能技能與遊戲同步計算：每次使用後剩餘的充能與下一次充能的時間直接來自遊戲（需計量器 2.1.30 或更新版本），每次充能恢復也來自遊戲，包含冷卻縮短。",
-    "zh-Hans": "充能技能与游戏同步计算：每次使用后剩余的充能与下一次充能的时间直接来自游戏（需计量器 2.1.30 或更新版本），每次充能恢复也来自游戏，包含冷却缩短。"
+    "en": "Skills with charges count as the game does: each use's charges left and time to the next come from the game itself (meter 2.1.30 or newer), cooldown cuts included.",
+    "ko": "충전형 스킬을 게임과 같이 셉니다: 사용할 때마다 남은 충전과 다음 충전까지의 시간을 게임에서 직접 받고(미터 2.1.30 이상), 재사용 시간 감소까지 반영합니다.",
+    "ja": "チャージ式スキルをゲームと同じように数えます：使用ごとの残りチャージと次のチャージまでの時間をゲームから直接受け取り（メーター2.1.30以降）、クールタイム短縮も反映されます。",
+    "de": "Fähigkeiten mit Ladungen zählen wie im Spiel: Verbleibende Ladungen und die Zeit bis zur nächsten kommen bei jedem Einsatz vom Spiel selbst (Meter 2.1.30 oder neuer), Abklingzeitverkürzungen eingeschlossen.",
+    "fr": "Les compétences à charges sont comptées comme dans le jeu : les charges restantes et le temps avant la suivante viennent du jeu à chaque utilisation (compteur 2.1.30 ou plus récent), réductions de recharge comprises.",
+    "es": "Las habilidades con cargas cuentan como en el juego: las cargas restantes y el tiempo hasta la siguiente llegan del propio juego en cada uso (medidor 2.1.30 o posterior), reducciones de reutilización incluidas.",
+    "pt": "Habilidades com cargas contam como no jogo: as cargas restantes e o tempo até a próxima vêm do próprio jogo a cada uso (medidor 2.1.30 ou mais recente), reduções de recarga incluídas.",
+    "ru": "Навыки с зарядами считаются как в игре: оставшиеся заряды и время до следующего приходят из самой игры при каждом применении (метр 2.1.30 или новее), с учётом сокращений отката.",
+    "zh-Hant": "充能技能與遊戲同步計算：每次使用後剩餘的充能與下一次充能的時間直接來自遊戲（需計量器 2.1.30 或更新版本），包含冷卻縮短。",
+    "zh-Hans": "充能技能与游戏同步计算：每次使用后剩余的充能与下一次充能的时间直接来自游戏（需计量器 2.1.30 或更新版本），包含冷却缩短。"
   },
   {
     "version": "0.3.19",
