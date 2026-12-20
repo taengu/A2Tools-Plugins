@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.19",
+    "en": "Ruinous Blow: when the wait after using both charges ends, one charge comes back and the second one a recharge later, as the game does (it showed both back).",
+    "ko": "파멸의 맹타: 충전을 모두 사용한 뒤 대기가 끝나면 게임과 같이 충전 1회가 돌아오고 두 번째는 재충전 시간 후에 돌아옵니다(둘 다 돌아온 것으로 표시되던 문제).",
+    "ja": "破滅の猛打：チャージを両方使った後の待ち時間が終わると、ゲームと同じく1回分が戻り、2回目は再チャージ時間の後に戻ります（両方戻ったと表示していた問題）。",
+    "de": "Verheerender Schlag: Endet die Wartezeit nach beiden Ladungen, kommt wie im Spiel eine Ladung zurück und die zweite eine Aufladezeit später (es zeigte beide an).",
+    "fr": "Coup féroce anéantissant : à la fin de l'attente après les deux charges, une charge revient puis la seconde un temps de recharge plus tard, comme dans le jeu (il affichait les deux).",
+    "es": "Embestida de perdición: al terminar la espera tras usar ambas cargas, vuelve una carga y la segunda un tiempo de recarga después, como en el juego (mostraba ambas).",
+    "pt": "Golpe Feroz da Perdição: ao fim da espera após usar as duas cargas, uma carga volta e a segunda um tempo de recarga depois, como no jogo (mostrava as duas).",
+    "ru": "Резня: когда ожидание после обоих зарядов заканчивается, возвращается один заряд, а второй через время перезарядки, как в игре (раньше показывались оба).",
+    "zh-Hant": "破滅猛擊：兩次充能用完後的等待結束時，會像遊戲一樣先返還一次，第二次在再充能時間後返還（之前顯示兩次都返還）。",
+    "zh-Hans": "破灭猛击：两次充能用完后的等待结束时，会像游戏一样先返还一次，第二次在再充能时间后返还（之前显示两次都返还）。"
+  },
+  {
     "version": "0.3.18",
     "en": "Ruinous Blow: once both charges are used, it shows 0 charges and the time until the whole recharge is done, as the game does (it gave one back too early).",
     "ko": "파멸의 맹타: 충전을 모두 사용하면 게임과 같이 충전 0과 전체 재충전이 끝날 때까지의 시간을 표시합니다(너무 일찍 1회를 되돌려 주던 문제).",
@@ -50,18 +63,5 @@
     "ru": "Полосы и оповещения обновляются сразу: раньше они могли опаздывать до секунды, и бафф на 3 с появлялся с 2,4 с. Блоки и уклонения теперь сокращают нужные перезарядки (метр 2.1.27 и новее).",
     "zh-Hant": "技能列與提醒即時更新：先前可能晚到一秒，3秒的增益出現時只剩2.4秒。格擋與迴避現在會縮短相應技能的冷卻（需計量器2.1.27以上）。",
     "zh-Hans": "技能栏与提醒即时更新：之前可能晚到一秒，3秒的增益出现时只剩2.4秒。格挡与闪避现在会缩短相应技能的冷却（需计量器2.1.27以上）。"
-  },
-  {
-    "version": "0.3.14",
-    "en": "Cooldowns that other skills shorten now count down right: Ruinous Blow, Judgment, Heart Gore, Recuperation, Healing Light and other skills with charges no longer show time left when they're back (stagger hits' 0.5 s, resets), from the game's own data for every class.",
-    "ko": "다른 스킬이 줄이는 재사용 대기시간을 정확히 계산: 파멸의 맹타, 심판, 심장 찌르기, 쾌유의 주문, 치유의 빛 등 충전형 스킬이 돌아왔는데도 남은 시간이 보이던 문제 수정(경직 0.5초, 초기화). 모든 직업, 게임 데이터 기준.",
-    "ja": "他のスキルが短縮するクールタイムを正しく計算：破滅の猛打、審判、心臓突き、快癒の呪文、治癒の光などチャージ型スキルが戻っても残り時間が出ていた問題を修正（よろめきの0.5秒、リセット）。全クラス、ゲームのデータから。",
-    "de": "Abklingzeiten, die andere Skills verkürzen, laufen jetzt richtig: Verheerender Schlag, Urteil, Herzstoß, Zauber der Genesung, Licht der Heilung und andere Skills mit Ladungen zeigen keine Restzeit mehr, wenn sie bereit sind (Taumeltreffer 0,5 s, Zurücksetzen). Für jede Klasse.",
-    "fr": "Les temps de recharge que d'autres compétences réduisent sont justes : Coup féroce anéantissant, Jugement, Coup au cœur, Sort de récupération, Lumière de soin et les autres compétences à charges n'affichent plus de temps restant une fois prêtes (0,5 s, remises à zéro). Toutes classes.",
-    "es": "Los tiempos que otras habilidades reducen ya cuentan bien: Embestida de perdición, Juicio, Estocada al corazón, Hechizo de recobro, Luz de curación y otras con cargas ya no muestran tiempo restante al estar listas (0,5 s por aturdimiento, reinicios). Para todas las clases.",
-    "pt": "Recargas que outras habilidades reduzem agora contam certo: Golpe Feroz da Perdição, Julgamento, Estocada no Coração, Feitiço da Convalescença, Luz da Cura e outras com cargas não mostram mais tempo restante quando prontas (0,5 s, reinícios). Para todas as classes.",
-    "ru": "Перезарядки, которые сокращают другие умения, теперь считаются верно: Резня, Суд, Пронзание сердца, Заклинание выздоровления, Целительный свет и др. с зарядами больше не показывают время, когда готовы (0,5 с, сбросы). Все классы.",
-    "zh-Hant": "其他技能縮短的冷卻時間現在正確倒數：破滅猛擊、審判、心臟刺擊、痊癒咒語、治癒之光等充能技能就緒時不再顯示剩餘時間（0.5秒、重置），依遊戲資料，所有職業。",
-    "zh-Hans": "其他技能缩短的冷却时间现在正确倒数：破灭猛击、审判、心脏刺击、痊愈咒语、治愈之光等充能技能就绪时不再显示剩余时间（0.5秒、重置），依游戏资料，所有职业。"
   }
 ]

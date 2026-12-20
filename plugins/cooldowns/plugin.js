@@ -402,8 +402,10 @@ function took(g, at) {
 // none left.
 // A skill whose charges' times differ (skills.js ch third 1: Ruinous Blow,
 // 20 s then 40 s) gives none back once the last is used until the whole
-// chain is done (c.lock, = c.full): the game showed 0 charges and 26 s where
-// one came back after 9 s here (issue #229). The others give them back one
+// chain is done (c.lock): the game showed 0 charges and 26 s where one came
+// back after 9 s here (issue #229). Then one comes back and the next a
+// charge's time later: its casts' own counts (02 38) say 0 left when used
+// 1.5 s after the lock ended, and wait the rest of that charge plus one. The others give them back one
 // by one from none too, as players' casts show.
 const chargesAt = (c, t) => (c.lock > t ? 0 : c.max - Math.min(c.max, Math.ceil(Math.max(0, c.full - t) / c.per)));
 const nextCharge = (c, t) => (c.lock > t ? c.lock : c.full - (c.max - 1) * c.per);
@@ -458,9 +460,14 @@ function onSkill(data, at) {
     // not the reduction inferred from ordinary skill cooldowns.
     c.per = g === 18120000 ? ch[1] : scaled(g, ch[1]);
     c.full = Math.min(Math.max(c.full, at) + c.per, at + c.max * c.per);
-    // The last one used: none back until all are (a use while locked means
-    // the game let it, so the lock goes).
-    c.lock = ch[2] && chargesAt({ ...c, lock: 0 }, at) === 0 ? c.full : 0;
+    // The last one used: none back for the rest of the charge coming plus
+    // one more charge's time, then one, the rest a charge's time apart (a
+    // use while locked means the game let it, so the lock goes).
+    c.lock = 0;
+    if (ch[2] && chargesAt(c, at) === 0) {
+      c.lock = nextCharge(c, at) + c.per;
+      c.full = c.lock + (c.max - 1) * c.per;
+    }
     live.charges.set(g, c);
     if (was !== `${c.max}/${c.per}`) renderSkills();
     live.used.set(g, at);
@@ -535,7 +542,7 @@ function cutGroup(g, delta, unit, at) {
   if (c && c.full > at) {
     const d = unit === "ratio" ? Math.round((nextCharge(c, at) - at) * delta / 10000) : delta;
     c.full = Math.max(at, c.full + d);
-    if (c.lock > at) c.lock = c.full;
+    if (c.lock > at) c.lock = Math.max(at, c.lock + d);
     chargesCooling(g, c, at, cd && cd.end > at ? cd.start : at);
   } else if (!c && cd && cd.end > at) {
     const d = unit === "ratio" ? Math.round((cd.end - at) * delta / 10000) : delta;
@@ -613,7 +620,7 @@ function onCooldowns(data, at) {
       } else if (missing) {
         c.full = at + (missing - 1) * c.per;
       }
-      if (c.lock > at) c.lock = ms ? c.full : 0;
+      if (c.lock > at) c.lock = ms ? c.full - (c.max - 1) * c.per : 0;
       chargesCooling(g, c, at, was && was.end > at ? was.start : at);
       if (!all) live.changed.add(g);
       continue;
