@@ -57,7 +57,9 @@ def main():
     texts = sorted(set(texts) | {actions["watch"]["en"], actions["order"]["en"]} | {t["en"] for t in actions["calls"].values()})
     from mechanics import build_mechanics
     mechanics = build_mechanics(data, check=True)
-    texts = sorted(set(texts) | {entry["text"]["en"] for entry in mechanics["entries"]})
+    instructions = {entry["text"]["en"] for entry in mechanics["entries"]}
+    instructions.update(entry["scopedText"]["text"]["en"] for entry in mechanics["entries"] if "scopedText" in entry)
+    texts = sorted(set(texts) | instructions)
     out = PLUGIN / "voice.js"
     had = {}
     if out.exists():

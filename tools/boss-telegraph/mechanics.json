@@ -1158,6 +1158,13 @@
           "previousVerification": "game-explicit",
           "previousEn": "Destroy the Rafflesia to clear the poison clouds",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "BC1",
+          "liveVerified": false,
+          "actionId": "mechanic-23d5514ecbd6396e"
         }
       },
       "provenance": {
@@ -1166,6 +1173,33 @@
         "sourceKind": "current-game-literal",
         "region": "Global",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-23d5514ecbd6396e",
+        "text": {
+          "en": "Kill the antidote Rafflesia.",
+          "ko": "해독 라플레시아를 처치하세요.",
+          "ja": "解毒用のラフレシアを倒して。",
+          "de": "Töte die Gegengift-Rafflesia.",
+          "fr": "Éliminez la Rafflesia pour neutraliser le poison.",
+          "es": "Derrota a Rafflesia para neutralizar el veneno.",
+          "pt": "Derrote a Raflésia para neutralizar o veneno.",
+          "ru": "Уничтожьте рафлессию, чтобы нейтрализовать яд.",
+          "zh-Hant": "消滅拉普蕾西亞解毒。",
+          "zh-Hans": "消灭拉普蕾西亚解毒。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "exploration"
+          ],
+          "stages": []
+        }
       }
     },
     {
@@ -1271,18 +1305,18 @@
       "verification": "guide-exact",
       "enabled": true,
       "referenceOnly": false,
-      "actionId": "mechanic-cc3a0fcd3b0eab3d",
+      "actionId": "mechanic-2f6be6980e5d8be2",
       "text": {
-        "en": "Jump each ring, then jump again",
-        "ko": "고리마다 점프하고 한 번 더 점프하세요",
-        "ja": "リングごとにジャンプ、もう一度ジャンプ",
-        "de": "Spring über jeden Ring, dann noch einmal",
-        "fr": "Sautez chaque anneau, puis sautez encore",
-        "es": "Salta cada anillo y vuelve a saltar",
-        "pt": "Pule cada anel, depois pule de novo",
-        "ru": "Прыгайте через каждое кольцо, затем ещё раз",
-        "zh-Hant": "每道環都跳過，再跳一次",
-        "zh-Hans": "每道环都跳过，再跳一次"
+        "en": "Jump the waves.",
+        "ko": "파도를 뛰어넘으세요.",
+        "ja": "波をジャンプで越えて。",
+        "de": "Spring über die Wellen.",
+        "fr": "Sautez par-dessus les vagues.",
+        "es": "Salta las olas.",
+        "pt": "Pule as ondas.",
+        "ru": "Перепрыгивайте волны.",
+        "zh-Hant": "跳過波浪。",
+        "zh-Hans": "跳过波浪。"
       },
       "scope": {
         "regions": [
@@ -1362,6 +1396,13 @@
           "previousVerification": "game-explicit",
           "previousEn": "Jump to avoid the attack.",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B5",
+          "liveVerified": false,
+          "actionId": "mechanic-2f6be6980e5d8be2"
         }
       },
       "provenance": {
@@ -1370,7 +1411,8 @@
         "sourceKind": "current-game-literal",
         "region": "Global",
         "liveVerified": false
-      }
+      },
+      "requireContext": true
     },
     {
       "k": "vakron-jump",
@@ -1384,18 +1426,18 @@
       "verification": "guide-exact",
       "enabled": true,
       "referenceOnly": false,
-      "actionId": "mechanic-cc3a0fcd3b0eab3d",
+      "actionId": "mechanic-99b907076243e6d9",
       "text": {
-        "en": "Jump each ring, then jump again",
-        "ko": "고리마다 점프하고 한 번 더 점프하세요",
-        "ja": "リングごとにジャンプ、もう一度ジャンプ",
-        "de": "Spring über jeden Ring, dann noch einmal",
-        "fr": "Sautez chaque anneau, puis sautez encore",
-        "es": "Salta cada anillo y vuelve a saltar",
-        "pt": "Pule cada anel, depois pule de novo",
-        "ru": "Прыгайте через каждое кольцо, затем ещё раз",
-        "zh-Hant": "每道環都跳過，再跳一次",
-        "zh-Hans": "每道环都跳过，再跳一次"
+        "en": "Jump!",
+        "ko": "점프!",
+        "ja": "ジャンプ！",
+        "de": "Spring!",
+        "fr": "Sautez !",
+        "es": "¡Salta!",
+        "pt": "Pule!",
+        "ru": "Прыгайте!",
+        "zh-Hant": "跳！",
+        "zh-Hans": "跳！"
       },
       "scope": {
         "regions": [
@@ -1458,6 +1500,13 @@
           "previousVerification": "game-explicit",
           "previousEn": "Jump to avoid the attack.",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B5",
+          "liveVerified": false,
+          "actionId": "mechanic-99b907076243e6d9"
         }
       },
       "provenance": {
@@ -1466,7 +1515,8 @@
         "sourceKind": "current-game-literal",
         "region": "Global",
         "liveVerified": false
-      }
+      },
+      "requireContext": true
     },
     {
       "k": "cast:1604426:vakron",
@@ -1480,18 +1530,18 @@
       "verification": "guide-exact",
       "enabled": true,
       "referenceOnly": false,
-      "actionId": "mechanic-b6303d940f4a30e1",
+      "actionId": "mechanic-9defb7e160f5adaa",
       "text": {
-        "en": "Break the red rock",
-        "ko": "빨간 바위를 부수세요",
-        "ja": "赤い岩を壊して",
-        "de": "Zerstör den roten Felsen",
-        "fr": "Brisez le rocher rouge",
-        "es": "Rompe la roca roja",
-        "pt": "Quebre a rocha vermelha",
-        "ru": "Разбейте красную скалу",
-        "zh-Hant": "擊破紅色岩石",
-        "zh-Hans": "击破红色岩石"
+        "en": "Break the rocks and escape.",
+        "ko": "바위를 부수고 탈출하세요.",
+        "ja": "岩を壊して脱出して。",
+        "de": "Zerstöre die Felsen und entkomme.",
+        "fr": "Brisez les rochers et échappez-vous.",
+        "es": "Rompe las rocas y escapa.",
+        "pt": "Quebre as rochas e escape.",
+        "ru": "Разбейте камни и выберитесь.",
+        "zh-Hant": "打碎岩石並逃脫。",
+        "zh-Hans": "打碎岩石并逃脱。"
       },
       "scope": {
         "regions": [
@@ -1554,6 +1604,13 @@
           "previousVerification": "game-explicit",
           "previousEn": "Destroy the rocks and escape.",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B5",
+          "liveVerified": false,
+          "actionId": "mechanic-9defb7e160f5adaa"
         }
       },
       "provenance": {
@@ -1562,7 +1619,8 @@
         "sourceKind": "current-game-literal",
         "region": "Global",
         "liveVerified": false
-      }
+      },
+      "requireContext": true
     },
     {
       "k": "cast:1604500:vakron",
@@ -1842,18 +1900,18 @@
       "verification": "guide-exact",
       "enabled": true,
       "referenceOnly": false,
-      "actionId": "mechanic-dae875ff7b0b533b",
+      "actionId": "mechanic-cf31ad6f187a6927",
       "text": {
-        "en": "Stack on the bound player",
-        "ko": "묶인 플레이어에게 모이세요",
-        "ja": "拘束されたプレイヤーに集合",
-        "de": "Sammelt euch beim gefesselten Spieler",
-        "fr": "Regroupez-vous sur le joueur lié",
-        "es": "Agrúpate sobre el jugador atado",
-        "pt": "Junte-se ao jogador preso",
-        "ru": "Соберитесь у связанного игрока",
-        "zh-Hant": "到被束縛的玩家身邊集合",
-        "zh-Hans": "到被束缚的玩家身边集合"
+        "en": "Share the hit.",
+        "ko": "함께 맞으세요.",
+        "ja": "一緒に受けて。",
+        "de": "Teilt den Treffer.",
+        "fr": "Partagez les dégâts.",
+        "es": "Compartid el golpe.",
+        "pt": "Dividam o golpe.",
+        "ru": "Разделите удар.",
+        "zh-Hant": "一起分攤傷害。",
+        "zh-Hans": "一起分摊伤害。"
       },
       "scope": {
         "regions": [
@@ -1915,6 +1973,13 @@
           "previousVerification": "game-explicit",
           "previousEn": "Take the hit together",
           "scopeFilledForGuide": true
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B3",
+          "liveVerified": false,
+          "actionId": "mechanic-cf31ad6f187a6927"
         }
       },
       "provenance": {
@@ -1923,7 +1988,8 @@
         "sourceKind": "current-game-literal",
         "region": "Global",
         "liveVerified": false
-      }
+      },
+      "requireContext": true
     },
     {
       "k": "use:1801460:atiel",
@@ -2824,18 +2890,18 @@
       "verification": "guide-exact",
       "enabled": true,
       "referenceOnly": false,
-      "actionId": "mechanic-c0516b061ae171be",
+      "actionId": "mechanic-51be4c84f781e34f",
       "text": {
-        "en": "Run through the gaps, turn early",
-        "ko": "틈으로 달리고 미리 방향을 트세요",
-        "ja": "隙間を走り抜け、早めに曲がって",
-        "de": "Lauf durch die Lücken, bieg früh ab",
-        "fr": "Courez par les brèches, tournez tôt",
-        "es": "Corre por los huecos, gira pronto",
-        "pt": "Corra pelas brechas, vire cedo",
-        "ru": "Бегите через просветы, поворачивайте заранее",
-        "zh-Hant": "穿過缺口，提早轉向",
-        "zh-Hans": "穿过缺口，提早转向"
+        "en": "Sprint through the gaps in the flame walls.",
+        "ko": "화염 벽의 틈새로 질주하세요.",
+        "ja": "炎の壁の隙間を走り抜けて。",
+        "de": "Sprinte durch die Lücken der Feuerwände.",
+        "fr": "Sprintez par les brèches dans les murs de feu.",
+        "es": "Corre por los huecos de los muros de fuego.",
+        "pt": "Corra pelas brechas nas paredes de fogo.",
+        "ru": "Пробегите через просветы в стенах огня.",
+        "zh-Hant": "衝過火牆的空隙。",
+        "zh-Hans": "冲过火墙的空隙。"
       },
       "scope": {
         "regions": [
@@ -2907,6 +2973,13 @@
           "previousVerification": "game-explicit",
           "previousEn": "Run through the gaps between the flame walls.",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B5",
+          "liveVerified": false,
+          "actionId": "mechanic-51be4c84f781e34f"
         }
       },
       "provenance": {
@@ -2915,7 +2988,8 @@
         "sourceKind": "current-game-literal",
         "region": "Global",
         "liveVerified": false
-      }
+      },
+      "requireContext": true
     },
     {
       "k": "use:1802020:ferocious-horn-nuakum",
@@ -3694,6 +3768,16 @@
           "kind": "guide",
           "url": "https://gamechosun.co.kr/webzine/article/view.php?no=218348",
           "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://mobalytics.gg/gamebase/guides/aion-2-krao-cave",
+          "receipt": "B2"
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=105170",
+          "receipt": "B2"
         }
       ],
       "review": {
@@ -3717,6 +3801,13 @@
           "previousVerification": "game-explicit",
           "previousEn": "Hide behind the rock.",
           "scopeFilledForGuide": true
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B2",
+          "liveVerified": false,
+          "actionId": "mechanic-196625437292b5f0"
         }
       },
       "provenance": {
@@ -3725,6 +3816,33 @@
         "sourceKind": "current-game-literal",
         "region": "Global",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-196625437292b5f0",
+        "text": {
+          "en": "Hide behind the glowing rock.",
+          "ko": "빛나는 바위 뒤로 숨으세요.",
+          "ja": "光る岩の後ろに隠れて。",
+          "de": "Versteck dich hinter dem leuchtenden Felsen.",
+          "fr": "Cachez-vous derrière le rocher lumineux.",
+          "es": "Escóndete detrás de la roca brillante.",
+          "pt": "Esconda-se atrás da rocha brilhante.",
+          "ru": "Укройтесь за светящейся скалой.",
+          "zh-Hant": "躲到發光的岩石後。",
+          "zh-Hans": "躲到发光的岩石后。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "hard"
+          ],
+          "stages": []
+        }
       }
     },
     {
@@ -3791,6 +3909,16 @@
           "kind": "guide",
           "url": "https://gamechosun.co.kr/webzine/article/view.php?no=218348",
           "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://mobalytics.gg/gamebase/guides/aion-2-krao-cave",
+          "receipt": "B2"
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=105170",
+          "receipt": "B2"
         }
       ],
       "review": {
@@ -3814,6 +3942,13 @@
           "previousVerification": "guide-exact",
           "previousEn": "Take shelter at the protective rock before the wave.",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B2",
+          "liveVerified": false,
+          "actionId": "mechanic-650203e6f5ce5edd"
         }
       },
       "provenance": {
@@ -3822,6 +3957,33 @@
         "sourceKind": "independently-reviewed-exact-guide",
         "region": "Global",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-650203e6f5ce5edd",
+        "text": {
+          "en": "Stay behind the glowing rock.",
+          "ko": "빛나는 바위 뒤에 계속 숨어 있으세요.",
+          "ja": "光る岩の後ろに隠れたままで。",
+          "de": "Bleib hinter dem leuchtenden Felsen.",
+          "fr": "Restez derrière le rocher lumineux.",
+          "es": "Quédate detrás de la roca brillante.",
+          "pt": "Fique atrás da rocha brilhante.",
+          "ru": "Оставайтесь за светящейся скалой.",
+          "zh-Hant": "留在發光的岩石後。",
+          "zh-Hans": "留在发光的岩石后。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "hard"
+          ],
+          "stages": []
+        }
       }
     },
     {
@@ -3933,18 +4095,18 @@
       "verification": "guide-exact",
       "enabled": true,
       "referenceOnly": false,
-      "actionId": "mechanic-c378556b81eef22e",
+      "actionId": "mechanic-3521ddcd8c7b10d0",
       "text": {
-        "en": "Step into your color's circle at the last second",
-        "ko": "마지막 순간에 같은 색 원으로 들어가세요",
-        "ja": "最後の瞬間に自分の色の円へ入って",
-        "de": "Geh im letzten Moment in den Kreis deiner Farbe",
-        "fr": "Entrez dans le cercle de votre couleur au dernier moment",
-        "es": "Entra en el círculo de tu color en el último segundo",
-        "pt": "Entre no círculo da sua cor no último segundo",
-        "ru": "В последний момент войдите в круг своего цвета",
-        "zh-Hant": "最後一刻進入同色圓圈",
-        "zh-Hans": "最后一刻进入同色圆圈"
+        "en": "Just before impact, enter an empty circle of your color.",
+        "ko": "피격 직전 내 색의 빈 원에 들어가세요.",
+        "ja": "着弾直前に自分と同じ色の空いた円へ。",
+        "de": "Geh kurz vor dem Treffer in einen freien Kreis deiner Farbe.",
+        "fr": "Juste avant l’impact, entrez dans un cercle libre de votre couleur.",
+        "es": "Justo antes del golpe, entra en un círculo libre de tu color.",
+        "pt": "Pouco antes do impacto, entre em um círculo livre da sua cor.",
+        "ru": "Прямо перед ударом войдите в свободный круг своего цвета.",
+        "zh-Hant": "命中前一刻，進入與自己同色的空圈。",
+        "zh-Hans": "命中前一刻，进入与自己同色的空圈。"
       },
       "scope": {
         "regions": [
@@ -4017,6 +4179,13 @@
           "previousVerification": "guide-exact",
           "previousEn": "Enter an unoccupied matching-color circle just before the cast ends.",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "BC1",
+          "liveVerified": false,
+          "actionId": "mechanic-3521ddcd8c7b10d0"
         }
       },
       "provenance": {
@@ -4025,7 +4194,8 @@
         "sourceKind": "independently-reviewed-exact-guide",
         "region": "Global",
         "liveVerified": false
-      }
+      },
+      "requireContext": true
     },
     {
       "k": "use:1803200:eternal-ludra",
@@ -4039,18 +4209,18 @@
       "verification": "guide-exact",
       "enabled": true,
       "referenceOnly": false,
-      "actionId": "mechanic-340627895b9b96c7",
+      "actionId": "mechanic-aa392e9da6117657",
       "text": {
-        "en": "Jump into blue orbs; tank blocks red",
-        "ko": "파란 구슬에 뛰어드세요. 빨강은 탱커가 막기",
-        "ja": "青い球に飛び込んで、赤はタンクが防御",
-        "de": "Spring in blaue Kugeln; Tank blockt Rot",
-        "fr": "Sautez dans les orbes bleus ; le tank bloque le rouge",
-        "es": "Salta a los orbes azules; el tanque bloquea el rojo",
-        "pt": "Pule nos orbes azuis; o tanque bloqueia o vermelho",
-        "ru": "Прыгайте в синие сферы; красную блокирует танк",
-        "zh-Hant": "跳進藍色球；紅色由坦克格擋",
-        "zh-Hans": "跳进蓝色球；红色由坦克格挡"
+        "en": "Jump into blue orbs. Tank blocks red. Below 35%, stay on your color’s side.",
+        "ko": "파란 구슬로 뛰어드세요. 빨간 구슬은 탱커가 막으세요. 35% 미만이면 자기 색 쪽에 머무세요.",
+        "ja": "青い玉に飛び込んで。赤い玉はタンクが防ぐ。35%未満では自分の色の側に留まって。",
+        "de": "Spring in blaue Kugeln. Tank blockt Rot. Unter 35 % auf deiner Farbseite bleiben.",
+        "fr": "Sautez dans les orbes bleus. Le tank bloque les rouges. Sous 35 %, restez du côté de votre couleur.",
+        "es": "Salta a los orbes azules. El tanque bloquea los rojos. Por debajo del 35 %, quédate del lado de tu color.",
+        "pt": "Pule nos orbes azuis. O tanque bloqueia os vermelhos. Abaixo de 35%, fique do lado da sua cor.",
+        "ru": "Прыгайте в синие сферы. Танк блокирует красные. Ниже 35% держитесь стороны своего цвета.",
+        "zh-Hant": "跳進藍球，坦克擋紅球。低於35%時留在自己顏色那側。",
+        "zh-Hans": "跳进蓝球，坦克挡红球。低于35%时留在自己颜色那侧。"
       },
       "scope": {
         "regions": [
@@ -4128,6 +4298,13 @@
           "previousVerification": "guide-exact",
           "previousEn": "Catch blue orbs; the assigned tank must block while catching the red orb.",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "BC1",
+          "liveVerified": false,
+          "actionId": "mechanic-aa392e9da6117657"
         }
       },
       "provenance": {
@@ -4136,7 +4313,8 @@
         "sourceKind": "independently-reviewed-exact-guide",
         "region": "Global",
         "liveVerified": false
-      }
+      },
+      "requireContext": true
     },
     {
       "k": "use:1803360:eternal-ludra",
@@ -4150,18 +4328,18 @@
       "verification": "guide-exact",
       "enabled": true,
       "referenceOnly": false,
-      "actionId": "mechanic-340627895b9b96c7",
+      "actionId": "mechanic-79fcc46935038cf9",
       "text": {
-        "en": "Jump into blue orbs; tank blocks red",
-        "ko": "파란 구슬에 뛰어드세요. 빨강은 탱커가 막기",
-        "ja": "青い球に飛び込んで、赤はタンクが防御",
-        "de": "Spring in blaue Kugeln; Tank blockt Rot",
-        "fr": "Sautez dans les orbes bleus ; le tank bloque le rouge",
-        "es": "Salta a los orbes azules; el tanque bloquea el rojo",
-        "pt": "Pule nos orbes azuis; o tanque bloqueia o vermelho",
-        "ru": "Прыгайте в синие сферы; красную блокирует танк",
-        "zh-Hant": "跳進藍色球；紅色由坦克格擋",
-        "zh-Hans": "跳进蓝色球；红色由坦克格挡"
+        "en": "Stay on your color’s side. Jump blue orbs and rings. Tank blocks red.",
+        "ko": "자기 색 쪽에서 파란 구슬과 고리에 점프하세요. 빨간 구슬은 탱커가 막으세요.",
+        "ja": "自分の色の側で青い玉と輪をジャンプ。赤はタンクが防ぐ。",
+        "de": "Bleib auf deiner Farbseite. Spring bei blauen Kugeln und Ringen. Tank blockt Rot.",
+        "fr": "Restez du côté de votre couleur. Sautez à chaque orbe bleu et à chaque anneau. Le tank bloque les rouges.",
+        "es": "Quédate del lado de tu color. Salta con los orbes azules y los anillos. El tanque bloquea los rojos.",
+        "pt": "Fique do lado da sua cor. Pule a cada orbe azul e a cada anel. O tanque bloqueia os vermelhos.",
+        "ru": "Стойте на стороне своего цвета. Прыгайте при синих сферах и кольцах. Танк блокирует красные.",
+        "zh-Hant": "留在自己顏色那側。遇藍球和光環就跳，坦克擋紅球。",
+        "zh-Hans": "留在自己颜色那侧。遇蓝球和光环就跳，坦克挡红球。"
       },
       "scope": {
         "regions": [
@@ -4239,6 +4417,13 @@
           "previousVerification": "guide-exact",
           "previousEn": "Catch blue orbs; the assigned tank must block while catching the red orb.",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "BC1",
+          "liveVerified": false,
+          "actionId": "mechanic-79fcc46935038cf9"
         }
       },
       "provenance": {
@@ -4247,7 +4432,8 @@
         "sourceKind": "independently-reviewed-exact-guide",
         "region": "Global",
         "liveVerified": false
-      }
+      },
+      "requireContext": true
     },
     {
       "k": "cast:1601035:divine-auldor",
@@ -7543,6 +7729,13 @@
           "previousVerification": "guide-exact",
           "previousEn": "If linked, move away from the linked player until the chain breaks",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "BC1",
+          "liveVerified": false,
+          "actionId": "mechanic-24a8d9a7f2926c09"
         }
       },
       "provenance": {
@@ -7551,6 +7744,36 @@
         "sourceKind": "independently-reviewed-exact-guide",
         "region": "KR",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-24a8d9a7f2926c09",
+        "text": {
+          "en": "Linked to the central player? Move away from them.",
+          "ko": "중앙 대상과 연결되면 그 대상에게서 멀어지세요.",
+          "ja": "中央の人とつながったら、その人から離れて。",
+          "de": "Mit der Person in der Mitte verbunden? Geh von ihr weg.",
+          "fr": "Lié au joueur au centre ? Éloignez-vous de lui.",
+          "es": "¿Estás unido al jugador del centro? Aléjate de él.",
+          "pt": "Se estiver ligado ao jogador central, afaste-se dele.",
+          "ru": "Связаны с игроком в центре? Отойдите от него.",
+          "zh-Hant": "若與中央玩家連線，請遠離該玩家。",
+          "zh-Hans": "若与中央玩家连线，请远离该玩家。"
+        },
+        "scope": {
+          "regions": [
+            "KR"
+          ],
+          "categories": [
+            "transcendence"
+          ],
+          "difficulties": [],
+          "stages": [
+            7,
+            8,
+            9,
+            10
+          ]
+        }
       }
     },
     {
@@ -9115,6 +9338,16 @@
           "kind": "guide",
           "url": "https://gamechosun.co.kr/webzine/article/view.php?no=218348",
           "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://mobalytics.gg/gamebase/guides/aion-2-krao-cave",
+          "receipt": "B2"
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=105170",
+          "receipt": "B2"
         }
       ],
       "review": {
@@ -9138,6 +9371,13 @@
           "previousVerification": "game-explicit",
           "previousEn": "Hide behind the rock.",
           "scopeFilledForGuide": true
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B2",
+          "liveVerified": false,
+          "actionId": "mechanic-196625437292b5f0"
         }
       },
       "provenance": {
@@ -9146,6 +9386,34 @@
         "sourceKind": "current-game-literal",
         "region": "KR",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-196625437292b5f0",
+        "text": {
+          "en": "Hide behind the glowing rock.",
+          "ko": "빛나는 바위 뒤로 숨으세요.",
+          "ja": "光る岩の後ろに隠れて。",
+          "de": "Versteck dich hinter dem leuchtenden Felsen.",
+          "fr": "Cachez-vous derrière le rocher lumineux.",
+          "es": "Escóndete detrás de la roca brillante.",
+          "pt": "Esconda-se atrás da rocha brilhante.",
+          "ru": "Укройтесь за светящейся скалой.",
+          "zh-Hant": "躲到發光的岩石後。",
+          "zh-Hans": "躲到发光的岩石后。"
+        },
+        "scope": {
+          "regions": [
+            "KR"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "hard"
+          ],
+          "stages": [],
+          "universal": false
+        }
       }
     },
     {
@@ -9207,6 +9475,16 @@
           "kind": "guide",
           "url": "https://gamechosun.co.kr/webzine/article/view.php?no=218348",
           "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://mobalytics.gg/gamebase/guides/aion-2-krao-cave",
+          "receipt": "B2"
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=105170",
+          "receipt": "B2"
         }
       ],
       "review": {
@@ -9230,6 +9508,13 @@
           "previousVerification": "guide-exact",
           "previousEn": "Take shelter at the protective rock before the wave.",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B2",
+          "liveVerified": false,
+          "actionId": "mechanic-650203e6f5ce5edd"
         }
       },
       "provenance": {
@@ -9238,6 +9523,33 @@
         "sourceKind": "independently-reviewed-exact-guide",
         "region": "KR",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-650203e6f5ce5edd",
+        "text": {
+          "en": "Stay behind the glowing rock.",
+          "ko": "빛나는 바위 뒤에 계속 숨어 있으세요.",
+          "ja": "光る岩の後ろに隠れたままで。",
+          "de": "Bleib hinter dem leuchtenden Felsen.",
+          "fr": "Restez derrière le rocher lumineux.",
+          "es": "Quédate detrás de la roca brillante.",
+          "pt": "Fique atrás da rocha brilhante.",
+          "ru": "Оставайтесь за светящейся скалой.",
+          "zh-Hant": "留在發光的岩石後。",
+          "zh-Hans": "留在发光的岩石后。"
+        },
+        "scope": {
+          "regions": [
+            "KR"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "hard"
+          ],
+          "stages": []
+        }
       }
     },
     {
@@ -11595,18 +11907,18 @@
       "verification": "guide-exact",
       "enabled": true,
       "referenceOnly": false,
-      "actionId": "mechanic-852bb93a1fb8a828",
+      "actionId": "mechanic-90e89d67b945f99a",
       "text": {
-        "en": "Marks 1 and 2: stand together, kill both",
-        "ko": "1번, 2번 표식: 함께 서서 둘 다 처치하세요",
-        "ja": "マーク1と2：一緒に立って両方倒して",
-        "de": "Marken 1 und 2: zusammenstehen, beide töten",
-        "fr": "Marques 1 et 2 : ensemble, tuez les deux",
-        "es": "Marcas 1 y 2: juntos, matad a ambos",
-        "pt": "Marcas 1 e 2: juntos, matem os dois",
-        "ru": "Метки 1 и 2: встаньте вместе, убейте обоих",
-        "zh-Hant": "標記1與2：站在一起，同時擊殺",
-        "zh-Hans": "标记1与2：站在一起，同时击杀"
+        "en": "Marks 1 and 2 stack. Kill both illusions together.",
+        "ko": "1번과 2번은 모이고 환영 둘을 동시에 처치하세요.",
+        "ja": "マーク1と2は集合。幻影2体を同時に倒して。",
+        "de": "Markierungen 1 und 2 zusammen. Beide Illusionen gleichzeitig töten.",
+        "fr": "Marques 1 et 2 ensemble. Tuez les deux illusions en même temps.",
+        "es": "Marcas 1 y 2 juntas. Matad las dos ilusiones a la vez.",
+        "pt": "Marcas 1 e 2 juntas. Matem as duas ilusões ao mesmo tempo.",
+        "ru": "Метки 1 и 2 вместе. Убейте обе иллюзии одновременно.",
+        "zh-Hant": "標記1和2集合，同時擊殺兩個幻影。",
+        "zh-Hans": "标记1和2集合，同时击杀两个幻影。"
       },
       "scope": {
         "regions": [
@@ -11641,6 +11953,11 @@
           "kind": "guide",
           "url": "https://www.inven.co.kr/board/aion2/6444/1618",
           "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/hall-of-illusion/guide",
+          "receipt": "BC1"
         }
       ],
       "review": {
@@ -11664,6 +11981,13 @@
           "previousVerification": "guide-exact",
           "previousEn": "Marks 1 and 2: group the illusions; defeat both together.",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "BC1",
+          "liveVerified": false,
+          "actionId": "mechanic-90e89d67b945f99a"
         }
       },
       "provenance": {
@@ -11672,7 +11996,8 @@
         "sourceKind": "independently-reviewed-exact-guide",
         "region": "KR",
         "liveVerified": false
-      }
+      },
+      "requireContext": true
     },
     {
       "k": "cast:1805680:nazarak",
@@ -12870,6 +13195,16 @@
           "kind": "guide",
           "url": "https://www.inven.co.kr/webzine/news/?news=313974&site=aion2",
           "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gamechosun.co.kr/webzine/article/view.php?no=220392",
+          "receipt": "B6"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/submerged-life-temple/guide",
+          "receipt": "B6"
         }
       ],
       "review": {
@@ -12893,6 +13228,13 @@
           "previousVerification": "guide-exact",
           "previousEn": "Use a glowing launch pad; glide inside the safe center and follow it if it moves",
           "scopeFilledForGuide": false
+        },
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B6",
+          "liveVerified": false,
+          "actionId": "mechanic-c4450500b68acbd1"
         }
       },
       "provenance": {
@@ -12901,6 +13243,33 @@
         "sourceKind": "independently-reviewed-exact-guide",
         "region": "KR",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-c4450500b68acbd1",
+        "text": {
+          "en": "Take a glowing outer pad. Glide down near Emon.",
+          "ko": "외곽의 빛나는 발판을 밟고 에몬 근처로 활강하세요.",
+          "ja": "外周の光る床からエモンの近くへ滑空して。",
+          "de": "Nutze eine leuchtende Platte am Rand. Gleite nahe bei Emon hinunter.",
+          "fr": "Prenez une dalle lumineuse au bord. Descendez en planant près d’Emon.",
+          "es": "Usa una plataforma brillante del borde. Desciende planeando cerca de Emon.",
+          "pt": "Use uma plataforma brilhante na borda. Desça planando perto de Emone.",
+          "ru": "Встаньте на светящуюся плиту у края. Спланируйте вниз рядом с Эмоном.",
+          "zh-Hant": "踩外圈發光踏板，滑翔到艾蒙附近。",
+          "zh-Hans": "踩外圈发光踏板，滑翔到艾蒙附近。"
+        },
+        "scope": {
+          "regions": [
+            "KR"
+          ],
+          "categories": [
+            "transcendence"
+          ],
+          "difficulties": [],
+          "stages": [
+            2
+          ]
+        }
       }
     },
     {
@@ -13657,6 +14026,16 @@
           "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
           "date": "2026-11-24",
           "support": "Frenzy at 5:00 combat time (Conquest and Hard): +200% damage, +100% move and combat speed. Shugo hint: 'Bakarma is enraged, kru! Hurry up and finish him off!' Use defensives and finish him."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -13665,13 +14044,49 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Enraged: burn it down now",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "normal",
+            "hard"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -13897,6 +14312,16 @@
           "url": "https://aion2.gg/guides/deus-research-base-guide",
           "date": "2026-11-24",
           "support": "Frenzy (enrage) at 05:00 on every stage: +200% damage, +100% combat speed. aion2.gg treats 5:00 as the run's damage check; no other counter given."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/deus-research-base/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -13905,13 +14330,51 @@
         "basis": "boss guide research",
         "confidence": "medium",
         "researchEn": "Enraged: use defensives, burn it down",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "transcendence"
+          ],
+          "difficulties": [],
+          "stages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "informational": true
       }
     },
     {
@@ -14178,6 +14641,16 @@
           "url": "https://aion2data.com/dungeons/azure-breath-island/guide",
           "date": "2026-11-24",
           "support": "Frenzy at 5:00 combat time (Conquest and Hard): +200% damage, +100% move, spell and combat speed. No counter listed beyond finishing the boss first."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/azure-breath-island/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -14186,13 +14659,51 @@
         "basis": "boss guide research",
         "confidence": "medium",
         "researchEn": "Enraged: use defensives, burn it down",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest",
+            "sanctuary"
+          ],
+          "difficulties": [
+            "normal",
+            "hard",
+            "exploration"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -14738,18 +15249,18 @@
       "verification": "guide-exact",
       "enabled": true,
       "referenceOnly": false,
-      "actionId": "mechanic-9874f17f2473f99a",
+      "actionId": "mechanic-a836fbb815806026",
       "text": {
-        "en": "Climb a rock now",
-        "ko": "지금 바위 위로 올라가세요",
-        "ja": "今すぐ岩に登って",
-        "de": "Kletter jetzt auf einen Felsen",
-        "fr": "Grimpez sur un rocher maintenant",
-        "es": "Sube a una roca ya",
-        "pt": "Suba numa rocha agora",
-        "ru": "Немедленно залезьте на скалу",
-        "zh-Hant": "立刻爬上岩石",
-        "zh-Hans": "立刻爬上岩石"
+        "en": "Climb at least two levels up an edge rock. On Hard, one per rock.",
+        "ko": "가장자리 바위를 두 단 이상 오르세요. 어려움은 바위마다 한 명씩.",
+        "ja": "外周の岩を2段以上登って。ハードは岩1つに1人。",
+        "de": "Klettere am Rand mindestens zwei Stufen auf einen Felsen. Auf Schwer eine Person pro Fels.",
+        "fr": "Montez au moins deux niveaux sur un rocher du bord. En difficile, un joueur par rocher.",
+        "es": "Sube dos niveles o más en una roca del borde. En difícil, uno por roca.",
+        "pt": "Suba pelo menos dois níveis numa rocha da borda. No difícil, um por rocha.",
+        "ru": "Поднимитесь минимум на два яруса скалы у края. В сложном режиме по одному на скалу.",
+        "zh-Hant": "爬上邊緣的岩石至少兩層。困難模式每塊岩石限一人。",
+        "zh-Hans": "爬上边缘的岩石至少两层。困难模式每块岩石限一人。"
       },
       "scope": {
         "regions": [
@@ -14790,14 +15301,22 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Climb a rock now",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "BC1",
+          "liveVerified": false,
+          "actionId": "mechanic-a836fbb815806026"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
-      }
+      },
+      "requireContext": true
     },
     {
       "k": "cast:1805120:decaying-durvati",
@@ -14918,6 +15437,16 @@
           "url": "https://aion2data.com/dungeons/dying-dramatas-nest/guide",
           "date": "2026-11-24",
           "support": "Frenzy after 5:00 combat time (Conquest and Hard): +200% damage, +100% move, spell and combat speed. No specific counter listed."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/dying-dramatas-nest/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -14926,13 +15455,49 @@
         "basis": "boss guide research",
         "confidence": "medium",
         "researchEn": "Enraged: use defensives, burn it down",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "normal",
+            "hard"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -15220,6 +15785,16 @@
           "url": "https://aion2.gg/guides/urugugu-canyon-guide",
           "date": "2026-11-24",
           "support": "Frenzy: +200% damage, +100% combat speed. Conquest 5:00, Hard 4:00 per aion2.gg's client table (its text is inconsistent); Exploration has none."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/urugugu-canyon/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -15228,13 +15803,50 @@
         "basis": "boss guide research",
         "confidence": "medium",
         "researchEn": "Enraged: use defensives, burn it down",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "normal",
+            "hard",
+            "exploration"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -15439,6 +16051,16 @@
           "kind": "guide",
           "url": "https://vtomes.com/aion2/guides/ludra-raid-guide/",
           "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/abyssal-forge-ludra/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -15447,13 +16069,48 @@
         "basis": "boss guide research",
         "confidence": "medium",
         "researchEn": "Enraged: use defensives, burn it down",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "sanctuary"
+          ],
+          "difficulties": [
+            "normal"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -15713,6 +16370,16 @@
           "url": "https://aion2.gg/guides/ferocious-horn-den-guide",
           "date": "2026-11-24",
           "support": "Frenzy (Conquest only) after 05:00: +200% damage, +100% combat speed. Exploration has no enrage."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/ferocious-horn-den/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -15721,13 +16388,49 @@
         "basis": "boss guide research",
         "confidence": "medium",
         "researchEn": "Enraged: use defensives, burn it down",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "normal",
+            "hard"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -16315,6 +17018,16 @@
           "kind": "guide",
           "url": "https://www.inven.co.kr/board/aion2/6444/2187",
           "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/chalice-of-muspel/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -16323,13 +17036,50 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Enraged: burn it down, use defensives",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "sanctuary"
+          ],
+          "difficulties": [
+            "normal",
+            "hard",
+            "exploration"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -16456,6 +17206,16 @@
           "kind": "guide",
           "url": "https://www.inven.co.kr/webzine/news/?news=311631&site=aion2",
           "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/fire-temple/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/stagger-10000002",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -16464,13 +17224,50 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Boss staggered, burst it now",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-2e64347a29e20314"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-2e64347a29e20314",
+        "text": {
+          "en": "The boss is staggered.",
+          "ko": "보스가 그로기 상태입니다.",
+          "ja": "ボスがグロッキー状態になった。",
+          "de": "Der Boss ist benommen.",
+          "fr": "Le boss est déséquilibré.",
+          "es": "El jefe está tambaleándose.",
+          "pt": "O chefe está desequilibrado.",
+          "ru": "Босс ошеломлён.",
+          "zh-Hant": "首領已陷入眩暈。",
+          "zh-Hans": "首领已陷入眩晕。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "normal",
+            "hard",
+            "exploration"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -16519,6 +17316,16 @@
           "url": "https://aion2data.com/dungeons/fire-temple/guide",
           "date": "2026-11-24",
           "support": "Frenzy at 5:00 of combat in Conquest, 4:00 in Conquest Hard: +100% speeds and +200% damage; low-damage groups wipe here, so finish her or survive with cooldowns."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/fire-temple/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -16527,13 +17334,50 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Enraged: burn it down, use defensives",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "normal",
+            "hard",
+            "exploration"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -16646,6 +17490,16 @@
           "url": "https://aion2data.com/dungeons/mirror-of-scarlet-desire/guide",
           "date": "2026-11-24",
           "support": "Frenzy at 5:00 of combat: +100% speeds and +200% damage; finish Kromede before it lands or survive it with cooldowns."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/mirror-of-scarlet-desire/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -16654,13 +17508,48 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Enraged: burn it down, use defensives",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "transcendence"
+          ],
+          "difficulties": [],
+          "stages": [
+            4
+          ]
+        },
+        "informational": true
       }
     },
     {
@@ -16787,6 +17676,16 @@
           "url": "https://aion2data.com/dungeons/hall-of-illusion/guide",
           "date": "2026-11-24",
           "support": "Frenzy at 5:00 of combat: +100% speeds and +200% damage; the in-game guide says Nathara is enraged, finish her quickly."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/hall-of-illusion/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -16795,13 +17694,49 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Enraged: burn it down, use defensives",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "normal",
+            "hard"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -16915,6 +17850,16 @@
           "url": "https://aion2data.com/dungeons/submerged-life-temple/guide",
           "date": "2026-11-24",
           "support": "Frenzy at 5:00 of combat: +100% speeds and +200% damage; finish Emon or survive it with cooldowns."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/submerged-life-temple/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -16923,13 +17868,51 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Enraged: burn it down, use defensives",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "transcendence"
+          ],
+          "difficulties": [],
+          "stages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "informational": true
       }
     },
     {
@@ -16979,6 +17962,16 @@
           "url": "https://aion2data.com/dungeons/shattered-arkanis/guide",
           "date": "2026-11-24",
           "support": "Frenzy at 5:00 of combat: +100% speeds and +200% damage; finish Talisra or survive it with cooldowns."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/shattered-arkanis/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -16987,13 +17980,51 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Enraged: burn it down, use defensives",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "transcendence"
+          ],
+          "difficulties": [],
+          "stages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "informational": true
       }
     },
     {
@@ -17329,6 +18360,16 @@
           "url": "https://aion2data.com/dungeons/draupnir/guide",
           "date": "2026-11-24",
           "support": "Frenzy at 5:00 of combat in Conquest, 4:00 in Conquest Hard: +100% speeds and +200% damage."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/draupnir/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -17337,13 +18378,50 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Enraged: burn it down, use defensives",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "normal",
+            "hard",
+            "exploration"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -17392,6 +18470,16 @@
           "url": "https://aion2data.com/dungeons/krao-cave/guide",
           "date": "2026-11-24",
           "support": "Frenzy at 5:00 of combat in Conquest, 4:00 in Conquest Hard: +100% speeds and +200% damage."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/krao-cave/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -17400,13 +18488,48 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Enraged: burn it down, use defensives",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "normal"
+          ],
+          "stages": []
+        },
+        "informational": true
       }
     },
     {
@@ -17528,6 +18651,16 @@
           "url": "https://aion2data.com/dungeons/vakron-sky-island/guide",
           "date": "2026-11-24",
           "support": "Frenzy at 5:00 of combat in Conquest, 4:00 in Conquest Hard: +100% speeds and +200% damage; players say to burn it before the timer."
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/vakron-sky-island/guide",
+          "receipt": "B9"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/abnormals/frenzy-10000008",
+          "receipt": "B9"
         }
       ],
       "review": {
@@ -17536,12 +18669,1664 @@
         "basis": "boss guide research",
         "confidence": "high",
         "researchEn": "Enraged: burn it down, use defensives",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "bc3": {
+          "phase": "BC3",
+          "decision": "approve_scoped",
+          "receipt": "B9",
+          "liveVerified": false,
+          "actionId": "mechanic-8076b1b6cc370e0f"
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
+        "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-8076b1b6cc370e0f",
+        "text": {
+          "en": "The boss is enraged.",
+          "ko": "보스가 광폭화했어요.",
+          "ja": "ボスが狂暴化した。",
+          "de": "Der Boss ist in Raserei.",
+          "fr": "Le boss est enragé.",
+          "es": "El jefe está enfurecido.",
+          "pt": "O chefe está enfurecido.",
+          "ru": "Босс в ярости.",
+          "zh-Hant": "首領已狂暴。",
+          "zh-Hans": "首领已狂暴。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "normal",
+            "hard"
+          ],
+          "stages": []
+        },
+        "informational": true
+      }
+    },
+    {
+      "k": "cast:1804210:afflicted-bakarma",
+      "bossKey": "afflicted-bakarma",
+      "t": "cast",
+      "id": 1804210,
+      "source": {
+        "field": "line",
+        "en": "Pain is impartial."
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-58a153aa7a0ec4f2",
+      "text": {
+        "en": "Stand in the line to share the hit",
+        "ko": "직선 안에 들어가 피해를 나눠 받으세요",
+        "ja": "直線に入って頭割り",
+        "de": "Stell dich in die Linie und teile den Treffer",
+        "fr": "Placez-vous dans la ligne pour partager le coup",
+        "es": "Ponte en la línea para repartir el golpe",
+        "pt": "Entre na linha para dividir o golpe",
+        "ru": "Встаньте в линию, чтобы разделить удар",
+        "zh-Hant": "站進直線內分攤傷害",
+        "zh-Hans": "站进直线内分摊伤害"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-cradle-of-nihility/",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://timesaver.gg/blog/aion-2-cradle-of-nihility-hard",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
+          "receipt": "G1"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G1",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1804290:afflicted-bakarma",
+      "bossKey": "afflicted-bakarma",
+      "t": "cast",
+      "id": 1804290,
+      "source": {
+        "field": "line",
+        "en": "It's the nature of bugs to swarm together."
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-d4218977a3c85a48",
+      "text": {
+        "en": "After the first hit, enter the ring around the target.",
+        "ko": "첫 타격 후 대상 주변 고리 안으로 들어가세요.",
+        "ja": "最初の攻撃後、対象を囲む輪の中へ。",
+        "de": "Nach dem ersten Treffer in den Ring um das Ziel gehen.",
+        "fr": "Après le premier coup, entrez dans l’anneau autour de la cible.",
+        "es": "Tras el primer golpe, entra en el anillo del objetivo.",
+        "pt": "Após o primeiro golpe, entre no anel ao redor do alvo.",
+        "ru": "После первого удара войдите в кольцо вокруг цели.",
+        "zh-Hant": "第一次攻擊後進入目標周圍的環內。",
+        "zh-Hans": "第一次攻击后进入目标周围的环内。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-cradle-of-nihility/",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://timesaver.gg/blog/aion-2-cradle-of-nihility-hard",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
+          "receipt": "G1"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G1",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1804300:afflicted-bakarma",
+      "bossKey": "afflicted-bakarma",
+      "t": "cast",
+      "id": 1804300,
+      "source": {
+        "field": "line",
+        "en": "Embrace pain and emptiness."
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-3ec101631120e3ec",
+      "text": {
+        "en": "Unmarked? Stay out of the target’s circle.",
+        "ko": "표식이 없으면 대상의 원 밖에 있으세요.",
+        "ja": "マークがなければ対象の円の外へ。",
+        "de": "Keine Markierung? Bleib außerhalb des Zielkreises.",
+        "fr": "Sans marque, restez hors du cercle de la cible.",
+        "es": "Sin marca, quédate fuera del círculo del objetivo.",
+        "pt": "Sem marca? Fique fora do círculo do alvo.",
+        "ru": "Без метки оставайтесь вне круга цели.",
+        "zh-Hant": "沒有標記就留在目標的圈外。",
+        "zh-Hans": "没有标记就留在目标的圈外。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-cradle-of-nihility/",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://timesaver.gg/blog/aion-2-cradle-of-nihility-hard",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
+          "receipt": "G1"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G1",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1804350:afflicted-bakarma",
+      "bossKey": "afflicted-bakarma",
+      "t": "cast",
+      "id": 1804350,
+      "source": {
+        "field": "line",
+        "en": "Even mercy shall lie beneath my feet."
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-41410efc73b3b7be",
+      "text": {
+        "en": "Get inside the green circle at Bakarma’s feet.",
+        "ko": "바카르마 발밑의 초록 원 안으로 들어가세요.",
+        "ja": "ヴォカルマの足元の緑の円へ。",
+        "de": "Geh in den grünen Kreis zu Bakarmas Füßen.",
+        "fr": "Entrez dans le cercle vert aux pieds de Bakarma.",
+        "es": "Entra en el círculo verde a los pies de Bakarma.",
+        "pt": "Entre no círculo verde aos pés de Bakarma.",
+        "ru": "Войдите в зелёный круг у ног Бакрамы.",
+        "zh-Hant": "進入巴卡爾摩腳下的綠圈。",
+        "zh-Hans": "进入巴卡尔摩脚下的绿圈。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "hard"
+        ],
+        "stages": []
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-cradle-of-nihility/",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://timesaver.gg/blog/aion-2-cradle-of-nihility-hard",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
+          "receipt": "G1"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G1",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1802220:multiverse-veltiras",
+      "bossKey": "multiverse-veltiras",
+      "t": "cast",
+      "id": 1802220,
+      "source": {
+        "field": "line",
+        "en": "This dimension will burn around you."
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-5c4fb24891a1f76a",
+      "text": {
+        "en": "Marked? Cover a free orb with your circle.",
+        "ko": "표식이 있으면 빈 구슬을 내 원으로 덮으세요.",
+        "ja": "マークが付いたら空いている玉に自分の円を重ねて。",
+        "de": "Markiert? Decke eine freie Kugel mit deinem Kreis ab.",
+        "fr": "Si vous êtes marqué, couvrez un orbe libre avec votre cercle.",
+        "es": "Si tienes marca, cubre un orbe libre con tu círculo.",
+        "pt": "Com marca? Cubra um orbe livre com seu círculo.",
+        "ru": "Есть метка? Накройте свободную сферу своим кругом.",
+        "zh-Hant": "有標記就用自己的圈蓋住沒人處理的球。",
+        "zh-Hans": "有标记就用自己的圈盖住没人处理的球。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal"
+        ],
+        "stages": []
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-cradle-of-nihility/",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://timesaver.gg/blog/aion-2-cradle-of-nihility-hard",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
+          "receipt": "G1"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G1",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1802270:multiverse-veltiras",
+      "bossKey": "multiverse-veltiras",
+      "t": "cast",
+      "id": 1802270,
+      "source": {
+        "field": "line",
+        "en": "Have you grasped the logic of this dimension yet?"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-88ec3422607410dd",
+      "text": {
+        "en": "Enter the shield of your color",
+        "ko": "같은 색 보호막 안으로 들어가세요",
+        "ja": "自分の色の盾に入って",
+        "de": "Geh in den Schild deiner Farbe",
+        "fr": "Entrez dans le bouclier de votre couleur",
+        "es": "Entra en el escudo de tu color",
+        "pt": "Entre no escudo da sua cor",
+        "ru": "Войдите в щит своего цвета",
+        "zh-Hant": "進入與你同色的護盾",
+        "zh-Hans": "进入与你同色的护盾"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal"
+        ],
+        "stages": []
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-cradle-of-nihility/",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://timesaver.gg/blog/aion-2-cradle-of-nihility-hard",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
+          "receipt": "G1"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G1",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1804100:solemn-valkan",
+      "bossKey": "solemn-valkan",
+      "t": "cast",
+      "id": 1804100,
+      "source": {
+        "field": "line",
+        "en": "An intruder! You will burn!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-be0f7413230106ef",
+      "text": {
+        "en": "Check your mark and the pillar colors.",
+        "ko": "내 표식과 기둥 색을 확인하세요.",
+        "ja": "自分のマークと柱の色を確認して。",
+        "de": "Prüfe deine Markierung und die Säulenfarben.",
+        "fr": "Vérifiez votre marque et la couleur des piliers.",
+        "es": "Comprueba tu marca y los colores de los pilares.",
+        "pt": "Confira sua marca e as cores dos pilares.",
+        "ru": "Проверьте свою метку и цвета колонн.",
+        "zh-Hant": "確認自己的標記和柱子的顏色。",
+        "zh-Hans": "确认自己的标记和柱子的颜色。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-cradle-of-nihility/",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://timesaver.gg/blog/aion-2-cradle-of-nihility-hard",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
+          "receipt": "G1"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G1",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "abnormal:18041401:solemn-valkan",
+      "bossKey": "solemn-valkan",
+      "t": "abnormal",
+      "id": 18041401,
+      "source": {
+        "field": "line",
+        "en": "I'll carve your epitaph in red!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-e48a3e16e7833d02",
+      "text": {
+        "en": "Marked: lead the charge into a red pillar",
+        "ko": "표식 대상: 돌진을 빨간 기둥으로 유도하세요",
+        "ja": "マーク対象：突進を赤い柱へ誘導",
+        "de": "Markiert: lenk den Ansturm in eine rote Säule",
+        "fr": "Marqué : menez la charge dans un pilier rouge",
+        "es": "Marcado: lleva la carga a un pilar rojo",
+        "pt": "Marcado: leve a investida a um pilar vermelho",
+        "ru": "Отмеченный: направьте рывок в красную колонну",
+        "zh-Hant": "被標記：將衝鋒引向紅色柱子",
+        "zh-Hans": "被标记：将冲锋引向红色柱子"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-cradle-of-nihility/",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://timesaver.gg/blog/aion-2-cradle-of-nihility-hard",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
+          "receipt": "G1"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G1",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "abnormal:18041501:solemn-valkan",
+      "bossKey": "solemn-valkan",
+      "t": "abnormal",
+      "id": 18041501,
+      "source": {
+        "field": "line",
+        "en": "I'll carve your epitaph in blue!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-aa9b0df5b86a4602",
+      "text": {
+        "en": "Marked: lead the charge into a blue pillar",
+        "ko": "표식 대상: 돌진을 파란 기둥으로 유도하세요",
+        "ja": "マーク対象：突進を青い柱へ誘導",
+        "de": "Markiert: lenk den Ansturm in eine blaue Säule",
+        "fr": "Marqué : menez la charge dans un pilier bleu",
+        "es": "Marcado: lleva la carga a un pilar azul",
+        "pt": "Marcado: leve a investida a um pilar azul",
+        "ru": "Отмеченный: направьте рывок в синюю колонну",
+        "zh-Hant": "被標記：將衝鋒引向藍色柱子",
+        "zh-Hans": "被标记：将冲锋引向蓝色柱子"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-cradle-of-nihility/",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://timesaver.gg/blog/aion-2-cradle-of-nihility-hard",
+          "receipt": "G1"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
+          "receipt": "G1"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G1",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "use:1604330:decaying-durvati",
+      "bossKey": "decaying-durvati",
+      "t": "use",
+      "id": 1604330,
+      "source": {
+        "field": "line",
+        "en": "Destroy the eggs before the Dratona are born, kru!"
+      },
+      "verification": "game-explicit",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-87a52e1cec4f3de6",
+      "text": {
+        "en": "Destroy the eggs before they hatch.",
+        "ko": "부화하기 전에 알을 파괴하세요.",
+        "ja": "孵化する前に卵を壊して。",
+        "de": "Zerstöre die Eier vor dem Schlüpfen.",
+        "fr": "Détruisez les œufs avant l’éclosion.",
+        "es": "Destruye los huevos antes de que eclosionen.",
+        "pt": "Destrua os ovos antes que eclodam.",
+        "ru": "Разбейте яйца до вылупления.",
+        "zh-Hant": "在孵化前摧毀蛋。",
+        "zh-Hans": "在孵化前摧毁蛋。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "exploration"
+        ],
+        "stages": [],
+        "universal": false
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "bundled-game-text",
+          "field": "line",
+          "en": "Destroy the eggs before the Dratona are born, kru!"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/dying-dramatas-nest/guide",
+          "receipt": "G2"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G2",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1805115:decaying-durvati",
+      "bossKey": "decaying-durvati",
+      "t": "cast",
+      "id": 1805115,
+      "source": {
+        "field": "line",
+        "en": "Climb to the top of the stone pillar, kru!"
+      },
+      "verification": "game-explicit",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-4510e3908e1014ad",
+      "text": {
+        "en": "Climb to the top of the stone pillar.",
+        "ko": "돌기둥 꼭대기로 올라가세요.",
+        "ja": "石柱の頂上まで登って。",
+        "de": "Klettere ganz nach oben auf die Steinsäule.",
+        "fr": "Grimpez au sommet du pilier de pierre.",
+        "es": "Sube a lo alto del pilar de piedra.",
+        "pt": "Suba até o topo do pilar de pedra.",
+        "ru": "Заберитесь на вершину каменного столба.",
+        "zh-Hant": "爬到石柱頂端。",
+        "zh-Hans": "爬到石柱顶端。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "exploration"
+        ],
+        "stages": [],
+        "universal": false
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "bundled-game-text",
+          "field": "line",
+          "en": "Climb to the top of the stone pillar, kru!"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/dying-dramatas-nest/guide",
+          "receipt": "G2"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G2",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "use:1605975:phantasmal-lakshmi",
+      "bossKey": "phantasmal-lakshmi",
+      "t": "use",
+      "id": 1605975,
+      "source": {
+        "field": "line",
+        "en": "Lakshmi's Handmaiden has been summoned! Take her down first before she heals Lakshmi, kru!"
+      },
+      "verification": "game-explicit",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-caaf00d10c887fa0",
+      "text": {
+        "en": "Kill the handmaiden first",
+        "ko": "시녀를 먼저 처치하세요",
+        "ja": "侍女を先に倒して",
+        "de": "Töte zuerst die Dienerin",
+        "fr": "Tuez d'abord la servante",
+        "es": "Mata primero a la doncella",
+        "pt": "Mate a criada primeiro",
+        "ru": "Сначала убейте служанку",
+        "zh-Hant": "先擊殺侍女",
+        "zh-Hans": "先击杀侍女"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "exploration"
+        ],
+        "stages": [],
+        "universal": false
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "bundled-game-text",
+          "field": "line",
+          "en": "Lakshmi's Handmaiden has been summoned! Take her down first before she heals Lakshmi, kru!"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/draupnir/guide",
+          "receipt": "G2"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G2",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1804660:singing-ellyde",
+      "bossKey": "singing-ellyde",
+      "t": "cast",
+      "id": 1804660,
+      "source": {
+        "field": "line",
+        "en": "La, la, la, laaaaaa!!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-b9025784389272f9",
+      "text": {
+        "en": "Enter each circle after it explodes, in order",
+        "ko": "원이 폭발한 뒤 순서대로 들어가세요",
+        "ja": "円が爆発した後、順番に入って",
+        "de": "Betritt jeden Kreis nach der Explosion, der Reihe nach",
+        "fr": "Entrez dans chaque cercle après son explosion, dans l'ordre",
+        "es": "Entra en cada círculo tras su explosión, en orden",
+        "pt": "Entre em cada círculo após explodir, em ordem",
+        "ru": "Входите в каждый круг после взрыва, по порядку",
+        "zh-Hant": "圓圈爆炸後依序進入",
+        "zh-Hans": "圆圈爆炸后依序进入"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          2
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2-meta.com/dungeons/submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/submerged-life-temple/guide",
+          "receipt": "G5"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G5",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "use:1804680:singing-ellyde",
+      "bossKey": "singing-ellyde",
+      "t": "use",
+      "id": 1804680,
+      "source": {
+        "field": "line",
+        "en": "Lala! Lalalala!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-d534557e577ce7e8",
+      "text": {
+        "en": "Move to the gap in the water wall",
+        "ko": "물벽의 틈으로 이동하세요",
+        "ja": "水の壁の隙間へ移動して",
+        "de": "Geh zur Lücke in der Wasserwand",
+        "fr": "Allez à la brèche du mur d'eau",
+        "es": "Ve al hueco del muro de agua",
+        "pt": "Vá para a brecha na parede de água",
+        "ru": "Идите к просвету в стене воды",
+        "zh-Hant": "移到水牆的缺口",
+        "zh-Hans": "移到水墙的缺口"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          2
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2-meta.com/dungeons/submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/submerged-life-temple/guide",
+          "receipt": "G5"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G5",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1803570:submerged-emon",
+      "bossKey": "submerged-emon",
+      "t": "cast",
+      "id": 1803570,
+      "source": {
+        "field": "line",
+        "en": "There's no escape from the storm!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-c4450500b68acbd1",
+      "text": {
+        "en": "Take a glowing outer pad. Glide down near Emon.",
+        "ko": "외곽의 빛나는 발판을 밟고 에몬 근처로 활강하세요.",
+        "ja": "外周の光る床からエモンの近くへ滑空して。",
+        "de": "Nutze eine leuchtende Platte am Rand. Gleite nahe bei Emon hinunter.",
+        "fr": "Prenez une dalle lumineuse au bord. Descendez en planant près d’Emon.",
+        "es": "Usa una plataforma brillante del borde. Desciende planeando cerca de Emon.",
+        "pt": "Use uma plataforma brilhante na borda. Desça planando perto de Emone.",
+        "ru": "Встаньте на светящуюся плиту у края. Спланируйте вниз рядом с Эмоном.",
+        "zh-Hant": "踩外圈發光踏板，滑翔到艾蒙附近。",
+        "zh-Hans": "踩外圈发光踏板，滑翔到艾蒙附近。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          1,
+          2
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2-meta.com/dungeons/submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/submerged-life-temple/guide",
+          "receipt": "G5"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G5",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1803571:submerged-emon",
+      "bossKey": "submerged-emon",
+      "t": "cast",
+      "id": 1803571,
+      "source": {
+        "field": "line",
+        "en": "No respite from the stalking storm."
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-c4450500b68acbd1",
+      "text": {
+        "en": "Take a glowing outer pad. Glide down near Emon.",
+        "ko": "외곽의 빛나는 발판을 밟고 에몬 근처로 활강하세요.",
+        "ja": "外周の光る床からエモンの近くへ滑空して。",
+        "de": "Nutze eine leuchtende Platte am Rand. Gleite nahe bei Emon hinunter.",
+        "fr": "Prenez une dalle lumineuse au bord. Descendez en planant près d’Emon.",
+        "es": "Usa una plataforma brillante del borde. Desciende planeando cerca de Emon.",
+        "pt": "Use uma plataforma brilhante na borda. Desça planando perto de Emone.",
+        "ru": "Встаньте на светящуюся плиту у края. Спланируйте вниз рядом с Эмоном.",
+        "zh-Hant": "踩外圈發光踏板，滑翔到艾蒙附近。",
+        "zh-Hans": "踩外圈发光踏板，滑翔到艾蒙附近。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          2
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2-meta.com/dungeons/submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/submerged-life-temple/guide",
+          "receipt": "G5"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G5",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1803600:submerged-emon",
+      "bossKey": "submerged-emon",
+      "t": "cast",
+      "id": 1803600,
+      "source": {
+        "field": "line",
+        "en": "Only agony awaits those severed from their soul!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-8dd89dd1d8852970",
+      "text": {
+        "en": "If pulled, follow the chain back to your double.",
+        "ko": "끌려가면 사슬을 따라 내 분신에게 돌아가세요.",
+        "ja": "引き寄せられたら鎖をたどって自分の分身へ。",
+        "de": "Herangezogen? Folge der Kette zurück zu deinem Abbild.",
+        "fr": "Si vous êtes attiré, suivez la chaîne jusqu’à votre double.",
+        "es": "Si te arrastran, sigue la cadena de vuelta a tu doble.",
+        "pt": "Se for puxado, siga a corrente até sua cópia.",
+        "ru": "Если вас притянули, идите по цепи к своему двойнику.",
+        "zh-Hant": "被拉走就沿鎖鏈回到自己的分身。",
+        "zh-Hans": "被拉走就沿锁链回到自己的分身。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          1,
+          2
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2-meta.com/dungeons/submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/submerged-life-temple/guide",
+          "receipt": "G5"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G5",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1803610:submerged-emon",
+      "bossKey": "submerged-emon",
+      "t": "cast",
+      "id": 1803610,
+      "source": {
+        "field": "line",
+        "en": "As long as your soul remains, you will not escape judgment!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-604b572db120ba2d",
+      "text": {
+        "en": "Follow the walls, collect the souls",
+        "ko": "벽을 따라가며 영혼을 모으세요",
+        "ja": "壁に沿って進み、魂を集めて",
+        "de": "Folge den Wänden, sammle die Seelen",
+        "fr": "Suivez les murs, ramassez les âmes",
+        "es": "Sigue los muros, recoge las almas",
+        "pt": "Siga as paredes, colete as almas",
+        "ru": "Следуйте за стенами, собирайте души",
+        "zh-Hant": "沿著牆移動，收集靈魂",
+        "zh-Hans": "沿着墙移动，收集灵魂"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          2
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2-meta.com/dungeons/submerged-life-temple/",
+          "receipt": "G5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/submerged-life-temple/guide",
+          "receipt": "G5"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G5",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1504450:guardian-captain-raur",
+      "bossKey": "guardian-captain-raur",
+      "t": "cast",
+      "id": 1504450,
+      "source": {
+        "field": "line",
+        "en": "Feel your strength turned against you! Strike me!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-c182a2e120ed1212",
+      "text": {
+        "en": "Stop attacking and move away",
+        "ko": "공격을 멈추고 멀리 떨어지세요",
+        "ja": "攻撃を止めて離れて",
+        "de": "Hör auf anzugreifen und geh weg",
+        "fr": "Arrêtez d'attaquer et éloignez-vous",
+        "es": "Deja de atacar y aléjate",
+        "pt": "Pare de atacar e afaste-se",
+        "ru": "Прекратите атаку и отойдите",
+        "zh-Hant": "停止攻擊並遠離",
+        "zh-Hans": "停止攻击并远离"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal"
+        ],
+        "stages": []
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://aion2maps.com/guides/urugugu-canyon/",
+          "receipt": "G3"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/urugugu-canyon/guide",
+          "receipt": "G3"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G3",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "use:1804640:singing-ellyde",
+      "bossKey": "singing-ellyde",
+      "t": "use",
+      "id": 1804640,
+      "source": {
+        "field": "line",
+        "en": "La... La... La..."
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-df85889ded15d870",
+      "text": {
+        "en": "Move out of each circle.",
+        "ko": "원이 생길 때마다 밖으로 나가세요.",
+        "ja": "円が出るたびに外へ。",
+        "de": "Geh aus jedem Kreis heraus.",
+        "fr": "Sortez de chaque cercle.",
+        "es": "Sal de cada círculo.",
+        "pt": "Saia de cada círculo.",
+        "ru": "Выходите из каждого круга.",
+        "zh-Hant": "每次出現圓圈時都要移到圈外。",
+        "zh-Hans": "每次出现圆圈时都要移到圈外。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          2
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://m.inven.co.kr/webzine/wznews.php?idx=313974&p=2&site=aion2&vtype=mobile",
+          "receipt": "K10"
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gamechosun.co.kr/webzine/article/view.php?no=220392",
+          "receipt": "K10"
+        },
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "receipt": "K10"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/submerged-life-temple/guide",
+          "receipt": "K10"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "K10",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "use:1600390:sealed-sura",
+      "bossKey": "sealed-sura",
+      "t": "use",
+      "id": 1600390,
+      "source": {
+        "field": "line",
+        "en": "That Sura is eating Odylium!"
+      },
+      "verification": "game-explicit",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-203be80e37770cab",
+      "text": {
+        "en": "Sura is eating Odylium.",
+        "ko": "수라가 오디움을 먹고 있어요.",
+        "ja": "修羅がオディウムを食べている。",
+        "de": "Sura frisst Odium.",
+        "fr": "Sura mange de l’Odylium.",
+        "es": "Sura está comiendo Odylium.",
+        "pt": "Sura está comendo Odium.",
+        "ru": "Сура ест эфирий.",
+        "zh-Hant": "修羅正在吃奧德石。",
+        "zh-Hans": "修罗正在吃奥德石。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "nightmare"
+        ],
+        "difficulties": [],
+        "stages": []
+      },
+      "informational": true,
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "bundled-game-text",
+          "field": "line",
+          "en": "That Sura is eating Odylium!"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/skills/skill-1600390",
+          "receipt": "K2"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "K2",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1802720:isolation-specialist-rahu",
+      "bossKey": "isolation-specialist-rahu",
+      "t": "cast",
+      "id": 1802720,
+      "source": {
+        "field": "line",
+        "en": "You will be devoured!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-5e545a28365ceded",
+      "text": {
+        "en": "Soul Strike. Wipe mechanic.",
+        "ko": "영혼의 일격. 전멸기입니다.",
+        "ja": "魂の一撃。全滅技です。",
+        "de": "Seelenschlag. Gruppenvernichtung.",
+        "fr": "Frappe d’âme. Attaque fatale au groupe.",
+        "es": "Golpe de alma. Ataque letal para el grupo.",
+        "pt": "Golpe da alma. Ataque letal para o grupo.",
+        "ru": "Удар души. Смертельная атака по группе.",
+        "zh-Hant": "靈魂一擊。團滅技。",
+        "zh-Hans": "灵魂一击。团灭技。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "sanctuary"
+        ],
+        "difficulties": [
+          "normal"
+        ],
+        "stages": []
+      },
+      "informational": true,
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://aion2.grimvane.app/companion/bosses/isolation-specialist-rahu/",
+          "receipt": "K5"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/abyssal-forge-ludra/guide",
+          "receipt": "K5"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "K5",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "use:1808950:basilus-the-false",
+      "bossKey": "basilus-the-false",
+      "t": "use",
+      "id": 1808950,
+      "source": {
+        "field": "line",
+        "en": "Judgment is nigh once more!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-414835d5e71ff6b0",
+      "text": {
+        "en": "Basilus has entered Judgment.",
+        "ko": "바실루스가 시련 상태에 들어갔어요.",
+        "ja": "バチルスが試練状態に入った。",
+        "de": "Basilus ist jetzt im Zustand „Urteil“.",
+        "fr": "Basilus est passé en phase de Jugement.",
+        "es": "Basilus ha entrado en Juicio.",
+        "pt": "Basilus entrou em Julgamento.",
+        "ru": "Базилус перешёл в состояние суда.",
+        "zh-Hant": "巴席路斯已進入試煉狀態。",
+        "zh-Hans": "巴席路斯已进入试炼状态。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "informational": true,
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://aion2.gg/database/skills/fate-of-judgment-1808950",
+          "receipt": "B8"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/citadel-of-the-fallen-daeva/guide",
+          "receipt": "B8"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "B8",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "use:1609040:forbidden-hexbeast-griosa",
+      "bossKey": "forbidden-hexbeast-griosa",
+      "t": "use",
+      "id": 1609040,
+      "source": {
+        "field": "line",
+        "en": "O Arcane Feathers, pierce their flesh and bones!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-17a2966f84b67adb",
+      "text": {
+        "en": "Destroy the summoned feathers.",
+        "ko": "소환된 깃털을 파괴하세요.",
+        "ja": "召喚された羽を壊して。",
+        "de": "Zerstöre die beschworenen Federn.",
+        "fr": "Détruisez les plumes invoquées.",
+        "es": "Destruye las plumas invocadas.",
+        "pt": "Destrua as penas invocadas.",
+        "ru": "Уничтожьте призванные перья.",
+        "zh-Hant": "摧毀召喚的羽毛。",
+        "zh-Hans": "摧毁召唤的羽毛。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://lounge.plaync.com/feed/75001?country=TW&locale=zh-TW",
+          "receipt": "G/T/C"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2codex.com/dungeons/citadel-fallen-daeva",
+          "receipt": "G/T/C"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/citadel-of-the-fallen-daeva/guide",
+          "receipt": "G/T/C"
+        }
+      ],
+      "review": {
+        "phase": "BC3",
+        "decision": "approve_scoped",
+        "receipt": "G/T/C",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
         "liveVerified": false
       }
     }

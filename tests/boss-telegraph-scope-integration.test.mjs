@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -161,7 +162,7 @@ test("delayed sequence speech respects reset, disabled calls, custom wording and
 
 
 const shortCall=(h,key)=>{const c=h.data.calls.find(c=>c.k===key);return h.data.texts[c.act??c.line??c.n]?.en;};
-test("an unknown activity uses the region's only instruction, and Talisra signs stay in every region",async()=>{
+test("unknown activity preserves legacy instructions and signs but keeps scoped Global Vakron short",async()=>{
  for(const region of ["Global","KR"]){
   const h=await page({registry:"real"});await h.choose(".guideRegion",region);
   assert.equal(h.context().category,"auto");
@@ -169,7 +170,8 @@ test("an unknown activity uses the region's only instruction, and Talisra signs 
    const entry=h.registry.entries.find(e=>e.k===key&&e.scope.regions.includes(region));
    const event=entry.t==="cast"?"boss-cast":"boss-skill";
    h.handlers.get(`decoded:${event}`)({caster:101,skill:entry.id},{at:h.now()});await h.advance();
-   assert.equal(h.spoken.at(-1),entry.text.en,`${region} ${key}`);
+   const expected=key==="vakron-jump" && region==="Global" ? "Jump!" : entry.text.en;
+   assert.equal(h.spoken.at(-1),expected,`${region} ${key}`);
   }
   await h.choose(".guideCategory","transcendence");await h.emit("thamon-violet",{entity:202});
   assert.equal(h.spoken.at(-1),shortCall(h,"thamon-violet"),"a known, different activity keeps the short call");
@@ -204,24 +206,153 @@ test("map reset accepts a subsequent captured cast with the retained guide selec
  const h=await page();await scope(h,"Global","conquest",".guideDifficulty","normal");await h.advance(100);
  h.handlers.get("decoded:boss-map")({count:1,map:200001},{at:h.now()-30});await h.emit("thamon-violet",{at:h.now()-20});assert.equal(h.spoken.at(-1),"Fixture Global magic instruction");
 });
+function expectedWording(entry, ctx) {
+  const variant = entry.scopedText;
+  if (!variant) return entry.text.en;
+  const { regions, categories, difficulties, stages } = variant.scope;
+  return [[regions, ctx.region], [categories, ctx.category], [difficulties, ctx.difficulty], [stages, ctx.stage]]
+    .every(([values, value]) => !values.length || values.includes(value)) ? variant.text.en : entry.text.en;
+}
+
+const reviewedSource = () => JSON.parse(fs.readFileSync(path.join(root, "tools/boss-telegraph/mechanics.json"), "utf8"));
+
+test("generated scoped corrections never default to stale advice with missing context", async () => {
+  const h = await page({ registry: "real" });
+  for (const e of h.registry.entries.filter(e => e.scopedText)) {
+    const c = h.data.calls.find(c => c.k === e.k && c.id === e.id && c.b === e.bossKey && c.t === e.t);
+    const { regions, categories, difficulties, stages } = e.scopedText.scope;
+    const ctx = { region: regions[0], category: categories[0], difficulty: difficulties[0], stage: stages[0] };
+    for (const field of Object.keys(ctx).filter(k => ctx[k] != null)) {
+      for (const preview of [true, false]) {
+        assert.equal(h.activation.resolve(c, { ...ctx, [field]: "auto" }, { preview }).text, null, e.k + " " + field);
+      }
+    }
+  }
+});
+
+test("source instructions preserve exact guards, action IDs, locales and regional isolation", async () => {
+  const h = await page({ registry: reviewedSource });
+  const seen = new Set();
+  for (const entry of h.registry.entries) {
+    const call = h.data.calls.find(c => c.id === entry.id && c.t === entry.t && c.b === entry.bossKey && c.k === entry.k);
+    assert.ok(call, entry.k);
+    assert.equal(h.data.texts[call[entry.source.field]].en, entry.source.en);
+    for (const region of entry.scope.regions) {
+      const key = [call.k, call.b, call.t, call.id, region].join("/");
+      assert.ok(!seen.has(key), key);
+      seen.add(key);
+    }
+    if (entry.review.phase !== "BC3" && !entry.review.bc3) continue;
+    const version = entry.scopedText || entry;
+    const { regions, categories, difficulties, stages } = version.scope;
+    assert.ok(entry.evidence.length);
+    assert.equal(version.actionId, "mechanic-" + createHash("sha256").update(version.text.en).digest("hex").slice(0, 16));
+    assert.ok(version.text.en.length <= 100);
+    assert.equal(Object.keys(version.text).length, 10);
+    for (const locale of h.data.langs) assert.ok(version.text[locale]?.trim(), entry.k + " " + locale);
+    for (const region of regions) for (const category of categories) {
+      for (const difficulty of difficulties.length ? difficulties : [undefined]) {
+        for (const stage of stages.length ? stages : [undefined]) {
+          const ctx = { region, category, difficulty, stage };
+          const result = h.activation.resolve(call, ctx, { preview: true });
+          assert.equal(result.text?.en, version.text.en, entry.k);
+          assert.equal(!!result.entry.informational, !!version.informational);
+          const live = h.activation.resolve(call, ctx);
+          if (call.id === 1604500) assert.equal(live.reason, "shared-trigger");
+          else assert.equal(live.text?.en, version.text.en, entry.k);
+          if (entry.requireContext) {
+            assert.equal(h.activation.resolve(call, { region }).eligible, false);
+            assert.equal(h.activation.resolve(call, { ...ctx, category: "trial" }).eligible, false);
+          }
+        }
+      }
+    }
+  }
+});
+
+test("Global stage 2 personal circles are visual and spoken at use, with saved custom words taking priority", async () => {
+  const k = "use:1804640:singing-ellyde";
+  const h = await page({ registry: reviewedSource });
+  const call = h.data.calls.find(c => c.k === k);
+  const ctx = { region: "Global", category: "transcendence" };
+  for (const stage of [null, 0, 1, 3, 4]) assert.equal(h.activation.resolve(call, { ...ctx, stage }).eligible, false);
+  assert.equal(h.activation.resolve(call, { ...ctx, region: "KR", stage: 2 }).text.en, "Keep moving, jump into bubbled allies");
+  await scope(h, "Global", "transcendence", ".guideStage", 2);
+  await h.emit(k);
+  assert.equal(h.spoken.at(-1), "Move out of each circle.");
+  assert.equal(h.engine.items()[0].text, h.spoken.at(-1));
+  assert.equal(h.engine.items()[0].end, 0);
+  const custom = await page({ registry: reviewedSource, stored: { custom: { [k]: "My call" } } });
+  await scope(custom, "Global", "transcendence", ".guideStage", 2);
+  await custom.emit(k);
+  assert.equal(custom.spoken.at(-1), "My call");
+  assert.equal(custom.engine.items()[0].text, "My call");
+});
+
+test("Berk, Atiel, Emon and Ludra select by ID and context without changing deadlines", async () => {
+  const h = await page({ registry: reviewedSource });
+  const pick = (id, region, category, difficulty, stage) => h.activation.resolve(
+    h.data.calls.find(c => c.id === id), { region, category, difficulty, stage }).text?.en;
+  for (const region of ["Global", "KR"]) {
+    assert.equal(pick(1800053, region, "conquest", "normal"), "Stay behind the rock");
+    assert.equal(pick(1800053, region, "conquest", "hard"), "Stay behind the glowing rock.");
+    assert.equal(pick(1800050, region, "conquest", "hard"), "Hide behind the glowing rock.");
+  }
+  assert.equal(pick(1800041, "Global", "conquest", "hard"), undefined);
+  assert.equal(pick(1801460, "KR", "transcendence", null, 6), "Chained: run away from your partner");
+  assert.equal(pick(1801460, "KR", "transcendence", null, 7), "Linked to the central player? Move away from them.");
+  assert.equal(pick(1803571, "Global", "transcendence", null, 1), undefined);
+  assert.equal(pick(1803571, "KR", "transcendence", null, 2), "Take a glowing outer pad. Glide down near Emon.");
+  assert.equal(pick(1803200, "Global", "sanctuary", "normal"), "Jump into blue orbs. Tank blocks red. Below 35%, stay on your color’s side.");
+  assert.equal(pick(1803360, "Global", "sanctuary", "normal"), "Stay on your color’s side. Jump blue orbs and rings. Tank blocks red.");
+  await scope(h, "Global", "conquest", ".guideDifficulty", "hard");
+  const start = h.now();
+  await h.emit("cast:1800053:ultimate-berk");
+  assert.equal(h.engine.items()[0].end, start + 6000);
+  assert.equal(h.spoken.at(-1), "Stay behind the glowing rock.");
+});
+
+test("outcomes remain informational and retired Frenzy retains its previous wording", async () => {
+  const h = await page({ registry: reviewedSource });
+  const get = (k, category, difficulty) => h.activation.resolve(h.data.calls.find(c => c.k === k),
+    { region: "Global", category, difficulty }, { uncertain: true });
+  const sura = get("use:1600390:sealed-sura", "nightmare");
+  assert.equal(sura.entry.informational, true);
+  assert.equal(sura.text.en, "Sura is eating Odylium.");
+  const rage = get("abnormal:10000008:ultimate-berk", "conquest", "normal");
+  assert.equal(rage.entry.informational, true);
+  assert.equal(rage.text.en, "The boss is enraged.");
+  assert.equal(get("abnormal:10000008:terminator-bargott", "sanctuary", "normal").text.en,
+    "Enraged: burn it down, use defensives");
+  assert.equal(get("cast:1604500:tiere", "conquest", "exploration").eligible, false);
+});
+
 test("real regional guide resolver never substitutes a different region's added instructions",async()=>{
  const h=await page({registry:"real"});
  for(const entry of h.registry.entries.filter(e=>e.enabled&&!e.referenceOnly&&!e.scope.universal)){
   const region=entry.scope.regions[0],category=entry.scope.categories?.[0]||"auto",difficulty=entry.scope.difficulties?.[0],stage=entry.scope.stages?.[0];
   const context={region,category,difficulty,stage};const call=h.data.calls.find(c=>c.k===entry.k&&c.id===entry.id&&c.t===entry.t);if(!call)continue;
-  const resolved=h.activation.resolve(call,context,{});if(resolved.eligible)assert.equal(resolved.text.en,entry.text.en);
+  const resolved=h.activation.resolve(call,context,{});if(resolved.eligible)assert.equal(resolved.text.en,expectedWording(entry,context));
   const other=h.activation.resolve(call,{...context,region:region==="Global"?"KR":"Global"},{});
-  if(other.eligible)assert.ok(h.registry.entries.some(e=>e.k===entry.k&&e.scope.regions?.includes(region==="Global"?"KR":"Global")&&e.text.en===other.text.en));
+  if(other.eligible) {
+    const alternate = { ...context, region: region==="Global"?"KR":"Global" };
+    assert.ok(h.registry.entries.some(e=>e.k===entry.k && e.id===entry.id && e.t===entry.t && e.bossKey===entry.bossKey
+      && e.scope.regions?.includes(alternate.region) && expectedWording(e,alternate)===other.text.en));
+  }
  }
 });
-test("Frenzy, shared by many bosses with one instruction, is said for a known boss and an unknown entity",async()=>{
+test("shared Frenzy stays neutral without the stage and reports the outcome at a verified stage",async()=>{
  const h=await page({registry:"real",stored:{guideRegion:"Global"}});
  const frenzy=h.registry.entries.filter(e=>e.t==="abnormal"&&e.id===10000008);
  assert.ok(frenzy.length>=10);assert.equal(new Set(frenzy.map(e=>e.text.en)).size,1);
  const atiel=h.data.calls.find(c=>c.b==="atiel"&&c.t==="cast"&&!c.uncertain);
  h.handlers.get("decoded:boss-cast")({caster:303,skill:atiel.id},{at:h.now()});await h.advance(2000);
  h.handlers.get("decoded:boss-buff-added")({entity:303,abnormal:10000008,instance:4,length:10000},{at:h.now()});await h.advance();
- assert.equal(h.spoken.at(-1),frenzy[0].text.en);
+ assert.equal(h.spoken.at(-1),"Watch the boss");
+ await scope(h,"Global","transcendence",".guideStage",2);
+ await h.advance(2000);
+ h.handlers.get("decoded:boss-buff-added")({entity:303,abnormal:10000008,instance:5,length:10000},{at:h.now()});await h.advance();
+ assert.equal(h.spoken.at(-1),"The boss is enraged.");
  const differing=h.registry.entries.filter(e=>e.k==="cast:1604500:vakron");
  assert.ok(differing.length>0,"a shared trigger with different texts stays neutral");
  h.handlers.get("decoded:boss-cast")({caster:404,skill:1604500},{at:h.now()});await h.advance();
