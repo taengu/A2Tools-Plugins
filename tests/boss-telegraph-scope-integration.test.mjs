@@ -72,7 +72,7 @@ async function page({ stored = null, registry = fixture } = {}) {
   if (registry === "real") vm.runInContext(source("mechanics.js"), sandbox);
   else sandbox.window.BOSS_MECHANICS = registry(sandbox.window.BOSS_CALLOUTS);
   for (const name of ["BossLogic", "BossContext", "BossActivation"]) sandbox[name] = sandbox.window[name];
-  vm.runInContext(source("plugin.js") + "\nglobalThis.scopeTest = { engine, context: guideContext, prefs: () => prefs, data: DATA, registry: MECHANICS, activation };", sandbox);
+  vm.runInContext(source("plugin.js") + "\nglobalThis.scopeTest = { ui: UI, engine, context: guideContext, prefs: () => prefs, data: DATA, registry: MECHANICS, activation };", sandbox);
   await flush(); handlers.get("game")({ running: true }); time += 1;
   const advance = async (ms = 1) => {
     time += ms;
@@ -226,4 +226,126 @@ test("Frenzy, shared by many bosses with one instruction, is said for a known bo
  assert.ok(differing.length>0,"a shared trigger with different texts stays neutral");
  h.handlers.get("decoded:boss-cast")({caster:404,skill:1604500},{at:h.now()});await h.advance();
  assert.ok(!h.registry.entries.some(e=>e.id===1604500&&e.text.en===h.spoken.at(-1)));
+});
+
+const recovery = "use:1600400:sealed-sura";
+const summary = "Sura has regained its strength.";
+const dialogue = "Damn it, it regained its strength!";
+const reda = "cast:1601540:enraged-reda";
+const ward = "Get inside the protective magic circle.";
+
+function search(h, query) {
+  const input = h.elements.get(".filter");
+  input.value = query;
+  input.events.input();
+  return h.elements.get(".groups").children;
+}
+
+test("Nightmare uses existing settings rows, hides empty layers and separates future Gartua", async () => {
+  const h = await page({ registry: "real" });
+  const groups = search(h, "Nightmare");
+  const group = groups.find(g => g.children[0].textContent === "Nightmare");
+  assert.ok(group);
+  const labels = group.children.map(el => el.className === "boss" ? el.children[0].children[1] : el.textContent);
+  assert.deepEqual(labels, ["Nightmare", "Layer II", "Enraged Reda", "Kaisinel's Illusion", "Sealed Sura",
+    "Layer III · Future Global season", "Oathbreaker Gartua"]);
+  const only = search(h, summary);
+  assert.equal(only.length, 1);
+  assert.equal(only[0].children.length, 3);
+  assert.equal(only[0].children[1].textContent, "Layer II");
+  const nodes = el => [el, ...(el.children || []).flatMap(nodes)];
+  const row = nodes(only[0]).find(el => el.className === "callCard" && nodes(el).some(n => n.textContent === summary));
+  assert.ok(nodes(row).some(n => n.textContent === "Outcome"));
+  assert.ok(!nodes(row).some(n => n.className === "tag isCall" || n.className === "guideInstruction"));
+  for (const name of ["Gartua", "Sealed Sura", "Enraged Reda", "Kaisinel's Illusion"]) {
+    const hits = search(h, name);
+    assert.equal(hits.filter(g => nodes(g).some(n => typeof n === "string" && n.includes(name))).length, 1);
+  }
+  assert.equal(search(h, "Future Global season")[0].children.length, 3);
+  assert.equal(h.context().category, "auto");
+  assert.equal(h.context().stage, null);
+});
+
+test("Nightmare recovery and labels are localized in every UI language, including system speech", async () => {
+  const h = await page({ registry: "real" });
+  for (const locale of locales) {
+    const labels = h.ui[locale];
+    for (const k of ["categoryNightmare", "nightmareII", "nightmareIII", "outcome", "suraRecovery"])
+      assert.ok(labels[k]?.trim(), locale + " " + k);
+    h.handlers.get("language")(locale);
+    const group = search(h, labels.suraRecovery)[0];
+    assert.equal(group.children[0].textContent, labels.categoryNightmare);
+    assert.equal(group.children[1].textContent, labels.nightmareII);
+    h.engine.preview(recovery);
+    assert.equal(h.engine.items()[0].text, labels.suraRecovery);
+    assert.equal(h.spoken.at(-1), labels.suraRecovery);
+  }
+});
+
+test("Nightmare live outcome preserves trigger, duration, dialogue and duplicate suppression", async () => {
+  const h = await page({ registry: "real" });
+  h.handlers.get("decoded:boss-cast")({ caster: 101, skill: 1600400 }, { at: h.now() });
+  await h.emit(recovery, { at: h.now() - 60000 });
+  assert.deepEqual(h.spoken, []);
+  const at = h.now();
+  await h.emit(recovery);
+  await h.emit(recovery);
+  assert.deepEqual(h.spoken, [summary]);
+  const item = h.engine.items()[0];
+  assert.equal(item.text, summary);
+  assert.equal(item.sub, dialogue);
+  assert.equal(item.end, 0);
+  assert.equal(item.until, at + 4000);
+  assert.ok(!h.registry.entries.some(e => e.k === recovery));
+});
+
+test("Nightmare preserves Global and KR instructions, original timings and generic calls", async () => {
+  for (const guideRegion of ["Global", "KR"]) {
+    const h = await page({ registry: "real", stored: { guideRegion, guideCategory: "nightmare", guideStage: 3 } });
+    assert.equal(h.context().region, guideRegion);
+    await h.emit(reda);
+    assert.equal(h.spoken.at(-1), ward);
+    assert.equal(h.engine.items()[0].end, h.now() + 8000);
+    for (const [key, lead] of [["cast:1603600:kaisinel-s-illusion", 1670], ["use:1600390:sealed-sura", 0], ["use:1600490:oathbreaker-gartua", 0]]) {
+      await h.advance(5000);
+      await h.emit(key);
+      assert.equal(h.spoken.at(-1), "Watch the boss");
+      assert.equal(h.engine.items()[0].end, lead ? h.now() + lead : 0);
+    }
+    await h.advance(5000);
+    await h.emit(recovery);
+    assert.equal(h.spoken.at(-1), summary);
+  }
+});
+
+test("Nightmare retains existing saved boss and call switches, custom speech and boss lines mode", async () => {
+  for (const [stored, expected] of [
+    [{ offBoss: { "sealed-sura": true } }, []],
+    [{ offCall: { [recovery]: true } }, []],
+    [{ custom: { [recovery]: "My reminder" } }, ["My reminder"]],
+    [{ tellMeWhatToDo: false }, [dialogue]],
+  ]) {
+    const h = await page({ registry: "real", stored });
+    await h.emit(recovery);
+    assert.deepEqual(h.spoken, expected);
+    assert.equal(h.engine.items()[0]?.text, expected[0]);
+  }
+});
+
+test("Nightmare presentation leaves all generated calls, groups and boss identities intact", async () => {
+  const h = await page({ registry: "real" });
+  const baseline = vm.createContext({ window: {} });
+  vm.runInContext(source("bosses.js"), baseline);
+  search(h, "Nightmare");
+  await h.emit(recovery);
+  assert.deepEqual(structuredClone(h.data), structuredClone(baseline.window.BOSS_CALLOUTS));
+  const keys = new Set(["sealed-sura", "kaisinel-s-illusion", "enraged-reda", "oathbreaker-gartua"]);
+  const triggers = Array.from(h.data.calls).filter(c => keys.has(c.b));
+  assert.deepEqual(triggers.map(c => [c.t, c.id, c.b, c.lead ?? 0]).sort((a, b) => a[1] - b[1]), [
+    ["use", 1600390, "sealed-sura", 0],
+    ["use", 1600400, "sealed-sura", 0],
+    ["use", 1600490, "oathbreaker-gartua", 0],
+    ["cast", 1601540, "enraged-reda", 8000],
+    ["cast", 1603600, "kaisinel-s-illusion", 1670],
+  ]);
 });

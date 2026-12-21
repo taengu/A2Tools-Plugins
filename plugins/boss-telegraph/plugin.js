@@ -6,6 +6,22 @@ const DATA = window.BOSS_CALLOUTS || { langs: ["en"], texts: [], groups: {}, bos
 const MECHANICS = Array.isArray(window.BOSS_MECHANICS?.entries) ? window.BOSS_MECHANICS : { entries: [], dungeons: {} };
 const activation = BossActivation.create(MECHANICS);
 
+// Settings metadata only. Layer membership never selects a guide or binds an entity.
+const NIGHTMARE_LAYERS = [
+  { title: "nightmareII", bosses: ["sealed-sura", "kaisinel-s-illusion", "enraged-reda"] },
+  { title: "nightmareIII", bosses: ["oathbreaker-gartua"] },
+];
+const nightmareLayer = new Map(NIGHTMARE_LAYERS.flatMap((layer, index) => layer.bosses.map(key => [key, index])));
+
+// Completed outcomes replace only the neutral fallback in instruction mode.
+const outcomes = new Map([
+  ["use:1600400:sealed-sura", translations("suraRecovery")],
+]);
+function translations(key) {
+  return Object.fromEntries(Object.entries(UI).map(([locale, labels]) => [locale, labels[key]]));
+}
+const outcomeOf = call => !call.uncertain && outcomes.get(call.k);
+
 const DEFAULTS = {
   enabled: true, widget: true, style: "both", tellMeWhatToDo: true,
   theme: "clean", effect: "none", size: "60", fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 85,
@@ -115,6 +131,15 @@ for (const t of Object.values(window.BOSS_ACTIONS || {})) {
 }
 for (const entry of MECHANICS.entries) for (const text of Object.values(entry.text)) toEnglish.set(text, entry.text.en);
 for (const w of Object.values(UI)) if (w.preview) toEnglish.set(w.preview, UI.en.preview);
+// Built-in can use the matching dialogue clip when a summary has no clip.
+// System speech reads the localized summary directly.
+const outcomeLines = new Map();
+for (const call of DATA.calls) {
+  const outcome = outcomeOf(call);
+  if (!outcome) continue;
+  for (const text of Object.values(outcome)) toEnglish.set(text, outcome.en);
+  outcomeLines.set(outcome.en, DATA.texts[call.line]?.en);
+}
 let voices = [];
 function loadVoices() {
   voices = synth?.getVoices?.() || [];
@@ -218,7 +243,8 @@ let waiting = []; // [{ text, prio }]
 let audioGeneration = 0;
 const activeBeeps = new Set();
 function clip(text) {
-  const en = CLIPS[text] ? text : toEnglish.get(text);
+  let en = CLIPS[text] ? text : toEnglish.get(text);
+  if (!CLIPS[en]) en = outcomeLines.get(en);
   if (!en || !CLIPS[en]) return null;
   if (!decoded.has(en)) {
     const bytes = Uint8Array.from(atob(CLIPS[en]), (c) => c.charCodeAt(0));
@@ -385,6 +411,8 @@ const engine = BossLogic.create(DATA, {
     const context = guideContext();
     const result = activation.resolve(call, context, options);
     if (result.eligible) return { text: result.text, scopeLabel: scopeLabel(result.scopeBadge), suppressLegacy: true };
+    const outcome = outcomeOf(call);
+    if (outcome) return { text: outcome, scopeLabel: words.outcome };
     // Preserve the original short calls and sign order when no guide matches.
     return null;
   },
@@ -521,6 +549,13 @@ function callRow(c) {
   what.append(main);
   const guide = activation.describe(c, guideContext());
   const demonstration = activation.resolve(c, guideContext(), { preview: true });
+  const outcome = !demonstration.eligible && outcomeOf(c);
+  if (outcome) {
+    const summary = document.createElement("span");
+    summary.className = "said";
+    summary.textContent = outcome[lang] || outcome.en;
+    what.append(summary);
+  }
   if (demonstration.eligible) {
     const instruction = document.createElement("span");
     instruction.className = "guideInstruction";
@@ -542,6 +577,7 @@ function callRow(c) {
   const trig = c.t === "cast" ? words.trigCast : c.t === "use" ? words.trigUse : words.trigBuff;
   const tag = (text, cls = "") => Object.assign(document.createElement("span"), { className: `tag ${cls}`.trim(), textContent: text });
   tags.append(tag(trig));
+  if (outcome) tags.append(tag(words.outcome));
   if (demonstration.eligible) {
     tags.append(tag(guide.eligible ? (demonstration.entry.verification === "game-explicit" ? words.scopeGame : words.scopeGuide) : words.scopeNeedsContext, "scopeTag"));
     tags.append(tag(scopeLabel(demonstration.scopeBadge), "scopeTag"));
@@ -609,7 +645,10 @@ function callRow(c) {
     e.preventDefault();
     edit.hidden = !edit.hidden;
     pen.classList.toggle("isOpen", !edit.hidden);
-    if (!edit.hidden) own.focus();
+    if (!edit.hidden) {
+      if (outcome) own.placeholder = prefs.tellMeWhatToDo ? outcome[lang] || outcome.en : T(c.line);
+      own.focus();
+    }
   });
   own.addEventListener("change", () => setOwn(own.value.trim()));
   own.addEventListener("keydown", (e) => {
@@ -683,10 +722,18 @@ function renderBosses() {
     if (!list.some((x) => x.k === c.k)) list.push(c);
     byBoss.set(c.b, list);
   }
-  const groupName = (g) => T(DATA.groups[g]?.n) || (g === "c:Dungeon" ? words.groupDungeon : words.groupOther);
+  const groupName = (g) => g === "c:Nightmare" ? words.categoryNightmare :
+    T(DATA.groups[g]?.n) || (g === "c:Dungeon" ? words.groupDungeon : words.groupOther);
+  const groups = new Map(Object.keys(DATA.groups).map(g => [g, []]));
+  groups.set("c:Nightmare", []);
+  for (const [key, b] of Object.entries(DATA.bosses)) {
+    const layer = nightmareLayer.get(key);
+    const group = layer == null ? b.g : "c:Nightmare";
+    groups.get(group)?.push([key, b, layer]);
+  }
   const out = [];
-  for (const g of Object.keys(DATA.groups)) {
-    const bosses = Object.entries(DATA.bosses).filter(([, b]) => b.g === g).sort((x, y) => T(x[1].n).localeCompare(T(y[1].n)));
+  for (const [g, bosses] of groups) {
+    bosses.sort((x, y) => (x[2] ?? 0) - (y[2] ?? 0) || T(x[1].n).localeCompare(T(y[1].n)));
     const det = document.createElement("details");
     det.className = "group";
     const sum = document.createElement("summary");
@@ -696,18 +743,28 @@ function renderBosses() {
     // click, open before, or a search): all made at start, closed, they were
     // ~5,100 of the page's ~5,300 elements.
     const shown = [];
-    for (const [key, b] of bosses) {
+    for (const [key, b, layer] of bosses) {
       const calls = byBoss.get(key) || [];
       const hit = !q || groupName(g).toLowerCase().includes(q) || T(b.n).toLowerCase().includes(q) ||
-        calls.some((c) => [T(c.act), T(c.line), T(c.n)].some((s) => s.toLowerCase().includes(q)));
-      if (hit && calls.length) shown.push([key, b, calls]);
+        (layer != null && words[NIGHTMARE_LAYERS[layer].title].toLowerCase().includes(q)) ||
+        calls.some((c) => [T(c.act), T(c.line), T(c.n), outcomeOf(c)?.[lang] || ""].some((s) => s.toLowerCase().includes(q)));
+      if (hit && calls.length) shown.push([key, b, calls, layer]);
     }
     if (!shown.length) continue;
     let made = false;
     const fill = () => {
       if (made) return;
       made = true;
-      for (const [key, b, calls] of shown) det.append(bossBlock(key, b, calls));
+      let previous;
+      for (const [key, b, calls, layer] of shown) {
+        if (layer != null && layer !== previous) {
+          const heading = document.createElement("h3");
+          heading.textContent = words[NIGHTMARE_LAYERS[layer].title];
+          det.append(heading);
+          previous = layer;
+        }
+        det.append(bossBlock(key, b, calls));
+      }
     };
     det.open = !!q || openGroups.has(g);
     if (det.open) fill();
