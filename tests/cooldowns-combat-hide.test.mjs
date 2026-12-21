@@ -126,14 +126,32 @@ function widget() {
     querySelector() { return { style: {}, textContent: "" }; },
   });
   const grid = element();
+  const icons = new Set();
+  grid.append = (icon) => icons.add(icon);
   const context = vm.createContext({
     window: {}, Date: class extends Date { static now() { return 12000; } },
     document: { querySelector: () => grid, documentElement: element(), body: element(), createElement: element, addEventListener() {} },
     setInterval() {}, a2: { on(name, callback) { handlers.set(name, callback); }, ready() {}, widget: { post: async () => {} } },
   });
   vm.runInContext(source("widget.js"), context);
-  return { grid, emit(name, data) { handlers.get(name)(data); } };
+  return { grid, icons, emit(name, data) { handlers.get(name)(data); } };
 }
+
+test("Always keeps a ready skill visible, and still respects Hide outside combat", () => {
+  const w = widget();
+  w.emit("locked", true);
+  const slots = [{ key: "skill", cdEnd: 0 }];
+  w.emit("widget", { look: { show: "cooling" }, slots });
+  const [icon] = w.icons;
+  assert.equal(icon.hidden, true);
+  w.emit("widget", { look: { show: "always", away: false }, slots });
+  assert.equal(icon.hidden, false);
+  assert.equal(w.grid.style.opacity, "1");
+  w.emit("widget", { look: { show: "always", away: true }, slots });
+  assert.equal(w.grid.style.opacity, "0");
+  w.emit("widget", { look: { show: "ready", away: false }, slots });
+  assert.equal(icon.hidden, false);
+});
 
 test("idle hiding applies when locked; unlocked widgets intentionally remain available for positioning", () => {
   const w = widget();

@@ -203,10 +203,14 @@ body:not(.locked) .slot { cursor: grab; }
   top: 0;
   bottom: 0;
   width: calc((100% - var(--rh)) * var(--fn, 1));
-  background: linear-gradient(180deg, rgba(240, 178, 64, 0.85), rgba(168, 108, 22, 0.85));
+  background: var(--timer-paint, linear-gradient(180deg, rgba(240, 178, 64, 0.85), rgba(168, 108, 22, 0.85)));
 }
-.style-timer .slot.buffing:not(.cooling) .tfill { background: linear-gradient(180deg, rgba(95, 208, 138, 0.8), rgba(46, 140, 86, 0.8)); }
-.style-timer .slot.ready:not(.cooling):not(.buffing) .tfill { background: linear-gradient(180deg, rgba(143, 194, 255, 0.4), rgba(80, 130, 200, 0.4)); }
+.style-timer .slot.buffing:not(.cooling) .tfill {
+  background: var(--timer-paint, linear-gradient(180deg, rgba(95, 208, 138, 0.8), rgba(46, 140, 86, 0.8)));
+}
+.style-timer .slot.ready:not(.cooling):not(.buffing) .tfill {
+  background: var(--timer-paint, linear-gradient(180deg, rgba(143, 194, 255, 0.4), rgba(80, 130, 200, 0.4)));
+}
 .style-timer .slot.off .tfill { background: rgba(255, 255, 255, 0.06); }
 .style-timer .label {
   display: block;
@@ -278,7 +282,7 @@ body:not(.locked) .slot { cursor: grab; }
 }
 .ccTime { font-size: calc(14px * var(--k, 1)); color: rgba(255, 220, 220, 0.85); font-variant-numeric: tabular-nums; }
 .ccLine { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, 0.12); }
-.ccLine i { display: block; height: 100%; width: var(--w, 100%); background: #ff5c5c; box-shadow: 0 0 6px rgba(255, 92, 92, 0.9); }
+.ccLine i { display: block; height: 100%; width: var(--w, 100%); background: var(--cc-paint, #ff5c5c); box-shadow: 0 0 6px var(--cc-glow, rgba(255, 92, 92, 0.9)); }
 
 /* Your HP and mana: thin bars, then your buffs as small icons. */
 .vit { box-sizing: border-box; width: calc(100% - 12px); display: grid; gap: 3px; font-family: "Bahnschrift", "Segoe UI", sans-serif; }
