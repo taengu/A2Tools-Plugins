@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.21",
+    "en": "Taking another class's summon (a Cleric's Summon Resurrection) no longer switches your bars to that class's preset.",
+    "ko": "다른 직업의 소환(치유성의 소환 부활)을 받아도 바가 그 직업의 프리셋으로 바뀌지 않습니다.",
+    "ja": "他クラスの召喚（クレリックの召喚復活）を受けても、バーがそのクラスのプリセットに切り替わらなくなりました。",
+    "de": "Eine Beschwörung durch eine andere Klasse (Wiederbelebung durch Beschwörung eines Klerikers) schaltet deine Leisten nicht mehr auf deren Vorlage um.",
+    "fr": "Accepter l'invocation d'une autre classe (Résurrection d'invocation d'un Clerc) ne fait plus passer vos barres au préréglage de cette classe.",
+    "es": "Aceptar la invocación de otra clase (Resurrección de invocación de un Clérigo) ya no cambia tus barras al ajuste de esa clase.",
+    "pt": "Aceitar a invocação de outra classe (Ressurreição por Invocação de um Clérigo) não troca mais suas barras para a predefinição dessa classe.",
+    "ru": "Призыв другим классом («Воскрешение призыванного существа» Целителя) больше не переключает ваши панели на набор этого класса.",
+    "zh-Hant": "接受其他職業的召喚（治癒聖的召喚復活）時，技能列不再切換成該職業的預設組合。",
+    "zh-Hans": "接受其他职业的召唤（治愈圣的召唤复活）时，技能栏不再切换成该职业的预设方案。"
+  },
+  {
     "version": "0.3.20",
     "en": "Skills with charges count as the game does: each use's charges left and time to the next come from the game itself (meter 2.1.30 or newer), cooldown cuts included.",
     "ko": "충전형 스킬을 게임과 같이 셉니다: 사용할 때마다 남은 충전과 다음 충전까지의 시간을 게임에서 직접 받고(미터 2.1.30 이상), 재사용 시간 감소까지 반영합니다.",
@@ -50,18 +63,5 @@
     "ru": "«Только умения с панели» работает сразу после запуска метра посреди игры (метр 2.1.29); Суд и Пронзание сердца показывают 5 зарядов с 5-й специализацией",
     "zh-Hant": "遊戲中途啟動計量器時「只顯示技能欄上的技能」也立即生效（計量器 2.1.29）；第5個特化的審判與心臟刺擊顯示5次充能",
     "zh-Hans": "游戏中途启动计量器时“只显示技能栏上的技能”也立即生效（计量器 2.1.29）；第5个特化的审判与心脏刺击显示5次充能"
-  },
-  {
-    "version": "0.3.16",
-    "en": "Stack counts now show for Furor (stacking since the December 16 update) and other buffs that were missing them: Insignia, Bloodlust, Frenzied Accord, Barrage, Chill, Flurry, Pulverize and more (thanks Hirai!)",
-    "ko": "광분(12월 16일 업데이트부터 중첩)과 중첩 수가 표시되지 않던 버프의 중첩 수 표시: 문양, 살의, 광란의 협약, 난사, 냉기, 연격, 파쇄 등 (Hirai 님 감사합니다!)",
-    "ja": "狂奔（12月16日のアップデートから重複）と、重複数が出ていなかったバフの重複数を表示：紋様、殺意、狂乱の協約、Barrage、冷気、連撃、破砕など（Hiraiさん、ありがとう！）",
-    "de": "Stapel werden jetzt für Toberei (stapelt seit dem Update vom 16. Dezember) und andere Buffs angezeigt, bei denen sie fehlten: Glyphe, Mordlust, Pakt der Raserei, Barrage, Frost, Trefferserie, Zerschmettern und mehr (danke Hirai!)",
-    "fr": "Les cumuls s'affichent pour Frénésie (cumulable depuis la mise à jour du 16 décembre) et les autres buffs où ils manquaient : Glyphe, Intention meurtrière, Pacte de frénésie, Barrage, Froid, Frappe successive, Fracture… (merci Hirai !)",
-    "es": "Ahora se ven las acumulaciones de Furor (acumula desde la actualización del 16 de diciembre) y de otros beneficios que no las mostraban: Insignia, Sed asesina, Acuerdo demente, Barrage, Frío, Aluvión, Pulverización y más (¡gracias Hirai!)",
-    "pt": "Agora aparecem os acúmulos de Furor (acumula desde a atualização de 16 de dezembro) e de outros buffs que não os mostravam: Insígnia, Sede Assassina, Acordo Delirante, Barrage, Gelo, Golpes Encadeados, Estilhaço e mais (valeu, Hirai!)",
-    "ru": "Теперь видно число стаков Сумашествия (складывается с обновления 16 декабря) и других баффов, где его не было: Эмблема, Жажда смерти, Пакт исступления, Barrage, Холод, Череда ударов и др. (спасибо, Hirai!)",
-    "zh-Hant": "顯示狂奔（12月16日更新起可疊加）及先前未顯示層數的增益層數：紋樣、殺意、狂亂協約、掃射、冷氣、連攻、破碎等（感謝 Hirai！）",
-    "zh-Hans": "显示狂奔（12月16日更新起可叠加）及此前未显示层数的增益层数：纹样、杀意、狂乱协约、扫射、冷气、连攻、破碎等（感谢 Hirai！）"
   }
 ]

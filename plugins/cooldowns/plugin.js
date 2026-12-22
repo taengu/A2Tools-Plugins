@@ -229,8 +229,14 @@ function takeCdr(c) {
   renderSkills();
 }
 
+// The class the meter names (null: it doesn't say): then a skill of another
+// class (a Cleric's Summon Resurrection, cast by you on taking the summon) is
+// no change of class (Hirai: a Brawler's setup swapped for the Cleric
+// preset, 2026-12-22).
+let meterCls = null;
 function takeClass(c) {
   const cls = CLASS_IDS[c?.class];
+  meterCls = cls || null;
   if (cls && mine.cls !== cls) {
     mine.cls = cls;
     saveMine();
@@ -384,6 +390,7 @@ const cooldownOf = (g) => {
 // skill added to the bar, the time of your last skill.
 function took(g, at) {
   const s = SKILLS.get(g);
+  if (meterCls && s.cls !== meterCls) return;
   if (mine.cls !== s.cls) {
     mine.cls = s.cls;
     renderSkills();
