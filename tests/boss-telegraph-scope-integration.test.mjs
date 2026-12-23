@@ -41,16 +41,17 @@ function fixture(data) {
 class Element {
   constructor(type = "") {
     this.type = type; this.value = ""; this.children = []; this.dataset = {}; this.style = {}; this.events = {};
-    this.classList = { toggle() {}, remove() {} };
+    this.classList = { toggle() {}, add() {}, remove() {} };
   }
   addEventListener(name, fn) { this.events[name] = fn; }
   replaceChildren(...children) { this.children = children; }
   append(...children) { this.children.push(...children); }
+  prepend(...children) { this.children.unshift(...children); }
   setAttribute() {}
   focus() {}
 }
 
-async function page({ stored = null, registry = fixture } = {}) {
+async function page({ stored = null, registry = fixture, running = true, nativePreview } = {}) {
   let time = 100_000, timerId = 0;
   class ClockDate extends Date { static now() { return time; } }
   const elements = new Map(), handlers = new Map(), timers = new Map(), spoken = [], saved = [];
@@ -63,7 +64,7 @@ async function page({ stored = null, registry = fixture } = {}) {
     window: { speechSynthesis: { getVoices: () => [{ name: "Local", voiceURI: "local", lang: "en-US" }], addEventListener() {}, cancel() {}, speak: (utterance) => spoken.push(utterance.text) } },
     document: { documentElement: {}, body: { style: {} }, querySelector: get, querySelectorAll: () => [], createElement: () => new Element(), createTextNode: (text) => text },
     a2: { storage: { get: async () => structuredClone(stored), set: async (key, value) => saved.push({ key, value: structuredClone(value) }) }, on: (event, fn) => handlers.set(event, fn),
-      widgets: { locked: async () => false, open: async () => {}, close: async () => {}, send: async () => {} }, ready() {} },
+      widgets: { preview: nativePreview, locked: async () => false, open: async () => {}, close: async () => {}, send: async () => {} }, ready() {} },
     SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
     setTimeout: (fn, delay) => { const id = ++timerId; timers.set(id, { fn, at: time + delay }); return id; },
     clearTimeout: (id) => timers.delete(id), setInterval() {},
@@ -73,8 +74,8 @@ async function page({ stored = null, registry = fixture } = {}) {
   if (registry === "real") vm.runInContext(source("mechanics.js"), sandbox);
   else sandbox.window.BOSS_MECHANICS = registry(sandbox.window.BOSS_CALLOUTS);
   for (const name of ["BossLogic", "BossContext", "BossActivation"]) sandbox[name] = sandbox.window[name];
-  vm.runInContext(source("plugin.js") + "\nglobalThis.scopeTest = { ui: UI, engine, context: guideContext, prefs: () => prefs, data: DATA, registry: MECHANICS, activation };", sandbox);
-  await flush(); handlers.get("game")({ running: true }); time += 1;
+  vm.runInContext(source("plugin.js") + "\nglobalThis.scopeTest = { ui: UI, engine, context: guideContext, prefs: () => prefs, data: DATA, registry: MECHANICS, activation, runTest };", sandbox);
+  await flush(); handlers.get("game")({ running }); time += 1;
   const advance = async (ms = 1) => {
     time += ms;
     for (const [id, timer] of [...timers]) if (timer.at <= time) { timers.delete(id); timer.fn(); }
@@ -375,9 +376,9 @@ function search(h, query) {
 test("Nightmare uses existing settings rows, hides empty layers and separates future Gartua", async () => {
   const h = await page({ registry: "real" });
   const groups = search(h, "Nightmare");
-  const group = groups.find(g => g.children[0].textContent === "Nightmare");
+  const group = groups.find(g => g.children[0].children[0].textContent === "Nightmare");
   assert.ok(group);
-  const labels = group.children.map(el => el.className === "boss" ? el.children[0].children[1] : el.textContent);
+  const labels = group.children.map(el => el.children[0]?.children?.[0]?.textContent ?? el.children[0]?.textContent ?? el.textContent);
   assert.deepEqual(labels, ["Nightmare", "Layer II", "Enraged Reda", "Kaisinel's Illusion", "Sealed Sura",
     "Layer III", "Oathbreaker Gartua"]);
   const only = search(h, summary);
@@ -390,7 +391,7 @@ test("Nightmare uses existing settings rows, hides empty layers and separates fu
   assert.ok(!nodes(row).some(n => n.className === "tag isCall" || n.className === "guideInstruction"));
   for (const name of ["Gartua", "Sealed Sura", "Enraged Reda", "Kaisinel's Illusion"]) {
     const hits = search(h, name);
-    assert.equal(hits.filter(g => nodes(g).some(n => typeof n === "string" && n.includes(name))).length, 1);
+    assert.equal(hits.filter(g => nodes(g).some(n => n?.textContent?.includes(name))).length, 1);
   }
   assert.equal(search(h, "Layer III")[0].children.length, 3);
   assert.equal(h.context().category, "auto");
@@ -405,7 +406,7 @@ test("Nightmare recovery and labels are localized in every UI language, includin
       assert.ok(labels[k]?.trim(), locale + " " + k);
     h.handlers.get("language")(locale);
     const group = search(h, labels.suraRecovery)[0];
-    assert.equal(group.children[0].textContent, labels.categoryNightmare);
+    assert.equal(group.children[0].children[0].textContent, labels.categoryNightmare);
     assert.equal(group.children[1].textContent, labels.nightmareII);
     h.engine.preview(recovery);
     assert.equal(h.engine.items()[0].text, labels.suraRecovery);
@@ -482,4 +483,86 @@ test("Nightmare presentation leaves all generated calls, groups and boss identit
     ["cast", 1601540, "enraged-reda", 8000],
     ["cast", 1603600, "kaisinel-s-illusion", 1670],
   ]);
+});
+
+test("Dramata Global calls distinguish observed Normal, Hard and Exploration maps", async () => {
+  const rock = "cast:1805110:decaying-durvati";
+  const tall = "cast:1805120:decaying-durvati";
+  const helpers = ["use:1604330:decaying-durvati", "cast:1805115:decaying-durvati"];
+  for (const [map, difficulty, rockLine] of [
+    [600042, "normal", "Climb a rock!"], [610044, "hard", "Separate! One player per rock!"],
+  ]) {
+    const h = await page({ registry: "real" });
+    h.handlers.get("decoded:boss-map")({ count: 1, map }, { at: h.now() });
+    await h.advance();
+    assert.equal(h.context().difficulty, difficulty);
+    await h.emit("use:1605370:broodkeeper-nayatman");
+    assert.equal(h.spoken.at(-1), "Separate, then reunite!");
+    await h.emit(rock);
+    assert.equal(h.spoken.at(-1), rockLine);
+    await h.emit("cast:1604230:decaying-durvati");
+    assert.equal(h.spoken.at(-1), "Poison small eggs first. Keep rocks clear. Return to the boss after the fourth drop!");
+    await h.emit("cast:1604330:decaying-durvati");
+    assert.equal(h.spoken.at(-1), "Kill the small hatchlings first!");
+    const count = h.spoken.length;
+    for (const helper of helpers) await h.emit(helper);
+    assert.equal(h.spoken.length, count);
+    await h.emit(tall);
+    if (difficulty === "hard") assert.equal(h.spoken.at(-1), "Climb to the top of a three-step rock!");
+    else assert.equal(h.spoken.length, count);
+  }
+  const exploration = await page({ registry: "real" });
+  exploration.handlers.get("decoded:boss-map")({ count: 1, map: 600041 }, { at: exploration.now() });
+  await exploration.advance();
+  for (const helper of helpers) await exploration.emit(helper);
+  assert.deepEqual(exploration.spoken, ["Destroy the eggs before they hatch.", "Climb to the top of the stone pillar."]);
+  const kr = await page({ registry: "real", stored: { guideRegion: "KR", guideCategory: "conquest", guideDifficulty: "hard" } });
+  await kr.emit(rock);
+  assert.equal(kr.spoken.at(-1), "Climb at least two levels up an edge rock. On Hard, one per rock.");
+});
+
+test("Dramata Global wording has ten locales and matching embedded Opus clips", async () => {
+  const h = await page({ registry: "real" });
+  const voice = source("voice.js");
+  const clips = JSON.parse(voice.slice(voice.indexOf("{"), voice.lastIndexOf("}") + 1));
+  const entries = h.registry.entries.filter(e => e.review.basis === "BC-DRAMATA.1 Global cue review");
+  assert.equal(entries.length, 6);
+  for (const entry of entries) {
+    for (const text of [entry.text, entry.scopedText?.text].filter(Boolean)) {
+      for (const locale of locales) assert.ok(text[locale]?.trim(), entry.k + " " + locale);
+      assert.equal(Buffer.from(clips[text.en], "base64").toString("ascii", 0, 4), "OggS", text.en);
+    }
+  }
+});
+
+
+test("Global Normal Rahu and Ketu use their scoped text on existing cues", async () => {
+  const h = await page({ registry: "real", stored: { guideRegion: "Global", guideCategory: "sanctuary", guideDifficulty: "normal" } });
+  const expected = [
+    ["cast:1802900:isolation-specialist-rahu", "Stack on the marked player. Rotate together!"],
+    ["cast:1801970:abyssal-wings-ketu", "Stack the cones. Break a soul stone just before the hit!"],
+    ["abnormal:18019631:abyssal-wings-ketu", "Dodge the south laser. Clear spirits northward, then regroup in the center!"],
+  ];
+  for (const [key, text] of expected) {
+    await h.emit(key);
+    assert.equal(h.spoken.at(-1), text);
+    await h.advance();
+  }
+});
+
+test("closed-game Test falls back on older hosts and respects native cancellation", async () => {
+  const key = "cast:1805110:decaying-durvati";
+  const old = await page({ registry: "real", running: false });
+  const status = {};
+  await old.runTest(status, old.engine.previewSample(key, "hard"));
+  assert.equal(old.spoken.at(-1), "Separate! One player per rock!");
+  assert.match(status.textContent, /Hard/);
+  assert.deepEqual(old.saved, []);
+  const cancelled = await page({
+    registry: "real", running: false, nativePreview: async () => ({ status: "cancelled" }),
+  });
+  const cancelledStatus = {};
+  await cancelled.runTest(cancelledStatus, cancelled.engine.previewSample(key, "normal"));
+  assert.deepEqual(cancelled.spoken, []);
+  assert.equal(cancelledStatus.textContent, undefined);
 });

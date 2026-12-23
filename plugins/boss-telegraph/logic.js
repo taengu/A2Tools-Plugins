@@ -128,7 +128,7 @@
     const actions = hooks.actions || {};
     // What the call says and shows, by the player's call style; the player's
     // own words for it instead, whatever the style.
-    function words(c, preview = false) {
+    function words(c, preview = false, previewDifficulty) {
       const mine = own(c);
       if (mine) return { big: mine, sub: "", say: [mine] };
       const style = prefs().style || "both";
@@ -136,7 +136,7 @@
       const act = T(c.act);
       const buff = c.t === "abnormal" ? T(c.n) : "";
       if (actionMode()) {
-        const resolved = hooks.instruction?.(c, { preview, uncertain: !!c.uncertain });
+        const resolved = hooks.instruction?.(c, { preview, uncertain: !!c.uncertain, previewDifficulty });
         // The registry decides when a shared trigger's instruction is safe.
         const instruction = actionText(resolved?.text) || (!c.uncertain && !hooks.instruction && actionText(actions.calls?.[c.k]));
         // No instruction and no short call: a neutral call, never the boss's
@@ -189,21 +189,22 @@
       const instruction = shortSign ? actionText(actions.calls?.[c.k]) : actionText(resolved?.text) || actionText(actions.calls?.[c.k]);
       hooks.say(own(c) || (actionMode() && instruction) || word, "high");
       const sub = [preview ? resolved?.scopeLabel : "", actionMode() ? actionText(actions.order) : ""].filter(Boolean).join(" · ");
-      show({ key: `m:${c.mark}:${entity}`, kind: "call", sequence: true, text: order.words.join(" → "), sub, end: 0, until: at + ORDER_SHOW_MS });
+      return show({ key: `m:${c.mark}:${entity}`, kind: "call", sequence: true, text: order.words.join(" → "), sub, end: 0, until: at + ORDER_SHOW_MS });
     }
 
-    function fire(c, entity, at, preview = false) {
+    function fire(c, entity, at, preview = false, previewDifficulty) {
       if (!fresh(at)) return;
       if (c.mark) {
         const resolved = actionMode() && !own(c) ? hooks.instruction?.(c, { preview, uncertain: !!c.uncertain }) : null;
         return mark(c, entity, at, preview, resolved);
       }
-      const w = words(c, preview);
+      const w = words(c, preview, previewDifficulty);
       lastCall.set(callKey(c, entity), at);
       for (let i = 0; i < w.say.length; i++) if (w.say[i]) hooks.say(w.say[i], i === 0 ? "high" : "low");
       const end = c.lead ? at + c.lead : 0;
-      show({ key: `c:${c.k}:${entity}`, kind: "call", text: w.big, sub: w.sub, end, until: Math.max(end, at + SHOW_MS) });
+      const item = show({ key: `c:${c.k}:${entity}`, kind: "call", text: w.big, sub: w.sub, start: at, end, until: Math.max(end, at + SHOW_MS) });
       if (c.waves) waveFrom.set(`${entity}:${c.id}`, { call: c, at, last: 0 });
+      return item;
     }
 
     function trigger(t, d, at) {
@@ -214,7 +215,7 @@
       const list = byTrigger.get(`${t}:${skill}`);
       if (!list) return;
       const c = pick(list, entity);
-      if (!c || !on(c)) return;
+      if (!c || !on(c) || hooks.allowCall?.(c) === false) return;
       const key = `${entity}:${t}:${skill}`;
       const last = recent.get(key);
       recent.set(key, at);
@@ -252,7 +253,7 @@
         : (prefs().style === "line" && T(c.phase.n)) || T(c.phase.label) || T(c.act);
       const was = phases.get(key);
       const sub = [preview ? resolved?.scopeLabel : "", !actionMode() && prefs().style === "line" ? "" : T(c.phase.n)].filter(Boolean).join(" · ");
-      const item = show({ key: `p:${c.k}:${entity}:${instance}`, kind: "phase", text: label, sub, end, until: end });
+      const item = show({ key: `p:${c.k}:${entity}:${instance}`, kind: "phase", text: label, sub, start: at, end, until: end });
       phases.set(key, { call: c, end, item, entity });
       // Said again only when its call wasn't just heard (a cast seen before).
       const heard = lastCall.get(callKey(c, entity));
@@ -331,35 +332,57 @@
       previewTimers.add(timer);
     }
 
+    // The first frame and its speech, independent of encounter items and
+    // timers. The page starts this sample only when its preview is authorized.
+    function previewSample(k, difficulty) {
+      const c = k == null
+        ? D.calls.find((x) => x.k === "thamon-violet") || D.calls.find((x) => x.act) || D.calls[0]
+        : D.calls.find((x) => x.k === k);
+      if (!c) return;
+      if (c.mark) {
+        const resolved = actionMode() && !own(c) ? hooks.instruction?.(c, { preview: true, uncertain: !!c.uncertain }) : null;
+        const shortSign = c.k === "talisra-dark-spear" || c.k === "talisra-light-spear";
+        const instruction = (!shortSign && actionText(resolved?.text)) || actionText(actions.calls?.[c.k]);
+        const text = own(c) || T(c.act);
+        const sub = [resolved?.scopeLabel, actionMode() ? actionText(actions.order) : ""].filter(Boolean).join(" \u00b7 ");
+        return { kind: "call", text, sub, speech: [own(c) || (actionMode() && instruction) || text] };
+      }
+      const w = words(c, true, difficulty);
+      return { kind: "call", text: w.big, sub: w.sub, lead: k == null ? 1800 : c.lead, speech: w.say };
+    }
+
     // The test button: a made-up purple phase lasting 5 s.
     function test() {
       const c = D.calls.find((x) => x.k === "thamon-violet") || D.calls.find((x) => x.act) || D.calls[0];
       const at = now();
       const w = words(c, true);
       w.say.forEach((s, i) => s && hooks.say(s, i === 0 ? "high" : "low"));
-      show({ key: "test", kind: "call", text: w.big, sub: w.sub, end: at + 1800, until: at + 1800 });
+      const item = show({ key: "test", kind: "call", text: w.big, sub: w.sub, start: at, end: at + 1800, until: at + 1800 });
       if (c.phase) {
         lastCall.set(callKey(c, -1), at);
         schedulePreview(() => startPhase(c, -1, -1, now(), 5000, true), 1800);
       }
+      return item;
     }
 
     // ▶ on a call in the list: that call as a fight would bring it (its
     // words, the player's own if set, its countdown), and its phase after,
     // shortened to 5 s. Ignores the call being ticked off.
-    function preview(k) {
+    function preview(k, difficulty) {
       const c = D.calls.find((x) => x.k === k);
       if (!c) return;
       const at = now();
-      fire(c, -1, at, true);
+      const item = fire(c, -1, at, true, difficulty);
       if (c.phase) {
         lastCall.set(callKey(c, -1), at);
         schedulePreview(() => startPhase(c, -1, -1, now(), 5000, true), Math.min(c.lead || 1800, 3000));
       }
+      return item;
     }
 
     return {
       preview,
+      previewSample,
       cast: (d, at) => trigger("cast", d, at),
       use: (d, at) => trigger("use", d, at),
       wave,

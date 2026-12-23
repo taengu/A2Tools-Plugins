@@ -9,7 +9,8 @@ An accessibility plugin, asked for by Nyx, a visually impaired player. Some boss
 - **Bosses:** every boss and mechanic can be turned off, grouped by dungeon. Each call has **▶ to play it** as a fight would (its words, countdown and phase), and can have **your own words** (✎), said and shown instead of it, whatever the call style; the built-in English voice has only its own words, so yours are said by the computer's voice. Vakron's jump can beep on each wave.
 - **Look:** text size (32 to 80 px), text, "safe" and background colours (yellow on black by default; **High contrast colours** puts them back), background opacity. **Big text on screen** off: spoken only. **Lock in place**: clicks go through to the game.
 - **Voice:** volume (for the beep too), voice (any of your computer's voices, or **Built-in**; Default is the first in the meter's language), speech speed. A computer with no voices (Linux) uses the built-in voice: every line in English, made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (voice `af_heart`; the model and its voices are Apache 2.0) by `tools/boss-telegraph/voice.py`. Calls that come together queue, two at most; a new mechanic cuts off a boss's line still being read.
-- **Test** previews a purple phase with its five-second countdown and completion cue.
+- **Look** includes an in-page appearance preview, Tactical theme and an optional countdown progress bar. **Audio** includes a voice sample.
+- **Test** shows and speaks a sample instruction. On a compatible Windows Meter, confirm to preview the sample at the saved widget position for up to five seconds, including when the game is closed. With older Meter versions, Linux or unavailable widget geometry, Test shows the instruction in settings and plays the audio sample.
 
 ## What it does and doesn't do
 
@@ -77,3 +78,9 @@ It keeps NpcBehaviorCase rows of named bosses whose Casting, SkillUse or Abnorma
 Open an issue at https://github.com/taengu/A2Tools-Plugins/issues with the dungeon, the boss, what the game shows (the line, the colour, the buff) and, if you can, a packet log of that fight (turn on **Packet logging** in the meter's settings before it).
 
 Talisra’s accumulated sign order stays visible when ordinary boss lines arrive. After a 2.5-second pause between signs, action mode also speaks the matching-shield instruction once per sequence. This pause does not confirm the sequence is complete or predict the first pulse. Encounter resets and expired or disabled calls cancel the pending instruction.
+
+## Global dungeon and raid instructions
+
+Dying Dramata's Nest uses exact Global map metadata to distinguish Normal, Hard and Exploration. Normal and Hard have scoped callouts for Nayatman, Nasium and Durvati. The Durvati rock call has separate Normal and Hard previews.
+
+With Global, Sanctuary and Normal selected, the existing Rahu marker and Ketu cone and spirit cues use updated instructions. The original guidance remains available in its existing scopes.

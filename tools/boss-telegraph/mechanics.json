@@ -14306,6 +14306,10 @@
           "kind": "guide",
           "url": "https://aion2tierlist.com/guides/aion-2-ludra-raid-guide",
           "date": "2026-11-24"
+        },
+        {
+          "url": "https://mobalytics.gg/gamebase/guides/aion-2-ketu-boss",
+          "support": "Global guide corroborates the response at this existing trigger. BC-RAID.3 refines the Global Normal wording."
         }
       ],
       "review": {
@@ -14321,6 +14325,33 @@
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-406bd86651612fe3-global-normal",
+        "text": {
+          "en": "Stack the cones. Break a soul stone just before the hit!",
+          "ko": "부채꼴을 겹치고, 맞기 직전에 영혼석을 부수세요!",
+          "ja": "扇形を重ねて。着弾直前に魂石を壊して！",
+          "de": "Kegel bündeln. Seelenstein kurz vor dem Treffer zerstören!",
+          "fr": "Superposez les cônes. Brisez une pierre d’âme juste avant l’impact !",
+          "es": "¡Juntad los conos y romped una piedra de alma justo antes del impacto!",
+          "pt": "Juntem os cones. Quebrem uma pedra da alma logo antes do impacto!",
+          "ru": "Сведите конусы вместе. Разбейте камень души перед ударом!",
+          "zh-Hant": "疊好扇形，命中前打破靈魂石！",
+          "zh-Hans": "叠好扇形，命中前打破灵魂石！"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "sanctuary"
+          ],
+          "difficulties": [
+            "normal"
+          ],
+          "stages": []
+        }
       }
     },
     {
@@ -14389,6 +14420,10 @@
           "kind": "guide",
           "url": "https://aion2tierlist.com/guides/aion-2-ludra-raid-guide",
           "date": "2026-11-24"
+        },
+        {
+          "url": "https://mobalytics.gg/gamebase/guides/aion-2-ketu-boss",
+          "support": "Global guide corroborates the response at this existing trigger. BC-RAID.3 refines the Global Normal wording."
         }
       ],
       "review": {
@@ -14404,6 +14439,33 @@
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-0a6049677fff5fb6-global-normal",
+        "text": {
+          "en": "Dodge the south laser. Clear spirits northward, then regroup in the center!",
+          "ko": "남쪽 레이저를 피하세요. 북쪽으로 악령을 잡으며 이동한 뒤 중앙에 모이세요!",
+          "ja": "南のレーザーを回避。北へ進みながら悪霊を倒し、中央に集合！",
+          "de": "Südlaser ausweichen. Geister Richtung Norden besiegen und in der Mitte sammeln!",
+          "fr": "Évitez le laser sud. Éliminez les esprits vers le nord, puis revenez au centre !",
+          "es": "¡Esquivad el láser del sur, eliminad a los espíritus hacia el norte y volved al centro!",
+          "pt": "Desviem do laser ao sul. Eliminem os espíritos rumo ao norte e voltem ao centro!",
+          "ru": "Уклонитесь от южного лазера. Убейте духов на пути к северу и соберитесь в центре!",
+          "zh-Hant": "躲開南方雷射，往北清除惡靈，再回中央集合！",
+          "zh-Hans": "躲开南方激光，向北清除恶灵，再回中央集合！"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "sanctuary"
+          ],
+          "difficulties": [
+            "normal"
+          ],
+          "stages": []
+        }
       }
     },
     {
@@ -15471,8 +15533,7 @@
       },
       "scope": {
         "regions": [
-          "KR",
-          "Global"
+          "KR"
         ],
         "categories": [
           "conquest"
@@ -15518,6 +15579,78 @@
       }
     },
     {
+      "k": "use:1605370:broodkeeper-nayatman",
+      "bossKey": "broodkeeper-nayatman",
+      "t": "use",
+      "id": 1605370,
+      "source": {
+        "field": "line",
+        "en": "Crimson blood and azure shell... shall we test mixing them?"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-63e465ea99405ddb",
+      "text": {
+        "en": "Separate, then reunite!",
+        "ko": "서로 떨어졌다가 다시 모이세요!",
+        "ja": "離れてから合流して！",
+        "de": "Lauft auseinander und dann wieder zusammen!",
+        "fr": "Écartez-vous, puis retrouvez-vous !",
+        "es": "¡Separaos y luego volved a juntaros!",
+        "pt": "Separem-se e depois reúnam-se!",
+        "ru": "Разойдитесь, затем снова сойдитесь!",
+        "zh-Hant": "先分開，再會合！",
+        "zh-Hans": "先分开，再会合！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=105694",
+          "date": "2026-11-24",
+          "support": "KR '붉은 피와 푸른 껍질... 섞어서 시험해 볼까?': two players are linked; separate to break it, then each holds red or blue; regroup within about 3 s to clear the colours (Shugo: collide with another colour), else heavy damage and stun."
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.inven.co.kr/webzine/news/?news=313154&site=aion2",
+          "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/dying-dramatas-nest/guide",
+          "date": "2026-11-24"
+        },
+        {
+          "source": "BC-DRAMATA.1",
+          "support": "Global cue and response supplied in the task."
+        }
+      ],
+      "review": {
+        "decision": "approve_scoped",
+        "basis": "BC-DRAMATA.1 Global cue review",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "sourceKind": "guide-research",
+        "liveVerified": false
+      }
+    },
+    {
       "k": "cast:1604230:decaying-durvati",
       "bossKey": "decaying-durvati",
       "t": "cast",
@@ -15544,8 +15677,7 @@
       },
       "scope": {
         "regions": [
-          "KR",
-          "Global"
+          "KR"
         ],
         "categories": [
           "conquest"
@@ -15591,6 +15723,78 @@
       }
     },
     {
+      "k": "cast:1604230:decaying-durvati",
+      "bossKey": "decaying-durvati",
+      "t": "cast",
+      "id": 1604230,
+      "source": {
+        "field": "line",
+        "en": "Face my poison rain!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-78279bdb07384aa7",
+      "text": {
+        "en": "Poison small eggs first. Keep rocks clear. Return to the boss after the fourth drop!",
+        "ko": "작은 알부터 독을 떨어뜨리세요. 바위는 피하고 네 번째 낙하 후 보스에게 돌아가세요!",
+        "ja": "小さい卵から毒を落として。岩を避け、4回目の落下後にボスのそばへ！",
+        "de": "Legt Gift zuerst auf kleine Eier. Haltet Felsen frei. Nach dem vierten Einschlag zurück zum Boss!",
+        "fr": "Déposez le poison sur les petits œufs d’abord. Épargnez les rochers. Retour au boss après la quatrième chute !",
+        "es": "¡Veneno primero en los huevos pequeños! Evitad las rocas y volved al jefe tras la cuarta caída.",
+        "pt": "Joguem o veneno primeiro nos ovos pequenos. Evitem as rochas e voltem ao chefe após a quarta queda!",
+        "ru": "Сначала травите мелкие яйца. Берегите скалы. После четвёртого падения яда вернитесь к боссу!",
+        "zh-Hant": "先把毒雨引到小蛋上，避開岩石。第四次毒雨落下後回到首領身邊！",
+        "zh-Hans": "先把毒雨引到小蛋上，避开岩石。第四次毒雨落下后回到首领身边！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://www.inven.co.kr/webzine/news/?news=313154&site=aion2",
+          "date": "2026-11-24",
+          "support": "KR '독의 비를 뒤집어쓰거라!': 4 poison drops on each player; spread and break eggs (small first, 1 hit; big 3), never on the climbing rocks; a fear roar follows for anyone far from Durvati."
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=105694",
+          "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/dying-dramatas-nest/guide",
+          "date": "2026-11-24"
+        },
+        {
+          "source": "BC-DRAMATA.1",
+          "support": "Global cue and response supplied in the task."
+        }
+      ],
+      "review": {
+        "decision": "approve_scoped",
+        "basis": "BC-DRAMATA.1 Global cue review",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "sourceKind": "guide-research",
+        "liveVerified": false
+      }
+    },
+    {
       "k": "cast:1604330:decaying-durvati",
       "bossKey": "decaying-durvati",
       "t": "cast",
@@ -15617,8 +15821,7 @@
       },
       "scope": {
         "regions": [
-          "KR",
-          "Global"
+          "KR"
         ],
         "categories": [
           "conquest"
@@ -15664,6 +15867,78 @@
       }
     },
     {
+      "k": "cast:1604330:decaying-durvati",
+      "bossKey": "decaying-durvati",
+      "t": "cast",
+      "id": 1604330,
+      "source": {
+        "field": "line",
+        "en": "Awaken, my children!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-2b7d11bfe97adc3e",
+      "text": {
+        "en": "Kill the small hatchlings first!",
+        "ko": "작은 부화체부터 처치하세요!",
+        "ja": "小さい幼体から倒して！",
+        "de": "Tötet zuerst die kleinen Jungtiere!",
+        "fr": "Tuez d’abord les petites créatures qui viennent d’éclore !",
+        "es": "¡Matad primero a las crías pequeñas!",
+        "pt": "Matem primeiro os filhotes pequenos!",
+        "ru": "Сначала убейте мелких детёнышей!",
+        "zh-Hant": "先擊殺小型幼體！",
+        "zh-Hans": "先击杀小型幼体！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://www.inven.co.kr/webzine/news/?news=313154&site=aion2",
+          "date": "2026-11-24",
+          "support": "KR '깨어나라, 나의 아이들아!' at about 30%: unbroken eggs hatch; small-egg Remnants destroy the safety rocks, so kill them first; big-egg Brutes attack players."
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=105694",
+          "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/dying-dramatas-nest/guide",
+          "date": "2026-11-24"
+        },
+        {
+          "source": "BC-DRAMATA.1",
+          "support": "Global cue and response supplied in the task."
+        }
+      ],
+      "review": {
+        "decision": "approve_scoped",
+        "basis": "BC-DRAMATA.1 Global cue review",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "sourceKind": "guide-research",
+        "liveVerified": false
+      }
+    },
+    {
       "k": "cast:1805110:decaying-durvati",
       "bossKey": "decaying-durvati",
       "t": "cast",
@@ -15690,8 +15965,7 @@
       },
       "scope": {
         "regions": [
-          "KR",
-          "Global"
+          "KR"
         ],
         "categories": [
           "conquest"
@@ -15745,6 +16019,106 @@
       "requireContext": true
     },
     {
+      "k": "cast:1805110:decaying-durvati",
+      "bossKey": "decaying-durvati",
+      "t": "cast",
+      "id": 1805110,
+      "source": {
+        "field": "line",
+        "en": "This poisoned land will be your grave."
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-47c783cf8e489b19",
+      "text": {
+        "en": "Climb a rock!",
+        "ko": "바위 위로 올라가세요!",
+        "ja": "岩に登って！",
+        "de": "Klettert auf einen Felsen!",
+        "fr": "Grimpez sur un rocher !",
+        "es": "¡Subid a una roca!",
+        "pt": "Subam numa rocha!",
+        "ru": "Заберитесь на скалу!",
+        "zh-Hant": "爬上岩石！",
+        "zh-Hans": "爬上岩石！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://www.inven.co.kr/webzine/news/?news=313154&site=aion2",
+          "date": "2026-11-24",
+          "support": "Poison Swamp, KR '독에 물든 대지가 너희의 무덤이 되리라', 4 s: climb an edge rock at least 2 levels high. Hard: one player per rock (the debuff hurts neighbours)."
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=105694",
+          "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/dying-dramatas-nest/guide",
+          "date": "2026-11-24"
+        },
+        {
+          "source": "BC-DRAMATA.1",
+          "support": "Global cue and response supplied in the task."
+        }
+      ],
+      "review": {
+        "decision": "approve_scoped",
+        "basis": "BC-DRAMATA.1 Global cue review",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "sourceKind": "guide-research",
+        "liveVerified": false
+      },
+      "requireContext": true,
+      "scopedText": {
+        "actionId": "mechanic-b2ff2fae78c28ebb",
+        "text": {
+          "en": "Separate! One player per rock!",
+          "ko": "흩어지세요! 바위마다 한 명씩!",
+          "ja": "散開！岩一つにつき一人！",
+          "de": "Verteilt euch! Eine Person pro Felsen!",
+          "fr": "Dispersez-vous ! Une personne par rocher !",
+          "es": "¡Separaos! ¡Una persona por roca!",
+          "pt": "Espalhem-se! Uma pessoa por rocha!",
+          "ru": "Разойдитесь! По одному на скалу!",
+          "zh-Hant": "分散！每塊岩石只站一人！",
+          "zh-Hans": "分散！每块岩石只站一人！"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "conquest"
+          ],
+          "difficulties": [
+            "hard"
+          ],
+          "stages": []
+        }
+      }
+    },
+    {
       "k": "cast:1805120:decaying-durvati",
       "bossKey": "decaying-durvati",
       "t": "cast",
@@ -15771,8 +16145,7 @@
       },
       "scope": {
         "regions": [
-          "KR",
-          "Global"
+          "KR"
         ],
         "categories": [
           "conquest"
@@ -15816,6 +16189,78 @@
         "sourceKind": "guide-research",
         "liveVerified": false
       }
+    },
+    {
+      "k": "cast:1805120:decaying-durvati",
+      "bossKey": "decaying-durvati",
+      "t": "cast",
+      "id": 1805120,
+      "source": {
+        "field": "line",
+        "en": "Struggle all you want! The poison will consume you all the same!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-8ef310a1dce5aad6",
+      "text": {
+        "en": "Climb to the top of a three-step rock!",
+        "ko": "세 단짜리 바위 꼭대기까지 올라가세요!",
+        "ja": "三段の岩の一番上まで登って！",
+        "de": "Klettert ganz nach oben auf einen Felsen mit drei Stufen!",
+        "fr": "Grimpez au sommet d’un rocher à trois marches !",
+        "es": "¡Subid a lo más alto de una roca de tres escalones!",
+        "pt": "Subam até o topo de uma rocha de três degraus!",
+        "ru": "Поднимитесь на самый верх трёхступенчатой скалы!",
+        "zh-Hant": "爬到三階岩石的頂端！",
+        "zh-Hans": "爬到三阶岩石的顶端！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://www.inven.co.kr/webzine/news/?news=313154&site=aion2",
+          "date": "2026-11-24",
+          "support": "Rising (Surging) Poison Swamp at about 10% HP / after hatching: like the swamp but wider, only the top of a rock is safe. Hard: one player per rock."
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=105694",
+          "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/dying-dramatas-nest/guide",
+          "date": "2026-11-24"
+        },
+        {
+          "source": "BC-DRAMATA.1",
+          "support": "Global cue and response supplied in the task."
+        }
+      ],
+      "review": {
+        "decision": "approve_scoped",
+        "basis": "BC-DRAMATA.1 Global cue review",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "sourceKind": "guide-research",
+        "liveVerified": false
+      },
+      "requireContext": true
     },
     {
       "k": "abnormal:10000008:decaying-durvati",
@@ -17069,6 +17514,10 @@
           "kind": "guide",
           "url": "https://aion2tierlist.com/guides/aion-2-ludra-raid-guide",
           "date": "2026-11-24"
+        },
+        {
+          "url": "https://mobalytics.gg/gamebase/guides/aion-2-rahu-boss-guide",
+          "support": "Global guide corroborates the response at this existing trigger. BC-RAID.3 refines the Global Normal wording."
         }
       ],
       "review": {
@@ -17084,6 +17533,33 @@
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "actionId": "mechanic-5a2776df475a121b-global-normal",
+        "text": {
+          "en": "Stack on the marked player. Rotate together!",
+          "ko": "징표 대상에게 모여 함께 회전하세요!",
+          "ja": "マーカーの人に集合。そろって回って！",
+          "de": "Beim markierten Spieler sammeln und gemeinsam kreisen!",
+          "fr": "Regroupez-vous sur la cible marquée et tournez ensemble !",
+          "es": "¡Juntaos con el jugador marcado y girad juntos!",
+          "pt": "Juntem-se no jogador marcado e girem juntos!",
+          "ru": "Соберитесь у отмеченного игрока и двигайтесь по кругу вместе!",
+          "zh-Hant": "在標記玩家處集合，一起繞行！",
+          "zh-Hans": "在标记玩家处集合，一起绕行！"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "sanctuary"
+          ],
+          "difficulties": [
+            "normal"
+          ],
+          "stages": []
+        }
       }
     },
     {
@@ -18005,8 +18481,7 @@
       },
       "scope": {
         "regions": [
-          "KR",
-          "Global"
+          "KR"
         ],
         "categories": [
           "conquest"
@@ -18048,6 +18523,83 @@
         "confidence": "high",
         "researchEn": "Lead the blade into a stone pillar",
         "scopeWidestForBoss": true
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "sourceKind": "guide-research",
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1606200:manager-nasium",
+      "bossKey": "manager-nasium",
+      "t": "cast",
+      "id": 1606200,
+      "source": {
+        "field": "line",
+        "en": "My blade will cut you clean through!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-8c65235210c9aab6",
+      "text": {
+        "en": "Hide behind a pillar!",
+        "ko": "기둥 뒤에 숨으세요!",
+        "ja": "柱の後ろに隠れて！",
+        "de": "Versteckt euch hinter einer Säule!",
+        "fr": "Cachez-vous derrière un pilier !",
+        "es": "¡Escondeos detrás de un pilar!",
+        "pt": "Escondam-se atrás de um pilar!",
+        "ru": "Спрячьтесь за колонной!",
+        "zh-Hant": "躲到柱子後面！",
+        "zh-Hans": "躲到柱子后面！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "kind": "guide",
+          "url": "https://www.inven.co.kr/webzine/news/?news=313154&site=aion2",
+          "date": "2026-11-24",
+          "support": "'막을 수 없는 칼날' (Unstoppable Blade): a blade chases each player; get a pillar between you and it, in a straight line, so it crashes into the pillar. If it follows you round, run to the far pillar; don't cross other players' paths."
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=105694",
+          "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gamechosun.co.kr/webzine/article/view.php?no=219645",
+          "date": "2026-11-24"
+        },
+        {
+          "kind": "guide",
+          "url": "https://aion2data.com/dungeons/dying-dramatas-nest/guide",
+          "date": "2026-11-24"
+        },
+        {
+          "source": "BC-DRAMATA.1",
+          "support": "Global cue and response supplied in the task."
+        }
+      ],
+      "review": {
+        "decision": "approve_scoped",
+        "basis": "BC-DRAMATA.1 Global cue review",
+        "liveVerified": false
       },
       "provenance": {
         "language": "en",
@@ -21222,10 +21774,16 @@
       "name": "Draupnir"
     },
     "600041": {
-      "name": "Dying Dramata's Nest"
+      "name": "Dying Dramata's Nest",
+      "globalDramataDifficulty": "exploration"
     },
     "600042": {
-      "name": "Dying Dramata's Nest"
+      "name": "Dying Dramata's Nest",
+      "globalDramataDifficulty": "normal"
+    },
+    "600043": {
+      "name": "Dying Dramata's Nest",
+      "globalDramataCategory": "transcendence"
     },
     "600051": {
       "name": "Deus Research Base"
@@ -21421,7 +21979,8 @@
     },
     "610044": {
       "name": "Dying Dramata's Nest",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "globalDramataDifficulty": "hard"
     },
     "610052": {
       "name": "Deus Research Base"
@@ -21460,6 +22019,37 @@
       "sha256": "7b01b0965114fbd8d157a05854df0cb3d95bc3edc21916fb1c499efd4bec9051",
       "recordCount": 86,
       "difficultyPolicy": "Only explicit official difficulty fields; no suffix inference."
+    },
+    "globalDramata": {
+      "client": "Global 2.0.16.0, extracted December 20, 2026",
+      "sources": [
+        "https://aion2.gg/database/dungeons/dying-dramatas-nest-600041",
+        "https://aion2.gg/database/dungeons/dying-dramatas-nest-600042",
+        "https://aion2.gg/database/dungeons/dying-dramatas-nest-610044"
+      ],
+      "npcCodes": {
+        "exploration": [
+          2300508,
+          2300507,
+          2300509
+        ],
+        "normal": [
+          2310508,
+          2310507,
+          2310509
+        ],
+        "hard": [
+          2300154,
+          2300153,
+          2300155
+        ]
+      },
+      "npcOrder": [
+        "Broodkeeper Nayatman",
+        "Manager Nasium",
+        "Decaying Durvati"
+      ],
+      "excludedMap": "600043 is indexed as Transcendence Stage 1."
     }
   }
 }

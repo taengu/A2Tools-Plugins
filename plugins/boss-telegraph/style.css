@@ -108,133 +108,158 @@ select option { background: var(--a2-panel, #0e1420); color: #fff; }
 }
 .btn:hover { background: rgba(255, 255, 255, 0.14); }
 
-/* The bosses, by dungeon. */
-.guideContext {
-  margin: 0 0 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  padding: 0 8px;
-}
-.guideContext > summary { padding: 5px 0; cursor: pointer; font-size: 14px; font-weight: 600; }
-.guideContextGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; padding: 3px 0; }
-.guideContextGrid label { display: grid; gap: 2px; min-width: 0; font-size: 13px; }
-.guideContextGrid select { width: 100%; max-width: 100%; min-width: 0; font-size: 13px; }
-.guideContext .guideScopeHelp { margin: 5px 0 7px; font-size: 12.5px; overflow-wrap: anywhere; }
-@media (max-width: 350px) { .guideContextGrid { grid-template-columns: minmax(0, 1fr); } }
-.groups { margin-top: 6px; }
-.group { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-.group > summary {
-  padding: 8px 2px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.group > summary:hover { color: #fff; }
-.boss { margin: 2px 0 6px 10px; }
-.bossHead { display: flex; align-items: center; gap: 9px; min-height: 32px; font-size: 16px; font-weight: 600; cursor: pointer; }
-/* Each call a card: its tick, the short call over the boss's line, what sets
-   it off as tags, and ✎ for the player's own words. */
-.calls { list-style: none; margin: 2px 0 0 24px; padding: 0; display: grid; gap: 5px; }
-.callCard {
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.035);
-  padding: 6px 6px 6px 8px;
-}
-.callCard:hover { border-color: rgba(255, 255, 255, 0.14); }
-.callCard.hasOwn { border-color: color-mix(in srgb, var(--a2-accent, #8fc2ff) 45%, transparent); }
-.call { display: grid; grid-template-columns: auto 1fr auto; gap: 3px 9px; align-items: start; cursor: pointer; }
-.call input { margin-top: 3px; }
-.call .what { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
-.call .act { color: var(--a2-accent, #8fc2ff); font-weight: 650; }
-.call .said { font-weight: 500; }
-.call .line { font-size: 14px; font-style: italic; color: rgba(233, 240, 248, 0.72); }
-.call .mine { font-size: 14px; font-weight: 600; color: #fff; }
-.call .mine[hidden] { display: none; }
-/* Replaced by the player's own words: the default stays readable, dimmed. */
-.callCard.hasOwn .act, .callCard.hasOwn .said { color: rgba(233, 240, 248, 0.72); font-weight: 600; }
-.call .tags { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 4px; }
-.tag {
-  font-size: 12.5px;
-  line-height: 20px;
-  padding: 0 8px;
+/* Settings */
+:root { --accent: var(--a2-accent, #8fc2ff); --muted: #b5c1cf; --border: rgba(233, 240, 248, 0.15); }
+html, body { font-size: 13px; }
+body { padding: 8px 10px 12px; }
+[hidden] { display: none !important; }
+.top { grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); gap: 4px 14px; }
+.top .switch, .audioStatus { min-height: 31px; }
+.top .switch:first-child { font-weight: 650; }
+.audioStatus { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.audioState { color: var(--muted); overflow-wrap: anywhere; }
+.switch input {
+  appearance: none;
+  width: 30px;
+  height: 17px;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  color: rgba(233, 240, 248, 0.7);
-}
-.tag[hidden] { display: none; }
-.tag.isOffTag { background: rgba(255, 140, 120, 0.18); color: #ffb4a6; font-weight: 600; }
-.tag.isCall { background: color-mix(in srgb, var(--a2-accent, #8fc2ff) 20%, transparent); color: var(--a2-accent, #8fc2ff); }
-.guideInstruction { font-size: 14px; color: var(--a2-accent, #8fc2ff); overflow-wrap: anywhere; }
-.scopeTag { white-space: normal; overflow-wrap: anywhere; }
-.pen {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(233, 240, 248, 0.8);
-  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.12);
   cursor: pointer;
 }
-.call .buttons { display: flex; gap: 6px; }
-.pen.play { color: var(--a2-accent, #8fc2ff); }
-.pen:hover, .pen.isOpen { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.16); }
-.pen.isSet { color: var(--a2-accent, #8fc2ff); border-color: color-mix(in srgb, var(--a2-accent, #8fc2ff) 55%, transparent); }
-.pen:focus-visible, .ownBox .clear:focus-visible { outline: 2px solid var(--a2-accent, #8fc2ff); outline-offset: 1px; }
-/* The player's own words for the call: a labelled field under it. */
-/* Label on its own line, so the field keeps the card's width at any
-   menu size. */
-.ownBox {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 4px 8px;
-  margin: 8px 0 2px 27px;
-  padding-top: 7px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+.switch input::before {
+  content: "";
+  display: block;
+  margin: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #e9f0f8;
 }
-.ownBox[hidden] { display: none; }
-.ownLabel { grid-column: 1 / 3; font-size: 14px; font-weight: 600; color: rgba(233, 240, 248, 0.8); }
-.ownBox input[type="text"] {
-  box-sizing: border-box;
+.switch input:checked { background: var(--accent); }
+.switch input:checked::before { margin-left: 15px; background: #101722; }
+@media (forced-colors: active) {
+  .switch input { appearance: auto; }
+  .switch input::before { content: none; }
+}
+.tabs { gap: 0; }
+.tab { flex: 1; min-width: 0; padding: 7px 3px; overflow-wrap: anywhere; }
+.pane { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.pane > .row, .pane > .switch { min-height: 32px; }
+.note { margin: 4px 0; font-size: 0.92em; color: var(--muted); }
+.row select { flex: 0 1 58%; }
+.rangeValue { display: flex; min-width: 0; align-items: center; gap: 6px; }
+.rangeValue input, .row > input[type="range"] { min-width: 0; width: clamp(60px, 24vw, 160px); }
+.rangeValue output { min-width: 4ch; text-align: end; font-variant-numeric: tabular-nums; }
+.btn { padding: 4px 8px; min-height: 28px; }
+.audioTest { margin-top: 4px; }
+.previewPanel {
   min-width: 0;
-  font: inherit;
-  color: inherit;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 6px;
-  padding: 6px 9px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.14);
 }
-.ownBox input[type="text"]:focus { border-color: var(--a2-accent, #8fc2ff); }
-.ownBox .clear {
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  color: inherit;
-  font-size: 18px;
+.previewPanel h2 { margin: 0 4px 5px; font-size: 1em; }
+.previewSurface { display: grid; gap: 7px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); }
+.previewSurface .stack { min-width: 0; padding: 4px; zoom: 0.65; }
+.previewSurface .box { min-width: 0; }
+
+.guideContext, .group, .boss { min-width: 0; border: 1px solid var(--border); border-radius: 7px; }
+.guideContextGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; padding: 0 8px; }
+.guideContextGrid label { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.guideContextGrid select { width: 100%; max-width: 100%; }
+.guideScopeHelp { margin: 6px 8px; }
+summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  min-height: 20px;
   cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
 }
-.ownBox .clear:hover { background: rgba(255, 255, 255, 0.14); }
-.ownHint { grid-column: 1 / 3; margin: 0; font-size: 13.5px; color: rgba(233, 240, 248, 0.6); }
-.waves { display: flex; gap: 8px; align-items: center; margin: 6px 0 0 27px; font-size: 14px; cursor: pointer; }
-/* Off: the Off tag and a dashed edge say it; its words dim a little, still past 4.5:1. */
-.callCard.isOff .what { opacity: 0.8; }
-.callCard.isOff { border-style: dashed; }
-.boss.isOff .calls { opacity: 0.7; }
-/* Notes that say what a setting does, not to be missed. */
-.note.info {
-  margin: 8px 0;
-  padding: 7px 10px;
-  border-left: 3px solid var(--a2-accent, #8fc2ff);
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-right: 2px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+details[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
+summary:hover { background: rgba(255, 255, 255, 0.06); }
+.inline.wide { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 5px; }
+.filter { width: 100%; grid-column: 1 / -1; }
+.mechanicFilter { max-width: 100%; }
+.groups, .calls { display: grid; gap: 5px; }
+.group > summary, .boss > summary { font-weight: 650; }
+.group > h3 { margin: 6px 8px; color: var(--muted); font-size: 0.95em; }
+.boss { margin: 0 4px 4px; }
+.mechanicCount { margin-inline-start: auto; flex: none; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bossHead { display: flex; align-items: center; gap: 6px; padding: 3px 6px; cursor: pointer; overflow-wrap: anywhere; }
+.calls { list-style: none; margin: 0; padding: 4px; }
+.callCard {
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid rgba(233, 240, 248, 0.09);
   border-radius: 6px;
-  background: color-mix(in srgb, var(--a2-accent, #8fc2ff) 9%, transparent);
-  color: rgba(233, 240, 248, 0.85);
+  background: rgba(255, 255, 255, 0.04);
 }
-/* Keyboard focus, on everything, thick enough to find at a glance. */
-:focus-visible { outline: 3px solid var(--a2-accent, #8fc2ff); outline-offset: 2px; border-radius: 4px; }
-input[type="checkbox"]:focus-visible { outline-offset: 3px; }
+.callCard.hasOwn { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.call { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 6px; align-items: start; }
+.call input { margin-top: 2px; }
+.call .what { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.call .act, .call .said, .guideInstruction, .call .mine, .raidInstruction { font-weight: 650; }
+.guideInstruction, .call .mine { color: var(--accent); }
+.call .line, .guideInstruction:not([hidden]) ~ .callFallback, .raidInstruction + .line { color: var(--muted); font-size: 0.91em; }
+.call .line { font-style: italic; }
+.tags, .buttons, .cueTest { grid-column: 2; }
+.tags, .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.tag {
+  min-width: 0;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d2dbe6;
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+.exactTag { color: #a9e6cb; background: rgba(91, 205, 154, 0.13); }
+.prepTag { color: #ffe0a2; background: rgba(224, 167, 64, 0.16); }
+.contextTag { color: #bad8ff; background: rgba(95, 160, 245, 0.17); }
+.testTag { color: #dfcafe; background: rgba(179, 125, 248, 0.16); }
+.isOffTag { color: #ffc0b5; background: rgba(255, 140, 120, 0.18); }
+.boss.isOff > summary, .callCard.isOff .what { color: var(--muted); }
+.callCard.isOff { border-style: dashed; }
+.advanced { margin: 3px 0 0 24px; }
+.advanced summary { padding: 2px 1px; color: var(--muted); }
+.ownBox { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 6px; }
+.ownLabel, .ownHint { grid-column: 1 / -1; }
+.ownHint { margin: 0; font-size: 0.91em; color: var(--muted); }
+.ownBox input {
+  min-width: 0;
+  padding: 5px;
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.28);
+}
+.clear { min-width: 27px; color: inherit; border: 1px solid var(--border); border-radius: 5px; background: transparent; cursor: pointer; }
+.waves { display: flex; gap: 6px; margin-top: 6px; }
+.callPreview { margin-top: 5px; padding: 4px 7px; border-inline-start: 2px solid var(--accent); overflow-wrap: anywhere; }
+.callPreview:empty { display: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 420px) {
+  .inline.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mechanicFilter { grid-column: 1 / -1; }
+}
+@media (max-width: 260px) {
+  .guideContextGrid, .inline.wide { grid-template-columns: minmax(0, 1fr); }
+}
