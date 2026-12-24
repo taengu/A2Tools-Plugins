@@ -69,7 +69,7 @@ async function page({ deferred = false, systemVoice = false, stored = null } = {
   sandbox.BossLogic = sandbox.window.BossLogic;
   sandbox.BossContext = sandbox.window.BossContext;
   sandbox.BossActivation = sandbox.window.BossActivation;
-  vm.runInContext(source("plugin.js") + "\nglobalThis.audioTest = { say, beep, engine, resetLifecycle, prefs: () => prefs };", sandbox);
+  vm.runInContext(source("plugin.js") + "\nglobalThis.audioTest = { clips: CLIPS, clip, say, beep, engine, resetLifecycle, prefs: () => prefs };", sandbox);
   await flush();
   handlers.get("game")({ running: true });
   time += 1;
@@ -223,4 +223,53 @@ test("the reviewed map decoder and context script are declared in the shipped pa
   assert.ok(manifest.permissions.includes("decoder:boss-map"));
   const panel = source("index.html");
   assert.ok(panel.indexOf('src="context.js"') < panel.indexOf('src="plugin.js"'));
+});
+
+test("Nightmare outcome uses the visible recovery line on clip-only systems and obeys reset", async () => {
+  const h = await page({ deferred: true });
+  const key = "use:1600400:sealed-sura";
+  h.engine.preview(key);
+  assert.equal(h.engine.items()[0].text, "Sura has regained its strength.");
+  assert.equal(h.clip(h.engine.items()[0].text).en, "Damn it, it regained its strength!");
+  assert.equal(h.pending.length, 1);
+  await h.reset("manual-reset");
+  await h.resolveDecodes();
+  assert.equal(h.started.length, 0);
+  h.engine.preview(key);
+  await h.resolveDecodes();
+  assert.equal(h.started.length, 1);
+  await h.reset("disable");
+  assert.equal(h.started[0].stopped, true);
+});
+
+test("Nightmare keeps the selected built-in recovery clip when system voices exist", async () => {
+  const h = await page({ systemVoice: true, stored: { voiceName: "kokoro" } });
+  h.engine.preview("use:1600400:sealed-sura");
+  await flush();
+  assert.equal(h.clip(h.engine.items()[0].text).en, "Damn it, it regained its strength!");
+  assert.equal(h.utterances.length, 0);
+  assert.equal(h.started.length, 1);
+  assert.equal(h.prefs().voiceName, "kokoro");
+});
+
+test("Nightmare falls back to speech when the recording is absent and preserves custom text", async () => {
+  const key = "use:1600400:sealed-sura";
+  const h = await page({ systemVoice: true, stored: { voiceName: "kokoro" } });
+  delete h.clips["Damn it, it regained its strength!"];
+  h.engine.preview(key);
+  h.prefs().custom[key] = "My recovery reminder";
+  h.engine.preview(key);
+  await flush();
+  assert.deepEqual(h.utterances.map(u => u.text), ["Sura has regained its strength.", "My recovery reminder"]);
+  assert.equal(h.started.length, 0);
+});
+
+test("Nightmare respects mute for both providers and retains the visible summary", async () => {
+  for (const voiceName of ["local", "kokoro"]) {
+    const h = await page({ systemVoice: true, stored: { voiceName, volume: 0 } });
+    h.engine.preview("use:1600400:sealed-sura");
+    await flush();
+    assert.equal(h.engine.items()[0].text, "Sura has regained its strength.");
+    assert.equal(h.utterances.length + h.started.length, 0);
+  }
 });
