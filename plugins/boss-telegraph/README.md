@@ -52,7 +52,15 @@ All decoders are in `manifest.json`, none with `"self"`: a boss's casts and buff
 
 A boss's lines aren't in its traffic: the client plays them itself from its NpcBehaviorCase table (`Casting <skill>`, `SkillUse <skill>`, `Abnormal <id>`). So the plugin hears the trigger and says the line the game shows for it. An entity is remembered (for half an hour) only once it casts one of a boss's own skills, to tell which boss got a buff any monster can get (Frenzy, Stagger). Events more than 3 s old (queued while the window was shut) are not spoken. Nothing is sent anywhere: no network, settings in the meter's storage.
 
-Map loads and game-process transitions clear encounter observations, phases, sign sequences, pending previews and queued audio. Explicit guide settings are preserved. Disabling Callouts cancels pending audio. Region, activity, stage, HP percentage and assignments are not automatically detected; exact map metadata can supply difficulty.
+Map loads and game-process transitions clear encounter observations, phases, sign sequences, pending previews and queued audio. Explicit guide settings are preserved. Disabling Callouts cancels pending audio. Exact map metadata can supply difficulty. Region, activity and stage remain explicit guide choices.
+
+Meters that support `encounterBoss` supply a permissioned snapshot of their tracked boss. Boss Callouts matches fresh Nightmare snapshots to the event's runtime entity and resolves catalog Levels 1 to 10 to their shared boss definitions. Casts and skill uses still drive the existing dialogue callouts. HP changes alone produce no announcements. Older meters continue to use the existing dialogue triggers.
+
+## Kaisinel beam callout
+
+User-confirmed in Global Season 2 Level 1. The call uses cast `1607060` and a fresh encounter snapshot for the same caster with NPC code `2980130`. HP and stagger do not gate the call. Levels 2 through 10 await evidence of equivalent trigger behavior. Cast `1607110` and skills `1607150` and `1607090` remain research candidates. The shorter Kokoro clip is prepared when the matching boss is tracked. Live cast-to-audio latency is unmeasured.
+
+The [encounter boss permission](../../CONTRIBUTING.md#encounter-boss-state) requires a published Meter with the encounter boss SDK. The visible cast is defined in [the scoped cue](nightmare.js), matched to the caster's current spawn in [the callout engine](logic.js), and covered by the [scope integration tests](../../tests/boss-telegraph-scope-integration.test.mjs).
 
 ## Data
 

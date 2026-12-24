@@ -29,6 +29,26 @@
   const ORDER_SHOW_MS = 12000; // the order stays up while it plays out
   const ORDER_VOICE_GAP_MS = 2500; // let the roughly two-second sign cadence finish
 
+  // Each Nightmare NPC code family spans ten levels. See the plugin README
+  // for the narrower, verified scope of the Kaisinel beam cue.
+  const NIGHTMARE_LEVEL_ONE = new Map([
+    [2980010, "sealed-sura"],
+    [2980040, "gatekeeper-pinopi"],
+    [2980070, "sharp-aulak"],
+    [2980120, "mutated-ulgorn"],
+    [2980130, "kaisinel-s-illusion"],
+    [2980140, "enraged-reda"],
+    [2980150, "furious-feruk"],
+    [2980160, "soulreaper-rathman"],
+    [2980170, "fortress-guardian-notun"],
+    [2980180, "warden-santras"],
+    [2980210, "mutated-gerod"],
+    [2980220, "zikel-s-apparition"],
+    [2980240, "fafnir-s-poison-blood"],
+    [2980250, "wraith-giselle"],
+  ]);
+  const NIGHTMARE_BOSSES = new Set(NIGHTMARE_LEVEL_ONE.values());
+
   function create(data, hooks) {
     const D = data;
     const byTrigger = new Map(); // "cast:id" -> [call]
@@ -42,7 +62,7 @@
         if (!byPhase.has(c.phase.a)) byPhase.set(c.phase.a, []);
         byPhase.get(c.phase.a).push(c);
       }
-      if (c.t !== "abnormal") addSkill(c.id, c.b);
+      if (c.t !== "abnormal" && !c.npcCodes) addSkill(c.id, c.b);
     }
     for (const [b, x] of Object.entries(D.bosses)) for (const s of x.s || []) addSkill(s, b);
     function addSkill(s, b) {
@@ -51,7 +71,7 @@
     }
 
     const entities = new Map(); // entity -> { boss: Set, at }
-    const recent = new Map(); // "entity:t:id" -> at
+    const recent = new Map(); // "entity:t:id" -> recent event timestamps
     const phases = new Map(); // "entity:instance" -> { call, end, item }
     const waveFrom = new Map(); // "entity:skill" -> { call, at, last }
     const lastCall = new Map(); // "entity:call.k" -> at
@@ -59,6 +79,8 @@
     const previewTimers = new Set();
     let generation = 0;
     let resetAt = -Infinity;
+    let bossStateAt = -Infinity;
+    let bossState = null;
     let items = []; // on the widget: { id, kind, text, sub, end, until }
     let seq = 0;
 
@@ -82,6 +104,35 @@
       return p.enabled !== false && !(p.offBoss || {})[c.b] && !(p.offCall || {})[c.k];
     };
     const wavesOn = (c) => c.waves && (prefs().waves || {})[c.k] !== false;
+
+    function clearEncounterBoss(at = now()) {
+      bossStateAt = Math.max(bossStateAt, at);
+      bossState = null;
+    }
+
+    function encounterBoss(sample) {
+      // The SDK orders clears with snapshots. Keep the last sample time so
+      // a newer sample already queued behind a clear can still be accepted.
+      if (sample === null) {
+        bossState = null;
+        return;
+      }
+      if (!sample || !fresh(sample.at) || sample.at <= bossStateAt) return;
+      bossStateAt = sample.at;
+      const { encounterId, entityId, npcCode, at } = sample;
+      const boss = validId(npcCode) && NIGHTMARE_LEVEL_ONE.get(npcCode - npcCode % 10);
+      const sameSpawn = bossState && bossState.encounterId === encounterId &&
+        bossState.entityId === entityId && bossState.npcCode === npcCode;
+      bossState = boss && validId(encounterId) && validId(entityId) ? {
+        encounterId, entityId, npcCode, boss, at,
+        since: sameSpawn ? bossState.since : at,
+      } : null;
+    }
+
+    function encounterBossFor(entity, at = now()) {
+      return bossState?.entityId === entity && bossState.since <= at && fresh(bossState.at)
+        ? { ...bossState } : null;
+    }
 
     function learn(entity, skill, at) {
       const b = skillBoss.get(skill);
@@ -213,13 +264,29 @@
       if (t !== "abnormal") learn(entity, skill, at);
       const list = byTrigger.get(`${t}:${skill}`);
       if (!list) return;
-      const c = pick(list, entity);
+      // The encounter feed follows the meter's target. Only a snapshot for
+      // this caster can rule out a conflicting Nightmare cue. HP movement
+      // does not establish that a mechanic actually happened.
+      const tracked = encounterBossFor(entity, at);
+      const candidates = list.filter((c) => {
+        if (c.npcCodes && (prefs().guideRegion !== c.region || !c.npcCodes.includes(tracked?.npcCode))) return false;
+        return !tracked || c.b === tracked.boss || !NIGHTMARE_BOSSES.has(c.b);
+      });
+      const c = (tracked && candidates.find((c) => c.b === tracked.boss)) || pick(candidates, entity);
       if (!c || !on(c)) return;
-      const key = `${entity}:${t}:${skill}`;
-      const last = recent.get(key);
-      recent.set(key, at);
-      if (recent.size > 300) for (const [k, v] of recent) if (at - v > 60_000) recent.delete(k);
-      if (last != null && at - last < REPEAT_MS) return;
+      const key = c.npcCodes
+        ? `${tracked.encounterId}:${entity}:${t}:${skill}`
+        : `${entity}:${t}:${skill}`;
+      const cutoff = now() - STALE_MS - REPEAT_MS;
+      const times = (recent.get(key) || []).filter((stamp) => stamp >= cutoff);
+      const duplicate = times.some((stamp) => Math.abs(at - stamp) < REPEAT_MS);
+      recent.set(key, [...times, at]);
+      if (recent.size > 300) {
+        for (const [k, stamps] of recent) {
+          if (stamps.every((stamp) => stamp < cutoff)) recent.delete(k);
+        }
+      }
+      if (duplicate) return;
       // Shared skills and reused entity IDs cannot safely establish which
       // boss-specific action to take. Keep their live advisory neutral; the
       // explicitly selected per-boss preview can still demonstrate its call.
@@ -360,6 +427,9 @@
 
     return {
       preview,
+      encounterBoss,
+      encounterBossFor,
+      clearEncounterBoss,
       cast: (d, at) => trigger("cast", d, at),
       use: (d, at) => trigger("use", d, at),
       wave,
