@@ -12191,6 +12191,77 @@
       "scopeNote": "KR Submerged Life Temple stages 1–4 collective authored guide, with stage 2 separately illustrated; numeric suffix tier mapping unverified."
     },
     {
+      "k": "cast:1804850:deep-sea-pydeon",
+      "bossKey": "deep-sea-pydeon",
+      "t": "cast",
+      "id": 1804850,
+      "source": {
+        "field": "line",
+        "en": "Be swallowed by the tide!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-f5a2b5fa079aaee6",
+      "text": {
+        "en": "Jump the waves while strafing sideways",
+        "ko": "옆으로 이동하며 파도를 점프로 넘으세요",
+        "ja": "横に移動しながら波をジャンプ",
+        "de": "Spring über die Wellen und lauf seitwärts",
+        "fr": "Sautez les vagues en vous décalant",
+        "es": "Salta las olas moviéndote de lado",
+        "pt": "Pule as ondas andando de lado",
+        "ru": "Прыгайте через волны, смещаясь вбок",
+        "zh-Hant": "橫向移動並跳過波浪",
+        "zh-Hans": "横向移动并跳过波浪"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          1,
+          2,
+          3
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "client-export",
+          "build": "2026-12-16 Global client",
+          "support": "bosses.js at 34b8f1a pairs this exact Pydeon cast ID with the guarded dialogue."
+        },
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "date": "2026-12-18",
+          "support": "The Global walkthrough ties the tide cue to consecutive jumps while moving sideways."
+        },
+        {
+          "kind": "guide-transcript",
+          "url": "https://www.youtube.com/watch?v=0OREqYOJQvM&t=178s",
+          "support": "User-provided transcript, 02:58–03:23. The tide cue precedes consecutive waves, personal AoEs and water projectiles. Extra distance gives more reaction time between waves."
+        }
+      ],
+      "review": {
+        "phase": "BC10",
+        "decision": "approve_scoped",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      },
+      "scopeNote": "Global guide stages 1–3 use player-facing numbering. Advice requires the exact cast; per-stage ID occurrence is unverified."
+    },
+    {
       "k": "cast:1804853:deep-sea-pydeon",
       "bossKey": "deep-sea-pydeon",
       "t": "cast",
@@ -12284,6 +12355,77 @@
         "liveVerified": false
       },
       "scopeNote": "KR Submerged Life Temple stages 1–4 collective authored guide, with stage 2 separately illustrated; numeric suffix tier mapping unverified."
+    },
+    {
+      "k": "cast:1804853:deep-sea-pydeon",
+      "bossKey": "deep-sea-pydeon",
+      "t": "cast",
+      "id": 1804853,
+      "source": {
+        "field": "line",
+        "en": "Be swallowed by the tide!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-f5a2b5fa079aaee6",
+      "text": {
+        "en": "Jump the waves while strafing sideways",
+        "ko": "옆으로 이동하며 파도를 점프로 넘으세요",
+        "ja": "横に移動しながら波をジャンプ",
+        "de": "Spring über die Wellen und lauf seitwärts",
+        "fr": "Sautez les vagues en vous décalant",
+        "es": "Salta las olas moviéndote de lado",
+        "pt": "Pule as ondas andando de lado",
+        "ru": "Прыгайте через волны, смещаясь вбок",
+        "zh-Hant": "橫向移動並跳過波浪",
+        "zh-Hans": "横向移动并跳过波浪"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          1,
+          2,
+          3
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "client-export",
+          "build": "2026-12-16 Global client",
+          "support": "bosses.js at 34b8f1a pairs this exact Pydeon cast ID with the guarded dialogue."
+        },
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "date": "2026-12-18",
+          "support": "The Global walkthrough ties the tide cue to consecutive jumps while moving sideways."
+        },
+        {
+          "kind": "guide-transcript",
+          "url": "https://www.youtube.com/watch?v=0OREqYOJQvM&t=178s",
+          "support": "User-provided transcript, 02:58–03:23. The tide cue precedes consecutive waves, personal AoEs and water projectiles. Extra distance gives more reaction time between waves."
+        }
+      ],
+      "review": {
+        "phase": "BC10",
+        "decision": "approve_scoped",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      },
+      "scopeNote": "Global guide stages 1–3 use player-facing numbering. Advice requires the exact cast; per-stage ID occurrence is unverified."
     },
     {
       "k": "cast:1804880:deep-sea-pydeon",
@@ -12471,10 +12613,247 @@
       "scopeNote": "KR Submerged Life Temple stages 1–4 collective authored guide, with stage 2 separately illustrated; numeric suffix tier mapping unverified."
     },
     {
+      "k": "cast:1804890:deep-sea-pydeon",
+      "bossKey": "deep-sea-pydeon",
+      "t": "cast",
+      "id": 1804890,
+      "source": {
+        "field": "line",
+        "en": "Feel the might of the Spirits!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-4c2517465da8af33",
+      "text": {
+        "en": "Stand behind the blue stone",
+        "ko": "파란 정령석 뒤에 서세요",
+        "ja": "青い石の後ろに立って",
+        "de": "Stell dich hinter den blauen Stein",
+        "fr": "Placez-vous derrière la pierre bleue",
+        "es": "Ponte detrás de la piedra azul",
+        "pt": "Fique atrás da pedra azul",
+        "ru": "Встаньте за синий камень",
+        "zh-Hant": "站到藍色石頭後方",
+        "zh-Hans": "站到蓝色石头后方"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          1,
+          2,
+          3
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "client-export",
+          "build": "2026-12-16 Global client",
+          "support": "bosses.js at 34b8f1a pairs this exact Pydeon cast ID with the guarded dialogue."
+        },
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "date": "2026-12-18",
+          "support": "The Global walkthrough ties the spirits cue to the safe sector behind the blue stone after it stops."
+        },
+        {
+          "kind": "guide-transcript",
+          "url": "https://www.youtube.com/watch?v=0OREqYOJQvM&t=134s",
+          "support": "User-provided transcript, 02:14–02:37. The exact Spirits cue precedes four rocks and the instruction to follow the lone non-glowing rock. This matches the blue-stone guide's single safe sector under the same cue."
+        }
+      ],
+      "review": {
+        "phase": "BC10",
+        "decision": "approve_scoped",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      },
+      "scopeNote": "Global guide stages 1–3 use player-facing numbering. Advice requires the exact cast; per-stage ID occurrence is unverified."
+    },
+    {
       "k": "cast:1804891:deep-sea-pydeon",
       "bossKey": "deep-sea-pydeon",
       "t": "cast",
       "id": 1804891,
+      "source": {
+        "field": "line",
+        "en": "Feel the might of the Spirits!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-4c2517465da8af33",
+      "text": {
+        "en": "Stand behind the blue stone",
+        "ko": "파란 정령석 뒤에 서세요",
+        "ja": "青い石の後ろに立って",
+        "de": "Stell dich hinter den blauen Stein",
+        "fr": "Placez-vous derrière la pierre bleue",
+        "es": "Ponte detrás de la piedra azul",
+        "pt": "Fique atrás da pedra azul",
+        "ru": "Встаньте за синий камень",
+        "zh-Hant": "站到藍色石頭後方",
+        "zh-Hans": "站到蓝色石头后方"
+      },
+      "scope": {
+        "regions": [
+          "KR"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://m.gamechosun.co.kr/news/view.php?from=focus&no=220392",
+          "date": "2026-02-26",
+          "support": "Shared quote only; numeric direction/tier/phase variant unverified."
+        },
+        {
+          "url": "https://m.inven.co.kr/webzine/wznews.php?idx=313974&site=aion2",
+          "date": "2026-02-27",
+          "support": "Shared quote only; numeric direction/tier/phase variant unverified."
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.inven.co.kr/webzine/news/?news=313974&site=aion2",
+          "date": "2026-11-24",
+          "support": "Same spirit-stone pattern as 1804890."
+        },
+        {
+          "kind": "guide",
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=106609",
+          "date": "2026-11-24"
+        }
+      ],
+      "review": {
+        "proposalSha256": "f6f4ea19a2e84f581bb4be7e439106edfbe02071d389ab8386842e64adecf111",
+        "reviewSha256": "100843e92f79b5fb30daafe031e3072daed85fe9898cafd989b3ec6610d2aa3b",
+        "bundleSha256": "dc520ec5ef5cd793d21111b84baa329dcb8926eedf46f919c65f21553e62d15c",
+        "decision": "approved",
+        "reviewInputDigestChecks": [
+          {
+            "field": "inputSha256",
+            "reviewedSha256": "f6f4ea19a2e84f581bb4be7e439106edfbe02071d389ab8386842e64adecf111",
+            "matches": true
+          }
+        ],
+        "scopeNarrowing": "Existing explicit KR scope retained; any other region removed from this entry.",
+        "approvalAppliesToOriginalProposal": true,
+        "rewrite": {
+          "date": "2026-11-24",
+          "basis": "boss guide research",
+          "confidence": "high",
+          "previousVerification": "guide-exact",
+          "previousEn": "Find the blue spirit stone and shelter behind it.",
+          "scopeFilledForGuide": false
+        }
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "sourceKind": "independently-reviewed-exact-guide",
+        "region": "KR",
+        "liveVerified": false
+      },
+      "scopeNote": "KR Submerged Life Temple stages 1–4 collective authored guide, with stage 2 separately illustrated; numeric suffix tier mapping unverified."
+    },
+    {
+      "k": "cast:1804891:deep-sea-pydeon",
+      "bossKey": "deep-sea-pydeon",
+      "t": "cast",
+      "id": 1804891,
+      "source": {
+        "field": "line",
+        "en": "Feel the might of the Spirits!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-4c2517465da8af33",
+      "text": {
+        "en": "Stand behind the blue stone",
+        "ko": "파란 정령석 뒤에 서세요",
+        "ja": "青い石の後ろに立って",
+        "de": "Stell dich hinter den blauen Stein",
+        "fr": "Placez-vous derrière la pierre bleue",
+        "es": "Ponte detrás de la piedra azul",
+        "pt": "Fique atrás da pedra azul",
+        "ru": "Встаньте за синий камень",
+        "zh-Hant": "站到藍色石頭後方",
+        "zh-Hans": "站到蓝色石头后方"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          1,
+          2,
+          3
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "client-export",
+          "build": "2026-12-16 Global client",
+          "support": "bosses.js at 34b8f1a pairs this exact Pydeon cast ID with the guarded dialogue."
+        },
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "date": "2026-12-18",
+          "support": "The Global walkthrough ties the spirits cue to the safe sector behind the blue stone after it stops."
+        },
+        {
+          "kind": "guide-transcript",
+          "url": "https://www.youtube.com/watch?v=0OREqYOJQvM&t=134s",
+          "support": "User-provided transcript, 02:14–02:37. The exact Spirits cue precedes four rocks and the instruction to follow the lone non-glowing rock. This matches the blue-stone guide's single safe sector under the same cue."
+        }
+      ],
+      "review": {
+        "phase": "BC10",
+        "decision": "approve_scoped",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      },
+      "scopeNote": "Global guide stages 1–3 use player-facing numbering. Advice requires the exact cast; per-stage ID occurrence is unverified."
+    },
+    {
+      "k": "cast:1804892:deep-sea-pydeon",
+      "bossKey": "deep-sea-pydeon",
+      "t": "cast",
+      "id": 1804892,
       "source": {
         "field": "line",
         "en": "Feel the might of the Spirits!"
@@ -12592,7 +12971,7 @@
       },
       "scope": {
         "regions": [
-          "KR"
+          "Global"
         ],
         "categories": [
           "transcendence"
@@ -12601,64 +12980,40 @@
         "stages": [
           1,
           2,
-          3,
-          4
+          3
         ]
       },
+      "requireContext": true,
       "evidence": [
         {
-          "url": "https://m.gamechosun.co.kr/news/view.php?from=focus&no=220392",
-          "date": "2026-02-26",
-          "support": "Shared quote only; numeric direction/tier/phase variant unverified."
-        },
-        {
-          "url": "https://m.inven.co.kr/webzine/wznews.php?idx=313974&site=aion2",
-          "date": "2026-02-27",
-          "support": "Shared quote only; numeric direction/tier/phase variant unverified."
+          "kind": "client-export",
+          "build": "2026-12-16 Global client",
+          "support": "bosses.js at 34b8f1a pairs this exact Pydeon cast ID with the guarded dialogue."
         },
         {
           "kind": "guide",
-          "url": "https://www.inven.co.kr/webzine/news/?news=313974&site=aion2",
-          "date": "2026-11-24",
-          "support": "Same spirit-stone pattern as 1804890."
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "date": "2026-12-18",
+          "support": "The Global walkthrough ties the spirits cue to the safe sector behind the blue stone after it stops."
         },
         {
-          "kind": "guide",
-          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=106609",
-          "date": "2026-11-24"
+          "kind": "guide-transcript",
+          "url": "https://www.youtube.com/watch?v=0OREqYOJQvM&t=134s",
+          "support": "User-provided transcript, 02:14–02:37. The exact Spirits cue precedes four rocks and the instruction to follow the lone non-glowing rock. This matches the blue-stone guide's single safe sector under the same cue."
         }
       ],
       "review": {
-        "proposalSha256": "f6f4ea19a2e84f581bb4be7e439106edfbe02071d389ab8386842e64adecf111",
-        "reviewSha256": "100843e92f79b5fb30daafe031e3072daed85fe9898cafd989b3ec6610d2aa3b",
-        "bundleSha256": "dc520ec5ef5cd793d21111b84baa329dcb8926eedf46f919c65f21553e62d15c",
-        "decision": "approved",
-        "reviewInputDigestChecks": [
-          {
-            "field": "inputSha256",
-            "reviewedSha256": "f6f4ea19a2e84f581bb4be7e439106edfbe02071d389ab8386842e64adecf111",
-            "matches": true
-          }
-        ],
-        "scopeNarrowing": "Existing explicit KR scope retained; any other region removed from this entry.",
-        "approvalAppliesToOriginalProposal": true,
-        "rewrite": {
-          "date": "2026-11-24",
-          "basis": "boss guide research",
-          "confidence": "high",
-          "previousVerification": "guide-exact",
-          "previousEn": "Find the blue spirit stone and shelter behind it.",
-          "scopeFilledForGuide": false
-        }
+        "phase": "BC10",
+        "decision": "approve_scoped",
+        "liveVerified": false
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
-        "sourceKind": "independently-reviewed-exact-guide",
-        "region": "KR",
+        "region": "Global",
         "liveVerified": false
       },
-      "scopeNote": "KR Submerged Life Temple stages 1–4 collective authored guide, with stage 2 separately illustrated; numeric suffix tier mapping unverified."
+      "scopeNote": "Global guide stages 1–3 use player-facing numbering. Advice requires the exact cast; per-stage ID occurrence is unverified."
     },
     {
       "k": "cast:1804893:deep-sea-pydeon",
@@ -12754,6 +13109,77 @@
         "liveVerified": false
       },
       "scopeNote": "KR Submerged Life Temple stages 1–4 collective authored guide, with stage 2 separately illustrated; numeric suffix tier mapping unverified."
+    },
+    {
+      "k": "cast:1804893:deep-sea-pydeon",
+      "bossKey": "deep-sea-pydeon",
+      "t": "cast",
+      "id": 1804893,
+      "source": {
+        "field": "line",
+        "en": "Feel the might of the Spirits!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-4c2517465da8af33",
+      "text": {
+        "en": "Stand behind the blue stone",
+        "ko": "파란 정령석 뒤에 서세요",
+        "ja": "青い石の後ろに立って",
+        "de": "Stell dich hinter den blauen Stein",
+        "fr": "Placez-vous derrière la pierre bleue",
+        "es": "Ponte detrás de la piedra azul",
+        "pt": "Fique atrás da pedra azul",
+        "ru": "Встаньте за синий камень",
+        "zh-Hant": "站到藍色石頭後方",
+        "zh-Hans": "站到蓝色石头后方"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          1,
+          2,
+          3
+        ]
+      },
+      "requireContext": true,
+      "evidence": [
+        {
+          "kind": "client-export",
+          "build": "2026-12-16 Global client",
+          "support": "bosses.js at 34b8f1a pairs this exact Pydeon cast ID with the guarded dialogue."
+        },
+        {
+          "kind": "guide",
+          "url": "https://etalongame.com/en/aion-2-submerged-life-temple/",
+          "date": "2026-12-18",
+          "support": "The Global walkthrough ties the spirits cue to the safe sector behind the blue stone after it stops."
+        },
+        {
+          "kind": "guide-transcript",
+          "url": "https://www.youtube.com/watch?v=0OREqYOJQvM&t=134s",
+          "support": "User-provided transcript, 02:14–02:37. The exact Spirits cue precedes four rocks and the instruction to follow the lone non-glowing rock. This matches the blue-stone guide's single safe sector under the same cue."
+        }
+      ],
+      "review": {
+        "phase": "BC10",
+        "decision": "approve_scoped",
+        "liveVerified": false
+      },
+      "provenance": {
+        "language": "en",
+        "sourceField": "line",
+        "region": "Global",
+        "liveVerified": false
+      },
+      "scopeNote": "Global guide stages 1–3 use player-facing numbering. Advice requires the exact cast; per-stage ID occurrence is unverified."
     },
     {
       "k": "use:1804640:singing-ellyde",
