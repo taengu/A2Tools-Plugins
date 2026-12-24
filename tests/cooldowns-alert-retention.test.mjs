@@ -22,3 +22,33 @@ test("expired dedupe entries cannot evict an active buff warning", () => {
   tick();
   assert.equal(vm.runInContext("alerted.size", ctx), 0);
 });
+
+test("skill and buff sound choices preserve legacy defaults and global mute", () => {
+  const now = 10_000;
+  const sounds = [], voices = [];
+  const skills = { 1: { sound: true }, 2: { sound: "bell" }, 3: { sound: false, voice: true } };
+  const buffs = { 4: { sound: "sonar" }, 5: { sound: true }, 6: {}, 7: { sound: "unknown" }, 8: { sound: "off" } };
+  const prefs = { lead: 3, sound: "chime", volume: 100 };
+  const ctx = vm.createContext({
+    Date: { now: () => now }, prefs, mine: { skills, buffs }, SOUND_ORDER: ["chime", "bell", "sonar"],
+    live: {
+      cd: new Map(Object.keys(skills).map((id) => [id, { end: now }])),
+      buffs: new Map(Object.keys(buffs).map((id) => [id, { a: id, start: 1000, end: now + 2000 }])),
+    },
+    probe: { on: false }, SKILLS: new Map(), skillName: (id) => id,
+    playSound: (name) => sounds.push(name), speak: (name) => voices.push(name),
+    checkAway() {}, changed() {}, setInterval() {},
+  });
+  const ding = source.slice(source.indexOf("const ding ="), source.indexOf(";", source.indexOf("const ding =")) + 1);
+  vm.runInContext(`${ding}
+${alerts}
+checkAlerts();`, ctx);
+  assert.deepEqual(sounds, ["chime", "bell", "sonar", "chime"]);
+  assert.deepEqual(voices, ["3"]);
+  prefs.sound = "off";
+  vm.runInContext('ding("bell")', ctx);
+  prefs.sound = "chime";
+  prefs.volume = 0;
+  vm.runInContext('ding("bell")', ctx);
+  assert.equal(sounds.length, 4);
+});
