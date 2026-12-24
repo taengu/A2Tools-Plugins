@@ -88,6 +88,32 @@ def _validate_scope(entry, location):
         raise ValueError(f"{location}: ranked categories require explicit stages")
 
 
+def _validate_wording(entry, location):
+    text = entry.get("text")
+    if not isinstance(text, dict) or set(text) != LANGS or any(not isinstance(s, str) or not s.strip() for s in text.values()):
+        raise ValueError(f"{location}: mechanic text must have ten non-empty locales")
+    if len(text["en"]) > 100:
+        raise ValueError(f"{location}: English instruction exceeds 100 characters")
+    if type(entry.get("informational", False)) is not bool:
+        raise ValueError(f"{location}: informational must be boolean")
+
+
+def _validate_scoped_text(entry, location):
+    """A narrower wording inherits the exact tuple, source and review."""
+    variant = entry["scopedText"]
+    if (not isinstance(variant, dict) or set(variant) - {"actionId", "text", "scope", "informational"}
+            or not isinstance(variant.get("actionId"), str) or not variant["actionId"].strip()):
+        raise ValueError(f"{location}: invalid scopedText")
+    _validate_wording(variant, location)
+    _validate_scope({**entry, "scope": variant.get("scope")}, location)
+    parent, scope = entry["scope"], variant["scope"]
+    if parent.get("universal") or scope.get("universal"):
+        raise ValueError(f"{location}: scopedText requires explicit regions")
+    for key in ("regions", "categories", "difficulties", "stages"):
+        if parent[key] and (not scope[key] or not set(scope[key]).issubset(parent[key])):
+            raise ValueError(f"{location}: scopedText widens {key}")
+
+
 def validate_mechanics(source, data):
     """Return a full copy of validated source, preserving review and provenance."""
     if not isinstance(source, dict) or type(source.get("schemaVersion")) is not int or source["schemaVersion"] != 1:
@@ -143,11 +169,9 @@ def validate_mechanics(source, data):
             if (type(index) is not int or index < 0 or index >= len(data["texts"])
                     or data["texts"][index].get("en") != original["en"]):
                 raise ValueError(f"{location}: source {field}/en changed or missing; review before rebuilding")
-        text = entry.get("text")
-        if not isinstance(text, dict) or set(text) != LANGS or any(not isinstance(s, str) or not s.strip() for s in text.values()):
-            raise ValueError(f"{location}: mechanic text must have ten non-empty locales")
-        if len(text["en"]) > 100:
-            raise ValueError(f"{location}: English instruction exceeds 100 characters")
+        _validate_wording(entry, location)
+        if type(entry.get("requireContext", False)) is not bool:
+            raise ValueError(f"{location}: requireContext must be boolean")
         if not isinstance(entry.get("verification"), str) or entry["verification"] not in {"game-explicit", "guide-exact"}:
             raise ValueError(f"{location}: unsupported verification")
         if type(entry.get("enabled")) is not bool or type(entry.get("referenceOnly")) is not bool:
@@ -160,6 +184,8 @@ def validate_mechanics(source, data):
             raise ValueError(f"{location}: review metadata is required")
         _reject_flags(entry, location)
         _validate_scope(entry, location)
+        if "scopedText" in entry:
+            _validate_scoped_text(entry, location)
     for trigger, entries in seen.items():
         if len(entries) < 2:
             continue

@@ -279,11 +279,17 @@ test("system speech reads localized instructions and custom wording still uses s
   const p = await page({ voiceName: "kokoro", custom: { "thamon-violet": "My custom direction" } }, true);
   p.engine.preview("thamon-violet");
   assert.equal(p.spoken[0].text, "My custom direction");
-  const q = await page({ guideRegion: "Global" }, true); q.handlers.get("language")("fr");
+  const unknown = await page({ guideRegion: "Global" }, true);
+  unknown.handlers.get("language")("fr");
+  unknown.engine.preview("cast:1800050:ultimate-berk");
+  assert.equal(unknown.spoken[0].text, ACTIONS.watch.fr);
+
+  const q = await page({ guideRegion: "Global", guideCategory: "conquest", guideDifficulty: "hard" }, true);
+  q.handlers.get("language")("fr");
   q.engine.preview("cast:1800050:ultimate-berk");
   const registryContext = vm.createContext({ window: {} }); vm.runInContext(source("mechanics.js"), registryContext);
   const instruction = registryContext.window.BOSS_MECHANICS.entries.find((entry) => entry.k === "cast:1800050:ultimate-berk" && entry.scope.regions.includes("Global"));
-  assert.equal(q.spoken[0].text, instruction.text.fr);
+  assert.equal(q.spoken[0].text, instruction.scopedText.text.fr);
 });
 
 test("new UI/action/release text covers all ten locales, release notes respect 300 characters", () => {

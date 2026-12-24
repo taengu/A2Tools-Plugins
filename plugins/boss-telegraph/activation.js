@@ -26,6 +26,7 @@
     let validData = object(data) && Array.isArray(data.entries);
     try { if (validData) entries = copy(data.entries); } catch (_) { validData = false; }
     const indexed = new Map(), triggerBosses = new Map(), triggerTexts = new Map();
+    const statusTexts = new Map();
     for (const entry of entries) {
       if (!object(entry)) continue;
       const key = tuple({ k: entry.k, b: entry.bossKey, t: entry.t, id: entry.id });
@@ -37,6 +38,32 @@
       triggerBosses.get(trigger).add(entry.bossKey);
       if (!triggerTexts.has(trigger)) triggerTexts.set(trigger, new Set());
       triggerTexts.get(trigger).add(JSON.stringify(entry.text));
+      if (entry.scopedText?.informational === true && entry.t === "abnormal") {
+        if (!statusTexts.has(trigger)) statusTexts.set(trigger, new Set());
+        statusTexts.get(trigger).add(JSON.stringify(entry.scopedText.text));
+      }
+    }
+
+    // An override never supplies missing context or broadens its parent.
+    function scopedWording(entry, context) {
+      const variant = entry.scopedText;
+      if (!variant) return entry;
+      if (!object(variant) || !object(variant.scope) || !object(context)
+          || !object(variant.text) || LOCALES.some((locale) => !string(variant.text[locale]))) return null;
+      // A known mismatch rules the override out. Missing facts alone
+      // cannot safely select either the old advice or its replacement.
+      let incomplete = false;
+      for (const [plural, singular] of Object.entries(DIMENSIONS)) {
+        const allowed = variant.scope[plural];
+        if (!Array.isArray(allowed)) return null;
+        if (!allowed.length) continue;
+        const value = normalized(context[singular]);
+        if (value == null) incomplete = true;
+        else if (!allowed.map(normalized).includes(value)) return entry;
+      }
+      if (incomplete) return null;
+      return { ...entry, text: variant.text, actionId: variant.actionId,
+        scope: variant.scope, informational: variant.informational === true };
     }
 
     function resolve(call, context = {}, { preview = false, uncertain = false } = {}) {
@@ -71,6 +98,7 @@
           if (preview === true) return result("preview-region-needed");
           // Region unknown: one text for every region can still be given;
           // two different texts are never chosen between.
+          if (matches.some((variant) => variant.requireContext || variant.scopedText)) return result("unknown-context");
           const first = JSON.stringify(matches[0].text);
           if (matches.some((variant) => JSON.stringify(variant.text) !== first)) return result("unknown-context");
           let tried = result("unknown-context");
@@ -126,6 +154,17 @@
               && !lists.stages.length) return result("unresolved-stage");
         }
       }
+      const wording = scopedWording(entry, context);
+      if (!wording) return result("unknown-context");
+      const overridden = wording !== entry;
+      if (overridden) {
+        for (const plural of Object.keys(DIMENSIONS)) {
+          const narrow = wording.scope[plural].map(normalized);
+          if (lists[plural].length && (!narrow.length || narrow.some((v) => !lists[plural].includes(v)))) return result("invalid-scope");
+          lists[plural] = narrow;
+        }
+        entry = wording;
+      }
       scopeBadge = { universal, ...lists, preview: preview === true };
       // Preview can demonstrate another mode/stage only after the selected
       // region matches. A single regional entry is not a region exemption.
@@ -140,9 +179,15 @@
       // A trigger several bosses share is told apart only when every boss's
       // entry for it says the same thing (Frenzy): then which boss it is
       // doesn't change the words.
-      const uniform = (triggerTexts.get(`${call.t}:${call.id}`)?.size || 0) === 1;
+      const trigger = `${call.t}:${call.id}`;
+      const shared = triggerBosses.get(trigger)?.size > 1;
+      // A shared advisory must already be uniform. A scoped override on
+      // that advisory may only report the same status across all overrides.
+      const uniform = triggerTexts.get(trigger)?.size === 1
+        && (!shared || !overridden
+          || (entry.informational && statusTexts.get(trigger)?.size === 1));
       if (!uniform && (uncertain !== false || (own(call, "uncertain") && call.uncertain !== false))) return result("uncertain-trigger");
-      if (!uniform && (triggerBosses.get(`${call.t}:${call.id}`)?.size || 0) > 1) return result("shared-trigger");
+      if (!uniform && shared) return result("shared-trigger");
       // This entry is the trigger's only text for its region, so a dimension
       // the context doesn't know is assumed to match; a known one must match.
       const facts = object(context) ? context : {};
@@ -151,7 +196,11 @@
         if (!lists[plural].length) continue;
         const value = singular !== "stage" && typeof facts[singular] !== "string"
           ? null : normalized(facts[singular]);
-        if (value == null) { assumed = true; continue; }
+        if (value == null) {
+          if (entry.requireContext) return result("unknown-context");
+          assumed = true;
+          continue;
+        }
         if (!lists[plural].includes(value)) return result("scope-mismatch");
       }
       return result(assumed ? "active-assumed" : "active", true);

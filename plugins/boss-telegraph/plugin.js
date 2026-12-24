@@ -113,7 +113,11 @@ for (const t of Object.values(window.BOSS_ACTIONS || {})) {
   const texts = t.en ? [t] : Object.values(t);
   for (const entry of texts) if (entry?.en) for (const s of Object.values(entry)) if (s) toEnglish.set(s, entry.en);
 }
-for (const entry of MECHANICS.entries) for (const text of Object.values(entry.text)) toEnglish.set(text, entry.text.en);
+for (const entry of MECHANICS.entries) {
+  for (const words of [entry.text, entry.scopedText?.text]) {
+    if (words) for (const text of Object.values(words)) toEnglish.set(text, words.en);
+  }
+}
 for (const w of Object.values(UI)) if (w.preview) toEnglish.set(w.preview, UI.en.preview);
 let voices = [];
 function loadVoices() {

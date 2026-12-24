@@ -131,6 +131,26 @@ test("an already-dispatched old onended callback cannot advance a new generation
   assert.equal(h.started.length, 3, "the current generation still advances normally");
 });
 
+test("provider selection uses exact clips or the current words, never a previous instruction", async () => {
+  const built = await page({ systemVoice: true, stored: { voiceName: "kokoro" } });
+  built.say("Jump!"); await flush();
+  assert.equal(built.started.length, 1);
+  assert.equal(built.utterances.length, 0);
+  const custom = "My personal wave reminder";
+  built.say(custom); await flush();
+  assert.equal(built.utterances.at(-1).text, custom);
+  const local = await page({ systemVoice: true, stored: { voiceName: "local" } });
+  local.say("Jump!"); await flush();
+  assert.equal(local.utterances.at(-1).voice.voiceURI, "local");
+  assert.equal(local.started.length, 0);
+  const offline = await page();
+  offline.say(custom); await flush();
+  assert.equal(offline.started.length, 0);
+  local.prefs().volume = 0;
+  local.say("Jump the waves."); await flush();
+  assert.equal(local.utterances.length, 1);
+});
+
 test("ordinary built-in playback still queues and advances without a reset", async () => {
   const h = await page(); h.say("Watch the boss"); h.say("Stop magic", "low"); await flush();
   assert.equal(h.started.length, 1);

@@ -142,6 +142,20 @@ test("a shared key does not validate against a different boss or trigger", (t) =
   assert.equal(f.run().status, 0);
 });
 
+test("a scoped wording must retain its parent bounds and all languages", (t) => {
+  const f = fixture(t);
+  f.scoped();
+  const variant = { actionId: "hard", scope: structuredClone(f.entry.scope), text: structuredClone(f.entry.text) };
+  f.entry.scopedText = variant;
+  variant.scope.difficulties.push("normal");
+  f.rejects(/scopedText widens difficulties/);
+  variant.scope.difficulties.pop();
+  delete variant.text.fr;
+  f.rejects(/ten non-empty locales/);
+  variant.text.fr = "Abritez-vous.";
+  assert.equal(f.run().status, 0);
+});
+
 test("duplicate exact source trigger tuples are rejected", (t) => {
   const f = fixture(t);
   f.source.entries.push(structuredClone(f.entry));
