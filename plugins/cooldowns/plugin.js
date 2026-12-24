@@ -625,17 +625,24 @@ function onCombatEvent(kind, at) {
   if (any) changed();
 }
 
+// Uses the game names with a last digit other than 0 (skills.js uses): cast
+// id -> its ...0 twin. Mocking Blade is cast as 11290141 for 11290140 (other
+// animation), and showed no cooldown (a Japanese Gladiator, 2026-12-23).
+const USES = new Map(Object.entries(DATA.uses || {}).map(([k, v]) => [Number(k), v]));
+
 function onCast(data, at) {
-  const id = Number(data.skill);
-  if (!Number.isSafeInteger(id) || id <= 0) return;
-  applyCuts(id, at);
-  if (PROCS.has(id)) {
-    if (freshUse(id, at)) onSkill({ skill: id }, at);
+  const cast = Number(data.skill);
+  if (!Number.isSafeInteger(cast) || cast <= 0) return;
+  applyCuts(cast, at);
+  if (PROCS.has(cast)) {
+    if (freshUse(cast, at)) onSkill({ skill: cast }, at);
     return;
   }
   // A use names the skill with its specialisations (last digit 0, as every
-  // 01 38 did); other casts are its triggered parts (Spinning Strike's
+  // 01 38 did, or a twin of one in USES: taken as the ...0 id, so the two
+  // count once); other casts are its triggered parts (Spinning Strike's
   // 18290007 after 18290150) or passives' hits.
+  const id = USES.get(cast) ?? cast;
   if (id % 10 !== 0) return;
   const g = groupOf(id);
   if (g && SKILLS.get(g).toggle) return;

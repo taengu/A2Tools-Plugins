@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.22",
+    "en": "Skills the game sometimes casts under another id (the Gladiator's Mocking Blade, the Assassin's Shadow Fall and a few others) now count down.",
+    "ko": "게임이 다른 ID로 시전하는 스킬(검성의 유린의 검, 살성의 그림자 낙하 등)도 이제 재사용 대기시간이 표시됩니다.",
+    "ja": "ゲームが別のIDで発動するスキル（グラディエーターの蹂躙の剣、アサシンの影落下など）もカウントダウンされるようになりました。",
+    "de": "Fertigkeiten, die das Spiel manchmal unter einer anderen ID wirkt (Spottklinge des Gladiators, Schattenfall der Assassine und einige weitere), zählen jetzt herunter.",
+    "fr": "Les compétences que le jeu lance parfois sous un autre identifiant (Épée dévastatrice du Gladiateur, Chute de l'ombre de l'Assassin et quelques autres) affichent maintenant leur recharge.",
+    "es": "Las habilidades que el juego a veces lanza con otro identificador (Espada devastadora del Gladiador, Caída sombría del Sicario y algunas más) ahora muestran su cuenta atrás.",
+    "pt": "Habilidades que o jogo às vezes usa com outro ID (Espada do Massacre do Gladiador, Queda da Sombra do Assassino e algumas outras) agora mostram a contagem regressiva.",
+    "ru": "Умения, которые игра иногда применяет под другим ID («Попрание» Гладиатора, «Бросок тени» Убийцы и некоторые другие), теперь отсчитывают время отката.",
+    "zh-Hant": "遊戲有時以其他 ID 施放的技能（劍聖的蹂躪劍、殺聖的降影等）現在也會倒數冷卻時間。",
+    "zh-Hans": "游戏有时以其他 ID 施放的技能（剑圣的蹂躏剑、杀圣的降影等）现在也会倒数冷却时间。"
+  },
+  {
     "version": "0.3.21",
     "en": "Taking another class's summon (a Cleric's Summon Resurrection) no longer switches your bars to that class's preset.",
     "ko": "다른 직업의 소환(치유성의 소환 부활)을 받아도 바가 그 직업의 프리셋으로 바뀌지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Резня: после использования обоих зарядов показывает 0 зарядов и время до полной перезарядки, как в игре (раньше заряд возвращался слишком рано).",
     "zh-Hant": "破滅猛擊：兩次充能都用完後，會像遊戲一樣顯示 0 次充能與完全充能前的時間（之前太早返還一次）。",
     "zh-Hans": "破灭猛击：两次充能都用完后，会像游戏一样显示 0 次充能与完全充能前的时间（之前太早返还一次）。"
-  },
-  {
-    "version": "0.3.17",
-    "en": "\"Only skills on your skill bar\" works straight after a mid-game meter start (meter 2.1.29); Judgment and Heart Gore show their 5 charges with the 5th speciality",
-    "ko": "게임 중 미터를 시작해도 \"스킬바에 있는 스킬만\"이 바로 작동 (미터 2.1.29); 5번째 특화의 심판과 심장 찌르기 충전 5회 표시",
-    "ja": "ゲーム中にメーターを起動しても「スキルバーのスキルのみ」がすぐ働きます（メーター 2.1.29）。5番目の特化の審判と心臓突きのチャージ5回を表示",
-    "de": "„Nur Skills auf deiner Skillleiste“ wirkt sofort nach einem Meter-Start mitten im Spiel (Meter 2.1.29); Urteil und Herzstoß zeigen mit der 5. Spezialisierung 5 Ladungen",
-    "fr": "« Seulement les compétences de ta barre » marche dès un démarrage du meter en jeu (meter 2.1.29) ; Jugement et Coup au cœur affichent 5 charges avec la 5e spécialisation",
-    "es": "«Solo habilidades de tu barra» funciona en cuanto el medidor se inicia en plena partida (medidor 2.1.29); Juicio y Estocada al corazón muestran 5 cargas con la 5.ª especialización",
-    "pt": "\"Só habilidades da sua barra\" funciona assim que o medidor inicia no meio do jogo (medidor 2.1.29); Julgamento e Estocada no Coração mostram 5 cargas com a 5ª especialização",
-    "ru": "«Только умения с панели» работает сразу после запуска метра посреди игры (метр 2.1.29); Суд и Пронзание сердца показывают 5 зарядов с 5-й специализацией",
-    "zh-Hant": "遊戲中途啟動計量器時「只顯示技能欄上的技能」也立即生效（計量器 2.1.29）；第5個特化的審判與心臟刺擊顯示5次充能",
-    "zh-Hans": "游戏中途启动计量器时“只显示技能栏上的技能”也立即生效（计量器 2.1.29）；第5个特化的审判与心脏刺击显示5次充能"
   }
 ]
