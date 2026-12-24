@@ -379,7 +379,7 @@ test("Nightmare uses existing settings rows, hides empty layers and separates fu
   assert.ok(group);
   const labels = group.children.map(el => el.className === "boss" ? el.children[0].children[1] : el.textContent);
   assert.deepEqual(labels, ["Nightmare", "Layer II", "Enraged Reda", "Kaisinel's Illusion", "Sealed Sura",
-    "Layer III · Future Global season", "Oathbreaker Gartua"]);
+    "Layer III", "Oathbreaker Gartua"]);
   const only = search(h, summary);
   assert.equal(only.length, 1);
   assert.equal(only[0].children.length, 3);
@@ -392,7 +392,7 @@ test("Nightmare uses existing settings rows, hides empty layers and separates fu
     const hits = search(h, name);
     assert.equal(hits.filter(g => nodes(g).some(n => typeof n === "string" && n.includes(name))).length, 1);
   }
-  assert.equal(search(h, "Future Global season")[0].children.length, 3);
+  assert.equal(search(h, "Layer III")[0].children.length, 3);
   assert.equal(h.context().category, "auto");
   assert.equal(h.context().stage, null);
 });
@@ -437,10 +437,13 @@ test("Nightmare preserves Global and KR instructions, original timings and gener
     await h.emit(reda);
     assert.equal(h.spoken.at(-1), ward);
     assert.equal(h.engine.items()[0].end, h.now() + 8000);
-    for (const [key, lead] of [["cast:1603600:kaisinel-s-illusion", 1670], ["use:1600390:sealed-sura", 0], ["use:1600490:oathbreaker-gartua", 0]]) {
+    // Sura's 1600390 has a Global instruction since #63; the others stay generic.
+    const sura = guideRegion === "Global" ? "Sura is eating Odylium." : "Watch the boss";
+    for (const [key, lead, said] of [["cast:1603600:kaisinel-s-illusion", 1670, "Watch the boss"],
+      ["use:1600390:sealed-sura", 0, sura], ["use:1600490:oathbreaker-gartua", 0, "Watch the boss"]]) {
       await h.advance(5000);
       await h.emit(key);
-      assert.equal(h.spoken.at(-1), "Watch the boss");
+      assert.equal(h.spoken.at(-1), said);
       assert.equal(h.engine.items()[0].end, lead ? h.now() + lead : 0);
     }
     await h.advance(5000);
