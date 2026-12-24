@@ -38,10 +38,12 @@ function engine({ prefs = {}, now = 1000, readStorage = async () => null } = {})
     function renderAll() {}
     function renderBars() {}
     function renderBuffs() {}
+    function renderBarOrder() {}
     let barPicked = "bar";
     const curBar = () => barById(barPicked) || barList()[0];
     const barEls = {
       skillsShow: pageButton("skillsShow"),
+      direction: pageButton("direction"),
       timerColorMode: pageButton("timerColorMode"),
       timerColorStart: pageButton("timerColorStart", "color"),
       timerColorEnd: pageButton("timerColorEnd", "color"),
@@ -51,6 +53,7 @@ function engine({ prefs = {}, now = 1000, readStorage = async () => null } = {})
     ${barActions}
     prefs = { ...prefs, ...${JSON.stringify(prefs)} };
     globalThis.api = {
+      setBarOrder, assignedSlots, directionalOrder,
       migratePrefs, barList, skillBarId, buffBarId, sizeFor, slots, crowdControl, onBuffAdded, onSkill, onResources, onHp, vitals, vitalsSize, timerPaint, loadCharacter,
       applyPreset, followPreset, syncPreset, snapshot, buffKey, setCcColors, sendControl,
       buffIds: () => Object.keys(DATA.buffs).map(Number),
@@ -68,7 +71,7 @@ function engine({ prefs = {}, now = 1000, readStorage = async () => null } = {})
     },
     setBarOption(key, value, event = "change") {
       vm.runInContext("barEls[" + JSON.stringify(key) + "].value = " + JSON.stringify(value), context);
-      handlers.get(key + ":" + event)();
+      return handlers.get(key + ":" + event)();
     },
   };
 }
@@ -335,4 +338,68 @@ test("presets: a class's preset is taken by its characters and follows changes",
   api.mine.skills[15050000] = { show: true, sound: true };
   api.syncPreset();
   assert.deepEqual({ ...api.presets[15].list[0].skills[15050000] }, { show: true, sound: true });
+});
+
+test("mixed manual order reaches the widget, persists per character and preset, and resets per bar", async () => {
+  const h = engine({ prefs: { ccShow: false, bars: [
+    { id: "bar", size: "42", perLine: 4, skillsShow: "always" },
+    { id: "bar-2", size: "42", perLine: 4, skillsShow: "always" },
+  ] } });
+  const [buff, otherBuff] = h.api.buffIds();
+  h.api.mine = { ...h.api.mine, cls: "15", skills: {
+    15020000: { show: true, bar: "bar" }, 15040000: { show: true, bar: "bar" },
+  }, buffs: {
+    [buff]: { show: true, bar: "bar" },
+    [otherBuff]: { show: true, bar: "bar-2" },
+  } };
+  const preset = { id: "manual", ...h.api.snapshot() };
+  const alternate = { id: "alternate", ...h.api.snapshot(), barOrder: { "bar": ["s15040000"] } };
+  h.api.setPresets({ "15": { active: preset.id, list: [preset, alternate] } });
+  h.api.applyPreset(preset);
+  await h.api.startWidgets();
+  const keys = (bar) => Array.from(h.sent.get(bar).slots, (slot) => slot.key);
+  const natural = keys("bar");
+  assert.deepEqual(natural.slice(-1), ["b" + buff]);
+  const manual = ["b" + buff, ...natural.slice(0, -1).reverse()];
+  h.api.setBarOrder("bar-2", ["b" + otherBuff]);
+  h.api.setBarOrder("bar", manual);
+  assert.deepEqual(keys("bar"), manual);
+  assert.deepEqual(Array.from(h.api.assignedSlots("bar"), (slot) => slot.key), manual);
+  assert.deepEqual(h.stored.char_none.barOrder.bar, manual);
+  assert.deepEqual(h.stored.presets["15"].list[0].barOrder.bar, manual);
+  const visual = () => Array.from(h.api.directionalOrder("bar", h.api.assignedSlots("bar")), (slot) => slot.key);
+  await h.setBarOption("direction", "down");
+  assert.deepEqual(visual(), manual);
+  await h.setBarOption("direction", "up");
+  assert.equal(h.sent.get("bar").look.direction, "up");
+  assert.deepEqual(keys("bar"), manual);
+  assert.deepEqual(visual(), [...manual].reverse());
+  await h.setBarOption("direction", "down");
+  assert.deepEqual(visual(), manual);
+  assert.deepEqual(h.api.mine.barOrder.bar, manual);
+  await h.setBarOption("direction", "up");
+  const moved = visual();
+  moved.push(moved.shift());
+  const canonical = Array.from(h.api.directionalOrder("bar", moved));
+  h.api.setBarOrder("bar", canonical);
+  assert.deepEqual(visual(), moved);
+  assert.deepEqual(h.stored.char_none.barOrder.bar, canonical);
+  await h.setBarOption("direction", "down");
+  assert.equal(h.sent.get("bar").look.direction, "down");
+  assert.deepEqual(visual(), canonical);
+  assert.deepEqual(h.stored.presets["15"].list[0].barOrder.bar, canonical);
+  h.api.setBarOrder("bar", manual);
+  h.api.applyPreset(alternate);
+  await h.api.startWidgets();
+  assert.equal(keys("bar")[0], "s15040000");
+  h.api.applyPreset(preset);
+  await h.api.startWidgets();
+  assert.deepEqual(keys("bar"), manual);
+  const reloaded = engine({ prefs: h.api.prefs });
+  reloaded.api.mine = h.stored.char_none;
+  await reloaded.api.startWidgets();
+  assert.deepEqual(Array.from(reloaded.sent.get("bar").slots, (slot) => slot.key), manual);
+  h.api.setBarOrder("bar", null);
+  assert.deepEqual(keys("bar"), natural);
+  assert.deepEqual(h.stored.char_none.barOrder, { "bar-2": ["b" + otherBuff] });
 });

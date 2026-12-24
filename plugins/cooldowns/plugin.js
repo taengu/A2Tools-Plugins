@@ -991,7 +991,7 @@ function snapshot() {
   const buffs = {};
   for (const [g, o] of Object.entries(mine.skills)) skills[g] = pick(o);
   for (const [a, o] of Object.entries(mine.buffs)) if (Object.keys(pick(o)).length) buffs[a] = pick(o);
-  return { skills, buffs };
+  return { skills, buffs, barOrder: copyBarOrder(mine.barOrder) };
 }
 const activePreset = (cls = mine.cls) => {
   const set = presets[cls];
@@ -1009,6 +1009,7 @@ function applyPreset(p) {
   }
   for (const [a, o] of Object.entries(p.buffs || {})) buffs[a] = { ...(buffs[a] || { added: Date.now() }), ...o };
   mine.buffs = buffs;
+  mine.barOrder = copyBarOrder(p.barOrder);
   mine.preset = p.id;
   saveMine();
 }
@@ -1022,11 +1023,12 @@ function followPreset() {
 }
 // A change to the setup: into the preset in use.
 let presetSaving = null;
-function syncPreset() {
+function syncPreset(immediate = false) {
   const p = activePreset();
   if (!p || mine.preset !== p.id) return;
   Object.assign(p, snapshot());
   clearTimeout(presetSaving);
+  if (immediate) return savePresets();
   presetSaving = setTimeout(savePresets, 1000);
 }
 
@@ -1035,6 +1037,43 @@ function syncPreset() {
 // The slots each widget shows: skills in the order of the class's list, then
 // buffs by when they were first seen (or ticked). A buff set to keep showing
 // stays, greyed, while it isn't on you.
+function copyBarOrder(order) {
+  return Object.fromEntries(Object.entries(order || {})
+    .filter(([, keys]) => Array.isArray(keys))
+    .map(([bar, keys]) => [bar, [...keys]]));
+}
+function orderedSlots(bar, slots) {
+  const keys = mine.barOrder?.[bar];
+  if (!Array.isArray(keys) || !keys.length) return slots;
+  const rank = new Map(keys.map((key, index) => [key, index]));
+  return slots.sort((a, b) => (rank.get(a.key) ?? keys.length) - (rank.get(b.key) ?? keys.length));
+}
+// Up's visual top-to-bottom order is the inverse of the canonical order.
+function directionalOrder(bar, entries) {
+  return growsOf(barById(bar)) === "up" ? [...entries].reverse() : entries;
+}
+function assignedSlots(bar) {
+  const skills = (LISTED[mine.cls] || []).filter(({ g }) => {
+    const o = mine.skills[g];
+    return (o?.show || o?.bar === bar) && skillBarId(o) === bar;
+  }).map(({ g, icon }) => ({ key: "s" + g, name: skillName(g), icon }));
+  const buffs = Object.keys(mine.buffs).map(Number).filter((a) => {
+    const o = mine.buffs[a];
+    return DATA.buffs?.[a] && (o.show || o.bar === bar) && buffBarId(o) === bar;
+  }).sort((a, b) => buffOrder(a) - buffOrder(b) || a - b)
+    .map((a) => ({ key: "b" + a, name: buffName(a), icon: buffIcon(a) }));
+  return orderedSlots(bar, [...skills, ...buffs]);
+}
+function setBarOrder(bar, keys) {
+  const order = copyBarOrder(mine.barOrder);
+  if (keys) order[bar] = keys;
+  else delete order[bar];
+  mine.barOrder = order;
+  storeMine(charKey, mine);
+  syncPreset(true);
+  send();
+}
+
 const buffOrder = (a) => mine.buffs[a].seen || mine.buffs[a].added || 0;
 function slots() {
   const now = Date.now();
@@ -1426,7 +1465,7 @@ function send() {
       numbers: !!bar.numbers, readyGlow: !!bar.readyGlow, glow: !!bar.glow, ring: bar.buffStyle === "ring", show: bar.skillsShow,
       style: bar.style || "square", numberAt: bar.numberAt, timerFill: bar.timerFill, timerPaint: timerPaint(bar), away,
     };
-    sendWidget(bar.id, { look, slots: all.filter((slot) => slot.bar === bar.id), asked: asked.get(bar.id), ...(probeRead != null ? { probe: probeRead } : {}) });
+    sendWidget(bar.id, { look, slots: orderedSlots(bar.id, all.filter((slot) => slot.bar === bar.id)), asked: asked.get(bar.id), ...(probeRead != null ? { probe: probeRead } : {}) });
   }
   sendControl();
   sendVitals();
@@ -1945,6 +1984,7 @@ function renderAll() {
     else el.value = String(key in VITAL_HEIGHTS ? validVitalHeight(key, prefs[key]) : prefs[key] ?? "");
   }
   renderKinds();
+  renderBarOrder();
   renderPresets();
   renderSkills();
   renderBuffs();
@@ -1974,6 +2014,7 @@ function renderBars() {
     el.hidden = !el.dataset.for.split(" ").includes(bar.style || "square");
   }
   renderTimerPaint(bar);
+  renderBarOrder();
 }
 function renderTimerPaint(bar) {
   const paint = timerPaint(bar);
@@ -2009,8 +2050,9 @@ for (const [key, el] of Object.entries(barEls)) {
       return;
     }
     if (key === "style") renderBars();
+    if (key === "direction") renderBarOrder();
     if (timerColorKeys.includes(key)) renderTimerPaint(bar);
-    if (["size", "direction", "perLine", "style", "timerWidth", "numberAt", "targetDebuffs"].includes(key)) placeWidgets();
+    if (["size", "direction", "perLine", "style", "timerWidth", "numberAt", "targetDebuffs"].includes(key)) return placeWidgets();
     else send();
   };
   el.addEventListener(el.type === "range" || el.type === "text" || el.type === "color" ? "input" : "change", update);
@@ -2053,6 +2095,155 @@ $(".removeBar").addEventListener("click", () => {
   forgetGoneBars();
 });
 
+// ---- Manual bar order ---------------------------------------------------------
+
+const orderEditor = $(".barOrder");
+const orderList = $(".barOrderList");
+const orderStatus = $(".barOrderStatus");
+let reorder = null;
+
+function renderBarOrder(focusKey) {
+  stopReorder();
+  if (tab !== "look" || !orderEditor.open) return;
+  const bar = curBar().id;
+  const entries = directionalOrder(bar, assignedSlots(bar));
+  $(".barOrderReset").disabled = !mine.barOrder?.[bar]?.length;
+  $(".barOrderEmpty").hidden = entries.length > 0;
+  orderList.replaceChildren(...entries.map(({ key, name, icon }) => {
+    const item = document.createElement("li");
+    item.dataset.key = key;
+    const label = document.createElement("span");
+    label.className = "barOrderName";
+    label.textContent = label.title = name;
+    const handle = document.createElement("button");
+    handle.type = "button";
+    handle.className = "barOrderHandle";
+    handle.setAttribute("aria-label", words.orderMove + ": " + name);
+    handle.setAttribute("aria-describedby", "barOrderHelp");
+    handle.setAttribute("aria-pressed", "false");
+    handle.disabled = entries.length < 2;
+    item.append(img(icon), label, handle);
+    if (key === focusKey) requestAnimationFrame(() => handle.focus());
+    return item;
+  }));
+}
+
+function startReorder(handle, pointer) {
+  stopReorder();
+  const item = handle.closest("li");
+  const items = [...orderList.children];
+  const from = items.indexOf(item);
+  reorder = {
+    handle, item, items, from, to: from, owner: mine, bar: curBar().id,
+    pointer: pointer?.pointerId, x: pointer?.clientX, y: pointer?.clientY,
+  };
+  if (pointer) handle.setPointerCapture(pointer.pointerId);
+  else showInsertion(from);
+}
+
+function showInsertion(to) {
+  reorder.marker?.removeAttribute("data-insert");
+  reorder.marker = null;
+  reorder.to = to;
+  reorder.item.classList.add("isMoving");
+  reorder.handle.setAttribute("aria-pressed", "true");
+  if (to == null) return;
+  const remaining = reorder.items.filter((item) => item !== reorder.item);
+  const before = remaining[to];
+  reorder.marker = before || remaining.at(-1);
+  reorder.marker.dataset.insert = before ? "before" : "after";
+  const name = reorder.item.querySelector(".barOrderName").textContent;
+  orderStatus.textContent = name + " (" + (to + 1) + "/" + reorder.items.length + ")";
+}
+
+function stopReorder(commit = false) {
+  if (!reorder) return;
+  const { handle, item, items, pointer, marker, owner, bar, from, to } = reorder;
+  reorder = null;
+  if (pointer != null && handle.hasPointerCapture(pointer)) handle.releasePointerCapture(pointer);
+  item.classList.remove("isMoving");
+  marker?.removeAttribute("data-insert");
+  handle.setAttribute("aria-pressed", "false");
+  if (!commit || to == null || from === to || owner !== mine || bar !== curBar().id) {
+    orderStatus.textContent = "";
+    return;
+  }
+  const keys = items.map((entry) => entry.dataset.key);
+  if (directionalOrder(bar, assignedSlots(bar)).map(({ key }) => key).join(",") !== keys.join(",")) {
+    renderBarOrder(item.dataset.key);
+    return;
+  }
+  const [key] = keys.splice(from, 1);
+  keys.splice(to, 0, key);
+  const saved = Array.isArray(mine.barOrder?.[bar]) ? mine.barOrder[bar] : [];
+  setBarOrder(bar, [...directionalOrder(bar, keys), ...saved.filter((entry) => !keys.includes(entry))]);
+  renderBarOrder(key);
+}
+
+function pointerInsertion(event) {
+  const bounds = orderList.getBoundingClientRect();
+  if (event.clientY < 0 || event.clientY >= window.innerHeight || event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) return null;
+  const remaining = reorder.items.filter((item) => item !== reorder.item);
+  const before = remaining.findIndex((item) => {
+    const { top, height } = item.getBoundingClientRect();
+    return event.clientY < top + height / 2;
+  });
+  return before < 0 ? remaining.length : before;
+}
+
+orderEditor.addEventListener("toggle", () => renderBarOrder());
+$(".barOrderReset").addEventListener("click", () => {
+  setBarOrder(curBar().id, null);
+  renderBarOrder();
+  orderEditor.querySelector("summary").focus();
+});
+orderList.addEventListener("pointerdown", (event) => {
+  const handle = event.target.closest(".barOrderHandle");
+  if (event.button === 0 && event.isPrimary && handle && !handle.disabled) startReorder(handle, event);
+});
+orderList.addEventListener("pointermove", (event) => {
+  if (reorder?.pointer !== event.pointerId) return;
+  if (!reorder.item.classList.contains("isMoving") &&
+      Math.hypot(event.clientX - reorder.x, event.clientY - reorder.y) < 5) return;
+  if (event.clientY < 28) window.scrollBy(0, -14);
+  else if (event.clientY > window.innerHeight - 28) window.scrollBy(0, 14);
+  showInsertion(pointerInsertion(event));
+});
+orderList.addEventListener("pointerup", (event) => {
+  if (reorder?.pointer !== event.pointerId) return;
+  if (reorder.item.classList.contains("isMoving")) showInsertion(pointerInsertion(event));
+  stopReorder(true);
+});
+for (const type of ["pointercancel", "lostpointercapture"]) {
+  orderList.addEventListener(type, (event) => {
+    if (reorder?.pointer === event.pointerId) stopReorder();
+  });
+}
+orderList.addEventListener("click", (event) => {
+  const handle = event.target.closest(".barOrderHandle");
+  if (event.detail !== 0 || !handle || handle.disabled) return;
+  if (reorder?.handle === handle) stopReorder(true);
+  else startReorder(handle);
+});
+orderList.addEventListener("keydown", (event) => {
+  if (!reorder || reorder.pointer != null || event.target !== reorder.handle) return;
+  const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  showInsertion(Math.max(0, Math.min(reorder.items.length - 1, reorder.to + step)));
+  reorder.marker?.scrollIntoView({ block: "nearest" });
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !reorder) return;
+  event.preventDefault();
+  stopReorder();
+});
+orderList.addEventListener("focusout", (event) => {
+  if (reorder && reorder.pointer == null && event.target === reorder.handle) stopReorder();
+});
+window.addEventListener("blur", () => stopReorder());
+
 // ---- Presets (the page) --------------------------------------------------------
 
 function renderPresets() {
@@ -2075,6 +2266,7 @@ function usePreset(id) {
   const p = activePreset();
   if (p) applyPreset(p);
   else saveMine();
+  renderBarOrder();
   renderPresets();
   renderSkills();
   renderBuffs();
@@ -2165,6 +2357,7 @@ for (const b of document.querySelectorAll(".tab")) {
     tab = b.dataset.tab;
     for (const x of document.querySelectorAll(".tab")) x.classList.toggle("isActive", x === b);
     for (const p of document.querySelectorAll(".pane")) p.hidden = p.dataset.pane !== tab;
+    renderBarOrder();
     if (tab === "buffs") renderBuffs();
   });
 }
