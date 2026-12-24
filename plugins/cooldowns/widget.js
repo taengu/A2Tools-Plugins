@@ -28,6 +28,7 @@ function build() {
   document.documentElement.style.setProperty("--s", `${look.size}px`);
   document.documentElement.style.setProperty("--gap", `${Math.round(look.size * 0.08) + 2}px`);
   document.documentElement.style.setProperty("--rh", `${Math.max(20, Math.round(look.size * 0.6))}px`);
+  grid.style.setProperty("--timer-paint", look.timerPaint || "");
   const style = look.style || "square";
   grid.className = `grid ${look.direction} style-${style}${style === "round" && look.numberAt === "under" ? " numUnder" : ""}${look.timerFill === "fill" ? " fillUp" : ""}${look.glow ? " glowReady" : ""}`;
   document.body.classList.toggle("noNumbers", !look.numbers);
@@ -242,6 +243,8 @@ function tickControl() {
   el.classList.toggle("sample", !cc);
   if (shown) {
     const it = cc || control.sample;
+    el.style.setProperty("--cc-paint", it.paint || "");
+    el.style.setProperty("--cc-glow", it.glow || "");
     const icon = el.querySelector(".ccIcon");
     const url = it.icon ? `url("${it.icon}")` : "";
     if (icon.style.backgroundImage !== url) icon.style.backgroundImage = url;
@@ -275,12 +278,14 @@ function tickVitals() {
     const row = el.querySelector(`.vbar.${key}`);
     const r = vit.res?.[key];
     const p = r && r.max > 0 ? Math.max(0, Math.min(1, r.v / r.max)) : null;
-    // HP: none until the game has sent it (see RES in plugin.js).
-    row.hidden = (key === "fp" && vit.look?.third !== "fp") || (key === "hp" && p == null);
+    row.hidden = key === "fp" && vit.look?.third !== "fp";
+    const height = vit.look?.heights?.[key];
+    const cssHeight = Number.isFinite(height) ? height + "px" : "";
+    if (row.style.height !== cssHeight) row.style.height = cssHeight;
     row.style.setProperty("--f", `${p == null ? 0 : (p * 100).toFixed(1)}%`);
     row.classList.toggle("unknown", p == null);
     setText(row.querySelector("b"), vit.words?.[key] || key.toUpperCase());
-    setText(row.querySelector("span"), vit.look?.numbers && p != null ? `${Math.round(p * 100)}%` : "");
+    setText(row.querySelector("span"), vit.look?.numbers ? (p == null ? "—" : Math.round(p * 100) + "%") : "");
   }
   const box = el.querySelector(".vbuffs");
   box.hidden = !vit.look?.showBuffs;

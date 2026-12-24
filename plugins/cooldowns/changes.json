@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.23",
+    "en": "Keep resource bars stable when HP is unknown or characters change. Customize HP, mana and flight bar heights and timer colors.",
+    "ko": "HP를 알 수 없거나 캐릭터를 바꿔도 자원 바가 안정적으로 표시됩니다. HP, 마나, 비행 바의 높이와 타이머 색상을 설정할 수 있습니다.",
+    "ja": "HPが不明な場合やキャラクター切替時のリソースバー表示を修正。HP・MP・飛行バーの高さとタイマーの色を設定できます。",
+    "de": "Ressourcenleisten bleiben bei unbekannten LP oder Charakterwechsel stabil. Passe die Höhe der LP-, Mana- und Flugleisten sowie Timerfarben an.",
+    "fr": "L’affichage des barres reste stable si les PV sont inconnus ou si le personnage change. Réglez la hauteur des barres de PV, de mana et de vol et les couleurs des minuteurs.",
+    "es": "Las barras de recursos se mantienen estables con PS desconocidos o al cambiar de personaje. Personaliza la altura de las barras de PS, maná y vuelo y los colores del temporizador.",
+    "pt": "As barras de recursos ficam estáveis com PV desconhecidos ou ao trocar de personagem. Ajuste a altura das barras de PV, mana e voo e as cores dos temporizadores.",
+    "ru": "Полосы ресурсов работают стабильно при неизвестном запасе здоровья и смене персонажа. Настраивайте высоту полос здоровья, маны и полёта, а также цвета таймеров.",
+    "zh-Hant": "修正生命值未知或切換角色時的資源條顯示。可自訂生命、魔力和飛行條的高度與計時器顏色。",
+    "zh-Hans": "修正生命值未知或切换角色时的资源条显示。可自定义生命、魔力和飞行条的高度与计时器颜色。"
+  },
+  {
     "version": "0.3.22",
     "en": "Skills the game sometimes casts under another id (the Gladiator's Mocking Blade, the Assassin's Shadow Fall and a few others) now count down.",
     "ko": "게임이 다른 ID로 시전하는 스킬(검성의 유린의 검, 살성의 그림자 낙하 등)도 이제 재사용 대기시간이 표시됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Резня: когда ожидание после обоих зарядов заканчивается, возвращается один заряд, а второй через время перезарядки, как в игре (раньше показывались оба).",
     "zh-Hant": "破滅猛擊：兩次充能用完後的等待結束時，會像遊戲一樣先返還一次，第二次在再充能時間後返還（之前顯示兩次都返還）。",
     "zh-Hans": "破灭猛击：两次充能用完后的等待结束时，会像游戏一样先返还一次，第二次在再充能时间后返还（之前显示两次都返还）。"
-  },
-  {
-    "version": "0.3.18",
-    "en": "Ruinous Blow: once both charges are used, it shows 0 charges and the time until the whole recharge is done, as the game does (it gave one back too early).",
-    "ko": "파멸의 맹타: 충전을 모두 사용하면 게임과 같이 충전 0과 전체 재충전이 끝날 때까지의 시간을 표시합니다(너무 일찍 1회를 되돌려 주던 문제).",
-    "ja": "破滅の猛打：チャージを両方使うと、ゲームと同じくチャージ0と全体の再チャージが終わるまでの時間を表示します（早すぎる1回分の回復を修正）。",
-    "de": "Verheerender Schlag: Sind beide Ladungen verbraucht, zeigt er wie im Spiel 0 Ladungen und die Zeit bis zum vollen Aufladen (er gab zu früh eine zurück).",
-    "fr": "Coup féroce anéantissant : une fois les deux charges utilisées, il affiche 0 charge et le temps jusqu'à la recharge complète, comme le jeu (il en rendait une trop tôt).",
-    "es": "Embestida de perdición: tras usar ambas cargas, muestra 0 cargas y el tiempo hasta la recarga completa, como el juego (devolvía una demasiado pronto).",
-    "pt": "Golpe Feroz da Perdição: depois de usar as duas cargas, mostra 0 cargas e o tempo até a recarga completa, como o jogo (devolvia uma cedo demais).",
-    "ru": "Резня: после использования обоих зарядов показывает 0 зарядов и время до полной перезарядки, как в игре (раньше заряд возвращался слишком рано).",
-    "zh-Hant": "破滅猛擊：兩次充能都用完後，會像遊戲一樣顯示 0 次充能與完全充能前的時間（之前太早返還一次）。",
-    "zh-Hans": "破灭猛击：两次充能都用完后，会像游戏一样显示 0 次充能与完全充能前的时间（之前太早返还一次）。"
   }
 ]

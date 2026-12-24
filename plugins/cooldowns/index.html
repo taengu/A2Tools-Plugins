@@ -86,6 +86,21 @@
           <option value="fill" data-t="fillGrow">Fill</option>
         </select>
       </label>
+      <label class="row" data-for="timer"><span data-t="timerColor">Cooldown fill color</span>
+        <select data-bl="timerColorMode">
+          <option value="default" data-t="timerColorDefault">Default</option>
+          <option value="solid" data-t="timerColorSolid">Solid</option>
+          <option value="gradient" data-t="timerColorGradient">Gradient</option>
+        </select>
+      </label>
+      <div class="row" data-for="timer">
+        <span class="timerColorPreview" aria-hidden="true"></span>
+        <span class="inline">
+          <input type="color" data-bl="timerColorStart" data-taria="colorStartLabel" aria-label="First color" />
+          <input type="color" data-bl="timerColorEnd" data-taria="colorEndLabel" aria-label="Second color" />
+          <button type="button" class="btn timerColorReset" data-t="resetColors">Reset colors</button>
+        </span>
+      </div>
       <label class="row"><span data-t="opacity">Opacity</span><input type="range" data-bl="opacity" min="30" max="100" step="5" /></label>
       <label class="row" data-for="square"><span data-t="buffStyle">A buff's time left</span>
         <select data-bl="buffStyle">
@@ -93,13 +108,14 @@
           <option value="ring" data-t="styleRing">Ring, icon dims</option>
         </select>
       </label>
-      <label class="row"><span data-t="skillsShow">Show skill icons</span>
+      <label class="row"><span data-t="barIconsShow">Show icons</span>
         <select data-bl="skillsShow">
           <option value="cooling" data-t="showCooling">While on cooldown</option>
           <option value="ready" data-t="showReady">When ready</option>
           <option value="always" data-t="showAlways">Always</option>
         </select>
       </label>
+      <p class="note" data-t="barSkillNote">Assign skills or buffs to this bar. Always keeps assigned icons visible between uses.</p>
       <label class="switch"><span data-t="numbers">Show seconds</span><input type="checkbox" data-bl="numbers" /></label>
       <label class="switch"><span data-t="readyGlow">Flash when ready</span><input type="checkbox" data-bl="readyGlow" /></label>
       <label class="switch"><span data-t="glow">Glow while ready</span><input type="checkbox" data-bl="glow" /></label>
@@ -141,10 +157,30 @@
       <p class="label" data-t="ccKinds">Show these</p>
       <div class="kinds ccKinds"></div>
       <p class="note" data-t="ccNote">A banner with the effect and the time left. Unlock the widgets to place it above your character.</p>
+      <label class="row"><span data-t="ccColorEffect">Effect to color</span><select class="ccColorEffect"></select></label>
+      <label class="row"><span data-t="ccTimerColor">Timer line color</span>
+        <select class="ccColorMode">
+          <option value="default" data-t="timerColorDefault">Default</option>
+          <option value="solid" data-t="timerColorSolid">Solid</option>
+          <option value="gradient" data-t="timerColorGradient">Gradient</option>
+        </select>
+      </label>
+      <div class="row">
+        <span class="ccColorPreview" aria-hidden="true"></span>
+        <span class="inline">
+          <input type="color" class="ccColorStart" data-taria="colorStartLabel" aria-label="First color" />
+          <input type="color" class="ccColorEnd" data-taria="colorEndLabel" aria-label="Second color" />
+          <button type="button" class="btn ccColorReset" data-t="resetColors">Reset colors</button>
+        </span>
+      </div>
 
       <h3 class="sub" data-t="vitalsTitle">Your HP and mana</h3>
       <label class="switch"><span data-t="vitalsShow">Show HP and mana bars</span><input type="checkbox" class="vitals" /></label>
       <label class="row"><span data-t="vitalsWidth">Width</span><span class="num"><input type="number" class="vitalsWidth" min="120" max="600" step="10" /> px</span></label>
+      <label class="row"><span data-t="hpHeight">HP height</span><span class="num"><input type="number" class="vitalsHpHeight" min="10" max="48" step="1" /> px</span></label>
+      <label class="row"><span data-t="mpHeight">MP height</span><span class="num"><input type="number" class="vitalsMpHeight" min="8" max="48" step="1" /> px</span></label>
+      <label class="row"><span data-t="fpHeight">Flight power height</span><span class="num"><input type="number" class="vitalsFpHeight" min="6" max="48" step="1" /> px</span></label>
+      <div class="row"><button type="button" class="btn vitalsHeightReset" data-t="resetHeights">Reset heights</button></div>
       <label class="row"><span data-t="third">Third bar</span>
         <select class="vitalsThird">
           <option value="off" data-t="thirdOff">None</option>

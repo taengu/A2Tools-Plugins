@@ -7,27 +7,70 @@ import vm from "node:vm";
 
 const source = (name) => readFileSync(new URL(`../plugins/cooldowns/${name}`, import.meta.url), "utf8");
 
-function engine({ prefs = {}, now = 1000 } = {}) {
+function engine({ prefs = {}, now = 1000, readStorage = async () => null } = {}) {
   const clock = { now };
   const stored = {};
+  const opened = [];
+  const sent = new Map();
+  const handlers = new Map();
+  const plugin = source("plugin.js");
+  const barActions = plugin.slice(plugin.indexOf("for (const [key, el] of Object.entries(barEls)) {", plugin.indexOf("function renderTimerPaint(")),
+    plugin.indexOf("// Its skills and buffs go back"));
   const context = vm.createContext({
     window: {}, UI: { en: { cc: {} } }, TextEncoder, clock,
     Date: class extends Date { static now() { return clock.now; } },
     document: { querySelector: () => ({}) },
     setTimeout: () => 1, clearTimeout() {}, setInterval() {},
-    a2: { storage: { async set(k, v) { stored[k] = v; } }, widgets: {} },
+    a2: {
+      storage: { get: readStorage, async set(k, v) { stored[k] = JSON.parse(JSON.stringify(v)); } },
+      widgets: {
+        async open(name) { opened.push(name); },
+        async close() {},
+        async send(name, data) { sent.set(name, data); },
+      },
+    },
+    pageButton(selector, type) {
+      return { type, addEventListener(event, fn) { handlers.set(selector + ":" + event, fn); } };
+    },
   });
   vm.runInContext(`${source("skills.js")}\n${source("controls.js")}\n${source("plugin.js").split("// ---- The page")[0]}
     function renderSkills() {}
+    function renderAll() {}
+    function renderBars() {}
+    function renderBuffs() {}
+    let barPicked = "bar";
+    const curBar = () => barById(barPicked) || barList()[0];
+    const barEls = {
+      skillsShow: pageButton("skillsShow"),
+      timerColorMode: pageButton("timerColorMode"),
+      timerColorStart: pageButton("timerColorStart", "color"),
+      timerColorEnd: pageButton("timerColorEnd", "color"),
+    };
+    const renderTimerPaint = () => {};
+    document.querySelector = pageButton;
+    ${barActions}
     prefs = { ...prefs, ...${JSON.stringify(prefs)} };
     globalThis.api = {
-      migratePrefs, barList, skillBarId, buffBarId, sizeFor, slots, crowdControl, onBuffAdded, onSkill, onResources, onHp, vitals,
-      applyPreset, followPreset, syncPreset, snapshot, buffKey,
+      migratePrefs, barList, skillBarId, buffBarId, sizeFor, slots, crowdControl, onBuffAdded, onSkill, onResources, onHp, vitals, vitalsSize, timerPaint, loadCharacter,
+      applyPreset, followPreset, syncPreset, snapshot, buffKey, setCcColors, sendControl,
+      buffIds: () => Object.keys(DATA.buffs).map(Number),
+      startWidgets() { gameOpen = true; return placeWidgets(); },
       get mine() { return mine; }, set mine(v) { mine = v; },
       get prefs() { return prefs; }, set prefs(v) { prefs = v; },
       setPresets(v) { presets = v; }, get presets() { return presets; },
     };`, context);
-  return { api: context.api, clock, stored };
+  return {
+    api: context.api, clock, stored, opened, sent,
+    addBar: () => handlers.get(".addBar:click")(),
+    setVisibility(value) {
+      vm.runInContext("barEls.skillsShow.value = " + JSON.stringify(value), context);
+      handlers.get("skillsShow:change")();
+    },
+    setBarOption(key, value, event = "change") {
+      vm.runInContext("barEls[" + JSON.stringify(key) + "].value = " + JSON.stringify(value), context);
+      handlers.get(key + ":" + event)();
+    },
+  };
 }
 
 const add = (api, instance, abnormal, at, ms, extra = {}) =>
@@ -60,6 +103,52 @@ test("each skill goes to the widget of its bar", () => {
   assert.ok(timer.height > 3 * 20);
 });
 
+test("adding an empty bar keeps it unopened when Always is selected", async () => {
+  const h = engine({ prefs: { ccShow: false } });
+  await h.api.startWidgets();
+  await h.addBar();
+  h.setVisibility("always");
+  assert.equal(h.opened.includes("bar-2"), false);
+  assert.equal(h.stored.prefs.bars[1].skillsShow, "always");
+});
+
+test("adding back an assigned bar opens it and delivers its own saved visibility mode", async () => {
+  const h = engine({ prefs: { ccShow: false } });
+  h.api.mine = { ...h.api.mine, cls: "15", skills: { 15020000: { show: true }, 15040000: { show: true, bar: "bar-2" } } };
+  await h.api.startWidgets();
+  await h.addBar();
+  h.setVisibility("always");
+  assert.ok(h.opened.includes("bar-2"), "Add reconciles a widget with restored assignments immediately");
+  assert.equal(h.sent.get("bar-2").look.show, "always");
+  assert.deepEqual(Array.from(h.sent.get("bar-2").slots, (s) => s.key), ["s15040000"]);
+  assert.equal(h.sent.get("bar").look.show, "cooling");
+
+  const reloaded = engine({ prefs: h.stored.prefs });
+  reloaded.api.mine = h.api.mine;
+  await reloaded.api.startWidgets();
+  assert.equal(reloaded.sent.get("bar-2").look.show, "always");
+  assert.equal(reloaded.sent.get("bar").look.show, "cooling");
+});
+
+test("Always keeps assigned inactive buffs visible only on that bar", async () => {
+  const h = engine({ prefs: { ccShow: false, bars: [
+    { id: "bar", size: "42", perLine: 10, skillsShow: "cooling" },
+    { id: "bar-2", size: "42", perLine: 10, skillsShow: "always" },
+  ] } });
+  const [regular, always, disabled, optIn] = h.api.buffIds();
+  h.api.mine = { ...h.api.mine, buffs: {
+    [regular]: { show: true, bar: "bar" },
+    [always]: { show: true, bar: "bar-2" },
+    [disabled]: { show: false, bar: "bar-2" },
+    [optIn]: { show: true, bar: "bar", always: true },
+  } };
+  await h.api.startWidgets();
+  assert.deepEqual(Array.from(h.sent.get("bar-2").slots, (s) => [s.key, s.always, s.buffEnd]), [["b" + always, true, 0]]);
+  assert.deepEqual(Array.from(h.sent.get("bar").slots, (s) => s.key), ["b" + optIn]);
+  h.api.prefs.bars[1].skillsShow = "ready";
+  assert.deepEqual(Array.from(h.api.slots().buffs, (s) => s.key), ["b" + optIn]);
+});
+
 test("crowd control: the first kind wins, kinds turned off are left out, the banner ends with it", () => {
   const { api, clock } = engine();
   add(api, 1, 100000011, 1000, 5000); // Slow
@@ -78,6 +167,26 @@ test("crowd control: the first kind wins, kinds turned off are left out, the ban
   assert.equal(api.crowdControl().kind, "knockback");
 });
 
+test("crowd control timer colors save independently and reset without changing effect timing", async () => {
+  const { api, clock, sent, stored } = engine();
+  await api.startWidgets();
+  add(api, 1, 100, 1000, 2000);
+  add(api, 2, 102, 1000, 4000);
+  api.setCcColors("stun", { mode: "gradient", start: "#112233", end: "#445566" });
+  api.setCcColors("knockback", { mode: "solid", start: "#aabbcc" });
+  assert.equal(sent.get("control").cc.paint, "linear-gradient(180deg, #112233, #445566)");
+  assert.equal(sent.get("control").cc.end, 3000);
+  assert.equal(sent.get("control").sample.glow, "#112233");
+  clock.now = 3500;
+  api.sendControl();
+  assert.equal(sent.get("control").cc.paint, "#aabbcc");
+  assert.equal(sent.get("control").cc.end, 5000);
+  api.setCcColors("knockback", null);
+  assert.equal(sent.get("control").cc.paint, "");
+  assert.equal(stored.prefs.ccColors.knockback, undefined);
+  assert.equal(stored.prefs.ccColors.stun.start, "#112233");
+});
+
 test("a buff's stacks are its live instances, no more than its limit", () => {
   const { api } = engine();
   const [id, limit] = Object.entries(window_controls().stacks).map(([k, v]) => [Number(k), v])[0];
@@ -94,13 +203,18 @@ function window_controls() {
   return context.window.COOLDOWN_CONTROLS;
 }
 
-test("HP and mana: the sheet's maximum, raised by a value above it, kept per character", () => {
+test("mana and flight use their own resource entries, never the possible HP entries", () => {
   const { api } = engine();
   assert.equal(api.vitals().hp, null);
-  // Type 1 is the mana, its maximum 8 (#205); 2 and 9, if they come, the HP.
-  api.onResources({ head: 3, values: [{ type: 1, value: 5000 }, { type: 8, value: 10000 }, { type: 2, value: 300 }, { type: 9, value: 600 }] });
+  api.onResources({ head: 3, values: [
+    { type: 1, value: 5000 }, { type: 8, value: 10000 }, { type: 2, value: 300 }, { type: 9, value: 600 },
+    { type: 6, value: 200 }, { type: 13, value: 600 },
+  ] });
   assert.deepEqual({ ...api.vitals().mp }, { v: 5000, max: 10000 });
-  assert.deepEqual({ ...api.vitals().hp }, { v: 300, max: 600 });
+  assert.deepEqual({ ...api.vitals().fp }, { v: 200, max: 600 });
+  assert.equal(api.vitals().hp, null);
+  api.onResources({ head: 1, values: [{ type: 6, value: NaN }] });
+  assert.equal(api.vitals().fp.v, 200);
   api.onResources({ head: 1, values: [{ type: 1, value: 12000 }] });
   assert.deepEqual({ ...api.vitals().mp }, { v: 12000, max: 12000 });
   assert.equal(api.mine.resMax2.mp, 12000);
@@ -129,6 +243,84 @@ test("the mana alone, as the game sends it: no HP to show", () => {
   api.onResources({ head: 1, values: [{ type: 1, value: 111600 }] });
   assert.deepEqual({ ...api.vitals().mp }, { v: 111600, max: 342800 });
   assert.equal(api.vitals().hp, null);
+});
+
+test("a character change clears old resources and buffers new samples until storage is ready", async () => {
+  let release;
+  const storage = new Promise((resolve) => { release = resolve; });
+  const { api } = engine({ readStorage: async (key) => key.endsWith("_2") ? storage : null });
+  await api.loadCharacter({ name: "First", serverId: 1 });
+  api.onResources({ head: 3, values: [{ type: 1, value: 5000 }, { type: 8, value: 10000 }, { type: 6, value: 100 }] });
+  const next = api.loadCharacter({ name: "Second", serverId: 2 });
+  api.onResources({ head: 1, values: [{ type: 1, value: 3000 }] });
+  api.onHp(800, 1000);
+  assert.equal(api.vitals().mp, null);
+  assert.equal(api.mine.resMax2.mp, 10000);
+  release({ resMax2: { mp: 4000 } });
+  await next;
+  assert.deepEqual({ ...api.vitals().mp }, { v: 3000, max: 4000 });
+  assert.deepEqual({ ...api.vitals().hp }, { v: 800, max: 1000 });
+  assert.equal(api.vitals().fp, null);
+});
+
+test("resource widget size preserves defaults and respects independent bounded heights", () => {
+  const { api } = engine({ prefs: { vitalsBuffs: false, vitalsThird: "fp" } });
+  assert.deepEqual({ ...api.vitalsSize() }, { width: 232, height: 44 });
+  api.prefs = { ...api.prefs, vitalsWidth: 130, vitalsHpHeight: 4, vitalsMpHeight: 24, vitalsFpHeight: 100 };
+  assert.deepEqual({ ...api.vitalsSize() }, { width: 142, height: 100 });
+  api.prefs = { ...api.prefs, vitalsThird: "off" };
+  assert.equal(api.vitalsSize().height, 49);
+});
+
+test("the widget keeps an unknown HP row visible without inventing a value", () => {
+  const widget = source("widget.js").split("// ---- Your HP and mana")[1].split("// ---- A pinned buff")[0];
+  const rows = Object.fromEntries(["hp", "mp", "fp"].map((key) => {
+    const nodes = { b: {}, span: {} };
+    return [".vbar." + key, {
+      nodes, style: { setProperty(key, value) { this[key] = value; } },
+      classList: { toggle() {} }, querySelector: (selector) => nodes[selector],
+    }];
+  }));
+  rows[".vbuffs"] = { style: {}, children: [] };
+  vm.runInNewContext(widget.slice(widget.indexOf("let vit =")) + [
+    "vitEl = { querySelector: (selector) => rows[selector] };",
+    'vit = { res: { hp: null, mp: { v: 5, max: 10 } }, look: { numbers: true, heights: { hp: 25 } } };',
+    "tickVitals();",
+  ].join("\n"), { rows, reportArea() {}, setText(node, value) { node.textContent = value; } });
+  assert.equal(rows[".vbar.hp"].hidden, false);
+  assert.equal(rows[".vbar.hp"].style.height, "25px");
+  assert.equal(rows[".vbar.hp"].style["--f"], "0%");
+  assert.equal(rows[".vbar.hp"].nodes.span.textContent, "—");
+  assert.equal(rows[".vbar.mp"].nodes.span.textContent, "50%");
+  assert.equal(rows[".vbar.fp"].hidden, true);
+});
+
+test("a committed color picker value persists and updates only the selected timer bar", async () => {
+  const h = engine({ prefs: { ccShow: false, bars: [
+    { id: "bar", style: "timer", size: "42", perLine: 10, opacity: 100, skillsShow: "always" },
+    { id: "bar-2", style: "timer", size: "42", perLine: 10, opacity: 100, skillsShow: "always" },
+  ] } });
+  h.api.mine = { ...h.api.mine, cls: "15", skills: {
+    15020000: { show: true }, 15040000: { show: true, bar: "bar-2" },
+  } };
+  await h.api.startWidgets();
+  h.setBarOption("timerColorMode", "gradient");
+  h.setBarOption("timerColorStart", "#102030", "input");
+  h.setBarOption("timerColorEnd", "#aabbcc", "change");
+  assert.equal(h.stored.prefs.bars[0].timerColorEnd, "#aabbcc");
+  assert.equal(h.sent.get("bar").look.timerPaint, "linear-gradient(180deg, #102030, #aabbcc)");
+  assert.equal(h.sent.get("bar-2").look.timerPaint, "");
+
+  h.setBarOption("timerColorMode", "default");
+  assert.equal(h.sent.get("bar").look.timerPaint, "");
+});
+
+test("timer paint retains the default and only accepts valid color stops", () => {
+  const { api } = engine();
+  assert.equal(api.timerPaint({}), "");
+  assert.equal(api.timerPaint({ timerColorMode: "solid", timerColorStart: "#124578" }), "#124578");
+  assert.equal(api.timerPaint({ timerColorMode: "gradient", timerColorStart: "url(invalid)", timerColorEnd: "#aabbcc" }),
+    "linear-gradient(180deg, #f0b240, #aabbcc)");
 });
 
 test("presets: a class's preset is taken by its characters and follows changes", () => {

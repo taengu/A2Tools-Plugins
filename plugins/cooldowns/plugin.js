@@ -113,6 +113,8 @@ function byFamily(buffs) {
 // ---- Settings ----------------------------------------------------------
 
 // The look and the alerts, for every character.
+const VITAL_HEIGHTS = { vitalsHpHeight: 12, vitalsMpHeight: 8, vitalsFpHeight: 6 };
+const VITAL_MIN_HEIGHTS = { vitalsHpHeight: 10, vitalsMpHeight: 8, vitalsFpHeight: 6 };
 const DEFAULTS = {
   show: true, autoAdd: true, ownBuffs: true, barOnly: true,
   layout: "combined", size: "42", direction: "right", perLine: 10, opacity: 100,
@@ -134,8 +136,8 @@ const DEFAULTS = {
   // and buffs go on. The crowd control banner (its size, the kinds not
   // shown) and the HP and mana bars.
   bars: null, skillBar: null, buffBar: null,
-  ccShow: true, ccSize: "medium", ccOff: ["slow", "blind"],
-  vitals: false, vitalsWidth: 220, vitalsThird: "off", vitalsNumbers: true, vitalsBuffs: true,
+  ccShow: true, ccSize: "medium", ccOff: ["slow", "blind"], ccColors: null,
+  vitals: false, vitalsWidth: 220, ...VITAL_HEIGHTS, vitalsThird: "off", vitalsNumbers: true, vitalsBuffs: true,
   // 0.3.3: the way the buffs under the HP bars go ("left": a row from the
   // left edge, as before; "right": from the right edge; "down": a column
   // under the bars; "up": a column above them) and how many show at once.
@@ -272,15 +274,20 @@ async function loadCharacter(c) {
     return;
   }
   if (key === charKey) {
+    const pending = loadingCharacter;
     loadingCharacter = null;
+    if (pending?.hideVitals) vitalsSoon();
     takeClass(c);
     takeCdr(c);
     takeSkillBar(c);
     return;
   }
-  const request = { key, character: c };
-  loadingCharacter = request;
   const carry = charKey === "?" || (c.name === charName && !serverOf(charKey));
+  const request = { key, character: c, resources: new Map(), hideVitals: !carry };
+  loadingCharacter = request;
+  if (!carry) {
+    vitalsSoon();
+  }
   clearTimeout(saving);
   if (charKey !== "?" && !carry) await storeMine(charKey, mine);
   if (loadingCharacter !== request) return;
@@ -293,6 +300,12 @@ async function loadCharacter(c) {
   charKey = key;
   charName = request.character.name;
   mine = fresh({ cls: null, skills: {}, buffs: {}, learned: {}, ...(stored || carried || {}) });
+  if (!carry) {
+    live.res.clear();
+    live.hp = live.hpMax = null;
+  }
+  if (request.resources.size) onResources({ head: 1, values: [...request.resources.values()] });
+  if (request.hp) onHp(...request.hp);
   takeClass(request.character);
   takeCdr(request.character);
   takeSkillBar(request.character);
@@ -864,29 +877,28 @@ function onBuffRemoved(d, at) {
 
 // ---- Your resources --------------------------------------------------------
 
-// 00 8D: HP 1, MP 2, FP 6 and their maximums 8, 9, 13 (EResource + 1). The
-// maximums come only in the whole sheet at login; they are kept per
-// character (mine.resMax2), and raised to any value read above them, so a
-// meter started mid-session learns them once you are full.
-// Not as EResource's names have them for the first two: type 1 is the mana
-// (3,428 of 3,428 here, a Sorcerer's MP bar going with it, #205) and its
-// maximum 8 the only one of the two in the login sheet. Type 2 never came in
-// any capture: if it is your HP, it comes as you are hurt; its bar shows
-// only once it has.
-const RES = { hp: [2, 9], mp: [1, 8], fp: [6, 13] };
+// Mana and flight power use the resource feed. HP comes from the meter's
+// own HP event, in different units.
+const RES = { mp: [1, 8], fp: [6, 13] };
 function onResources(d) {
   const head = Number(d?.head);
-  const values = Array.isArray(d?.values) ? d.values : [];
-  if (!(head >= 1 && head <= 3) || !values.length) return;
-  if (values.some((v) => !(Number(v.type) >= 1 && Number(v.type) <= 14))) return;
+  if (!(head >= 1 && head <= 3) || !Array.isArray(d?.values)) return;
+  const values = d.values.map(v => ({ type: Number(v?.type), value: Number(v?.value) }))
+    .filter(v => Number.isInteger(v.type) && v.type >= 1 && v.type <= 14
+      && Number.isFinite(v.value) && v.value >= 0);
+  if (!values.length) return;
+  if (loadingCharacter) {
+    for (const v of values) loadingCharacter.resources.set(v.type, v);
+    return;
+  }
   // Kept anew from 0.3.4: before, "hp" held the mana's maximum.
   const max = (mine.resMax2 ||= {});
   let saved = false;
-  for (const v of values) live.res.set(Number(v.type), Number(v.value));
+  for (const v of values) live.res.set(v.type, v.value);
   for (const [key, [cur, top]] of Object.entries(RES)) {
-    const sheet = values.find((v) => Number(v.type) === top);
+    const sheet = values.find((v) => v.type === top && v.value > 0);
     const now = live.res.get(cur);
-    const want = sheet ? Number(sheet.value) : Math.max(max[key] || 0, now || 0);
+    const want = sheet ? sheet.value : Math.max(max[key] || 0, now || 0);
     if (want > 0 && want !== max[key]) {
       max[key] = want;
       saved = true;
@@ -898,8 +910,12 @@ function onResources(d) {
 // Your HP and its maximum, from the meter (2.1.13 on). The game's maximum
 // when it has sent one; else the highest seen, kept per character.
 function onHp(hp, max) {
-  live.hp = typeof hp === "number" && hp >= 0 ? hp : null;
-  live.hpMax = typeof max === "number" && max > 0 ? max : null;
+  if (loadingCharacter) {
+    loadingCharacter.hp = [hp, max];
+    return;
+  }
+  live.hp = Number.isSafeInteger(hp) && hp >= 0 ? hp : null;
+  live.hpMax = Number.isSafeInteger(max) && max > 0 ? max : null;
   if (live.hp != null) {
     const max = (mine.resMax2 ||= {});
     if (live.hp > (max.hpLive || 0)) {
@@ -911,7 +927,8 @@ function onHp(hp, max) {
 }
 // What the HP and mana bars show: each resource's value and maximum.
 function vitals() {
-  const out = {};
+  const out = { hp: null, mp: null, fp: null };
+  if (loadingCharacter?.hideVitals) return out;
   for (const [key, [cur]] of Object.entries(RES)) {
     const v = live.res.get(cur);
     const m = mine.resMax2?.[key] || 0;
@@ -1040,9 +1057,12 @@ function slots() {
   const shown = Object.keys(mine.buffs).map(Number).filter((a) => mine.buffs[a].show && DATA.buffs?.[a]);
   for (const a of shown.sort((x, y) => buffOrder(x) - buffOrder(y) || x - y)) {
     const b = onBuff.get(a);
-    if (!b && !mine.buffs[a].always) continue;
+    const option = mine.buffs[a];
+    const bar = buffBarId(option);
+    const always = !!option.always || barById(bar)?.skillsShow === "always";
+    if (!b && !always) continue;
     buffs.push({
-      key: `b${a}`, icon: buffIcon(a), name: buffName(a), bar: buffBarId(mine.buffs[a]), buff: true, always: !!mine.buffs[a].always,
+      key: `b${a}`, icon: buffIcon(a), name: buffName(a), bar, buff: true, always,
       buffStart: b?.start || 0, buffEnd: b?.end || 0, stacks: b ? stacksOf(counts, b.raw) : 0,
     });
   }
@@ -1105,7 +1125,19 @@ const rowHeight = (s) => Math.max(20, Math.round(s * 0.6));
 const BAR_LOOK = {
   style: "square", size: "42", direction: "right", perLine: 10, opacity: 100, buffStyle: "bar", skillsShow: "cooling",
   numbers: true, readyGlow: true, glow: false, numberAt: "in", timerWidth: 220, timerFill: "drain",
+  timerColorMode: "default", timerColorStart: "#f0b240", timerColorEnd: "#a86c16",
 };
+const timerColorKeys = ["timerColorMode", "timerColorStart", "timerColorEnd"];
+const hexColor = (value, fallback) => /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+const timerColor = (bar, key) => hexColor(bar[key], BAR_LOOK[key]);
+function fillPaint(mode, start, end) {
+  if (mode === "solid") return start;
+  if (mode === "gradient") return "linear-gradient(180deg, " + start + ", " + end + ")";
+  return "";
+}
+function timerPaint(bar) {
+  return fillPaint(bar.timerColorMode, timerColor(bar, "timerColorStart"), timerColor(bar, "timerColorEnd"));
+}
 const MAX_BARS = 10;
 function legacyBars(p) {
   const look = { ...BAR_LOOK };
@@ -1144,10 +1176,23 @@ function ccSize() {
   const k = CC_SCALE[prefs.ccSize] || 1;
   return { width: Math.round(300 * k), height: Math.round(64 * k) };
 }
+function validVitalHeight(key, value) {
+  const height = Number(value);
+  if (!Number.isFinite(height) || height === 0) return VITAL_HEIGHTS[key];
+  return Math.max(VITAL_MIN_HEIGHTS[key], Math.min(48, Math.round(height)));
+}
+function vitalsHeights() {
+  return {
+    hp: validVitalHeight("vitalsHpHeight", prefs.vitalsHpHeight),
+    mp: validVitalHeight("vitalsMpHeight", prefs.vitalsMpHeight),
+    fp: validVitalHeight("vitalsFpHeight", prefs.vitalsFpHeight),
+  };
+}
 function vitalsSize() {
   const width = Math.max(120, Math.min(600, Number(prefs.vitalsWidth) || 220));
-  let height = 12 + 3 + 8;
-  if (prefs.vitalsThird === "fp") height += 3 + 6;
+  const bars = vitalsHeights();
+  let height = bars.hp + 3 + bars.mp;
+  if (prefs.vitalsThird === "fp") height += 3 + bars.fp;
   if (prefs.vitalsBuffs) height += 4 + vitalsBuffBox(width).height;
   return { width: width + 12, height: height + 12 };
 }
@@ -1379,7 +1424,7 @@ function send() {
     const look = {
       size: Number(bar.size), direction: growsOf(bar), perLine: Number(bar.perLine), opacity: Number(bar.opacity) / 100,
       numbers: !!bar.numbers, readyGlow: !!bar.readyGlow, glow: !!bar.glow, ring: bar.buffStyle === "ring", show: bar.skillsShow,
-      style: bar.style || "square", numberAt: bar.numberAt, timerFill: bar.timerFill, away,
+      style: bar.style || "square", numberAt: bar.numberAt, timerFill: bar.timerFill, timerPaint: timerPaint(bar), away,
     };
     sendWidget(bar.id, { look, slots: all.filter((slot) => slot.bar === bar.id), asked: asked.get(bar.id), ...(probeRead != null ? { probe: probeRead } : {}) });
   }
@@ -1410,6 +1455,27 @@ function sendPins() {
   }
 }
 
+function ccColors(value) {
+  return {
+    mode: ["solid", "gradient"].includes(value?.mode) ? value.mode : "default",
+    start: hexColor(value?.start, "#ff5c5c"),
+    end: hexColor(value?.end, "#a32f46"),
+  };
+}
+function ccPaint(kind) {
+  const { mode, start, end } = ccColors(prefs.ccColors?.[kind]);
+  return { paint: fillPaint(mode, start, end), glow: mode === "default" ? "" : start };
+}
+function setCcColors(kind, value) {
+  if (!CONTROLS.kinds.includes(kind)) return;
+  const next = { ...prefs.ccColors };
+  if (value) next[kind] = ccColors(value);
+  else delete next[kind];
+  prefs.ccColors = next;
+  save();
+  sendControl();
+}
+
 // The banner: the crowd control on you now, or nothing.
 function sendControl() {
   if (!openNow.has("control")) return;
@@ -1419,8 +1485,8 @@ function sendControl() {
   const sample = CONTROLS.cc[100] ? icon(CONTROLS.cc[100][1]) : "";
   sendWidget("control", {
     kind: "control", lang, secs: words.secondsLeft || UI.en.secondsLeft, scale: CC_SCALE[prefs.ccSize] || 1,
-    cc: cc && { label: label(cc.kind), icon: icon(cc.icon), start: cc.start, end: cc.end },
-    sample: { label: label("stun"), icon: sample },
+    cc: cc && { label: label(cc.kind), icon: icon(cc.icon), start: cc.start, end: cc.end, ...ccPaint(cc.kind) },
+    sample: { label: label("stun"), icon: sample, ...ccPaint("stun") },
     asked: asked.get("control"),
   });
 }
@@ -1445,7 +1511,7 @@ function sendVitals() {
   sendWidget("vitals", {
     kind: "vitals", res: vitals(), buffs,
     look: {
-      third: prefs.vitalsThird, numbers: !!prefs.vitalsNumbers, showBuffs: !!prefs.vitalsBuffs,
+      third: prefs.vitalsThird, heights: vitalsHeights(), numbers: !!prefs.vitalsNumbers, showBuffs: !!prefs.vitalsBuffs,
       buffsDir: vitalsDir(), buffsHeight: vitalsBuffBox(Math.max(120, Math.min(600, Number(prefs.vitalsWidth) || 220))).height,
     },
     words: { hp: words.hp || "HP", mp: words.mp || "MP", fp: words.fp || "FP" },
@@ -1644,6 +1710,7 @@ const els = {
   skillBar: $(".skillBar"), buffBar: $(".buffBar"),
   ccShow: $(".ccShow"), ccSize: $(".ccSize"),
   vitals: $(".vitals"), vitalsWidth: $(".vitalsWidth"), vitalsThird: $(".vitalsThird"),
+  vitalsHpHeight: $(".vitalsHpHeight"), vitalsMpHeight: $(".vitalsMpHeight"), vitalsFpHeight: $(".vitalsFpHeight"),
   vitalsNumbers: $(".vitalsNumbers"), vitalsBuffs: $(".vitalsBuffs"),
   vitalsBuffsDir: $(".vitalsBuffsDir"), vitalsBuffsMax: $(".vitalsBuffsMax"),
 };
@@ -1658,6 +1725,7 @@ function translate() {
     const text = words[el.dataset.t];
     if (text) el.textContent = text;
   }
+  for (const el of document.querySelectorAll("[data-taria]")) el.setAttribute("aria-label", words[el.dataset.taria]);
   for (const el of document.querySelectorAll("[data-tp]")) el.placeholder = words[el.dataset.tp] || el.placeholder;
   for (const el of document.querySelectorAll("[data-ttitle]")) el.title = words[el.dataset.ttitle] || el.title;
   const names = SOUND_NAMES[lang] || SOUND_NAMES.en;
@@ -1751,7 +1819,7 @@ function barName(bar) {
   if (bar.name) return bar.name;
   if (bar.id === "skills") return words.skills;
   if (bar.id === "buffs") return words.buffs;
-  return (words.barDefault || "Bar {n}").replace("{n}", String(barList().indexOf(bar) + 1));
+  return (words.barDefault || "Bar {n}").replace("{n}", String(barList().findIndex(b => b.id === bar.id) + 1));
 }
 const barOptions = (select, value) => {
   select.replaceChildren(...barList().map((b) => Object.assign(document.createElement("option"), { value: b.id, textContent: barName(b) })));
@@ -1874,7 +1942,7 @@ function renderAll() {
   for (const [key, el] of Object.entries(els)) {
     if (key === "lock" || !el || !(key in prefs)) continue;
     if (el.type === "checkbox") el.checked = !!prefs[key];
-    else el.value = String(prefs[key] ?? "");
+    else el.value = String(key in VITAL_HEIGHTS ? validVitalHeight(key, prefs[key]) : prefs[key] ?? "");
   }
   renderKinds();
   renderPresets();
@@ -1896,7 +1964,7 @@ function renderBars() {
   $(".removeBar").disabled = barList().length < 2;
   $(".addBar").disabled = barList().length >= MAX_BARS || barList().length + 2 + pinnedBuffs().length >= MAX_WIDGETS;
   for (const [key, el] of Object.entries(barEls)) {
-    const v = bar[key] ?? BAR_LOOK[key] ?? "";
+    const v = el.type === "color" ? timerColor(bar, key) : bar[key] ?? BAR_LOOK[key] ?? "";
     if (el.type === "checkbox") el.checked = !!v;
     else el.value = String(v);
   }
@@ -1905,15 +1973,30 @@ function renderBars() {
   for (const el of document.querySelectorAll("[data-for]")) {
     el.hidden = !el.dataset.for.split(" ").includes(bar.style || "square");
   }
+  renderTimerPaint(bar);
 }
+function renderTimerPaint(bar) {
+  const paint = timerPaint(bar);
+  barEls.timerColorStart.disabled = !paint;
+  barEls.timerColorEnd.disabled = bar.timerColorMode !== "gradient";
+  $(".timerColorPreview").style.background = paint;
+}
+$(".timerColorReset").addEventListener("click", () => {
+  const bar = curBar();
+  for (const key of timerColorKeys) delete bar[key];
+  save();
+  renderBars();
+  send();
+});
 for (const [key, el] of Object.entries(barEls)) {
-  el.addEventListener(el.type === "range" || el.type === "text" ? "input" : "change", () => {
+  const update = () => {
     const bar = curBar();
     let v = el.type === "checkbox" ? el.checked : el.value;
     if (key === "perLine") v = Math.max(1, Math.min(20, Math.round(Number(v)) || BAR_LOOK.perLine));
     if (key === "timerWidth") v = Math.max(120, Math.min(600, Math.round(Number(v)) || BAR_LOOK.timerWidth));
     if (key === "opacity") v = Number(v);
     if (key === "name") v = String(v).slice(0, 24);
+    if (el.type === "color" && bar[key] === v) return;
     bar[key] = v;
     if (el.type === "number") el.value = v;
     save();
@@ -1926,9 +2009,12 @@ for (const [key, el] of Object.entries(barEls)) {
       return;
     }
     if (key === "style") renderBars();
+    if (timerColorKeys.includes(key)) renderTimerPaint(bar);
     if (["size", "direction", "perLine", "style", "timerWidth", "numberAt", "targetDebuffs"].includes(key)) placeWidgets();
     else send();
-  });
+  };
+  el.addEventListener(el.type === "range" || el.type === "text" || el.type === "color" ? "input" : "change", update);
+  if (el.type === "color") el.addEventListener("change", update);
 }
 $(".barSel").addEventListener("change", (e) => {
   barPicked = e.target.value;
@@ -1947,6 +2033,8 @@ $(".addBar").addEventListener("click", () => {
   renderBars();
   renderSkills();
   renderBuffs();
+  // The id can already have saved assignments if this bar was removed before.
+  return placeWidgets();
 });
 // Its skills and buffs go back on the bar new ones go on (the first, if it
 // was that one).
@@ -2032,7 +2120,45 @@ function renderKinds() {
     save();
     send();
   })));
+  const selected = ccColorEffect.value;
+  ccColorEffect.replaceChildren(...CONTROLS.kinds.map((kind) =>
+    Object.assign(document.createElement("option"), { value: kind, textContent: words.cc?.[kind] || kind })));
+  if (CONTROLS.kinds.includes(selected)) ccColorEffect.value = selected;
+  renderCcColors();
 }
+
+const ccColorEffect = $(".ccColorEffect");
+const ccColorMode = $(".ccColorMode");
+const ccColorStart = $(".ccColorStart");
+const ccColorEnd = $(".ccColorEnd");
+function renderCcColors() {
+  const kind = ccColorEffect.value;
+  const { mode, start, end } = ccColors(prefs.ccColors?.[kind]);
+  ccColorMode.value = mode;
+  ccColorStart.value = start;
+  ccColorEnd.value = end;
+  ccColorStart.disabled = mode === "default";
+  ccColorEnd.disabled = mode !== "gradient";
+  $(".ccColorPreview").style.background = ccPaint(kind).paint;
+}
+function updateCcColors() {
+  const kind = ccColorEffect.value;
+  const next = ccColors({ mode: ccColorMode.value, start: ccColorStart.value, end: ccColorEnd.value });
+  const current = ccColors(prefs.ccColors?.[kind]);
+  if (next.mode === current.mode && next.start === current.start && next.end === current.end) return;
+  setCcColors(kind, next);
+  renderCcColors();
+}
+ccColorEffect.addEventListener("change", renderCcColors);
+ccColorMode.addEventListener("change", updateCcColors);
+for (const input of [ccColorStart, ccColorEnd]) {
+  input.addEventListener("input", updateCcColors);
+  input.addEventListener("change", updateCcColors);
+}
+$(".ccColorReset").addEventListener("click", () => {
+  setCcColors(ccColorEffect.value, null);
+  renderCcColors();
+});
 
 for (const b of document.querySelectorAll(".tab")) {
   b.addEventListener("click", () => {
@@ -2053,12 +2179,13 @@ for (const [key, el] of Object.entries(els)) {
     if (key === "lead") v = Math.max(1, Math.min(30, Math.round(Number(v)) || DEFAULTS.lead));
     if (key === "combatAfter") v = Math.max(3, Math.min(120, Math.round(Number(v)) || DEFAULTS.combatAfter));
     if (key === "vitalsWidth") v = Math.max(120, Math.min(600, Math.round(Number(v)) || DEFAULTS.vitalsWidth));
+    if (key in VITAL_HEIGHTS) v = validVitalHeight(key, v);
     if (key === "vitalsBuffsMax") v = Math.max(1, Math.min(30, Math.round(Number(v)) || DEFAULTS.vitalsBuffsMax));
     if (key === "volume" || key === "voiceRate") v = Number(v);
     prefs[key] = v;
     if (el.type === "number") el.value = v;
     save();
-    if (["show", "barOnly", "skillBar", "buffBar", "ccShow", "ccSize", "vitals", "vitalsWidth", "vitalsThird", "vitalsBuffs", "vitalsBuffsDir", "vitalsBuffsMax"].includes(key)) placeWidgets();
+    if (key in VITAL_HEIGHTS || ["show", "barOnly", "skillBar", "buffBar", "ccShow", "ccSize", "vitals", "vitalsWidth", "vitalsThird", "vitalsBuffs", "vitalsBuffsDir", "vitalsBuffsMax"].includes(key)) placeWidgets();
     else if (["ownBuffs", "vitalsNumbers"].includes(key)) send();
     if (key === "volume") setSoundVolume(v);
     // A voice of the other type gives way to the first of this one.
@@ -2077,6 +2204,14 @@ for (const [key, el] of Object.entries(els)) {
     }
   });
 }
+$(".vitalsHeightReset").addEventListener("click", () => {
+  for (const [key, value] of Object.entries(VITAL_HEIGHTS)) {
+    prefs[key] = value;
+    els[key].value = value;
+  }
+  save();
+  placeWidgets();
+});
 els.lock.addEventListener("change", () => a2.widgets.lock(els.lock.checked).catch(() => {}));
 $(".test").addEventListener("click", (e) => {
   e.preventDefault();

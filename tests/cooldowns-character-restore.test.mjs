@@ -9,11 +9,11 @@ const turn = () => new Promise((resolve) => setImmediate(resolve));
 
 function setup(initial = "Example@1") {
   const reads = new Map(), writes = [];
-  const live = Object.fromEntries(["cd", "used", "unsure", "changed", "charges", "samples", "early", "buffs"]
+  const live = Object.fromEntries(["cd", "used", "unsure", "changed", "charges", "samples", "early", "buffs", "res"]
     .map((key) => [key, new Map([[1, 1]])]));
   const ctx = vm.createContext({ live, clearTimeout() {}, charStoreKey: (key) => key, fresh: (value) => value,
     async storeMine(key, value) { writes.push([key, value.id]); },
-    takeClass() {}, takeCdr() {}, takeSkillBar() {}, renderAll() {}, $() { return {}; },
+    takeClass() {}, takeCdr() {}, takeSkillBar() {}, renderAll() {}, vitalsSoon() {}, $() { return {}; },
     a2: { storage: { get: (key) => new Promise((resolve) => reads.set(key, resolve)) } },
   });
   vm.runInContext(`let charKey = ${JSON.stringify(initial)}, charName = "Example", saving = null,

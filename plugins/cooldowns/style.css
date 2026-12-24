@@ -162,3 +162,11 @@ input[type="range"] { accent-color: var(--a2-accent, #5fbf87); width: 140px; }
 .btn:disabled { opacity: 0.45; cursor: default; }
 .opt select { min-height: 22px; padding-top: 1px; padding-bottom: 1px; font-size: 12px; }
 .opt[hidden] { display: none; }
+.timerColorPreview, .ccColorPreview {
+  flex: 1;
+  min-width: 20px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(240, 178, 64, 0.85), rgba(168, 108, 22, 0.85));
+}
+.ccColorPreview { background: #ff5c5c; }
