@@ -222,19 +222,29 @@ test("mana and flight use their own resource entries, never the possible HP entr
   assert.equal(api.vitals().mp.v, 12000, "a record with an unknown resource is not read");
 });
 
-test("your HP from the meter, its maximum the highest seen", () => {
+test("HP waits for the Meter maximum even with a saved peak", () => {
   const { api } = engine();
-  api.onHp(19580);
-  assert.deepEqual({ ...api.vitals().hp }, { v: 19580, max: 19580 });
-  api.onHp(8365);
-  assert.deepEqual({ ...api.vitals().hp }, { v: 8365, max: 19580 });
-  assert.equal(api.mine.resMax2.hpLive, 19580);
+  api.mine = { ...api.mine, resMax2: { hpLive: 45065 } };
+  api.onHp(25000);
+  assert.deepEqual({ ...api.vitals().hp }, { v: 25000, max: null });
+  api.onHp(25000, 25000);
+  assert.deepEqual({ ...api.vitals().hp }, { v: 25000, max: 25000 });
   api.onHp(null);
-  assert.equal(api.vitals().hp, null, "not known (another character, not yet read)");
-  // The game's maximum when it has sent one: a buff's higher HP seen before
-  // doesn't keep the bar short of full.
-  api.onHp(18000, 18000);
-  assert.deepEqual({ ...api.vitals().hp }, { v: 18000, max: 18000 });
+  assert.equal(api.vitals().hp, null);
+  api.onHp(25000);
+  assert.deepEqual({ ...api.vitals().hp }, { v: 25000, max: null });
+});
+
+test("HP follows damage, healing, gear and buff maximums, death and resurrection", () => {
+  const { api } = engine();
+  for (const [v, max] of [
+    [25000, 25000], [12500, 25000], [25000, 25000], [25000, 30000],
+    [30000, 30000], [20000, 20000], [0, 20000], [10000, 20000], [20000, 20000],
+  ]) {
+    api.onHp(v, max);
+    assert.deepEqual({ ...api.vitals().hp }, { v, max });
+  }
+  assert.equal(api.mine.resMax2?.hpLive, undefined);
 });
 
 test("the mana alone, as the game sends it: no HP to show", () => {
@@ -256,7 +266,7 @@ test("a character change clears old resources and buffers new samples until stor
   api.onHp(800, 1000);
   assert.equal(api.vitals().mp, null);
   assert.equal(api.mine.resMax2.mp, 10000);
-  release({ resMax2: { mp: 4000 } });
+  release({ resMax2: { mp: 4000, hpLive: 45065 } });
   await next;
   assert.deepEqual({ ...api.vitals().mp }, { v: 3000, max: 4000 });
   assert.deepEqual({ ...api.vitals().hp }, { v: 800, max: 1000 });
@@ -286,11 +296,17 @@ test("the widget keeps an unknown HP row visible without inventing a value", () 
     "vitEl = { querySelector: (selector) => rows[selector] };",
     'vit = { res: { hp: null, mp: { v: 5, max: 10 } }, look: { numbers: true, heights: { hp: 25 } } };',
     "tickVitals();",
+    "rows.unknown = rows['.vbar.hp'].nodes.span.textContent;",
+    "vit.res.hp = { v: 25000, max: null }; tickVitals();",
+    "rows.unknownMax = rows['.vbar.hp'].nodes.span.textContent;",
+    "vit.res.hp = { v: 25000, max: 25000 }; tickVitals();",
   ].join("\n"), { rows, reportArea() {}, setText(node, value) { node.textContent = value; } });
   assert.equal(rows[".vbar.hp"].hidden, false);
   assert.equal(rows[".vbar.hp"].style.height, "25px");
-  assert.equal(rows[".vbar.hp"].style["--f"], "0%");
-  assert.equal(rows[".vbar.hp"].nodes.span.textContent, "—");
+  assert.equal(rows[".vbar.hp"].style["--f"], "100.0%");
+  assert.equal(rows.unknown, "\u2014");
+  assert.equal(rows.unknownMax, "\u2014");
+  assert.equal(rows[".vbar.hp"].nodes.span.textContent, "100%");
   assert.equal(rows[".vbar.mp"].nodes.span.textContent, "50%");
   assert.equal(rows[".vbar.fp"].hidden, true);
 });
