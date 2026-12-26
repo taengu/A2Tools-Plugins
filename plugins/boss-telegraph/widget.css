@@ -1,8 +1,8 @@
 /* The callout: big text on a box, the countdown in the same size. The base
    look is High contrast; the themes at the end restyle it. Custom colours
    come from the settings (--fg, --safe, --bg). */
-:root { --s: 60px; --fg: #ffff00; --safe: #66ff66; --bg: rgba(0, 0, 0, 0.85); }
-html, body {
+.calloutSurface { --s: 60px; --fg: #ffff00; --safe: #66ff66; --bg: rgba(0, 0, 0, 0.85); }
+html:has(> body.overlay), body.overlay {
   margin: 0;
   height: 100%;
   overflow: hidden;
@@ -44,14 +44,14 @@ html, body {
 .second .sub { display: none; }
 .box.preview { color: var(--preview, #fff); outline: 2px dashed var(--dash, rgba(255, 255, 255, 0.6)); cursor: grab; }
 
-/* Themes (body[data-theme], from the settings' Theme). "contrast" is the look
+/* Themes (.calloutSurface[data-theme], from the settings' Theme). "contrast" is the look
    above with its fixed yellow on black; "custom" is the look above with the
    player's colours; the others restyle the box. */
-body[data-theme="contrast"] { --fg: #ffff00; --safe: #66ff66; --bg: rgba(0, 0, 0, 0.85); }
+.calloutSurface[data-theme="contrast"] { --fg: #ffff00; --safe: #66ff66; --bg: rgba(0, 0, 0, 0.85); }
 
 /* Clean: white text on a soft dark card, a coloured edge for the kind. */
-body[data-theme="clean"] { --fg: #f4f6fa; --safe: #7ee2a8; --bg: rgba(18, 22, 30, 0.78); --edge: #f2b84b; }
-body[data-theme="clean"] .box {
+.calloutSurface[data-theme="clean"] { --fg: #f4f6fa; --safe: #7ee2a8; --bg: rgba(18, 22, 30, 0.78); --edge: #f2b84b; }
+.calloutSurface[data-theme="clean"] .box {
   font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -61,23 +61,23 @@ body[data-theme="clean"] .box {
   border-radius: calc(var(--s) * 0.12);
   box-shadow: 0 calc(var(--s) * 0.06) calc(var(--s) * 0.25) rgba(0, 0, 0, 0.35);
 }
-body[data-theme="clean"] .box.safe { --edge: #7ee2a8; }
-body[data-theme="clean"] .box.phase { --edge: #8fb8ff; }
-body[data-theme="clean"] .box.preview { --edge: rgba(255, 255, 255, 0.35); }
-body[data-theme="clean"] .sub { font-weight: 500; color: rgba(244, 246, 250, 0.82); }
+.calloutSurface[data-theme="clean"] .box.safe { --edge: #7ee2a8; }
+.calloutSurface[data-theme="clean"] .box.phase { --edge: #8fb8ff; }
+.calloutSurface[data-theme="clean"] .box.preview { --edge: rgba(255, 255, 255, 0.35); }
+.calloutSurface[data-theme="clean"] .sub { font-weight: 500; color: rgba(244, 246, 250, 0.82); }
 
 /* Minimal: no box, only the words with a soft shadow to keep them readable. */
-body[data-theme="minimal"] { --fg: #ffffff; --safe: #86efac; --bg: transparent; }
-body[data-theme="minimal"] .box {
+.calloutSurface[data-theme="minimal"] { --fg: #ffffff; --safe: #86efac; --bg: transparent; }
+.calloutSurface[data-theme="minimal"] .box {
   font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, sans-serif;
   font-weight: 600;
   text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 calc(var(--s) * 0.25) rgba(0, 0, 0, 0.55);
 }
-body[data-theme="minimal"] .sub { font-weight: 500; }
+.calloutSurface[data-theme="minimal"] .sub { font-weight: 500; }
 
 /* Light: dark text on a light card. */
-body[data-theme="light"] { --fg: #15191f; --safe: #0b7a3e; --bg: rgba(250, 251, 253, 0.92); --edge: #d98a00; --preview: #15191f; --dash: rgba(0, 0, 0, 0.35); }
-body[data-theme="light"] .box {
+.calloutSurface[data-theme="light"] { --fg: #15191f; --safe: #0b7a3e; --bg: rgba(250, 251, 253, 0.92); --edge: #d98a00; --preview: #15191f; --dash: rgba(0, 0, 0, 0.35); }
+.calloutSurface[data-theme="light"] .box {
   font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, sans-serif;
   font-weight: 600;
   text-shadow: none;
@@ -85,37 +85,37 @@ body[data-theme="light"] .box {
   border-radius: calc(var(--s) * 0.12);
   box-shadow: 0 calc(var(--s) * 0.06) calc(var(--s) * 0.25) rgba(0, 0, 0, 0.3);
 }
-body[data-theme="light"] .box.safe { --edge: #0b7a3e; }
-body[data-theme="light"] .box.phase { --edge: #2f6fd6; }
-body[data-theme="light"] .box.preview { --edge: rgba(0, 0, 0, 0.25); }
-body[data-theme="light"] .sub { font-weight: 500; color: #3a414c; }
+.calloutSurface[data-theme="light"] .box.safe { --edge: #0b7a3e; }
+.calloutSurface[data-theme="light"] .box.phase { --edge: #2f6fd6; }
+.calloutSurface[data-theme="light"] .box.preview { --edge: rgba(0, 0, 0, 0.25); }
+.calloutSurface[data-theme="light"] .sub { font-weight: 500; color: #3a414c; }
 
-/* Text effects (body[data-effect], from the settings' Text effect): on the
+/* Text effects (.calloutSurface[data-effect], from the settings' Text effect): on the
    first call's headline (.head), never the countdown or the second call.
    Entrances (tracking in, the glitch's first burst) play when a call shows;
    the rest loop gently. The copies some draw come from data-text. */
 .head { display: inline-block; position: relative; }
-body:not([data-effect="none"]) .box:not(.second) .head::before,
-body:not([data-effect="none"]) .box:not(.second) .head::after {
+.calloutSurface:not([data-effect="none"]) .box:not(.second) .head::before,
+.calloutSurface:not([data-effect="none"]) .box:not(.second) .head::after {
   content: attr(data-text);
   position: absolute;
   inset: 0;
   pointer-events: none;
   text-shadow: none;
 }
-body[data-effect="none"] .head::before, body[data-effect="none"] .head::after { content: none; }
+.calloutSurface[data-effect="none"] .head::before, .calloutSurface[data-effect="none"] .head::after { content: none; }
 
 /* Pulse: the words swell and settle. */
-body[data-effect="pulse"] .box:not(.second) .head { animation: fx-pulse 1.2s ease-in-out infinite; }
-body[data-effect="pulse"] .box:not(.second) .head::before,
-body[data-effect="pulse"] .box:not(.second) .head::after { content: none; }
+.calloutSurface[data-effect="pulse"] .box:not(.second) .head { animation: fx-pulse 1.2s ease-in-out infinite; }
+.calloutSurface[data-effect="pulse"] .box:not(.second) .head::before,
+.calloutSurface[data-effect="pulse"] .box:not(.second) .head::after { content: none; }
 @keyframes fx-pulse { 50% { transform: scale(1.07); } }
 
 /* Glitch burst: red and cyan slices jump about for a moment as the call
    shows, then again every few seconds. */
-body[data-effect="glitch"] .box:not(.second) .head { animation: fx-glitch-shake 3.5s steps(1) infinite; }
-body[data-effect="glitch"] .box:not(.second) .head::before { color: #ff2a55; animation: fx-glitch-a 3.5s steps(1) infinite; }
-body[data-effect="glitch"] .box:not(.second) .head::after { color: #22e5ff; animation: fx-glitch-b 3.5s steps(1) infinite; }
+.calloutSurface[data-effect="glitch"] .box:not(.second) .head { animation: fx-glitch-shake 3.5s steps(1) infinite; }
+.calloutSurface[data-effect="glitch"] .box:not(.second) .head::before { color: #ff2a55; animation: fx-glitch-a 3.5s steps(1) infinite; }
+.calloutSurface[data-effect="glitch"] .box:not(.second) .head::after { color: #22e5ff; animation: fx-glitch-b 3.5s steps(1) infinite; }
 @keyframes fx-glitch-shake {
   0% { transform: translate(2px, -1px) skewX(-6deg); } 3% { transform: translate(-3px, 1px); }
   6% { transform: translate(1px, 2px) skewX(4deg); } 9%, 100% { transform: none; }
@@ -135,9 +135,9 @@ body[data-effect="glitch"] .box:not(.second) .head::after { color: #22e5ff; anim
 
 /* Tracking in: the words draw together out of a blur as the call shows (a
    stretch, not letter-spacing, so the box keeps its size and doesn't wrap). */
-body[data-effect="trackingIn"] .box:not(.second) .head { animation: fx-tracking 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
-body[data-effect="trackingIn"] .box:not(.second) .head::before,
-body[data-effect="trackingIn"] .box:not(.second) .head::after { content: none; }
+.calloutSurface[data-effect="trackingIn"] .box:not(.second) .head { animation: fx-tracking 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
+.calloutSurface[data-effect="trackingIn"] .box:not(.second) .head::before,
+.calloutSurface[data-effect="trackingIn"] .box:not(.second) .head::after { content: none; }
 @keyframes fx-tracking {
   0% { transform: scaleX(1.5); filter: blur(8px); opacity: 0; }
   40% { opacity: 0.6; }
@@ -147,8 +147,8 @@ body[data-effect="trackingIn"] .box:not(.second) .head::after { content: none; }
 /* Shimmer: a band of light sweeps across the words (a copy on top, so the
    colour and outline beneath stay as the theme has them; its glow shows it
    on white text too). */
-body[data-effect="shimmer"] .box:not(.second) .head::before { content: none; }
-body[data-effect="shimmer"] .box:not(.second) .head::after {
+.calloutSurface[data-effect="shimmer"] .box:not(.second) .head::before { content: none; }
+.calloutSurface[data-effect="shimmer"] .box:not(.second) .head::after {
   color: transparent;
   background: linear-gradient(105deg, transparent 40%, #fff 50%, transparent 60%) no-repeat;
   background-size: 250% 100%;
@@ -160,14 +160,14 @@ body[data-effect="shimmer"] .box:not(.second) .head::after {
 @keyframes fx-shimmer { 0% { background-position: 130% 0; } 70%, 100% { background-position: -30% 0; } }
 
 /* Echo ping: a copy of the words grows and fades out from them, over and over. */
-body[data-effect="echo"] .box:not(.second) .head::before { content: none; }
-body[data-effect="echo"] .box:not(.second) .head::after { animation: fx-echo 1.6s ease-out infinite; }
+.calloutSurface[data-effect="echo"] .box:not(.second) .head::before { content: none; }
+.calloutSurface[data-effect="echo"] .box:not(.second) .head::after { animation: fx-echo 1.6s ease-out infinite; }
 @keyframes fx-echo { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.45); opacity: 0; } }
 
 /* Glowing underline: a line in the text's colour draws in under the words,
    then breathes. */
-body[data-effect="underline"] .box:not(.second) .head::before { content: none; }
-body[data-effect="underline"] .box:not(.second) .head::after {
+.calloutSurface[data-effect="underline"] .box:not(.second) .head::before { content: none; }
+.calloutSurface[data-effect="underline"] .box:not(.second) .head::after {
   content: "";
   inset: auto 0 -0.06em 0;
   height: 0.07em;
@@ -182,9 +182,9 @@ body[data-effect="underline"] .box:not(.second) .head::after {
 
 /* Fire: a flickering orange and red glow behind the words (the dark outline
    kept first, so they stay readable). */
-body[data-effect="fire"] .box:not(.second) .head { animation: fx-fire 0.9s ease-in-out infinite alternate; }
-body[data-effect="fire"] .box:not(.second) .head::before,
-body[data-effect="fire"] .box:not(.second) .head::after { content: none; }
+.calloutSurface[data-effect="fire"] .box:not(.second) .head { animation: fx-fire 0.9s ease-in-out infinite alternate; }
+.calloutSurface[data-effect="fire"] .box:not(.second) .head::before,
+.calloutSurface[data-effect="fire"] .box:not(.second) .head::after { content: none; }
 @keyframes fx-fire {
   0% { text-shadow: 0 0 3px #000, 0 -0.03em 0.08em #fff3b0, 0 -0.08em 0.15em #ffb300, 0 -0.16em 0.25em #ff6a00, 0 -0.26em 0.4em #e02000; }
   50% { text-shadow: 0 0 3px #000, 0 -0.04em 0.1em #fff3b0, 0 -0.1em 0.18em #ffc400, 0 -0.2em 0.3em #ff5a00, 0 -0.32em 0.48em #c81800; }
@@ -194,10 +194,10 @@ body[data-effect="fire"] .box:not(.second) .head::after { content: none; }
 /* Neon border trace: a glowing line runs round the box's edge in the text's
    colour. */
 @property --fx-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-body[data-effect="neon"] .box:not(.second) .head::before,
-body[data-effect="neon"] .box:not(.second) .head::after { content: none; }
-body[data-effect="neon"] .box:not(.second) { position: relative; }
-body[data-effect="neon"] .box:not(.second)::before {
+.calloutSurface[data-effect="neon"] .box:not(.second) .head::before,
+.calloutSurface[data-effect="neon"] .box:not(.second) .head::after { content: none; }
+.calloutSurface[data-effect="neon"] .box:not(.second) { position: relative; }
+.calloutSurface[data-effect="neon"] .box:not(.second)::before {
   content: "";
   position: absolute;
   inset: -2px;
@@ -213,3 +213,65 @@ body[data-effect="neon"] .box:not(.second)::before {
 }
 @keyframes fx-neon { to { --fx-angle: 360deg; } }
 
+
+/* Tactical puts the timer on its own side of the instruction. */
+.calloutSurface[data-theme="tactical"] .box {
+  --edge: #f5ae85;
+  width: 100%;
+  min-width: 0;
+  padding: 0.14em 0.24em;
+  font: 700 var(--s)/1.1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  text-align: start;
+  text-shadow: none;
+  color: #f4f7fb;
+  background: rgba(14, 20, 29, 0.9);
+  border: 1px solid rgba(233, 240, 248, 0.17);
+  border-inline-start: max(3px, 0.07em) solid var(--edge);
+  border-radius: max(5px, 0.14em);
+}
+.calloutSurface[data-theme="tactical"] .box.safe { --edge: #82dfad; }
+.calloutSurface[data-theme="tactical"] .box.phase { --edge: #a4c6ff; }
+.calloutSurface[data-theme="tactical"] .box.preparation { --edge: #eed290; }
+.calloutSurface[data-theme="tactical"] .box.preview { --edge: #b7c4d3; }
+.calloutSurface[data-theme="tactical"] .box.second { font-size: calc(var(--s) * 0.7); opacity: 1; }
+.calloutSurface[data-theme="tactical"] .big {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.25em;
+  font-size: inherit;
+}
+.calloutSurface[data-theme="tactical"] .timerSeparator { display: none; }
+.calloutSurface[data-theme="tactical"] .secs {
+  justify-self: end;
+  min-width: 4.5ch;
+  text-align: end;
+  font-size: 0.58em;
+  color: var(--edge);
+}
+.calloutSurface[data-theme="tactical"] .sub {
+  display: block;
+  color: #c6d0dd;
+  font: 500 0.42em/1.25 "Segoe UI", system-ui, sans-serif;
+}
+.countdownBar {
+  height: max(2px, 0.05em);
+  margin-top: 0.15em;
+  background: rgba(233, 240, 248, 0.18);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.countdownBar::before {
+  content: "";
+  display: block;
+  width: calc(var(--remaining, 0) * 100%);
+  height: 100%;
+  background: var(--edge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calloutSurface .box, .calloutSurface .head, .calloutSurface .box::before,
+  .calloutSurface .head::before, .calloutSurface .head::after { animation: none !important; }
+  .calloutSurface .box::before, .calloutSurface .head::before,
+  .calloutSurface .head::after { content: none !important; }
+}

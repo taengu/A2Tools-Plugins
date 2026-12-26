@@ -3,31 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <title>Boss Callouts</title>
+    <link rel="stylesheet" href="widget.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="top">
       <label class="switch"><span data-t="enabled">Callouts on</span><input type="checkbox" class="enabled" /></label>
-      <label class="switch"><span data-t="showWidget">Big text on screen</span><input type="checkbox" class="widget" /></label>
-      <p class="note sub" data-t="showWidgetNote">Off: spoken only.</p>
-      <label class="switch"><span data-t="lock">Lock in place</span><input type="checkbox" class="lock" /></label>
-      <label><span data-t="callMode">Call mode</span><select class="tellMeWhatToDo" aria-describedby="actionsNote"><option value="instructions" data-t="instructions">Instructions</option><option value="lines" data-t="bossLines">Boss lines</option></select></label>
-      <p class="note info" id="actionsNote" data-t="actionsNote">On by default: speaks supported instructions. Unmatched mechanics use the original short call; the original line stays on screen. Your own words take priority. Off: uses Call style.</p>
-      <div class="row">
-        <span data-t="style" id="styleLabel">Call style</span>
-        <select class="style" aria-labelledby="styleLabel">
-          <option value="both" data-t="styleBoth">Short call and the boss's line</option>
-          <option value="act" data-t="styleAct">Short call</option>
-          <option value="line" data-t="styleLine">The boss's line</option>
-        </select>
-      </div>
-      <p class="note info" data-t="styleNote">Short call: the colour or what to do, with its countdown, without the boss's line.</p>
-      <button type="button" class="btn test" data-t="test">Test</button>
+      <label class="switch"><span data-t="visualAlerts">Big text on screen</span><input type="checkbox" class="widget" /></label>
+      <div class="audioStatus"><span data-t="audio"></span><span class="audioState"></span></div>
     </header>
-    <nav class="tabs" role="tablist">
+    <nav class="tabs" role="tablist" data-ta="settingsTabs" aria-label="Settings">
       <button type="button" class="tab isActive" role="tab" aria-selected="true" aria-controls="pane-bosses" id="tab-bosses" data-tab="bosses" data-t="bosses">Bosses</button>
-      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="pane-look" id="tab-look" data-tab="look" data-t="look">Look</button>
-      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="pane-voice" id="tab-voice" data-tab="voice" data-t="voice">Voice</button>
+      <button type="button" class="tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="pane-look" id="tab-look" data-tab="look" data-t="look">Look</button>
+      <button type="button" class="tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="pane-voice" id="tab-voice" data-tab="voice" data-t="audio">Audio</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="pane-general" id="tab-general" data-tab="general" data-t="general" tabindex="-1">General</button>
     </nav>
 
     <section class="pane" data-pane="bosses" id="pane-bosses" role="tabpanel" aria-labelledby="tab-bosses">
@@ -73,27 +62,31 @@
         <p class="note guideScopeHelp" id="guideScopeHelp" data-t="guideScopeHelp">Choose region manually; language never sets it. Auto uses observed map difficulty only. Manual choices persist until changed; unmatched instructions use the original short call.</p>
       </details>
       <div class="inline wide">
-        <input type="search" class="filter" data-tp="filter" placeholder="Filter" />
+        <input type="search" class="filter" data-tp="filter" data-ta="filter" aria-label="Search" />
+        <select class="mechanicFilter" data-ta="mechanicFilter" aria-label="Filter mechanics">
+          <option value="all" data-t="filterAll">All</option>
+          <option value="enabled" data-t="filterEnabled">Enabled</option>
+        </select>
         <button type="button" class="btn allOn" data-t="allOn">All on</button>
         <button type="button" class="btn allOff" data-t="allOff">All off</button>
       </div>
-      <p class="note info" data-t="callOffNote">Unticking a call turns it off completely, countdown too.</p>
       <div class="groups"></div>
-      <p class="note" data-t="boundary">Only what the game shows a sighted player.</p>
+      <p class="note emptyResults" role="status" data-t="emptyResults" hidden></p>
       <p class="note"><a href="https://github.com/taengu/A2Tools-Plugins/issues" data-t="report">A mechanic missing or wrong? Report it here.</a></p>
     </section>
 
     <section class="pane" data-pane="look" id="pane-look" role="tabpanel" aria-labelledby="tab-look" hidden>
-      <label class="row"><span data-t="menuSize">Text size in this window</span>
-        <select class="menuSize">
-          <option value="1" data-t="menuNormal">Normal</option>
-          <option value="1.25" data-t="large">Large</option>
-          <option value="1.5" data-t="menuLarger">Larger</option>
-          <option value="1.75" data-t="menuLargest">Largest</option>
-        </select>
-      </label>
+      <section class="previewPanel" aria-labelledby="previewHeading">
+        <h2 id="previewHeading" data-t="livePreview">Live preview</h2>
+        <div class="calloutSurface previewSurface">
+          <div class="stack" data-example="danger"></div>
+          <div class="stack" data-example="safe"></div>
+          <div class="stack" data-example="phase"></div>
+        </div>
+      </section>
       <label class="row"><span data-t="theme">Theme</span>
         <select class="theme">
+          <option value="tactical" data-t="themeTactical">Tactical</option>
           <option value="clean" data-t="themeClean">Clean</option>
           <option value="minimal" data-t="themeMinimal">Minimal</option>
           <option value="light" data-t="themeLight">Light</option>
@@ -126,12 +119,19 @@
       <label class="row customColour"><span data-t="safeColour">"Safe" colour</span><input type="color" class="safe" /></label>
       <label class="row customColour"><span data-t="bg">Background</span><input type="color" class="bg" /></label>
       <label class="row customColour"><span data-t="bgOpacity">Background opacity</span><input type="range" class="bgOpacity" min="0" max="100" step="5" /></label>
+      <label class="switch progressSetting"><span data-t="countdownProgress">Countdown progress bar</span><input type="checkbox" class="countdownProgress" /></label>
       <p class="note" data-t="help">Unlocked, drag the text anywhere. Double-click it to open this window.</p>
     </section>
 
     <section class="pane" data-pane="voice" id="pane-voice" role="tabpanel" aria-labelledby="tab-voice" hidden>
-      <label class="row"><span data-t="volume">Volume</span><input type="range" class="volume" min="0" max="100" step="5" /></label>
+      <label class="row"><span data-t="voiceProvider">Voice provider</span>
+        <select class="voiceProvider">
+          <option value="system" data-t="systemVoice">System</option>
+          <option value="kokoro" data-t="voiceKokoro">Kokoro</option>
+        </select>
+      </label>
       <label class="row"><span data-t="voicePick">Voice</span><select class="voiceName"></select></label>
+      <label class="row"><span data-t="volume">Volume</span><span class="rangeValue"><input type="range" id="audioVolume" class="volume" min="0" max="100" step="5" /><output for="audioVolume" class="volumeValue"></output></span></label>
       <label class="row"><span data-t="rate">Speech speed</span>
         <select class="rate">
           <option value="0.8">0.8×</option>
@@ -141,7 +141,31 @@
           <option value="1.8">1.8×</option>
         </select>
       </label>
-      <p class="note voiceNote" data-t="voiceNote">Uses your computer's voices, in the meter's language when it has one.</p>
+      <button type="button" class="btn audioTest" data-t="audioTest">Test audio</button>
+      <p class="note voiceNote" role="status">Uses your computer's voices, in the meter's language when it has one.</p>
+    </section>
+
+    <section class="pane" data-pane="general" id="pane-general" role="tabpanel" aria-labelledby="tab-general" hidden>
+      <label class="row"><span data-t="menuSize">Text size in this window</span>
+        <select class="menuSize">
+          <option value="1" data-t="menuNormal">Normal</option>
+          <option value="1.25" data-t="large">Large</option>
+          <option value="1.5" data-t="menuLarger">Larger</option>
+          <option value="1.75" data-t="menuLargest">Largest</option>
+        </select>
+      </label>
+      <label class="switch"><span data-t="lock">Lock in place</span><input type="checkbox" class="lock" /></label>
+      <label class="row"><span data-t="callMode">Call mode</span><select class="tellMeWhatToDo" aria-describedby="actionsNote"><option value="instructions" data-t="instructions">Instructions</option><option value="lines" data-t="bossLines">Boss lines</option></select></label>
+      <p class="note info" id="actionsNote" data-t="actionsNote">On by default: speaks supported instructions. Unmatched mechanics use the original short call; the original line stays on screen. Your own words take priority. Off: uses Call style.</p>
+      <div class="row">
+        <span data-t="style" id="styleLabel">Call style</span>
+        <select class="style" aria-labelledby="styleLabel">
+          <option value="both" data-t="styleBoth">Short call and the boss's line</option>
+          <option value="act" data-t="styleAct">Short call</option>
+          <option value="line" data-t="styleLine">The boss's line</option>
+        </select>
+      </div>
+      <button type="button" class="btn test" data-t="test">Test</button>
     </section>
 
     <script src="/_sdk/a2.js"></script>
@@ -153,6 +177,7 @@
     <script src="activation.js"></script>
     <script src="logic.js"></script>
     <script type="text/plain" data-clips="BOSS_VOICE" src="voice.js"></script>
+    <script src="widget-render.js"></script>
     <script src="plugin.js"></script>
   </body>
 </html>

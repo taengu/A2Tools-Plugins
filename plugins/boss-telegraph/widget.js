@@ -2,84 +2,19 @@
 // seconds counted here against the clock. Unlocked and empty, a sample box
 // shows so it can be placed; a double-click opens the settings.
 const stack = document.querySelector(".stack");
+const temporary = new URLSearchParams(location.search).get("preview") === "1";
+let previewStart = 0;
 let locked = false;
 let look = { theme: "clean", effect: "none", size: 60, fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 0.85 };
-const THEMES = ["clean", "minimal", "light", "contrast", "custom"];
-// The headline's effect (widget.css, body[data-effect]): on the first call only,
-// never on the countdown, so the seconds stay readable.
-const EFFECTS = ["none", "pulse", "glitch", "trackingIn", "shimmer", "echo", "underline", "fire", "neon"];
 let items = [];
 let preview = { text: "Boss Callouts", sub: "" };
+const cards = CalloutView.create(stack, { fit: true });
 
-const hex = (c, a) => {
-  const m = /^#([0-9a-f]{6})$/i.exec(c || "");
-  if (!m) return `rgba(0, 0, 0, ${a})`;
-  const n = parseInt(m[1], 16);
-  return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
-};
-const secs = (ms) => {
-  const s = ms / 1000;
-  return s >= 10 ? `${Math.ceil(s)} s` : `${s.toFixed(1)} s`;
-};
-
-function style() {
-  const r = document.documentElement.style;
-  r.setProperty("--s", `${look.size}px`);
-  r.setProperty("--fg", look.fg);
-  r.setProperty("--safe", look.safe);
-  r.setProperty("--bg", hex(look.bg, look.bgOpacity ?? 0.85));
-  // The theme's own colours (widget.css) win over these, except for Custom.
-  document.body.dataset.theme = THEMES.includes(look.theme) ? look.theme : "clean";
-  document.body.dataset.effect = EFFECTS.includes(look.effect) ? look.effect : "none";
-}
-
-let lastKey = "";
 function render() {
   const now = Date.now();
   const live = items.filter((x) => x.until > now);
-  const list = live.length ? live : locked ? [] : [{ kind: "preview", text: preview.text, sub: preview.sub, end: 0 }];
-  // Rebuilt only when the words (or the effect, so an entrance plays again on
-  // picking it) change; the seconds are updated in place.
-  const key = JSON.stringify([look.effect, list.map((x) => [x.kind, x.text, x.sub, !!x.end])]);
-  if (key !== lastKey) {
-    lastKey = key;
-    stack.replaceChildren(
-      ...list.map((x, i) => {
-        const box = document.createElement("div");
-        box.className = `box ${x.kind}${i ? " second" : ""}`;
-        const big = document.createElement("div");
-        big.className = "big";
-        const text = document.createElement("span");
-        text.className = "head";
-        text.textContent = x.text;
-        // The copies the effects draw (echo, glitch, shimmer) are of these words.
-        text.dataset.text = x.text;
-        big.append(text);
-        if (x.end) {
-          // "Dodge the wave: 9.0 s"
-          big.append(document.createTextNode(": "));
-          const s = document.createElement("span");
-          s.className = "secs";
-          big.append(s);
-        }
-        box.append(big);
-        if (x.sub) {
-          const sub = document.createElement("div");
-          sub.className = "sub";
-          sub.textContent = x.sub;
-          box.append(sub);
-        }
-        return box;
-      }),
-    );
-  }
-  [...stack.children].forEach((box, i) => {
-    const s = box.querySelector(".secs");
-    if (s && list[i]) {
-      const t = secs(Math.max(0, list[i].end - now));
-      if (s.textContent !== t) s.textContent = t;
-    }
-  });
+  const list = live.length ? live : locked || temporary ? [] : [{ kind: "preview", text: preview.text, sub: preview.sub, end: 0 }];
+  cards.render(look, list, now);
   reportArea();
   // Counting down every 100 ms only while a call shows, then once more as
   // the last ends; with none, nothing runs (it ran 10 a second, always).
@@ -90,7 +25,7 @@ function render() {
   const edge = live.reduce((m, x) => (x.end > now && x.end < m ? x.end : m), Infinity);
   const soonest = Math.min(next, edge);
   if (soonest < Infinity) countdown = setTimeout(() => {
-    if (edge < Infinity && Date.now() >= edge) a2.widget?.post?.({ edge: true }).catch(() => {});
+    if (!temporary && edge < Infinity && Date.now() >= edge) a2.widget?.post?.({ edge: true }).catch(() => {});
     render();
   }, Math.max(0, Math.min(100, soonest - now)));
 }
@@ -99,6 +34,7 @@ let countdown = 0;
 // Only the boxes take the mouse; around them clicks go through to the game.
 let lastArea = "";
 function reportArea() {
+  if (temporary) return;
   const rs = [...stack.children].map((b) => b.getBoundingClientRect());
   const areas = rs.map((r) => ({ x: Math.floor(r.left), y: Math.floor(r.top), width: Math.ceil(r.width), height: Math.ceil(r.height) }));
   const key = JSON.stringify(areas);
@@ -112,14 +48,22 @@ function reportArea() {
 }
 
 // An entrance effect done, the boxes measured again for the mouse.
-stack.addEventListener("animationend", () => reportArea());
+stack.addEventListener("animationend", reportArea);
+window.addEventListener("resize", () => { cards.fit(); reportArea(); });
+
+a2.on("widget-preview-start", ({ at }) => { previewStart = at; });
 
 a2.on("widget", (d) => {
   if (!d) return;
   look = { ...look, ...(d.look || {}) };
-  items = Array.isArray(d.items) ? d.items : [];
+  if (temporary && d.test) {
+    const start = previewStart || Date.now();
+    const { countdown, ...item } = d.test;
+    items = [{ ...item, start, end: countdown ? start + countdown : 0, until: start + 5000 }];
+  } else {
+    items = Array.isArray(d.items) ? d.items : [];
+  }
   if (d.preview) preview = d.preview;
-  style();
   render();
 });
 a2.on("locked", (on) => {
@@ -163,7 +107,6 @@ document.addEventListener("mouseup", (e) => {
 });
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 
-style();
 // First drawn here, once everything it uses is declared: drawn above
 // reportArea's lastArea, it threw (0.2.3) and the rest never ran, so the
 // sample box stayed, deaf to Lock, Test and dragging.
