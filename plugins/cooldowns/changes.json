@@ -63,18 +63,5 @@
     "ru": "Навыки с зарядами считаются как в игре: оставшиеся заряды и время до следующего приходят из самой игры при каждом применении (метр 2.1.30 или новее), с учётом сокращений отката.",
     "zh-Hant": "充能技能與遊戲同步計算：每次使用後剩餘的充能與下一次充能的時間直接來自遊戲（需計量器 2.1.30 或更新版本），包含冷卻縮短。",
     "zh-Hans": "充能技能与游戏同步计算：每次使用后剩余的充能与下一次充能的时间直接来自游戏（需计量器 2.1.30 或更新版本），包含冷却缩短。"
-  },
-  {
-    "version": "0.3.19",
-    "en": "Ruinous Blow: when the wait after using both charges ends, one charge comes back and the second one a recharge later, as the game does (it showed both back).",
-    "ko": "파멸의 맹타: 충전을 모두 사용한 뒤 대기가 끝나면 게임과 같이 충전 1회가 돌아오고 두 번째는 재충전 시간 후에 돌아옵니다(둘 다 돌아온 것으로 표시되던 문제).",
-    "ja": "破滅の猛打：チャージを両方使った後の待ち時間が終わると、ゲームと同じく1回分が戻り、2回目は再チャージ時間の後に戻ります（両方戻ったと表示していた問題）。",
-    "de": "Verheerender Schlag: Endet die Wartezeit nach beiden Ladungen, kommt wie im Spiel eine Ladung zurück und die zweite eine Aufladezeit später (es zeigte beide an).",
-    "fr": "Coup féroce anéantissant : à la fin de l'attente après les deux charges, une charge revient puis la seconde un temps de recharge plus tard, comme dans le jeu (il affichait les deux).",
-    "es": "Embestida de perdición: al terminar la espera tras usar ambas cargas, vuelve una carga y la segunda un tiempo de recarga después, como en el juego (mostraba ambas).",
-    "pt": "Golpe Feroz da Perdição: ao fim da espera após usar as duas cargas, uma carga volta e a segunda um tempo de recarga depois, como no jogo (mostrava as duas).",
-    "ru": "Резня: когда ожидание после обоих зарядов заканчивается, возвращается один заряд, а второй через время перезарядки, как в игре (раньше показывались оба).",
-    "zh-Hant": "破滅猛擊：兩次充能用完後的等待結束時，會像遊戲一樣先返還一次，第二次在再充能時間後返還（之前顯示兩次都返還）。",
-    "zh-Hans": "破灭猛击：两次充能用完后的等待结束时，会像游戏一样先返还一次，第二次在再充能时间后返还（之前显示两次都返还）。"
   }
 ]
