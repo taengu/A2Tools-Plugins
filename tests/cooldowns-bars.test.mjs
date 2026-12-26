@@ -7,7 +7,7 @@ import vm from "node:vm";
 
 const source = (name) => readFileSync(new URL(`../plugins/cooldowns/${name}`, import.meta.url), "utf8");
 
-function engine({ prefs = {}, now = 1000, readStorage = async () => null } = {}) {
+function engine({ prefs = {}, now = 1000, readStorage = async () => null, setDisplayName } = {}) {
   const clock = { now };
   const stored = {};
   const opened = [];
@@ -26,6 +26,7 @@ function engine({ prefs = {}, now = 1000, readStorage = async () => null } = {})
       widgets: {
         async open(name) { opened.push(name); },
         async close() {},
+        setDisplayName,
         async send(name, data) { sent.set(name, data); },
       },
     },
@@ -102,6 +103,26 @@ test("each skill goes to the widget of its bar", () => {
   assert.equal(timer.width, 200 + 2 * (Math.round(42 * 0.08) + 2 + 4));
   assert.ok(timer.height > 3 * 20);
 });
+
+test("widget captions use the SDK capability and retain internal widget IDs on every Meter", async () => {
+  for (const capable of [false, true]) {
+    const names = [];
+    const h = engine({
+      prefs: { ccShow: false, vitals: false, bars: [{ id: "bar", name: "Raid", size: "42", perLine: 4, skillsShow: "always" }] },
+      setDisplayName: capable ? async (...args) => names.push(args) : undefined,
+    });
+    h.api.mine = { ...h.api.mine, cls: "15", skills: { 15020000: { show: true, bar: "bar" } } };
+    await h.api.startWidgets();
+    assert.deepEqual(h.opened, ["bar"]);
+    assert.deepEqual(names, capable ? [["bar", "Raid"]] : []);
+    h.api.prefs.bars[0].name = "Party";
+    await h.api.startWidgets();
+    assert.deepEqual(h.opened, ["bar"]);
+    assert.deepEqual(names, capable ? [["bar", "Raid"], ["bar", "Party"]] : []);
+    assert.equal(h.api.mine.skills[15020000].bar, "bar");
+  }
+});
+
 
 test("adding an empty bar keeps it unopened when Always is selected", async () => {
   const h = engine({ prefs: { ccShow: false } });

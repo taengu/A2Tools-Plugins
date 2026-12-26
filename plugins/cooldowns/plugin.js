@@ -1152,6 +1152,14 @@ function barList() {
   return Array.isArray(prefs.bars) && prefs.bars.length ? prefs.bars : legacyBars(prefs);
 }
 const barById = (id) => (id ? barList().find((b) => b.id === id) : null);
+// A bar's name: its own, else "Skills" / "Buffs" for the split layout's, or
+// "Bar n".
+function barName(bar) {
+  if (bar.name) return bar.name;
+  if (bar.id === "skills") return words.skills;
+  if (bar.id === "buffs") return words.buffs;
+  return (words.barDefault || "Bar {n}").replace("{n}", String(barList().findIndex(b => b.id === bar.id) + 1));
+}
 // The widgets of bars no longer there, forgotten for good (meter 2.1.27 on):
 // the layout editor kept showing a removed bar as an empty outline, after a
 // restart too, for a week (Catson, 2026-12-18). The first bars were "bar", or
@@ -1160,7 +1168,9 @@ function forgetGoneBars() {
   if (typeof a2?.widgets?.forget !== "function") return;
   const have = new Set(barList().map((b) => b.id));
   const ids = ["bar", "skills", "buffs", ...Array.from({ length: MAX_BARS + 2 }, (_, i) => `bar-${i + 2}`)];
-  for (const id of ids) if (!have.has(id)) a2.widgets.forget(id).catch(() => {});
+  for (const id of ids) {
+    if (!have.has(id)) a2.widgets.forget(id).then(() => widgetCaptions.delete(id)).catch(() => {});
+  }
 }
 // The bar a skill or buff is on: its own, else the one new ones go on (the
 // first bar where that bar was removed).
@@ -1275,6 +1285,30 @@ function checkAway() {
 }
 const widgetsWanted = () => prefs.show && gameOpen;
 const openNow = new Map();
+const widgetCaptions = new Map();
+
+// The SDK exposes no host version field. This method is the capability
+// check for the Meter version that ships the caption API.
+function widgetCaption(id) {
+  if (typeof a2.widgets.setDisplayName !== "function") return;
+  if (!widgetCaptions.has(id) && widgetCaptions.size >= MAX_WIDGETS) return;
+  if (id === "control") return words.ccTitle || "Crowd control on you";
+  if (id === "vitals") return words.vitalsTitle || "Your HP and mana";
+  const bar = barById(id);
+  if (bar) return barName(bar);
+}
+
+async function updateWidgetCaption(id) {
+  const caption = widgetCaption(id);
+  if (caption === undefined || widgetCaptions.get(id) === caption) return;
+  widgetCaptions.set(id, caption);
+  try {
+    await a2.widgets.setDisplayName(id, caption);
+  } catch {
+    // The host also enforces the limit, including names from older sessions.
+    if (widgetCaptions.get(id) === caption) widgetCaptions.delete(id);
+  }
+}
 let placing = false;
 let placeAgain = false;
 // Centered (saved to prevent rounding errors).
@@ -1347,7 +1381,10 @@ async function reconcileWidgets() {
   for (const [name, size] of want) {
     if (placeAgain) return;
     const old = openNow.get(name);
-    if (old?.width === size.width && old.height === size.height) continue;
+    if (old?.width === size.width && old.height === size.height) {
+      await updateWidgetCaption(name);
+      continue;
+    }
     // The buffs above the HP bars grow up: the bars stay where they are.
     const grows = name === "vitals" ? (prefs.vitalsBuffs && vitalsDir() === "up" ? "up" : null) : growsOf(barById(name));
     const moves = old && (grows === "up" ? old.height !== size.height
@@ -1359,6 +1396,7 @@ async function reconcileWidgets() {
     const opened = await a2.widgets.open(name, size).then(() => true, () => false);
     if (!opened) continue;
     openNow.set(name, size);
+    await updateWidgetCaption(name);
     // On native Wayland the meter cannot know where a window is and says
     // 0,0. Let the window manager preserve the existing position there.
     if (at && (at.x || at.y)) {
@@ -1376,6 +1414,11 @@ async function reconcileWidgets() {
         await a2.widgets.place(name, { x, y: at.y }).catch(() => {});
       }
     }
+  }
+  // A hidden widget may still have an existing Edit Layout outline.
+  for (const name of widgetCaptions.keys()) {
+    if (placeAgain) return;
+    if (!want.has(name)) await updateWidgetCaption(name);
   }
 }
 
@@ -1813,14 +1856,6 @@ function row({ id, icon, name, nameTitle, time, timeTitle, shown, onShow, option
   return li;
 }
 
-// A bar's name: its own, else "Skills" / "Buffs" for the split layout's, or
-// "Bar n".
-function barName(bar) {
-  if (bar.name) return bar.name;
-  if (bar.id === "skills") return words.skills;
-  if (bar.id === "buffs") return words.buffs;
-  return (words.barDefault || "Bar {n}").replace("{n}", String(barList().findIndex(b => b.id === bar.id) + 1));
-}
 const barOptions = (select, value) => {
   select.replaceChildren(...barList().map((b) => Object.assign(document.createElement("option"), { value: b.id, textContent: barName(b) })));
   select.value = value;
@@ -2001,6 +2036,7 @@ for (const [key, el] of Object.entries(barEls)) {
     if (el.type === "number") el.value = v;
     save();
     if (key === "name") {
+      placeWidgets();
       barOptions($(".barSel"), bar.id);
       barOptions(els.skillBar, skillBarId(null));
       barOptions(els.buffBar, buffBarId(null));
@@ -2270,6 +2306,7 @@ a2.on("game", (d) => {
 a2.on("language", (code) => {
   lang = UI[code] ? code : UI[String(code).split("-")[0]] ? String(code).split("-")[0] : "en";
   words = UI[lang];
+  placeWidgets();
   translate();
   renderBars();
   renderKinds();
