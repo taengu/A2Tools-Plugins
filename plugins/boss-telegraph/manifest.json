@@ -9,6 +9,7 @@
     "storage",
     "window",
     "widgets",
+    "events:encounter-boss",
     "decoder:boss-map",
     "decoder:boss-cast",
     "decoder:boss-skill",

@@ -50,7 +50,7 @@ class Element {
   focus() {}
 }
 
-async function page({ stored = null, registry = fixture } = {}) {
+async function page({ stored = null, registry = fixture, nightmareBeam = false, startGame = true } = {}) {
   let time = 100_000, timerId = 0;
   class ClockDate extends Date { static now() { return time; } }
   const elements = new Map(), handlers = new Map(), timers = new Map(), spoken = [], saved = [];
@@ -70,11 +70,14 @@ async function page({ stored = null, registry = fixture } = {}) {
     atob: (encoded) => Buffer.from(encoded, "base64").toString("binary"),
   });
   for (const name of ["bosses.js", "actions.js", "i18n.js", "context.js", "activation.js", "logic.js", "voice.js"]) vm.runInContext(source(name), sandbox);
+  if (nightmareBeam) vm.runInContext(source("nightmare.js"), sandbox);
   if (registry === "real") vm.runInContext(source("mechanics.js"), sandbox);
   else sandbox.window.BOSS_MECHANICS = registry(sandbox.window.BOSS_CALLOUTS);
   for (const name of ["BossLogic", "BossContext", "BossActivation"]) sandbox[name] = sandbox.window[name];
   vm.runInContext(source("plugin.js") + "\nglobalThis.scopeTest = { ui: UI, engine, context: guideContext, prefs: () => prefs, data: DATA, registry: MECHANICS, activation };", sandbox);
-  await flush(); handlers.get("game")({ running: true }); time += 1;
+  await flush();
+  if (startGame) handlers.get("game")({ running: true });
+  time += 1;
   const advance = async (ms = 1) => {
     time += ms;
     for (const [id, timer] of [...timers]) if (timer.at <= time) { timers.delete(id); timer.fn(); }
@@ -482,4 +485,177 @@ test("Nightmare presentation leaves all generated calls, groups and boss identit
     ["cast", 1601540, "enraged-reda", 8000],
     ["cast", 1603600, "kaisinel-s-illusion", 1670],
   ]);
+});
+
+function encounterSample(h, fields = {}) {
+  return { encounterId: 1, entityId: 101, npcCode: 2980010, hpPercent: 100, at: h.now(), ...fields };
+}
+
+test("Nightmare levels share each existing cue and keep HP updates silent", async () => {
+  const manifest = JSON.parse(source("manifest.json"));
+  assert.ok(manifest.permissions.includes("events:encounter-boss"));
+  for (const [npc, key, phrase] of [
+    [2980010, "use:1600390:sealed-sura", "Sura is eating Odylium."],
+    [2980010, recovery, summary],
+    [2980130, "cast:1603600:kaisinel-s-illusion", "Watch the boss"],
+    [2980140, reda, ward],
+  ]) {
+    const h = await page({ registry: "real", stored: { guideCategory: "nightmare" } });
+    const boss = h.data.calls.find(c => c.k === key).b;
+    const receive = h.handlers.get("encounterBoss");
+    for (let offset = 0; offset < 10; offset++) {
+      const npcCode = npc + offset;
+      receive(encounterSample(h, { npcCode }));
+      assert.equal(h.engine.encounterBossFor(101)?.boss, boss);
+      await h.advance();
+      receive(encounterSample(h, { npcCode, hpPercent: 17 }));
+      assert.equal(h.engine.encounterBossFor(101)?.npcCode, npcCode);
+      assert.equal(h.spoken.length, offset);
+      await h.emit(key);
+      await h.emit(key);
+      assert.equal(h.spoken.length, offset + 1);
+      assert.equal(h.spoken.at(-1), phrase);
+      await h.advance(1300);
+    }
+  }
+});
+
+test("Nightmare accepts a fresh startup snapshot sampled before the game notification", async () => {
+  const h = await page({ registry: "real", startGame: false });
+  h.handlers.get("encounterBoss")(encounterSample(h, { at: h.now() - 500, npcCode: 2980149 }));
+  h.handlers.get("encounterBoss")(encounterSample(h, { at: h.now() - 600 }));
+  assert.equal(h.engine.encounterBossFor(101), null);
+  h.handlers.get("game")({ running: true });
+  await h.advance();
+  assert.equal(h.engine.encounterBossFor(101)?.boss, "enraged-reda");
+  await h.emit(recovery);
+  assert.deepEqual(h.spoken, []);
+});
+
+test("a clear before game startup invalidates even a replay of the previous snapshot", async () => {
+  const h = await page({ registry: "real", startGame: false });
+  const snapshot = encounterSample(h);
+  const receive = h.handlers.get("encounterBoss");
+  receive(snapshot);
+  receive(null);
+  receive(snapshot);
+  h.handlers.get("game")({ running: true });
+  receive(snapshot);
+  assert.equal(h.engine.encounterBossFor(101), null);
+});
+
+test("Nightmare matches the caster and discards stale, unknown and cleared snapshots", async () => {
+  const h = await page({ registry: "real" });
+  const receive = h.handlers.get("encounterBoss");
+  const unrelated = encounterSample(h, { npcCode: 2980149, hpPercent: null });
+  receive(unrelated);
+  assert.equal(h.engine.encounterBossFor(101)?.boss, "enraged-reda");
+  assert.equal(h.engine.encounterBossFor(202), null);
+  await h.emit(recovery); // A snapshot for this caster identifies Reda.
+  assert.deepEqual(h.spoken, []);
+  await h.emit(recovery, { entity: 202 }); // The tracked target is not this caster.
+  assert.deepEqual(h.spoken, [summary]);
+
+  await h.advance();
+  receive(encounterSample(h, { entityId: 202, hpPercent: 101 }));
+  assert.equal(h.engine.encounterBossFor(101), null);
+  assert.equal(h.engine.encounterBossFor(202)?.encounterId, 1);
+  receive(unrelated); // Delayed state from the previous target.
+  assert.equal(h.engine.encounterBossFor(202)?.boss, "sealed-sura");
+
+  await h.advance();
+  receive(encounterSample(h, { npcCode: 2700003 })); // Same name, outside Nightmare.
+  assert.equal(h.engine.encounterBossFor(202), null);
+  await h.advance();
+  receive(encounterSample(h, { npcCode: 2980149 }));
+  await h.advance(3001);
+  assert.equal(h.engine.encounterBossFor(101), null);
+  await h.emit(recovery); // Stale state restores the normal dialogue route.
+  assert.deepEqual(h.spoken, [summary, summary]);
+
+  await h.advance();
+  const live = encounterSample(h);
+  receive(live);
+  assert.ok(h.engine.encounterBossFor(101));
+  receive(null);
+  receive(live);
+  assert.equal(h.engine.encounterBossFor(101), null);
+
+  await h.advance(100);
+  receive(encounterSample(h, { at: live.at + 1 }));
+  assert.ok(h.engine.encounterBossFor(101));
+  await h.advance();
+  h.handlers.get("decoded:boss-map")({ count: 1, map: 123 }, { at: h.now() });
+  receive(encounterSample(h, { at: h.now() - 1 }));
+  assert.equal(h.engine.encounterBossFor(101), null);
+  await h.advance();
+  receive(encounterSample(h));
+  assert.ok(h.engine.encounterBossFor(101));
+  h.handlers.get("game")({ running: false });
+  assert.equal(h.engine.encounterBossFor(101), null);
+});
+
+test("Nightmare cue deduplication survives delayed decoded events", async () => {
+  const h = await page({ registry: "real" });
+  await h.advance(1000);
+  const at = h.now();
+  await h.emit(recovery, { at });
+  await h.advance(1000);
+  await h.emit(recovery, { at: at - 500 });
+  await h.emit(recovery);
+  assert.deepEqual(h.spoken, [summary]);
+});
+
+
+test("out-of-order casts remain eligible for the same spawn and deduplicate by event time", async () => {
+  const h = await page({ registry: "real", nightmareBeam: true, stored: { guideRegion: "Global" } });
+  const receive = h.handlers.get("encounterBoss");
+  const beam = "cast:1607060:kaisinel-s-illusion";
+  receive(encounterSample(h, { npcCode: 2980130 }));
+  await h.advance(150);
+  const first = h.now();
+  await h.advance(1500);
+  receive(encounterSample(h, { npcCode: 2980130 }));
+  await h.emit(beam);
+  await h.emit(beam, { at: first });
+  await h.emit(beam, { at: first });
+  assert.equal(h.spoken.length, 2);
+});
+
+test("a reused entity cannot apply its new spawn snapshot to an older cast", async () => {
+  const h = await page({ registry: "real", nightmareBeam: true, stored: { guideRegion: "Global" } });
+  const receive = h.handlers.get("encounterBoss");
+  const beam = "cast:1607060:kaisinel-s-illusion";
+  receive(encounterSample(h, { npcCode: 2980130 }));
+  const old = h.now();
+  await h.advance(500);
+  receive(encounterSample(h, { encounterId: 2, npcCode: 2980130 }));
+  await h.emit(beam, { at: old });
+  assert.deepEqual(h.spoken, []);
+  await h.emit(beam);
+  assert.deepEqual(h.spoken, ["Jump over the beams!"]);
+});
+
+test("Kaisinel beam call requires the confirmed Global Level 1 caster and fires once at cast", async () => {
+  for (const [guideRegion, npcCode, entityId, expected] of [
+    ["Global", 2980130, 101, ["Jump over the beams!"]],
+    ["Global", 2980131, 101, []],
+    ["Global", 2980139, 101, []],
+    ["Global", 2980130, 202, []],
+    ["KR", 2980130, 101, []],
+    ["Global", null, 101, []],
+  ]) {
+    const h = await page({ registry: "real", nightmareBeam: true, stored: { guideRegion } });
+    if (npcCode !== null) h.handlers.get("encounterBoss")(encounterSample(h, { npcCode, entityId, hpPercent: null }));
+    for (const skill of [1607110, 1607150, 1607090]) {
+      h.handlers.get("decoded:boss-cast")({ caster: 101, skill }, { at: h.now() });
+    }
+    assert.deepEqual(h.spoken, []);
+    await h.emit("cast:1607060:kaisinel-s-illusion");
+    await h.emit("cast:1607060:kaisinel-s-illusion");
+    assert.deepEqual(h.spoken, expected);
+    await h.advance(12054);
+    h.handlers.get("decoded:boss-skill")({ caster: 101, skill: 1607060 }, { at: h.now() });
+    assert.deepEqual(h.spoken, expected);
+  }
 });
