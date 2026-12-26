@@ -1657,7 +1657,9 @@ let voice = null;
 // `en`: the name in English, the built-in voice's clip (kokoro.js).
 const say = (text, en) => voice?.say(text, en ? [en] : undefined);
 const speak = (text, en) => prefs.voice && say(text, en);
-const ding = () => prefs.sound !== "off" && prefs.volume > 0 && typeof playSound === "function" && playSound(prefs.sound);
+const ding = (sound = prefs.sound) =>
+  prefs.sound !== "off" && prefs.volume > 0 && SOUND_ORDER.includes(sound) &&
+  typeof playSound === "function" && playSound(sound);
 // A name to try a voice on: the first skill shown, or the word "Skills".
 const sampleSkill = () => (LISTED[mine.cls] || []).find((s) => mine.skills[s.g]?.show)?.g;
 const sample = () => {
@@ -1709,7 +1711,7 @@ function checkAlerts() {
     alerted.set(key, c.end + READY_LATE_MS);
     any = true;
     const o = mine.skills[g];
-    if (o?.sound) ding();
+    if (o?.sound) ding(o.sound === true ? undefined : o.sound);
     if (o?.voice) speak(skillName(g), SKILLS.get(g)?.n?.en);
   }
   const lead = prefs.lead * 1000;
@@ -1723,7 +1725,7 @@ function checkAlerts() {
     if (alerted.has(key)) continue;
     alerted.set(key, b.end);
     const o = mine.buffs[b.a];
-    if (o?.sound) ding();
+    if (o?.sound) ding(o.sound === true ? undefined : o.sound);
     if (o?.voice) speak(buffName(b.a), DATA.buffNames?.[DATA.buffs?.[b.a]?.t]?.en);
   }
   for (const [key, until] of alerted) {
@@ -1763,6 +1765,13 @@ const barEls = Object.fromEntries([...document.querySelectorAll("[data-bl]")].ma
 let tab = "skills";
 let openRow = null;
 
+function soundOptions(offText) {
+  const names = SOUND_NAMES[lang] || SOUND_NAMES.en;
+  return [...SOUND_ORDER, "off"].map((value) => Object.assign(document.createElement("option"), {
+    value, textContent: value === "off" ? offText : names[value],
+  }));
+}
+
 function translate() {
   for (const el of document.querySelectorAll("[data-t]")) {
     const text = words[el.dataset.t];
@@ -1771,10 +1780,7 @@ function translate() {
   for (const el of document.querySelectorAll("[data-taria]")) el.setAttribute("aria-label", words[el.dataset.taria]);
   for (const el of document.querySelectorAll("[data-tp]")) el.placeholder = words[el.dataset.tp] || el.placeholder;
   for (const el of document.querySelectorAll("[data-ttitle]")) el.title = words[el.dataset.ttitle] || el.title;
-  const names = SOUND_NAMES[lang] || SOUND_NAMES.en;
-  els.sound.replaceChildren(
-    ...[...SOUND_ORDER, "off"].map((v) => Object.assign(document.createElement("option"), { value: v, textContent: v === "off" ? words.none : names[v] })),
-  );
+  els.sound.replaceChildren(...soundOptions(words.none));
   els.sound.value = prefs.sound;
   fillVoices();
 }
@@ -1818,6 +1824,34 @@ function check(text, on, change) {
   box.addEventListener("change", () => change(box.checked));
   label.append(box, " ", text);
   return label;
+}
+
+function soundChoice(text, sound, change) {
+  const row = document.createElement("div");
+  row.className = "opt soundChoice";
+  const label = document.createElement("label");
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", text);
+  select.append(
+    Object.assign(document.createElement("option"), { value: "default", textContent: words.soundDefault }),
+    ...soundOptions(words.soundOff),
+  );
+  select.value = sound === true ? "default" : SOUND_ORDER.includes(sound) ? sound : "off";
+
+  const test = document.createElement("button");
+  test.type = "button";
+  test.className = "btn";
+  test.textContent = words.test;
+  test.disabled = select.value === "off";
+  test.addEventListener("click", () => ding(select.value === "default" ? undefined : select.value));
+  select.addEventListener("change", () => {
+    const value = select.value;
+    test.disabled = value === "off";
+    change(value === "default" ? true : value === "off" ? false : value);
+  });
+  label.append(text, " ", select);
+  row.append(label, test);
+  return row;
 }
 
 // One skill or buff: its icon, name and time, a show switch; a click opens its
@@ -1902,7 +1936,7 @@ function renderSkills() {
         options: [
           barChoice(skillBarId(o), (v) => set("bar", v)),
           check(words.optAlways, o.always, (v) => set("always", v)),
-          check(words.optSound, o.sound, (v) => set("sound", v)),
+          soundChoice(words.optSound, o.sound, (v) => set("sound", v)),
           check(words.optVoice, o.voice, (v) => set("voice", v)),
         ],
       });
@@ -1956,7 +1990,7 @@ function renderBuffs() {
           barChoice(buffBarId(o), (v) => set("bar", v)),
           pin,
           check(words.optBuffAlways, o.always, (v) => set("always", v)),
-          check(words.optBuffSound, o.sound, (v) => set("sound", v)),
+          soundChoice(words.optBuffSound, o.sound, (v) => set("sound", v)),
           check(words.optBuffVoice, o.voice, (v) => set("voice", v)),
         ],
       });
