@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.25",
+    "en": "HP shows a dash until your maximum HP is known, instead of a percentage from an old peak that gear or buffs may have changed.",
+    "ko": "최대 HP를 알 때까지 HP를 '—'로 표시합니다. 장비나 버프로 달라졌을 수 있는 예전 최고치로 비율을 계산하지 않습니다.",
+    "ja": "最大HPがわかるまでHPは「—」と表示します。装備やバフで変わった可能性のある過去の最大値から割合を計算しなくなりました。",
+    "de": "LP zeigen einen Strich, bis deine maximalen LP bekannt sind, statt eines Prozentwerts aus einem alten Höchstwert, den Ausrüstung oder Buffs verändert haben können.",
+    "fr": "Les PV affichent un tiret tant que vos PV maximum ne sont pas connus, au lieu d’un pourcentage tiré d’un ancien pic que l’équipement ou les buffs ont pu changer.",
+    "es": "Los PS muestran un guion hasta conocer tus PS máximos, en lugar de un porcentaje calculado con un máximo antiguo que el equipo o las mejoras pueden haber cambiado.",
+    "pt": "Os PV mostram um traço até seus PV máximos serem conhecidos, em vez de uma porcentagem de um pico antigo que equipamentos ou buffs podem ter mudado.",
+    "ru": "Пока максимальный запас здоровья неизвестен, вместо процента здоровья показывается прочерк: старый максимум мог измениться из-за экипировки или баффов.",
+    "zh-Hant": "在得知最大生命值之前，生命值顯示為「—」，不再用可能因裝備或增益改變的舊最高值計算百分比。",
+    "zh-Hans": "在得知最大生命值之前，生命值显示为“—”，不再用可能因装备或增益改变的旧最高值计算百分比。"
+  },
+  {
     "version": "0.3.24",
     "en": "Reorder the icons on each bar by dragging or with the keyboard. Pick an alert sound for each skill and buff. Bars show their names in Edit Layout (needs the next meter update).",
     "ko": "막대마다 아이콘 순서를 드래그나 키보드로 바꿀 수 있습니다. 스킬과 버프마다 알림 소리를 고를 수 있습니다. 위치 편집에서 막대 이름이 표시됩니다(다음 미터 업데이트 필요).",
@@ -50,18 +63,5 @@
     "ru": "Призыв другим классом («Воскрешение призыванного существа» Целителя) больше не переключает ваши панели на набор этого класса.",
     "zh-Hant": "接受其他職業的召喚（治癒聖的召喚復活）時，技能列不再切換成該職業的預設組合。",
     "zh-Hans": "接受其他职业的召唤（治愈圣的召唤复活）时，技能栏不再切换成该职业的预设方案。"
-  },
-  {
-    "version": "0.3.20",
-    "en": "Skills with charges count as the game does: each use's charges left and time to the next come from the game itself (meter 2.1.30 or newer), cooldown cuts included.",
-    "ko": "충전형 스킬을 게임과 같이 셉니다: 사용할 때마다 남은 충전과 다음 충전까지의 시간을 게임에서 직접 받고(미터 2.1.30 이상), 재사용 시간 감소까지 반영합니다.",
-    "ja": "チャージ式スキルをゲームと同じように数えます：使用ごとの残りチャージと次のチャージまでの時間をゲームから直接受け取り（メーター2.1.30以降）、クールタイム短縮も反映されます。",
-    "de": "Fähigkeiten mit Ladungen zählen wie im Spiel: Verbleibende Ladungen und die Zeit bis zur nächsten kommen bei jedem Einsatz vom Spiel selbst (Meter 2.1.30 oder neuer), Abklingzeitverkürzungen eingeschlossen.",
-    "fr": "Les compétences à charges sont comptées comme dans le jeu : les charges restantes et le temps avant la suivante viennent du jeu à chaque utilisation (compteur 2.1.30 ou plus récent), réductions de recharge comprises.",
-    "es": "Las habilidades con cargas cuentan como en el juego: las cargas restantes y el tiempo hasta la siguiente llegan del propio juego en cada uso (medidor 2.1.30 o posterior), reducciones de reutilización incluidas.",
-    "pt": "Habilidades com cargas contam como no jogo: as cargas restantes e o tempo até a próxima vêm do próprio jogo a cada uso (medidor 2.1.30 ou mais recente), reduções de recarga incluídas.",
-    "ru": "Навыки с зарядами считаются как в игре: оставшиеся заряды и время до следующего приходят из самой игры при каждом применении (метр 2.1.30 или новее), с учётом сокращений отката.",
-    "zh-Hant": "充能技能與遊戲同步計算：每次使用後剩餘的充能與下一次充能的時間直接來自遊戲（需計量器 2.1.30 或更新版本），包含冷卻縮短。",
-    "zh-Hans": "充能技能与游戏同步计算：每次使用后剩余的充能与下一次充能的时间直接来自游戏（需计量器 2.1.30 或更新版本），包含冷却缩短。"
   }
 ]
