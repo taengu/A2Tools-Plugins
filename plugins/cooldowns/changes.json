@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.24",
+    "en": "Reorder the icons on each bar by dragging or with the keyboard. Pick an alert sound for each skill and buff. Bars show their names in Edit Layout (needs the next meter update).",
+    "ko": "막대마다 아이콘 순서를 드래그나 키보드로 바꿀 수 있습니다. 스킬과 버프마다 알림 소리를 고를 수 있습니다. 위치 편집에서 막대 이름이 표시됩니다(다음 미터 업데이트 필요).",
+    "ja": "各バーのアイコンの順序をドラッグやキーボードで並べ替えられます。スキルとバフごとに通知音を選べます。レイアウト編集でバー名が表示されます（次のメーター更新が必要）。",
+    "de": "Ordne die Symbole jeder Leiste per Ziehen oder Tastatur. Wähle für jeden Skill und Buff einen eigenen Hinweiston. Leisten zeigen im Layout-Editor ihren Namen (ab dem nächsten Meter-Update).",
+    "fr": "Réordonnez les icônes de chaque barre par glisser-déposer ou au clavier. Choisissez un son d’alerte par compétence et par buff. Les barres affichent leur nom dans l’éditeur de disposition (prochaine mise à jour du meter).",
+    "es": "Reordena los iconos de cada barra arrastrando o con el teclado. Elige un sonido de aviso para cada habilidad y mejora. Las barras muestran su nombre al editar el diseño (requiere la próxima actualización del medidor).",
+    "pt": "Reordene os ícones de cada barra arrastando ou pelo teclado. Escolha um som de alerta para cada habilidade e buff. As barras mostram o nome ao editar o layout (requer a próxima atualização do medidor).",
+    "ru": "Меняйте порядок значков на каждой панели перетаскиванием или с клавиатуры. Выбирайте звук оповещения для каждого умения и баффа. Панели показывают свои названия при редактировании макета (со следующим обновлением метра).",
+    "zh-Hant": "可用拖曳或鍵盤調整每列的圖示順序。可為每個技能和增益選擇提醒音效。編輯版面時會顯示各列名稱（需下次計量器更新）。",
+    "zh-Hans": "可用拖动或键盘调整每栏的图标顺序。可为每个技能和增益选择提醒音效。编辑布局时会显示各栏名称（需下次计量器更新）。"
+  },
+  {
     "version": "0.3.23",
     "en": "Keep resource bars stable when HP is unknown or characters change. Customize HP, mana and flight bar heights and timer colors.",
     "ko": "HP를 알 수 없거나 캐릭터를 바꿔도 자원 바가 안정적으로 표시됩니다. HP, 마나, 비행 바의 높이와 타이머 색상을 설정할 수 있습니다.",
