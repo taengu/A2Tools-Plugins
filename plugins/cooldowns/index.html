@@ -47,6 +47,14 @@
           <button type="button" class="btn removeBar" data-t="removeBar">Remove</button>
         </span>
       </div>
+      <details class="barOrder">
+        <summary data-t="orderTitle">Icon order</summary>
+        <p class="note" id="barOrderHelp" data-t="orderHelp">Drag a handle, or press Space, use the arrow keys, then press Space again. Escape cancels.</p>
+        <ol class="barOrderList"></ol>
+        <p class="note barOrderEmpty" data-t="orderEmpty" hidden>Assign skills or buffs to this bar to order them.</p>
+        <span class="barOrderStatus" role="status"></span>
+        <button type="button" class="btn barOrderReset" data-t="orderReset">Reset order</button>
+      </details>
       <label class="row"><span data-t="barName">Name</span><input type="text" class="barName" data-bl="name" maxlength="24" /></label>
       <label class="row"><span data-t="style">Style</span>
         <select data-bl="style">

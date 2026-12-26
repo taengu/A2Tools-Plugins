@@ -2,6 +2,8 @@
 // from the game's own (skills.js).
 const UI = {
   en: {
+    orderTitle: "Icon order", orderHelp: "Drag a handle, or press Space, use the arrow keys, then press Space again. Escape cancels.",
+    orderEmpty: "Assign skills or buffs to this bar to order them.", orderReset: "Reset order", orderMove: "Move",
     combatLockNote: "Applies when locked. Unlocked widgets stay visible for positioning.",
     showWidget: "Show the icons", lock: "Lock in place", skills: "Skills", buffs: "Buffs", look: "Look", alerts: "Alerts",
     autoAdd: "Add skills as you use them", barOnly: "Only skills on your skill bar", barOnlyTip: "Skills ticked here but not on the game's skill bar (another loadout) stay out of the overlay", filter: "Filter", classNone: "Use a skill in game and your class's skills show here.",
@@ -21,6 +23,8 @@ const UI = {
     classes: { 11: "Gladiator", 12: "Templar", 13: "Assassin", 14: "Ranger", 15: "Sorcerer", 16: "Spiritmaster", 17: "Cleric", 18: "Chanter", 19: "Brawler" },
   },
   ko: {
+    orderTitle: "아이콘 순서", orderHelp: "핸들을 드래그하거나 스페이스바를 누른 뒤 방향키로 이동하고 스페이스바를 다시 누르세요. Esc로 취소합니다.",
+    orderEmpty: "이 막대에 스킬이나 버프를 배정하면 순서를 바꿀 수 있습니다.", orderReset: "순서 초기화", orderMove: "이동",
     combatLockNote: "잠금 상태에서만 적용됩니다. 잠금 해제된 위젯은 위치를 조정할 수 있도록 계속 표시됩니다.",
     showWidget: "아이콘 표시", lock: "위치 고정", skills: "스킬", buffs: "버프", look: "모양", alerts: "알림",
     autoAdd: "사용한 스킬 자동 추가", barOnly: "스킬바에 있는 스킬만", barOnlyTip: "여기서 선택했지만 게임 스킬바에 없는 스킬(다른 구성)은 오버레이에 표시하지 않습니다", filter: "검색", classNone: "게임에서 스킬을 사용하면 직업 스킬이 여기에 표시됩니다.",
@@ -40,6 +44,8 @@ const UI = {
     classes: { 11: "검성", 12: "수호성", 13: "살성", 14: "궁성", 15: "마도성", 16: "정령성", 17: "치유성", 18: "호법성", 19: "권성" },
   },
   ja: {
+    orderTitle: "アイコンの順序", orderHelp: "ハンドルをドラッグするか、Space、矢印キー、Space の順に押します。Esc でキャンセルします。",
+    orderEmpty: "スキルやバフをこのバーに割り当てると並べ替えられます。", orderReset: "順序をリセット", orderMove: "移動",
     combatLockNote: "ロック中のみ適用されます。ロックを解除したウィジェットは、位置を調整できるよう表示されたままになります。",
     showWidget: "アイコンを表示", lock: "位置をロック", skills: "スキル", buffs: "バフ", look: "見た目", alerts: "通知",
     autoAdd: "使ったスキルを追加", barOnly: "スキルバーのスキルのみ", barOnlyTip: "ここで選んでもゲームのスキルバーにないスキル（別の構成）はオーバーレイに出しません", filter: "絞り込み", classNone: "ゲームでスキルを使うと、クラスのスキルがここに表示されます。",
@@ -59,6 +65,8 @@ const UI = {
     classes: { 11: "グラディエーター", 12: "テンプラー", 13: "アサシン", 14: "レンジャー", 15: "ソーサラー", 16: "スピリットマスター", 17: "クレリック", 18: "チャンター", 19: "ファイター" },
   },
   de: {
+    orderTitle: "Symbolreihenfolge", orderHelp: "Ziehe am Griff oder drücke die Leertaste, nutze die Pfeiltasten und drücke erneut die Leertaste. Esc bricht ab.",
+    orderEmpty: "Weise dieser Leiste Skills oder Buffs zu, um sie zu sortieren.", orderReset: "Reihenfolge zurücksetzen", orderMove: "Verschieben",
     combatLockNote: "Gilt nur bei gesperrten Widgets. Entsperrte Widgets bleiben zum Positionieren sichtbar.",
     showWidget: "Symbole anzeigen", lock: "Fixieren", skills: "Skills", buffs: "Buffs", look: "Aussehen", alerts: "Hinweise",
     autoAdd: "Benutzte Skills hinzufügen", barOnly: "Nur Skills auf deiner Skillleiste", barOnlyTip: "Hier gewählte Skills, die nicht auf der Skillleiste im Spiel liegen (anderes Loadout), bleiben aus dem Overlay", filter: "Filtern", classNone: "Nutze im Spiel einen Skill, dann erscheinen hier die Skills deiner Klasse.",
@@ -78,6 +86,8 @@ const UI = {
     classes: { 11: "Gladiator", 12: "Templer", 13: "Assassine", 14: "Waldläufer", 15: "Magier", 16: "Beschwörer", 17: "Kleriker", 18: "Kantor", 19: "Faustkämpfer" },
   },
   fr: {
+    orderTitle: "Ordre des icônes", orderHelp: "Faites glisser la poignée, ou appuyez sur Espace, utilisez les flèches, puis appuyez de nouveau sur Espace. Échap annule.",
+    orderEmpty: "Assignez des compétences ou des buffs à cette barre pour les réordonner.", orderReset: "Réinitialiser l’ordre", orderMove: "Déplacer",
     combatLockNote: "S’applique aux widgets verrouillés. Les widgets déverrouillés restent visibles pour être repositionnés.",
     showWidget: "Afficher les icônes", lock: "Verrouiller", skills: "Compétences", buffs: "Buffs", look: "Apparence", alerts: "Alertes",
     autoAdd: "Ajouter les compétences utilisées", barOnly: "Seulement les compétences de ta barre", barOnlyTip: "Les compétences cochées ici mais absentes de la barre du jeu (autre configuration) restent hors de l'overlay", filter: "Filtrer", classNone: "Utilise une compétence en jeu et celles de ta classe s'affichent ici.",
@@ -97,6 +107,8 @@ const UI = {
     classes: { 11: "Gladiateur", 12: "Templier", 13: "Assassin", 14: "Rôdeur", 15: "Sorcier", 16: "Spiritualiste", 17: "Clerc", 18: "Aède", 19: "Pugiliste" },
   },
   es: {
+    orderTitle: "Orden de los iconos", orderHelp: "Arrastra el asa o pulsa Espacio, usa las flechas y vuelve a pulsar Espacio. Esc cancela.",
+    orderEmpty: "Asigna habilidades o mejoras a esta barra para ordenarlas.", orderReset: "Restablecer orden", orderMove: "Mover",
     combatLockNote: "Se aplica con los widgets bloqueados. Los desbloqueados siguen visibles para poder colocarlos.",
     showWidget: "Mostrar los iconos", lock: "Fijar en su sitio", skills: "Habilidades", buffs: "Mejoras", look: "Aspecto", alerts: "Avisos",
     autoAdd: "Añadir las habilidades que uses", barOnly: "Solo habilidades de tu barra", barOnlyTip: "Las habilidades marcadas aquí que no están en la barra del juego (otra configuración) no salen en el overlay", filter: "Filtrar", classNone: "Usa una habilidad en el juego y las de tu clase aparecerán aquí.",
@@ -116,6 +128,8 @@ const UI = {
     classes: { 11: "Gladiador", 12: "Templario", 13: "Sicario", 14: "Ranger", 15: "Hechicero", 16: "Espiritualista", 17: "Clérigo", 18: "Conjurador", 19: "Luchador" },
   },
   pt: {
+    orderTitle: "Ordem dos ícones", orderHelp: "Arraste a alça ou pressione Espaço, use as setas e pressione Espaço novamente. Esc cancela.",
+    orderEmpty: "Atribua habilidades ou buffs a esta barra para reordená-los.", orderReset: "Redefinir ordem", orderMove: "Mover",
     combatLockNote: "Aplica-se com os widgets bloqueados. Os desbloqueados continuam visíveis para ajustar a posição.",
     showWidget: "Mostrar os ícones", lock: "Travar no lugar", skills: "Habilidades", buffs: "Buffs", look: "Aparência", alerts: "Alertas",
     autoAdd: "Adicionar habilidades ao usar", barOnly: "Só habilidades da sua barra", barOnlyTip: "Habilidades marcadas aqui que não estão na barra do jogo (outra configuração) ficam fora do overlay", filter: "Filtrar", classNone: "Use uma habilidade no jogo e as da sua classe aparecem aqui.",
@@ -135,6 +149,8 @@ const UI = {
     classes: { 11: "Gladiador", 12: "Templário", 13: "Assassino", 14: "Arqueiro", 15: "Mago", 16: "Espiritualista", 17: "Clérigo", 18: "Encantador", 19: "Lutador" },
   },
   ru: {
+    orderTitle: "Порядок значков", orderHelp: "Перетащите за ручку или нажмите пробел, выберите место стрелками и снова нажмите пробел. Esc отменяет действие.",
+    orderEmpty: "Назначьте умения или баффы на эту панель, чтобы менять их порядок.", orderReset: "Сбросить порядок", orderMove: "Переместить",
     combatLockNote: "Действует только при закреплённых виджетах. Незакреплённые остаются видимыми, чтобы их можно было перемещать.",
     showWidget: "Показывать значки", lock: "Закрепить", skills: "Умения", buffs: "Баффы", look: "Вид", alerts: "Оповещения",
     autoAdd: "Добавлять применённые умения", barOnly: "Только умения с панели", barOnlyTip: "Умения, отмеченные здесь, но не стоящие на панели в игре (другая сборка), не показываются в оверлее", filter: "Фильтр", classNone: "Примените умение в игре, и здесь появятся умения вашего класса.",
@@ -154,6 +170,8 @@ const UI = {
     classes: { 11: "Гладиатор", 12: "Страж", 13: "Убийца", 14: "Стрелок", 15: "Волшебник", 16: "Заклинатель", 17: "Целитель", 18: "Чародей", 19: "Кулачник" },
   },
   "zh-Hant": {
+    orderTitle: "圖示順序", orderHelp: "拖曳控制柄，或按空白鍵、用方向鍵移動，再按一次空白鍵。按 Esc 取消。",
+    orderEmpty: "將技能或增益指派到此列，即可調整順序。", orderReset: "重設順序", orderMove: "移動",
     combatLockNote: "僅在鎖定時生效。未鎖定的小工具會保持顯示，方便調整位置。",
     showWidget: "顯示圖示", lock: "鎖定位置", skills: "技能", buffs: "增益", look: "外觀", alerts: "提醒",
     autoAdd: "使用技能時自動加入", barOnly: "只顯示技能欄上的技能", barOnlyTip: "在此勾選但不在遊戲技能欄上的技能（其他配置）不會顯示在疊加層", filter: "篩選", classNone: "在遊戲中使用技能後，你的職業技能會顯示在這裡。",
@@ -173,6 +191,8 @@ const UI = {
     classes: { 11: "劍聖", 12: "守護聖", 13: "殺聖", 14: "弓聖", 15: "魔道聖", 16: "精靈聖", 17: "治癒聖", 18: "護法聖", 19: "拳聖" },
   },
   "zh-Hans": {
+    orderTitle: "图标顺序", orderHelp: "拖动手柄，或按空格键、用方向键移动，再按一次空格键。按 Esc 取消。",
+    orderEmpty: "将技能或增益分配到此栏，即可调整顺序。", orderReset: "重置顺序", orderMove: "移动",
     combatLockNote: "仅在锁定时生效。未锁定的小工具会保持显示，方便调整位置。",
     showWidget: "显示图标", lock: "锁定位置", skills: "技能", buffs: "增益", look: "外观", alerts: "提醒",
     autoAdd: "使用技能时自动加入", barOnly: "只显示技能栏上的技能", barOnlyTip: "在此勾选但不在游戏技能栏上的技能（其他配置）不会显示在叠加层", filter: "筛选", classNone: "在游戏中使用技能后，你的职业技能会显示在这里。",
