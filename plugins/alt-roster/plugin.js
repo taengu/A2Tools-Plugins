@@ -1892,7 +1892,7 @@ async function showAlertNow(keys, now) {
   if (lines.length > shown.length) shown.push({ name: "", energy: "", note: t.alertMore(lines.length - shown.length) });
   const size = { width: 320, height: 46 + shown.length * 21 };
   if (await a2.widgets.open(ALERT, size).then(() => true, () => false)) {
-    sendWidget(ALERT, { title: t.alertTitle, lines: shown, hint: t.alertHint });
+    sendWidget(ALERT, { title: t.alertTitle, lines: shown, hint: t.alertHint, lockedHint: t.alertLockedHint });
   }
 }
 
@@ -1975,7 +1975,7 @@ function checkCubes() {
   const lines = fire.map((id) => ({ name: serverName(id), energy: `${fmt.format(left[id])} / 10`, note: t.cubesAlertNote(left[id]), full: true }));
   chime();
   a2.widgets.open(CUBES_ALERT, { width: 360, height: 46 + lines.length * 21 }).then(
-    () => sendWidget(CUBES_ALERT, { title: t.cubesAlertTitle, lines, hint: t.alertHint }),
+    () => sendWidget(CUBES_ALERT, { title: t.cubesAlertTitle, lines, hint: t.alertHint, lockedHint: t.alertLockedHint }),
     () => {},
   );
 }
