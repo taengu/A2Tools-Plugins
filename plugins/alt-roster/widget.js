@@ -5,6 +5,12 @@
 // dragged unless the widgets are locked, never dismissed by a click.
 const box = document.querySelector(".alert");
 const isAchv = a2.widget?.name === "achievements";
+let alertHints = {};
+
+function updateAlertHint() {
+  if (isAchv) return;
+  document.querySelector(".hint").textContent = (held() ? alertHints.lockedHint : alertHints.hint) || "";
+}
 
 a2.on("widget", (d) => {
   if (!d) return;
@@ -13,7 +19,8 @@ a2.on("widget", (d) => {
     return;
   }
   document.querySelector(".title").textContent = d.title || "";
-  document.querySelector(".hint").textContent = d.hint || "";
+  alertHints = { hint: d.hint, lockedHint: d.lockedHint };
+  updateAlertHint();
   document.querySelector(".lines").replaceChildren(
     ...(d.lines || []).map((line) => {
       const li = document.createElement("li");
@@ -127,11 +134,13 @@ function reportArea() {
 }
 a2.on("locked", (on) => {
   locked = !!on;
+  updateAlertHint();
   document.body.classList.toggle("locked", held());
   reportArea();
 });
 a2.on("layout", (d) => {
   editing = !!d?.editing;
+  updateAlertHint();
   document.body.classList.toggle("locked", held());
   reportArea();
 });
