@@ -146,7 +146,7 @@ globalThis.ROSTER_UI = {
     codeTip: "캐릭터 코드 복사 (능력치와 종족 이해도) — aion2lab.dev 같은 사이트용", codeCopied: "캐릭터 코드를 복사했습니다", buildTip: "aion2maps.com 빌드 분석기용 빌드 코드 복사 (칭호, 날개, 펫, 종족 이해도, 전투력)", buildCopied: "빌드 코드를 복사했습니다", buildMissing: "칭호와 날개는 미터를 켠 상태로 다음에 접속할 때(캐릭터 선택에서 월드 입장) 추가됩니다.", codeNoGenus: "종족 이해도가 아직 없습니다: 이 캐릭터로 게임에서 종족 이해도를 한 번 열어 주세요.",
     bellTip: "이 캐릭터 알림", alertLabel: "알림", alertModes: { off: "끄기", waste: "다음 충전이 낭비될 때", early1: "충전 1회 전 (3시간)", early2: "충전 2회 전 (6시간)", early3: "충전 3회 전 (9시간)", full: "가득 찼을 때" },
     alertFor: "대상", alertWho: { all: "모든 캐릭터", ticked: "선택한 캐릭터" }, alertChime: "알림음", alertTest: "테스트",
-    alertTestTip: "알림이 어떻게 보이는지 지금 표시", alertTitle: "오드 에너지", alertHint: "클릭하여 닫기 · 드래그하여 이동", alertLockedHint: "위젯들의 잠금을 해제하면 닫거나 이동할 수 있습니다", alertFull: "가득 참: 충전이 낭비되는 중",
+    alertTestTip: "알림이 어떻게 보이는지 지금 표시", alertTitle: "오드 에너지", alertHint: "클릭하여 닫기 · 드래그하여 이동", alertLockedHint: "위젯 잠금을 해제하면 닫거나 이동할 수 있습니다", alertFull: "가득 참: 충전이 낭비되는 중",
     alertWastes: (w) => `${w}에 다음 충전 낭비`, alertFullIn: (t) => `${t} 후 가득 참`, alertMore: (n) => `외 ${n}명`, serverN: (id) => `서버 ${id}`,
     names: { cubes: "미획득 큐브", nightmare: "악몽", shugo: "슈고 페스타", invasion: "차원 침공", duty: "일일 임무", ascension: "각성전", dungeon: "일일 던전", odyleCraft: "오드 에너지 제작", buyOdyle: "오드 에너지 구매", buyRift: "균열석 구매", kinah: "획득한 키나", abyss: "어비스 포인트", corridors: "어비스 회랑", balaur: "버려진 용족 요새", fafnium: "파프니움 연구소", deus: "데우스 연구기지", arkanis: "조각난 아르카니스", transcend: "초월 보상", conquest: "정복 보상", subjugation: "토벌전", ordeal: "시련", forge: "심연의 재련", decon: "침식의 정화소", chalice: "무스펠의 성배" },
     sanctuaryBosses: { forge: "영겁의 루드라", decon: "중합체 바고트", chalice: "칼드릭스" }, finalBoss: (n) => `${n} 최종 보스`,
