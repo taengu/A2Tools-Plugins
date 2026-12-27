@@ -15603,6 +15603,7 @@
         "zh-Hant": "先分開，再會合！",
         "zh-Hans": "先分开，再会合！"
       },
+      "requireContext": true,
       "scope": {
         "regions": [
           "Global"
@@ -15747,6 +15748,7 @@
         "zh-Hant": "先把毒雨引到小蛋上，避開岩石。第四次毒雨落下後回到首領身邊！",
         "zh-Hans": "先把毒雨引到小蛋上，避开岩石。第四次毒雨落下后回到首领身边！"
       },
+      "requireContext": true,
       "scope": {
         "regions": [
           "Global"
@@ -15891,6 +15893,7 @@
         "zh-Hant": "先擊殺小型幼體！",
         "zh-Hans": "先击杀小型幼体！"
       },
+      "requireContext": true,
       "scope": {
         "regions": [
           "Global"
@@ -18556,6 +18559,7 @@
         "zh-Hant": "躲到柱子後面！",
         "zh-Hans": "躲到柱子后面！"
       },
+      "requireContext": true,
       "scope": {
         "regions": [
           "Global"
@@ -21783,7 +21787,38 @@
     },
     "600043": {
       "name": "Dying Dramata's Nest",
-      "globalDramataCategory": "transcendence"
+      "globalDramataCategory": "transcendence",
+      "globalDramataStage": 1
+    },
+    "600044": {
+      "name": "Dying Dramata's Nest",
+      "globalDramataCategory": "transcendence",
+      "globalDramataStage": 2
+    },
+    "600045": {
+      "name": "Dying Dramata's Nest",
+      "globalDramataCategory": "transcendence",
+      "globalDramataStage": 3
+    },
+    "600046": {
+      "name": "Dying Dramata's Nest",
+      "globalDramataCategory": "transcendence",
+      "globalDramataStage": 4
+    },
+    "600047": {
+      "name": "Dying Dramata's Nest",
+      "globalDramataCategory": "transcendence",
+      "globalDramataStage": 5
+    },
+    "600048": {
+      "name": "Dying Dramata's Nest",
+      "globalDramataCategory": "transcendence",
+      "globalDramataStage": 6
+    },
+    "600049": {
+      "name": "Dying Dramata's Nest",
+      "globalDramataCategory": "transcendence",
+      "globalDramataStage": 7
     },
     "600051": {
       "name": "Deus Research Base"
@@ -21977,6 +22012,21 @@
     "610033": {
       "name": "Noiran's Hidden Legacy"
     },
+    "610041": {
+      "name": "Dying Dramata's Nest",
+      "globalDramataCategory": "transcendence",
+      "globalDramataStage": 8
+    },
+    "610042": {
+      "name": "Dying Dramata's Nest",
+      "globalDramataCategory": "transcendence",
+      "globalDramataStage": 9
+    },
+    "610043": {
+      "name": "Dying Dramata's Nest",
+      "globalDramataCategory": "transcendence",
+      "globalDramataStage": 10
+    },
     "610044": {
       "name": "Dying Dramata's Nest",
       "difficulty": "hard",
@@ -22049,7 +22099,7 @@
         "Manager Nasium",
         "Decaying Durvati"
       ],
-      "excludedMap": "600043 is indexed as Transcendence Stage 1."
+      "transcendenceMaps": "Meter 4bbdae0a550e01d7c2e6dff4c3e171c0527a1bdd links Global maps 600043?600049 and 610041?610043 to Transcendence Stages 1?10."
     }
   }
 }

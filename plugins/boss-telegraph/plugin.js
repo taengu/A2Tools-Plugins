@@ -44,9 +44,12 @@ const GUIDE_KEYS = { guideCategory: "category", guideDifficulty: "difficulty", g
 function guideContext() {
   const map = encounterContext.snapshot().map;
   const globalDramata = prefs.guideRegion === "Global" && MECHANICS.dungeons?.[map?.mapId];
+  // An observed Global Transcendence instance cannot use a Conquest guide.
+  if (globalDramata?.globalDramataCategory === "transcendence") {
+    return { region: prefs.guideRegion, category: "transcendence", stage: globalDramata.globalDramataStage };
+  }
   const difficulty = globalDramata?.globalDramataDifficulty || map?.difficulty;
-  const category = globalDramata?.globalDramataCategory
-    || (globalDramata?.globalDramataDifficulty ? "conquest" : "auto");
+  const category = globalDramata?.globalDramataDifficulty ? "conquest" : "auto";
   return {
     region: prefs.guideRegion,
     category: manualGuide.category === "auto" ? category : manualGuide.category,

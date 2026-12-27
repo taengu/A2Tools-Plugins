@@ -498,6 +498,8 @@ test("Dramata Global calls distinguish observed Normal, Hard and Exploration map
     assert.equal(h.context().difficulty, difficulty);
     await h.emit("use:1605370:broodkeeper-nayatman");
     assert.equal(h.spoken.at(-1), "Separate, then reunite!");
+    await h.emit("cast:1606200:manager-nasium");
+    assert.equal(h.spoken.at(-1), "Hide behind a pillar!");
     await h.emit(rock);
     assert.equal(h.spoken.at(-1), rockLine);
     await h.emit("cast:1604230:decaying-durvati");
@@ -519,6 +521,41 @@ test("Dramata Global calls distinguish observed Normal, Hard and Exploration map
   const kr = await page({ registry: "real", stored: { guideRegion: "KR", guideCategory: "conquest", guideDifficulty: "hard" } });
   await kr.emit(rock);
   assert.equal(kr.spoken.at(-1), "Climb at least two levels up an edge rock. On Hard, one per rock.");
+});
+
+test("Dramata Global Conquest instructions require context and stay out of all ten Transcendence stages", async () => {
+  const maps = [600043, 600044, 600045, 600046, 600047, 600048, 600049, 610041, 610042, 610043];
+  const keys = [
+    "use:1605370:broodkeeper-nayatman", "cast:1606200:manager-nasium",
+    "cast:1604230:decaying-durvati", "cast:1604330:decaying-durvati",
+    "cast:1805110:decaying-durvati", "cast:1805120:decaying-durvati",
+    "use:1604330:decaying-durvati", "cast:1805115:decaying-durvati",
+  ];
+  async function expectNeutral(h) {
+    for (const key of keys) {
+      const call = h.data.calls.find(row => row.k === key);
+      assert.equal(h.activation.resolve(call, h.context(), { uncertain: false }).eligible, false, key);
+      await h.emit(key);
+    }
+    assert.deepEqual(h.spoken, Array(5).fill("Watch the boss"));
+  }
+  for (const [index, map] of maps.entries()) {
+    for (const stored of [{}, { guideCategory: "conquest", guideDifficulty: "hard" }]) {
+      const h = await page({ registry: "real", stored });
+      h.handlers.get("decoded:boss-map")({ count: 1, map }, { at: h.now() });
+      await h.advance();
+      assert.equal(h.context().category, "transcendence");
+      assert.equal(h.context().stage, index + 1);
+      await expectNeutral(h);
+    }
+  }
+  for (const stored of [{}, { guideDifficulty: "hard" }, { guideCategory: "conquest" },
+    { guideCategory: "transcendence", guideDifficulty: "hard" }]) {
+    await expectNeutral(await page({ registry: "real", stored }));
+  }
+  const manual = await page({ registry: "real", stored: { guideCategory: "conquest", guideDifficulty: "hard" } });
+  await manual.emit(keys[0]);
+  assert.equal(manual.spoken.at(-1), "Separate, then reunite!");
 });
 
 test("Dramata Global wording has ten locales and matching embedded Opus clips", async () => {
