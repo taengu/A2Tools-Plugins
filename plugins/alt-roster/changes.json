@@ -1,7 +1,16 @@
 [
   {
     "version": "1.4.42",
-    "en": "Odyle and Cubes alerts explain how to dismiss or move them based on whether the widget is locked."
+    "en": "Odyle and Cubes alerts explain how to dismiss or move them based on whether the widget is locked.",
+    "ko": "오드 에너지와 미획득 큐브 알림에 위젯 잠금 상태에 따라 닫거나 이동하는 방법이 표시됩니다.",
+    "ja": "オードエネルギーと未獲得キューブの通知に、ウィジェットのロック状態に応じて閉じ方や移動方法が表示されます。",
+    "de": "Hinweise zu Odyle-Energie und nicht erhaltenen Würfeln zeigen je nach Widget-Sperre, wie man sie schließt oder verschiebt.",
+    "fr": "Les alertes d’énergie d’Odyle et de cubes non obtenus indiquent comment les fermer ou les déplacer selon l’état de verrouillage des widgets.",
+    "es": "Las alertas de energía de Odyle y de cubos no obtenidos indican cómo cerrarlas o moverlas según el estado de bloqueo de los widgets.",
+    "pt": "Os alertas de energia de Odyle e de cubos não obtidos mostram como fechá-los ou movê-los conforme o estado de bloqueio dos widgets.",
+    "ru": "Оповещения об энергии Одила и неполученных кубах подсказывают, как их закрыть или переместить, в зависимости от состояния блокировки виджетов.",
+    "zh-Hant": "奧德能量和未獲得立方體的提醒會根據小工具的鎖定狀態，顯示如何關閉或移動提醒。",
+    "zh-Hans": "奥德能量和未获得立方体的提醒会根据小组件的锁定状态，显示如何关闭或移动提醒。"
   },
   {
     "version": "1.4.41",

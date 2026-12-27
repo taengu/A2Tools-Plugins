@@ -1,4 +1,4 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
@@ -6,7 +6,7 @@ import vm from "node:vm";
 const source = readFileSync(new URL("../plugins/alt-roster/widget.js", import.meta.url), "utf8");
 const hints = {
   hint: "Click to dismiss · drag to move",
-  lockedHint: "Unlock widget to dismiss or move",
+  lockedHint: "Unlock widgets to dismiss or move",
 };
 
 function alertWidget(name) {
