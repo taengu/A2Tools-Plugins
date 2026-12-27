@@ -22,7 +22,6 @@ function translations(key) {
 }
 const outcomeOf = call => !call.uncertain && outcomes.get(call.k);
 
-const DRAMATA_HELPERS = new Set(["cast:1805115:decaying-durvati", "use:1604330:decaying-durvati"]);
 const DEFAULTS = {
   enabled: true, widget: true, style: "both", tellMeWhatToDo: true,
   theme: "clean", countdownProgress: false, effect: "none", size: "60", fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 85,
@@ -424,13 +423,6 @@ const engine = BossLogic.create(DATA, {
   prefs: () => prefs,
   lang: () => lang,
   actions: window.BOSS_ACTIONS,
-  allowCall: (call) => {
-    if (prefs.guideRegion !== "Global") return true;
-    if (DRAMATA_HELPERS.has(call.k) || call.k === "cast:1805120:decaying-durvati") {
-      return activation.resolve(call, guideContext()).eligible;
-    }
-    return true;
-  },
   instruction: (call, options) => {
     const context = guideContext();
     if (options.preview && options.previewDifficulty) {
@@ -834,7 +826,7 @@ function callRow(c, description, onChanged) {
   return li;
 }
 
-// Keep the user?s disclosures separate from the temporary search view.
+// Keep the user's disclosures separate from the temporary search view.
 const openGroups = new Set();
 const openBosses = new Set();
 // One boss in the Bosses list: its switch and its calls'.

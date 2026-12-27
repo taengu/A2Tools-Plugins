@@ -508,10 +508,10 @@ test("Dramata Global calls distinguish observed Normal, Hard and Exploration map
     assert.equal(h.spoken.at(-1), "Kill the small hatchlings first!");
     const count = h.spoken.length;
     for (const helper of helpers) await h.emit(helper);
-    assert.equal(h.spoken.length, count);
+    assert.deepEqual(h.spoken.slice(count), ["Watch the boss", "Watch the boss"]);
     await h.emit(tall);
     if (difficulty === "hard") assert.equal(h.spoken.at(-1), "Climb to the top of a three-step rock!");
-    else assert.equal(h.spoken.length, count);
+    else assert.equal(h.spoken.at(-1), "Watch the boss");
   }
   const exploration = await page({ registry: "real" });
   exploration.handlers.get("decoded:boss-map")({ count: 1, map: 600041 }, { at: exploration.now() });
@@ -537,7 +537,7 @@ test("Dramata Global Conquest instructions require context and stay out of all t
       assert.equal(h.activation.resolve(call, h.context(), { uncertain: false }).eligible, false, key);
       await h.emit(key);
     }
-    assert.deepEqual(h.spoken, Array(5).fill("Watch the boss"));
+    assert.deepEqual(h.spoken, Array(keys.length).fill("Watch the boss"));
   }
   for (const [index, map] of maps.entries()) {
     for (const stored of [{}, { guideCategory: "conquest", guideDifficulty: "hard" }]) {
@@ -556,6 +556,42 @@ test("Dramata Global Conquest instructions require context and stay out of all t
   const manual = await page({ registry: "real", stored: { guideCategory: "conquest", guideDifficulty: "hard" } });
   await manual.emit(keys[0]);
   assert.equal(manual.spoken.at(-1), "Separate, then reunite!");
+});
+
+test("Durvati fallback calls survive unknown maps and observed Global map variants", async () => {
+  const keys = ["use:1604330:decaying-durvati", "cast:1805115:decaying-durvati", "cast:1805120:decaying-durvati"];
+  const cases = [
+    ...["en", "ko", "zh-Hant"].flatMap(locale => [null, 999999].map(map => ({ locale, map }))),
+    { locale: "ko", region: "KR", map: 999999 },
+    { map: 600043 },
+    { map: 610043 },
+    { map: 600041, difficulty: "hard" },
+    { map: 600042, difficulty: "exploration" },
+    { map: 610044, difficulty: "exploration" },
+  ];
+  for (const { locale = "en", region, map, difficulty } of cases) {
+    const h = await page({ registry: "real", stored: {
+      tellMeWhatToDo: false, style: "line", guideRegion: region, guideDifficulty: difficulty,
+    } });
+    h.handlers.get("language")(locale);
+    assert.equal(h.context().region, region || "Global");
+    if (map) {
+      h.handlers.get("decoded:boss-map")({ count: 1, map }, { at: h.now() });
+      await h.advance();
+    }
+    for (const key of keys) await h.emit(key);
+    assert.deepEqual(h.spoken, keys.map(key => {
+      const line = h.data.texts[h.data.calls.find(call => call.k === key).line];
+      return line[locale] || line.en;
+    }), `${locale} / ${map}`);
+  }
+});
+
+test("Bosses tab includes the localized fair-play boundary", async () => {
+  const h = await page();
+  const bosses = source("index.html").match(/<section[^>]*id="pane-bosses"[\s\S]*?<\/section>/)?.[0];
+  assert.match(bosses, /data-t="boundary">Only what the game shows a sighted player:/);
+  for (const locale of locales) assert.ok(h.ui[locale].boundary.trim(), locale);
 });
 
 test("Dramata Global wording has ten locales and matching embedded Opus clips", async () => {
