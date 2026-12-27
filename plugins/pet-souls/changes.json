@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.19",
+    "en": "Where souls drop, from the game's 23 December data: Sentinel K'nash drops in Cradle of Nihility, and more dungeon monsters are listed. Once you pick regions yourself, pets no monster drops leave the list.",
+    "ko": "영혼 출처를 12월 23일 게임 데이터로 갱신: 감시병기 크나쉬가 무의 요람에서 나오며, 무의 요람, 죽은 드라마타의 둥지, 가라앉은 생명의 신전, 침식의 정화소의 몬스터가 추가됩니다. 지역을 직접 고르면 몬스터가 드롭하지 않는 펫은 목록에서 빠집니다.",
+    "ja": "魂の入手先を12月23日のゲームデータで更新：監視兵器クナッシュが無の揺りかごで落ち、無の揺りかご、死んだドラマタの巣、沈んだ生命の神殿、侵食の浄化所のモンスターを追加。地域を自分で選ぶと、モンスターが落とさないペットは一覧から外れます。",
+    "de": "Seelenquellen aus den Spieldaten vom 23. Dezember: Überwachungswaffe K'nash droppt in der Wiege des Nichts, und mehr Dungeon-Monster sind gelistet. Wählst du Regionen selbst, fallen Begleiter, die kein Monster droppt, aus der Liste.",
+    "fr": "Sources d'âmes d'après les données du jeu du 23 décembre : K'nash la sentinelle tombe dans le Berceau du Néant, et davantage de monstres de donjon sont listés. Si vous choisissez vous-même des régions, les familiers qu'aucun monstre ne lâche quittent la liste.",
+    "es": "Origen de las almas según los datos del juego del 23 de diciembre: Celador K'nash cae en la Cuna de la Nada, y se listan más monstruos de mazmorra. Al elegir tú mismo las regiones, las mascotas que ningún monstruo suelta salen de la lista.",
+    "pt": "Origem das almas pelos dados do jogo de 23 de dezembro: as almas de K’nash, Arma de Vigilância, caem no Berço do Vazio, e mais monstros de masmorra aparecem. Ao escolher regiões você mesmo, mascotes que nenhum monstro dropa saem da lista.",
+    "ru": "Источники душ по данным игры от 23 декабря: Страж Кнаш выпадает в Колыбели небытия, добавлены монстры других подземелий. Если выбрать регионы самому, питомцы, которых не роняет ни один монстр, уходят из списка.",
+    "zh-Hant": "靈魂來源依12月23日的遊戲資料更新：監視兵器克納許在無之搖籃掉落，並新增無之搖籃、死亡德拉瑪塔巢穴、沉沒的生命神殿、侵蝕淨化所的怪物。自行選擇地區後，沒有怪物掉落的寵物會移出清單。",
+    "zh-Hans": "灵魂来源依12月23日的游戏资料更新：监视兵器克纳许在无之摇篮掉落，并新增无之摇篮、死亡德拉玛塔巢穴、沉没的生命神殿、侵蚀净化所的怪物。自行选择地区后，没有怪物掉落的宠物会移出清单。"
+  },
+  {
     "version": "0.8.18",
     "en": "Overview: Pretor Veil Administrator, Elite Karnif and Elite Dratona are listed again. Their monsters aren't out yet, but battle pass chests and the Black Market have their souls; any pet you have souls in always shows.",
     "ko": "개요: 프렐 장막 관리자, 정예 칼니프, 정예 드라토나가 다시 표시됩니다. 몬스터는 아직 없지만 배틀 패스 상자와 암시장에서 영혼을 얻을 수 있으며, 영혼이 있는 펫은 항상 표시됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Чёрный рынок: на каждой вкладке в скобках также показано, сколько её товаров у вас ещё нет.",
     "zh-Hant": "黑市：每個分頁也會在括號中顯示你尚未擁有的物品數量。",
     "zh-Hans": "黑市：每个分页也会在括号中显示你尚未拥有的物品数量。"
-  },
-  {
-    "version": "0.8.14",
-    "en": "Lighter: the pet list is built only while you can see it.",
-    "ko": "더 가벼워짐: 펫 목록은 보일 때만 만들어집니다.",
-    "ja": "軽量化：ペット一覧は見えているときだけ作ります。",
-    "de": "Leichter: Die Haustierliste wird nur aufgebaut, solange sie sichtbar ist.",
-    "fr": "Plus léger : la liste des familiers n'est construite que lorsqu'elle est visible.",
-    "es": "Más ligero: la lista de mascotas solo se construye mientras se ve.",
-    "pt": "Mais leve: a lista de mascotes só é montada enquanto está visível.",
-    "ru": "Легче: список питомцев строится, только когда он виден.",
-    "zh-Hant": "更輕量：寵物列表只在看得到時才建立。",
-    "zh-Hans": "更轻量：宠物列表只在看得到时才建立。"
   }
 ]

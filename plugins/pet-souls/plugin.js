@@ -358,12 +358,16 @@ function render() {
   const ofGenus = (p) => !prefs.genus.length || prefs.genus.includes(p.genus);
   const ofLevel = (p) => !prefs.level.length || prefs.level.includes(String(Math.min(p.level, MAX_LEVEL)));
   // With a region turned off, the pets whose souls drop only there leave the
-  // list. Chests don't count (nearly every pet has one, from the battle pass);
-  // a pet no monster is known to drop stays, as nothing says where it is.
+  // list. Chests don't count (nearly every pet has one, from the battle pass).
+  // A pet no monster drops is in no region: it stays while the regions are as
+  // they start (the other side's maps off), and leaves once you pick regions
+  // yourself (Verteron alone: Verteron's pets only), unless it's pinned.
   const hidden = new Set(hiddenRegions());
+  const picking = hidden.size > 0 && !!prefs.regionsPicked;
   const ofRegion = (p) => {
     const src = PET_SOURCES[p.id];
-    if (!hidden.size || !src || !src.drops.length) return true;
+    if (!hidden.size) return true;
+    if (!src || !src.drops.length) return !picking || pinned.includes(p.id);
     return src.drops.some((d) => !regionOf(d) || !hidden.has(regionOf(d)));
   };
   renderChips(els.genus, "genus", listed.filter(ofLevel).filter(ofRegion), (p) => p.genus,
