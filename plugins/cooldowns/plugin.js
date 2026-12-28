@@ -1068,6 +1068,7 @@ function setBarOrder(bar, keys) {
 }
 
 const buffOrder = (a) => mine.buffs[a].seen || mine.buffs[a].added || 0;
+const buffOnSkill = (b, o) => prefs.ownBuffs && b.skill && (o?.show !== false || o.skill);
 function slots() {
   const now = Date.now();
   const skills = [];
@@ -1080,7 +1081,7 @@ function slots() {
     if (o?.show) {
       const cur = onBuff.get(b.a);
       if (!cur || cur.end < b.end) onBuff.set(b.a, b);
-    } else if (prefs.ownBuffs && b.skill && (!o || o.show !== false || o.skill)) {
+    } else if (buffOnSkill(b, o)) {
       const cur = onSkill.get(b.skill);
       if (!cur || cur.end < b.end) onSkill.set(b.skill, b);
     }
@@ -1743,6 +1744,7 @@ function checkAlerts() {
     alerted.set(key, c.end + READY_LATE_MS);
     any = true;
     const o = mine.skills[g];
+    if (o?.show === false) continue;
     if (o?.sound) ding(o.sound === true ? undefined : o.sound);
     if (o?.voice) speak(skillName(g), SKILLS.get(g)?.n?.en);
   }
@@ -1757,6 +1759,7 @@ function checkAlerts() {
     if (alerted.has(key)) continue;
     alerted.set(key, b.end);
     const o = mine.buffs[b.a];
+    if (o?.show === false && !(buffOnSkill(b, o) && skillShown(b.skill, mine.skills[b.skill]))) continue;
     if (o?.sound) ding(o.sound === true ? undefined : o.sound);
     if (o?.voice) speak(buffName(b.a), DATA.buffNames?.[DATA.buffs?.[b.a]?.t]?.en);
   }
@@ -1952,6 +1955,12 @@ function renderSkills() {
       const measured = mine.learned[g] && usable(g, mine.learned[g]);
       const ch = live.charges.get(g);
       const set = (key, value) => {
+        if (key === "show" && value && mine.skills[g]?.show === false) {
+          // Consume a ready alert that the polling loop has not seen yet.
+          const end = live.cd.get(g)?.end;
+          const now = Date.now();
+          if (end <= now && now - end <= READY_LATE_MS) alerted.set(`g:${g}:${end}`, end + READY_LATE_MS);
+        }
         mine.skills[g] = { ...(mine.skills[g] || {}), [key]: value };
         saveMine();
         syncPreset();
