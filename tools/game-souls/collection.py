@@ -6,7 +6,11 @@ gathering nodes that drop Poko's Skin Bundle, and every Unique and Epic item
 that drops, with its name, for the Kinah tab's Unique drops. Writes
 plugins/pet-souls/collection.js.
 
-    python tools/game-souls/collection.py --tables <Output>/AION2/Content/Data/Table [--tw-l10n <OutputTW>/.../Table/L10N]
+    python tools/game-souls/collection.py --tables <Output>/AION2/Content/Data/Table [--tw-tables <OutputTW>/AION2/Content/Data/Table] [--tw-l10n <OutputTW>/.../Table/L10N]
+
+--tw-tables adds the Taiwan client's Unique drops (Korea and Taiwan get
+content first); its L10N also gives zh-Hant/zh-Hans unless --tw-l10n says
+otherwise.
 
 zh-Hans is the Taiwan client's zh-TW through OpenCC (t2s), as the other
 plugins' Simplified Chinese.
@@ -42,10 +46,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tables", required=True)
     ap.add_argument("--tw-l10n", default=None)
+    ap.add_argument("--tw-tables", default=None,
+                    help="the Taiwan client's Table folder: its Unique drops too (and its L10N, unless --tw-l10n)")
     ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
     T = args.tables
     out_path = args.out
+    if args.tw_tables and not args.tw_l10n:
+        args.tw_l10n = os.path.join(args.tw_tables, "L10N")
 
     langs = {}
     for code, folder in LANG_DIRS.items():
@@ -59,17 +67,29 @@ def main():
         t2s = opencc.OpenCC("t2s")
         langs["zh-Hans"] = {k: t2s.convert(v) for k, v in tw.items() if isinstance(v, str)}
 
+    # The Taiwan client's English and Korean, for its items Global lacks.
+    tw_names = {}
+    if args.tw_tables:
+        for code in ("en", "ko"):
+            with open(os.path.join(args.tw_tables, "L10N", LANG_DIRS[code], "L10NString.json"), encoding="utf-8") as f:
+                tw_names[code] = json.load(f)["Entries"]
+
     texts, text_index, by_content = [], {}, {}
 
-    def text(key):
-        """The index of a string in every language that has it, or None."""
+    def text(key, tw=False):
+        """The index of a string in every language that has it, or None.
+        `tw`: a key Global has no English for takes the Taiwan client's."""
         en = langs["en"].get(key)
+        fallback = {}
+        if tw and (not en or en == key):
+            fallback = {code: entries.get(key) for code, entries in tw_names.items()}
+            en = fallback.get("en")
         if not en or en == key:
             return None
         if key not in text_index:
             t = {"en": en}
             for code, entries in langs.items():
-                x = entries.get(key)
+                x = entries.get(key) or fallback.get(code)
                 if code != "en" and x and x != key and x != en:
                     t[code] = x
             # The same words under another key (a skin's Elyos and Asmodian
@@ -276,15 +296,21 @@ def main():
     # as the game lists them), with their names, for Unique drops. One piece
     # each: a stack (a material, a box) changes with every use and move, and
     # its records can't tell a drop from that.
+    def unique_grade(item, item_routes):
+        """The item's grade when it is a single Unique or Epic piece that
+        drops (by `item_routes`, an ItemGetRoute by item id), else None."""
+        g = GRADES.get(item.get("ItemGrade"))
+        if g is None or g < 3 or (item.get("MaxStackCount") or 0) > 1:
+            return None
+        r = item_routes.get(item["ID"]["Value"]) or {}
+        if not any(r.get(k) for k in ("MonsterGetRoutes", "PartyDungeonGetRoutes", "GatherGetRoutes")):
+            return None
+        return g
+
     uniques = {}
     for item in items:
-        g = GRADES.get(item.get("ItemGrade"))
-        if g is None or g < 3:
-            continue
-        if (item.get("MaxStackCount") or 0) > 1:
-            continue
-        r = routes.get(item["ID"]["Value"]) or {}
-        if not any(r.get(k) for k in ("MonsterGetRoutes", "PartyDungeonGetRoutes", "GatherGetRoutes")):
+        g = unique_grade(item, routes)
+        if g is None:
             continue
         n = text("String_%s_body" % item["Desc"]["Key"])
         if n is not None:
@@ -351,6 +377,21 @@ def main():
         for name in [r["MaterialName"]] + [x["Item"] for x in r.get("AddMaterialList") or []]:
             if name in by_name:
                 item_row(by_name[name])
+
+    # Korea and Taiwan get content before Global: their Unique and Epic drops
+    # too, from the Taiwan client's tables, named in the Taiwan client's
+    # English and Korean where Global has no name yet (a Taiwan-only item;
+    # the other languages show the English). Named last, so every text above
+    # keeps its index.
+    if args.tw_tables:
+        tw_routes = {r["ItemId"]["Value"]: r for r in load(args.tw_tables, "ItemGetRoute")}
+        for item in load(args.tw_tables, "Item"):
+            g = unique_grade(item, tw_routes)
+            if g is None or item["ID"]["Value"] in uniques:
+                continue
+            n = text("String_%s_body" % item["Desc"]["Key"], tw=True)
+            if n is not None:
+                uniques[item["ID"]["Value"]] = [g, n]
 
     # Every box and item name is bound or not in a last bracket in each
     # language ("(Bound)", "(각인)"): the lists leave that out, as shop.js.

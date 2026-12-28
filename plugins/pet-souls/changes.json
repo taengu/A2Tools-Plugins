@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.21",
+    "en": "Unique drops also count the newer gear Korea and Taiwan get before Global, from the Taiwan client's 26 December data.",
+    "ko": "유일 획득에 한국과 대만에서 글로벌보다 먼저 나온 최신 장비도 집계됩니다(대만 클라이언트 12월 26일 데이터).",
+    "ja": "唯一入手に、韓国と台湾でグローバルより先に登場した新しい装備も数えられるようになりました（台湾クライアントの12月26日のデータ）。",
+    "de": "Einzigartige Beute zählt auch die neuere Ausrüstung, die Korea und Taiwan vor Global bekommen (aus den Daten des taiwanischen Clients vom 26. Dezember).",
+    "fr": "Le butin unique compte aussi l'équipement plus récent que la Corée et Taïwan reçoivent avant Global (données du client taïwanais du 26 décembre).",
+    "es": "El botín único también cuenta el equipo más reciente que Corea y Taiwán reciben antes que Global (datos del cliente taiwanés del 26 de diciembre).",
+    "pt": "O saque único também conta o equipamento mais recente que Coreia e Taiwan recebem antes do Global (dados do cliente taiwanês de 26 de dezembro).",
+    "ru": "Уникальная добыча учитывает и новое снаряжение, которое Корея и Тайвань получают раньше Global (данные тайваньского клиента от 26 декабря).",
+    "zh-Hant": "獨特掉落也會計入韓國與台灣比國際版更早推出的新裝備（台灣用戶端12月26日的資料）。",
+    "zh-Hans": "独特掉落也会计入韩国与台湾比国际版更早推出的新装备（台湾客户端12月26日的资料）。"
+  },
+  {
     "version": "0.8.20",
     "en": "Unique drops now count fist weapons (such as Fantasy Fist) and the newest dungeon gear. Skins and monsters' drop lists come from the game's 23 December data.",
     "ko": "유일 획득에 권갑(환상의 권갑 등)과 최신 던전 장비가 집계됩니다. 외형과 몬스터 드롭 목록은 12월 23일 게임 데이터로 갱신됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Журнал расходов: названия валют и сундуков патча 16 декабря (монеты поддержки развития, праздничные монета и колокол, сундуки Колыбели небытия) и обновлённые переводы.",
     "zh-Hant": "花費紀錄：12 月 16 日改版的貨幣與箱子名稱（成長支援硬幣、慶典硬幣、慶典之鐘、無之搖籃箱子）與遊戲更新的翻譯。",
     "zh-Hans": "花费记录：12 月 16 日更新的货币与箱子名称（成长支援硬币、庆典硬币、庆典之钟、无之摇篮箱子）与游戏更新的翻译。"
-  },
-  {
-    "version": "0.8.16",
-    "en": "Closed or put away after a Black Market or farming pop-up, the window stays closed instead of reopening a few seconds later.",
-    "ko": "암시장이나 파밍 팝업 후 창을 닫거나 치워도 몇 초 뒤 다시 열리지 않고 닫힌 채로 있습니다.",
-    "ja": "闇市場やファーミングのポップアップ後にウィンドウを閉じたりしまったりすると、数秒後に再び開かず閉じたままになります。",
-    "de": "Nach einem Schwarzmarkt- oder Farm-Pop-up bleibt das Fenster geschlossen, wenn du es schließt oder wegräumst, statt sich nach ein paar Sekunden wieder zu öffnen.",
-    "fr": "Fermée ou rangée après une fenêtre surgissante du Marché noir ou de farm, la fenêtre reste fermée au lieu de se rouvrir quelques secondes plus tard.",
-    "es": "Cerrada o apartada tras un aviso del Mercado negro o de farmeo, la ventana se queda cerrada en lugar de volver a abrirse unos segundos después.",
-    "pt": "Fechada ou guardada após um pop-up do Mercado Negro ou de farm, a janela fica fechada em vez de reabrir alguns segundos depois.",
-    "ru": "Закрытое или убранное после всплывающего окна Чёрного рынка или фарма окно остаётся закрытым, а не открывается снова через несколько секунд.",
-    "zh-Hant": "黑市或刷怪彈出視窗後，關閉或收起的視窗會保持關閉，不再於幾秒後重新開啟。",
-    "zh-Hans": "黑市或刷怪弹出窗口后，关闭或收起的窗口会保持关闭，不再于几秒后重新打开。"
   }
 ]
