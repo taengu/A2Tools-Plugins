@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.27",
+    "en": "A buff with two stacks, such as Gladiator's Furor, fills its bar again when refreshed: it started lower each time, though its time was right.",
+    "ko": "검성의 광분처럼 2중첩 버프를 갱신하면 막대가 다시 가득 찹니다. 전에는 시간은 맞게 표시되면서 갱신할 때마다 막대가 더 낮게 시작했습니다.",
+    "ja": "剣星の狂奔のように2スタックのバフを更新すると、バーが再び満タンになります。以前は時間は正しいまま、更新のたびにバーが低い位置から始まっていました。",
+    "de": "Ein Buff mit zwei Stapeln wie Toberei des Gladiators füllt seinen Balken beim Erneuern wieder: Er begann jedes Mal niedriger, obwohl die Zeit stimmte.",
+    "fr": "Un buff à deux cumuls, comme Frénésie du Gladiateur, remplit de nouveau sa barre quand il est renouvelé : elle repartait plus bas à chaque fois, même si le temps était juste.",
+    "es": "Una mejora con dos acumulaciones, como Furor del gladiador, vuelve a llenar su barra al renovarse: empezaba más baja cada vez, aunque el tiempo era correcto.",
+    "pt": "Um buff com dois acúmulos, como Furor do gladiador, volta a encher a barra ao ser renovado: ela começava mais baixa a cada vez, embora o tempo estivesse certo.",
+    "ru": "Бафф с двумя наложениями, например «Сумашествие» гладиатора, при обновлении снова заполняет полосу: раньше она каждый раз начиналась ниже, хотя время было верным.",
+    "zh-Hant": "疊加兩層的增益（如劍星的增益）刷新後，計時條會重新填滿：先前每次刷新都從更低處開始，但時間顯示正確。",
+    "zh-Hans": "叠加两层的增益（如剑星的增益）刷新后，计时条会重新填满：之前每次刷新都从更低处开始，但时间显示正确。"
+  },
+  {
     "version": "0.3.26",
     "en": "Unticked skills and buffs no longer play their sound or say their name when ready; your choices are kept for when you tick them again. A buff shown on its skill's icon still alerts while that skill is shown.",
     "ko": "표시를 해제한 스킬과 버프는 준비되어도 소리를 내거나 이름을 읽지 않습니다. 설정은 그대로 남아 다시 표시하면 돌아옵니다. 스킬 아이콘에 표시되는 버프는 그 스킬이 표시되는 동안 계속 알립니다.",
@@ -50,18 +63,5 @@
     "ru": "Полосы ресурсов работают стабильно при неизвестном запасе здоровья и смене персонажа. Настраивайте высоту полос здоровья, маны и полёта, а также цвета таймеров.",
     "zh-Hant": "修正生命值未知或切換角色時的資源條顯示。可自訂生命、魔力和飛行條的高度與計時器顏色。",
     "zh-Hans": "修正生命值未知或切换角色时的资源条显示。可自定义生命、魔力和飞行条的高度与计时器颜色。"
-  },
-  {
-    "version": "0.3.22",
-    "en": "Skills the game sometimes casts under another id (the Gladiator's Mocking Blade, the Assassin's Shadow Fall and a few others) now count down.",
-    "ko": "게임이 다른 ID로 시전하는 스킬(검성의 유린의 검, 살성의 그림자 낙하 등)도 이제 재사용 대기시간이 표시됩니다.",
-    "ja": "ゲームが別のIDで発動するスキル（グラディエーターの蹂躙の剣、アサシンの影落下など）もカウントダウンされるようになりました。",
-    "de": "Fertigkeiten, die das Spiel manchmal unter einer anderen ID wirkt (Spottklinge des Gladiators, Schattenfall der Assassine und einige weitere), zählen jetzt herunter.",
-    "fr": "Les compétences que le jeu lance parfois sous un autre identifiant (Épée dévastatrice du Gladiateur, Chute de l'ombre de l'Assassin et quelques autres) affichent maintenant leur recharge.",
-    "es": "Las habilidades que el juego a veces lanza con otro identificador (Espada devastadora del Gladiador, Caída sombría del Sicario y algunas más) ahora muestran su cuenta atrás.",
-    "pt": "Habilidades que o jogo às vezes usa com outro ID (Espada do Massacre do Gladiador, Queda da Sombra do Assassino e algumas outras) agora mostram a contagem regressiva.",
-    "ru": "Умения, которые игра иногда применяет под другим ID («Попрание» Гладиатора, «Бросок тени» Убийцы и некоторые другие), теперь отсчитывают время отката.",
-    "zh-Hant": "遊戲有時以其他 ID 施放的技能（劍聖的蹂躪劍、殺聖的降影等）現在也會倒數冷卻時間。",
-    "zh-Hans": "游戏有时以其他 ID 施放的技能（剑圣的蹂躏剑、杀圣的降影等）现在也会倒数冷却时间。"
   }
 ]
