@@ -502,6 +502,7 @@ test("Hard Ludra uses shared events only with the matching map and tracked boss 
   assert.notEqual(h.engine.items()[0].text, hardOrb);
   await h.advance(1500);
   sample();
+  await h.advance(4000);
   await h.emit(orb, { entity: 102 });
   assert.notEqual(h.engine.items()[0].text, hardOrb);
   await h.emit(orb);
