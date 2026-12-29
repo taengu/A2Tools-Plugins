@@ -7,8 +7,6 @@ const MECHANICS = Array.isArray(window.BOSS_MECHANICS?.entries) ? window.BOSS_ME
 const activation = BossActivation.create(MECHANICS);
 const LUDRA_HARD_MAP = 600083;
 const LUDRA_HARD_NPC = 2300290;
-let encounterBoss = null;
-let encounterBossAt = -Infinity;
 
 // Settings metadata only. Layer membership never selects a guide or binds an entity.
 const NIGHTMARE_LAYERS = [
@@ -421,8 +419,9 @@ const engine = BossLogic.create(DATA, {
     if (call.b === "eternal-ludra") {
       const map = encounterContext.snapshot().map;
       if (!options.preview && map?.mapId === LUDRA_HARD_MAP) {
+        const encounterBoss = engine.encounterBossFor(options.entity, options.at);
         if (!encounterBoss || encounterBoss.npcCode !== LUDRA_HARD_NPC
-          || encounterBoss.entityId !== options.entity || encounterBoss.at > options.at
+          || encounterBoss.at <= map.at || encounterBoss.at > options.at
           || encounterBoss.currentHp === 0) return null;
         context.category = "sanctuary";
         context.difficulty = "hard";
@@ -451,7 +450,6 @@ const engine = BossLogic.create(DATA, {
 // Every page-level encounter reset also invalidates audio already decoding.
 // Deliberate Test/preview calls remain available even while Callouts is off.
 function resetLifecycle(at, keepBosses = false) {
-  encounterBoss = null;
   resetAudio();
   engine.clear(at, { keepBosses });
 }
@@ -902,30 +900,49 @@ const atOf = (meta) => {
 };
 // A map load is an encounter boundary even when its map ID is unchanged.
 // Only exact official dictionary values can supply an observed difficulty.
-// Region, category and stage remain explicit choices; HP is not registered.
+// Region, category and stage remain explicit guide choices.
 const encounterContext = BossContext.create({ now: Date.now, dungeons: MECHANICS.dungeons || {} });
 function updateEncounter(change, at) {
   const before = encounterContext.snapshot().generation;
   change();
   if (encounterContext.snapshot().generation !== before) {
+    engine.clearEncounterBoss(at);
     resetLifecycle(at);
   }
 }
 a2.on("decoded:boss-map", (d, meta) => {
   if (gameOpen) updateEncounter(() => encounterContext.mapLoad(d, meta?.at), meta?.at);
 });
+const beamClip = DATA.texts[DATA.calls.find(c => c.k === "cast:1607060:kaisinel-s-illusion")?.act]?.en;
+async function warmBeamAudio() {
+  if (!beamClip || !builtIn() || prefs.volume <= 0 || !prefs.enabled) return;
+  try {
+    if (!window.BOSS_VOICE) await clipsReady();
+    if (!gameOpen || !builtIn() || prefs.volume <= 0 || !prefs.enabled) return;
+    context();
+    await clip(beamClip)?.buffer;
+  } catch {
+    // Background preparation must stay silent if the audio device is unavailable.
+  }
+}
+let pendingBoss;
+let pendingBossAt = -Infinity;
 a2.on("encounterBoss", (boss) => {
-  const map = encounterContext.snapshot().map;
-  if (!gameOpen || map?.mapId !== LUDRA_HARD_MAP) return;
-  if (boss == null) {
-    encounterBoss = null;
+  if (!gameOpen) {
+    if (boss === null) pendingBoss = null;
+    else if (Number.isFinite(boss?.at) && boss.at > pendingBossAt) {
+      pendingBossAt = boss.at;
+      pendingBoss = boss;
+    }
     return;
   }
-  if (!Number.isFinite(boss.at) || boss.at <= map.at || boss.at <= encounterBossAt
-    || boss.at > Date.now()) return;
-  encounterBossAt = boss.at;
-  encounterBoss = boss;
+  receiveEncounterBoss(boss);
 });
+function receiveEncounterBoss(boss) {
+  engine.encounterBoss(boss);
+  const tracked = boss && engine.encounterBossFor(boss.entityId);
+  if (prefs.guideRegion === "Global" && tracked?.npcCode === 2980130) void warmBeamAudio();
+}
 a2.on("decoded:boss-cast", (d, meta) => engine.cast(d, atOf(meta)));
 a2.on("decoded:boss-skill", (d, meta) => engine.use(d, atOf(meta)));
 a2.on("decoded:boss-wave", (d, meta) => engine.wave(d, atOf(meta)));
@@ -942,8 +959,21 @@ a2.on("game", (d) => {
   const open = !!(d && d.running);
   if (open === gameOpen) return;
   gameOpen = open;
+  if (!open) {
+    pendingBoss = undefined;
+    engine.clearEncounterBoss();
+  }
   encounterContext.reset();
   resetLifecycle();
+  if (open && pendingBoss !== undefined) {
+    if (pendingBoss === null && Number.isFinite(pendingBossAt)) {
+      engine.clearEncounterBoss(pendingBossAt);
+    } else {
+      receiveEncounterBoss(pendingBoss);
+    }
+    pendingBoss = undefined;
+  }
+  pendingBossAt = -Infinity;
   placeWidget();
 });
 a2.on("locked", (on) => {
