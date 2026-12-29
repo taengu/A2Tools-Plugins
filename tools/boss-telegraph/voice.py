@@ -19,7 +19,8 @@ from pathlib import Path
 
 PLUGIN = Path(__file__).resolve().parents[2] / "plugins" / "boss-telegraph"
 # Said by the page itself (i18n.js): the voice and volume preview.
-EXTRA = ["Boss Callouts"]
+# The scoped Nightmare overlay supplies a call outside the generated bundle.
+EXTRA = ["Boss Callouts", "Jump over the beams!"]
 
 
 def spoken(data):
