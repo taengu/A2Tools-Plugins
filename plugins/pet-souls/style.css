@@ -829,6 +829,14 @@ body.farmOnly .foot {
 .farmAfter[hidden] {
   display: none;
 }
+.farmCustomSize:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.farmCustomSize input {
+  width: 5em;
+}
 .farmList {
   margin-bottom: 0;
 }

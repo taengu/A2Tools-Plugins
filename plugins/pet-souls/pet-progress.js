@@ -52,3 +52,91 @@ function levelRing(p) {
 
 const FARM_WIDGET_ROW = 52;
 const FARM_WIDGET_CHROME = 39;
+
+const leftTitle = (p) => (p.target ? `${p.left} souls to level 3` : "");
+
+const LAYOUTS = {
+  // A card: the level ring, the name and the souls left in its corner, and
+  // under them the three steps.
+  cards(p, flags, nameOf) {
+    const li = el("li");
+    const left = el("span", "left");
+    if (p.target) left.append(el("b", "", String(p.left)), " left");
+    left.title = leftTitle(p);
+    const top = el("div", "line");
+    top.append(nameOf(p, flags), left);
+    const main = el("div", "main");
+    main.append(top, stepsOf(p));
+    li.append(levelRing(p), main);
+    return li;
+  },
+  // A card that fills with the souls toward the next level: its genus icon,
+  // its level as dots, the souls left large.
+  filled(p, flags, nameOf) {
+    const li = el("li");
+    li.style.setProperty("--p", `${Math.min(100, p.progress * 100)}%`);
+    const main = el("div", "main");
+    const sub = el("div", "line sub");
+    const pips = el("span", "pips");
+    pips.title = `Level ${Math.min(p.level, MAX_LEVEL)}`;
+    for (let l = 0; l < MAX_LEVEL; l += 1) pips.append(el("i", l < p.level ? "on" : ""));
+    sub.append(pips, el("span", "count", p.target ? `${p.points}/${p.target}` : "MAX"));
+    if (p.genus) sub.append(el("span", "genusName", (p.genusLabel ?? genusName(p.genus))));
+    const top = el("div", "line");
+    top.append(nameOf(p, flags, { genus: false }));
+    main.append(top, sub);
+    const left = el("span", "left");
+    if (p.target) left.append(el("b", "", String(p.left)), el("small", "", "to Lv 3"));
+    left.title = leftTitle(p);
+    li.append(genusIcon(p.genus), main, left);
+    return li;
+  },
+  // One line: the level ring, the name, the three steps, the souls left.
+  rows(p, flags, nameOf) {
+    const li = el("li");
+    const left = el("span", "left", p.target ? String(p.left) : "");
+    left.title = leftTitle(p);
+    li.append(levelRing(p), nameOf(p, flags), stepsOf(p), left);
+    return li;
+  },
+  // The table as it was: level, name, a bar of the souls toward the next
+  // level, the souls left.
+  classic(p, flags, nameOf) {
+    const li = el("li");
+    const bar = el("span", "bar");
+    const fill = el("span");
+    fill.style.width = `${Math.min(100, p.progress * 100)}%`;
+    bar.append(fill, el("span", "count", p.target ? `${p.points}/${p.target}` : ""));
+    const left = el("span", "left", p.target ? String(p.left) : "");
+    left.title = leftTitle(p);
+    li.append(el("span", "level", p.level >= MAX_LEVEL ? "MAX" : `Lv ${p.level}`), nameOf(p, flags), bar, left);
+    return li;
+  },
+};
+const LAYOUT_NAMES = { cards: "Cards", rows: "Rows", classic: "Compact", filled: "Filled" };
+
+// Each genus's mark: an eye (Cogni), a paw (Fera), a leaf (Natura), a
+// spiral (Varian).
+const GENUS_ICONS = {
+  cogni: "M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Zm9.5 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+  fera: "M12 13c-3 0-5.5 3-5.5 5.2 0 1.6 1.4 2.3 2.8 2.3 1.2 0 1.8-.6 2.7-.6s1.5.6 2.7.6c1.4 0 2.8-.7 2.8-2.3C17.5 16 15 13 12 13ZM5 11.5a2 2.4 0 1 0 0 .01M19 11.5a2 2.4 0 1 0 0 .01M9 7a2 2.5 0 1 0 0 .01M15 7a2 2.5 0 1 0 0 .01",
+  natura: "M5 19C5 10 10 5 20 4c0 9-5 15-13 15m-2 0 8-8",
+  varian: "M12 12m-1 0a1 1 0 1 1 2 0 3 3 0 1 1-6 0 5 5 0 1 1 10 0 7 7 0 1 1-14 0 9 9 0 0 1 9-9",
+};
+function genusIcon(genus) {
+  const NS = "http://www.w3.org/2000/svg";
+  const box = el("span", "icon");
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(NS, "path");
+  path.setAttribute("d", GENUS_ICONS[genus] || "M12 12m-4 0a4 4 0 1 0 8 0 4 4 0 1 0-8 0");
+  svg.append(path);
+  box.append(svg);
+  return box;
+}
+
+// A pet's level in a ring of its genus colour, the ring filling with the
+// souls toward the next level (full and gold at level 3).
+
+const petLayout = (value) => Object.hasOwn(LAYOUT_NAMES, value) ? value : "cards";

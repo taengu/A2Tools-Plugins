@@ -70,31 +70,65 @@ if (farmingWidget) {
   panel.classList.add("farmPop");
   panel.style.setProperty("--farm-row", `${FARM_WIDGET_ROW}px`);
   const rows = $(".farmRows");
-  let lastActive;
-  a2.on("widget", ({ active, rows: pets, filtersOpen, filters, descending } = {}) => {
+  rows.addEventListener("click", (event) => {
+    const map = event.target.closest(".farmSource a");
+    if (map) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (locked) return;
+      a2.widget.post({ sourceMap: map.href }).catch(() => {});
+      return;
+    }
+    const button = event.target.closest(".farmCard[data-pet]");
+    if (button && !locked) a2.widget.post({ source: button.dataset.pet }).catch(() => {});
+  });
+  function farmNameOf(p, _flags, { genus = true } = {}) {
+    const identity = el("span", "farmIdentity");
+    const name = el("strong", "farmName", p.name);
+    name.title = p.name;
+    identity.append(name);
+    if (genus && p.genusLabel) identity.append(el("span", "farmGenus", p.genusLabel));
+    return identity;
+  }
+  let lastSourcePet;
+  a2.on("widget", ({ active, rows: pets, layout, filtersOpen, filters, descending, source } = {}) => {
     if (!Array.isArray(pets)) return;
-    const scroll = filtersOpen || active === lastActive ? content.scrollTop : 0;
-    lastActive = active;
+    const scroll = content.scrollTop;
+    const focusedPet = document.activeElement?.closest(".farmCard")?.dataset.pet;
     $(".title").textContent = active ? "Pet farming" : "Incomplete pets";
+    rows.dataset.layout = petLayout(layout);
+    const build = LAYOUTS[rows.dataset.layout];
     rows.replaceChildren(...pets.map((p) => {
-      const row = el("li");
+      const row = build(p, null, farmNameOf);
       if (p.colour) row.style.setProperty("--g", p.colour);
       row.classList.toggle("max", p.level >= MAX_LEVEL);
-      const name = el("strong", "farmName", p.name);
-      name.title = p.name;
-      const identity = el("div", "farmIdentity");
-      identity.append(name);
-      if (p.genus) identity.append(el("span", "farmGenus", p.genus));
-      const left = el("span", "farmLeftCount", `${p.left} left`);
-      left.title = `${p.left} souls to level 3`;
-      const progress = stepsOf(p);
-      const details = el("div", "farmDetails");
-      details.append(identity, left, progress.firstElementChild, progress.lastElementChild);
-      row.append(levelRing(p), details);
+      const card = el("button", "farmCard");
+      card.append(...row.childNodes);
+      card.type = "button";
+      card.dataset.pet = p.id;
+      card.title = "Toggle pet sources";
+      const expanded = source?.pet === p.id;
+      card.setAttribute("aria-expanded", String(expanded));
+      card.append(el("span", "farmSourceArrow"));
+      row.append(card);
+      if (expanded) {
+        const sources = el("div", "farmSource");
+        sources.id = "farm-pet-source";
+        card.setAttribute("aria-controls", sources.id);
+        // The Ledger sends its own rendering of the pet source data.
+        sources.innerHTML = source.markup;
+        row.append(sources);
+      }
       return row;
     }));
-    if (!pets.length) rows.append(el("li", "", "No incomplete pets match your filters"));
+    if (!pets.length) rows.append(el("li", "farmEmpty", "No incomplete pets match your filters"));
     content.scrollTop = scroll;
+    const cards = [...rows.querySelectorAll(".farmCard")];
+    if (focusedPet) cards.find((card) => card.dataset.pet === focusedPet)?.focus({ preventScroll: true });
+    if (source?.pet && source.pet !== lastSourcePet) {
+      cards.find((card) => card.dataset.pet === source.pet)?.scrollIntoView({ block: "nearest" });
+    }
+    lastSourcePet = source?.pet;
     updateFilters(filtersOpen, filters, descending);
   });
   const used = () => a2.widget.post({ used: true }).catch(() => {});
@@ -197,6 +231,7 @@ a2.on("locked", (on) => {
     $(".farmFilterToggle").disabled = locked;
     $(".dock").disabled = locked;
     $(".farmFilters").inert = locked;
+    $(".farmRows").inert = locked;
   }
   reportArea();
 });
