@@ -81,6 +81,7 @@ function render() {
     }
   });
   reportArea();
+  reportHeight();
   // Counting down every 100 ms only while a call shows, then once more as
   // the last ends; with none, nothing runs (it ran 10 a second, always).
   clearTimeout(countdown);
@@ -95,6 +96,16 @@ function render() {
   }, Math.max(0, Math.min(100, soonest - now)));
 }
 let countdown = 0;
+
+let lastHeight = "";
+function reportHeight() {
+  // The stack includes both cards, their gap and the outer padding.
+  const height = stack.offsetHeight + 1; // Offset height rounds fractional CSS pixels.
+  const key = `${look.size}:${height}`;
+  if (key === lastHeight) return;
+  lastHeight = key;
+  a2.widget.post({ contentHeight: height, fontSize: look.size }).catch(() => {});
+}
 
 // Only the boxes take the mouse; around them clicks go through to the game.
 let lastArea = "";
@@ -119,6 +130,8 @@ a2.on("widget", (d) => {
   look = { ...look, ...(d.look || {}) };
   items = Array.isArray(d.items) ? d.items : [];
   if (d.preview) preview = d.preview;
+  // The host may have reopened this page at its initial height.
+  lastHeight = "";
   style();
   render();
 });
