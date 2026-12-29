@@ -61,6 +61,15 @@ if (farmingWidget) {
   hideMaxInput.addEventListener("change", () => {
     if (!locked) a2.widget.post({ hideMax: hideMaxInput.checked }).catch(() => {});
   });
+  let reportedScreenHeight = 0;
+  function reportScreenHeight() {
+    const height = screen.availHeight;
+    if (!height || height === reportedScreenHeight) return;
+    reportedScreenHeight = height;
+    a2.widget.post({ screenHeight: height }).catch(() => {});
+  }
+  addEventListener("resize", reportScreenHeight);
+  reportScreenHeight();
   let reportedSize = "";
   function reportFilterSize() {
     if (filterPanel.hidden) return;

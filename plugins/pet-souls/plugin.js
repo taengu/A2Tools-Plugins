@@ -1363,12 +1363,13 @@ let farmWidgetUsedAt = 0;
 let farmWidgetAppliedSize = null;
 let farmFiltersOpen = false;
 let farmFilterSize = null;
+let farmScreenHeight = null;
 let farmSourcePet = null;
 
 const FARM_WIDGET_PRESETS = {
   compact: { width: 260, rows: 3 },
   normal: { width: 310, rows: 6 },
-  large: { width: 420, rows: 9 },
+  large: { width: 420, rows: 11 },
 };
 const farmSizeChoice = () => prefs.farmSize === "custom" || Object.hasOwn(FARM_WIDGET_PRESETS, prefs.farmSize)
   ? prefs.farmSize : "normal";
@@ -1385,12 +1386,16 @@ function farmWidgetSize(count) {
   const extraRows = farmSourcePet ? 2 : 0;
   const base = preset ? {
     width: preset.width,
-    height: FARM_WIDGET_CHROME + FARM_WIDGET_ROW * Math.min(preset.rows, Math.max(1, count) + extraRows),
+    height: FARM_WIDGET_CHROME + FARM_WIDGET_ROW * (choice === "large"
+      ? preset.rows : Math.min(preset.rows, Math.max(1, count) + extraRows)),
   } : customFarmSize();
-  if (!farmFiltersOpen || !farmFilterSize) return base;
+  const screenHeight = farmScreenHeight ?? (screen.availHeight || Number(els.farmHeight.max));
+  const height = farmFiltersOpen && farmFilterSize
+    ? Math.max(base.height, Math.min(base.height + farmFilterSize.height, farmFilterSize.limit))
+    : base.height;
   return {
     width: base.width,
-    height: Math.max(base.height, Math.min(base.height + farmFilterSize.height, farmFilterSize.limit)),
+    height: Math.min(height, screenHeight),
   };
 }
 
@@ -1616,6 +1621,11 @@ a2.on("widget-message", (msg) => {
       setFarmSize(msg.data.size);
     }
     const size = msg.data?.filterSize;
+    if (farmWidgetOpen && Number.isFinite(msg.data?.screenHeight) && msg.data.screenHeight > 0
+        && farmScreenHeight !== msg.data.screenHeight) {
+      farmScreenHeight = msg.data.screenHeight;
+      render();
+    }
     if (farmWidgetOpen && farmFiltersOpen && Number.isFinite(size?.height) && Number.isFinite(size?.limit)) {
       farmFilterSize = size;
       render();
