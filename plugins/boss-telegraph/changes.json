@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.2.10",
+    "en": "Kaisinel's Illusion (Global Nightmare, level 1): \"Jump over the beams!\" as its beams start. With meter 2.1.31, Nightmare calls follow the boss you're fighting, so another Nightmare boss's call no longer plays for a skill they share.",
+    "ko": "카이시넬의 환영(글로벌 악몽 1단계): 광선이 시작되면 \"광선을 뛰어넘으세요!\"라고 알립니다. 미터 2.1.31부터 악몽 알림이 싸우는 보스를 따르므로, 같은 스킬을 쓰는 다른 악몽 보스의 알림이 더 이상 나오지 않습니다.",
+    "ja": "カイジネルの幻影（グローバル悪夢 1段階）：ビームが始まると「ビームをジャンプで飛び越えて！」と知らせます。メーター2.1.31以降、悪夢の案内は戦っているボスに合わせるため、同じスキルを使う別の悪夢ボスの案内は流れなくなりました。",
+    "de": "Kaisinels Illusion (Global-Albtraum, Stufe 1): „Spring über die Strahlen!“, wenn die Strahlen beginnen. Ab Meter 2.1.31 folgen die Albtraum-Ansagen dem Boss, den du bekämpfst: Die Ansage eines anderen Albtraum-Bosses mit derselben Fertigkeit kommt nicht mehr.",
+    "fr": "Illusion de Kaisinel (Cauchemar Global, niveau 1) : « Sautez par-dessus les rayons ! » quand les rayons commencent. Avec le compteur 2.1.31, les annonces de Cauchemar suivent le boss que vous combattez : celle d'un autre boss de Cauchemar ayant la même compétence ne passe plus.",
+    "es": "Ilusión de Kaisinel (Pesadilla Global, nivel 1): «¡Salta por encima de los rayos!» cuando empiezan los rayos. Con el medidor 2.1.31, los avisos de Pesadilla siguen al jefe que combates: ya no suena el de otro jefe de Pesadilla con la misma habilidad.",
+    "pt": "Ilusão de Kaisinel (Pesadelo Global, nível 1): \"Pule por cima dos feixes!\" quando os feixes começam. Com o medidor 2.1.31, os avisos de Pesadelo seguem o chefe que você enfrenta: o de outro chefe de Pesadelo com a mesma habilidade não toca mais.",
+    "ru": "Иллюзия Кайсинеля (глобальный Кошмар, уровень 1): «Перепрыгните через лучи!», когда начинаются лучи. Со счётчиком 2.1.31 подсказки Кошмара следуют за боссом, с которым вы сражаетесь: подсказка другого босса Кошмара с тем же умением больше не звучит.",
+    "zh-Hant": "凱西內爾幻影（全球版惡夢第1階段）：光束開始時提示「跳過光束！」。計量器2.1.31起，惡夢提示會跟隨你正在對戰的首領，不再播放使用相同技能的其他惡夢首領的提示。",
+    "zh-Hans": "凯西内尔幻影（全球版噩梦第1阶段）：光束开始时提示“跳过光束！”。计量器2.1.31起，噩梦提示会跟随你正在对战的首领，不再播放使用相同技能的其他噩梦首领的提示。"
+  },
+  {
     "version": "0.2.9",
     "en": "More Global instructions (Ludra, Kromede, Vakron, Durvati and others) when you pick the activity and stage under Guide context; Pydeon's waves and blue stone in Global Transcendence; Nightmare bosses grouped in Settings, with Sura's recovery called.",
     "ko": "글로벌 안내가 늘었습니다(루드라, 크로메데, 바크론, 두르바티 등). 가이드에서 콘텐츠와 단계를 고르면 안내합니다. 글로벌 초월에서 심해의 파이데온의 파도와 푸른 돌을 알려 주고, 설정에서 악몽 보스를 묶어 보여 주며 수라의 회복을 알립니다.",
@@ -50,18 +63,5 @@
     "ru": "Гораздо легче в толпе: с метром 2.1.25 и новее в плагин приходят только касты и эффекты монстров, а также эффекты на вас и вашу группу. Толпы в Бездне и у полевых боссов больше не тормозят метр. Подсказки работают как раньше.",
     "zh-Hant": "人多時負擔大幅減輕：使用 2.1.25 以上版本的統計器時，只有怪物的施法與增益效果，以及你和隊伍的增益效果會傳給外掛。深淵與野外首領的人潮不再拖慢統計器。提示功能不變。",
     "zh-Hans": "人多时负担大幅减轻：使用 2.1.25 及以上版本的统计器时，只有怪物的施法与增益效果，以及你和队伍的增益效果会传给插件。深渊与野外首领的人潮不再拖慢统计器。提示功能不变。"
-  },
-  {
-    "version": "0.2.5",
-    "en": "New Text effect setting (Look): pulse, glitch, shimmer, fire, neon border and more on the callout's headline. Calls read \"Dodge the wave: 9.0 s\", without dashes.",
-    "ko": "새 텍스트 효과 설정(모양): 알림 제목에 맥동, 글리치, 반짝임, 불꽃, 네온 테두리 등을 적용합니다. 알림이 대시 없이 \"웨이브 피하기: 9.0 s\" 형식으로 표시됩니다.",
-    "ja": "新しい「文字エフェクト」設定（見た目）：コールの見出しにパルス、グリッチ、きらめき、炎、ネオン枠などを付けられます。 コールはダッシュなしで「波をよけて: 9.0 s」と表示されます。",
-    "de": "Neue Einstellung Texteffekt (Aussehen): Pulsieren, Glitch, Schimmer, Feuer, Neon-Rahmen und mehr für die Überschrift der Ansage. Ansagen lauten \"Welle ausweichen: 9.0 s\", ohne Gedankenstriche.",
-    "fr": "Nouveau réglage Effet de texte (Apparence) : pulsation, glitch, miroitement, feu, contour néon et plus sur le titre de l'alerte. Les alertes s'affichent « Esquivez la vague : 9.0 s », sans tirets.",
-    "es": "Nuevo ajuste Efecto de texto (Aspecto): pulso, glitch, destello, fuego, borde de neón y más en el titular del aviso. Los avisos se leen \"Esquiva la ola: 9.0 s\", sin guiones.",
-    "pt": "Nova opção Efeito do texto (Aparência): pulsar, glitch, brilho, fogo, borda neon e mais no título do alerta. Os alertas aparecem \"Desvie da onda: 9.0 s\", sem travessões.",
-    "ru": "Новая настройка «Эффект текста» (Вид): пульсация, глитч, блеск, огонь, неоновая рамка и другое для заголовка подсказки. Подсказки выглядят как «Увернитесь от волны: 9.0 s», без тире.",
-    "zh-Hant": "新增「文字特效」設定（外觀）：提示標題可加上脈動、故障閃爍、閃光、火焰、霓虹邊框等效果。提示改為「躲開波動: 9.0 s」，不再使用破折號。",
-    "zh-Hans": "新增“文字特效”设置（外观）：提示标题可加上脉动、故障闪烁、闪光、火焰、霓虹边框等效果。提示改为“躲开波动: 9.0 s”，不再使用破折号。"
   }
 ]

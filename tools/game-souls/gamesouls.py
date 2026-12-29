@@ -21,6 +21,8 @@ Chain (all client tables under AION2/Content/Data/Table):
       Item.UseEffect == GetVehicleSoul, UseEffectValues[0] == pet id)
   drops:  NpcLoot (NpcId, VehicleSoulItemId)  +  ItemGetRoute[soul].MonsterGetRoutes
             (NpcId, RegionInfo.MapId/SubzoneId/KibeliskIds)
+          + every NPC that spawns somewhere whose own reward lists hold the
+            soul (RewardData below, and reward_*_<npc id>_participant_all)
           NpcData[NpcId]  -> name (Desc), Level
           RewardData[NpcId].BasicRewardName/LevelscaleBasicRewardName
             -> RewardItem[name].Items[ItemName == soul].ItemProb (1e8 = 100%)
@@ -118,6 +120,9 @@ def main():
                     help="include drop chances (from RewardData/RewardItem)")
     ap.add_argument("--all-maps", action="store_true",
                     help="keep drops on maps this client has not opened yet (see live_maps)")
+    ap.add_argument("--open-maps", default=None,
+                    help="comma-separated map ids that are open although no item route names them "
+                         "(seen open in uploaded logs: Corroded Decontamination Facility 620011)")
     ap.add_argument("--only-maps", default=None,
                     help="comma-separated map ids: keep --base as it is and only add this build's "
                          "drops on these maps (a newly opened map, without rebuilding the rest); "
@@ -218,6 +223,9 @@ def main():
                 for t in route_dungeon_ids(kv):
                     if t in dungeons:
                         live_maps.add(v(dungeons[t]["MapId"]))
+    # Open maps no route names (their items come from elsewhere): from logs.
+    if a.open_maps:
+        live_maps |= {int(x) for x in a.open_maps.split(",") if x.strip()}
     # The open dungeons' maps, for --only-maps dungeons.
     open_dungeon_maps = {v(d["MapId"]) for d in dungeons.values()} & live_maps
     open_dungeon_maps -= {v(x["RegionInfo"]["MapId"]) for r in routes.values() for x in r.get("MonsterGetRoutes", [])}
@@ -230,15 +238,31 @@ def main():
         if x.get("UseEffect") == "EItemUseEffect::RewardBox" and x.get("UseEffectValues"):
             box_item_by_group.setdefault(x["UseEffectValues"][0], x)
 
+    # A boss's participant reward, which everyone who takes part in the fight
+    # gets: reward_<kind>_<npc id>_participant_all (RewardLevelScaleData
+    # lists them; RewardData doesn't name them).
+    participant = defaultdict(list)
+    for n in reward_item:
+        m = re.search(r"_(\d+)_participant_all$", n)
+        if m:
+            participant[int(m.group(1))].append(n)
+
+    def own_lists(npc_id):
+        """The NPC's own reward lists: RewardData's, then its participant reward."""
+        rd = reward_data.get(npc_id)
+        names = []
+        if rd:
+            names = list(rd["BasicRewardName"]) + list(rd["LevelscaleBasicRewardName"]) + list(rd["BasicKeyRewards"])
+            for n in (rd["RewardName"], rd["BasicRewardNameNoLvgap"], rd["LevelscaleBasicRewardNameNoLvgap"]):
+                if n and n != "None":
+                    names.append(n)
+        return names + participant.get(npc_id, [])
+
     def npc_chance(npc_id, soul_name):
         """Best chance one kill drops the soul, from the NPC's reward lists."""
-        rd = reward_data.get(npc_id)
-        if not rd:
+        names = own_lists(npc_id)
+        if not names:
             return None, []
-        names = list(rd["BasicRewardName"]) + list(rd["LevelscaleBasicRewardName"]) + list(rd["BasicKeyRewards"])
-        for n in (rd["RewardName"], rd["BasicRewardNameNoLvgap"], rd["LevelscaleBasicRewardNameNoLvgap"]):
-            if n and n != "None":
-                names.append(n)
         best, via = None, []
         for n in dict.fromkeys(names):
             for it in reward_item.get(n, []):
@@ -259,6 +283,26 @@ def main():
         return bool(rd) and not (rd["BasicRewardName"] or rd["LevelscaleBasicRewardName"] or rd["BasicKeyRewards"])
 
     soul_names = {x["SoulItemName"] for x in vehicles}
+    # The monsters whose own reward lists hold each soul. The item routes and
+    # the map hierarchy don't name all of them (Defiled Poison Blood in the
+    # Corroded Decontamination Facility), so these count too where they
+    # spawn. A list named after a monster's model (reward_<ResourceKey>_key)
+    # isn't its own: only Abyss monsters are known to use those (below).
+    list_souls = defaultdict(set)
+    for n, its in reward_item.items():
+        for it in its:
+            if it["ItemName"] in soul_names:
+                list_souls[n].add(it["ItemName"])
+    for n, pks in reward_pkg.items():
+        for pk in pks:
+            for it in pkg_items.get(pk["Item"], []):
+                if it["ItemName"] in soul_names:
+                    list_souls[n].add(it["ItemName"])
+    own_droppers = defaultdict(set)
+    for npc_id in set(reward_data) | set(participant):
+        for n in own_lists(npc_id):
+            for s in list_souls.get(n, ()):
+                own_droppers[s].add(npc_id)
     model_key_npcs = defaultdict(list)
     for npc_id, n in npcs.items():
         if not abyss_style(npc_id) or not n["Name"].startswith("M_AR"):
@@ -449,6 +493,9 @@ def main():
             npc_maps[nid].add(mid)
         for nid in npc_loot.get(sid, []):
             npc_src[nid].add("npcloot")
+        for nid in own_droppers.get(sname, ()):
+            if nid in spawns:
+                npc_src[nid].add("rewards")
         if a.infer_model_key:
             for nid in model_key_npcs.get(sname, []):
                 npc_src[nid].add("model_key")

@@ -907,8 +907,8 @@ function onResources(d) {
   if (saved) saveMine();
   vitalsSoon();
 }
-// Your HP and its maximum, from the meter (2.1.13 on). The game's maximum
-// when it has sent one; else the highest seen, kept per character.
+// Your HP and its maximum, from the meter (2.1.13 on). A previous peak
+// can outlive gear or buffs, so show an unknown percentage until max arrives.
 function onHp(hp, max) {
   if (loadingCharacter) {
     loadingCharacter.hp = [hp, max];
@@ -916,13 +916,6 @@ function onHp(hp, max) {
   }
   live.hp = Number.isSafeInteger(hp) && hp >= 0 ? hp : null;
   live.hpMax = Number.isSafeInteger(max) && max > 0 ? max : null;
-  if (live.hp != null) {
-    const max = (mine.resMax2 ||= {});
-    if (live.hp > (max.hpLive || 0)) {
-      max.hpLive = live.hp;
-      saveMine();
-    }
-  }
   vitalsSoon();
 }
 // What the HP and mana bars show: each resource's value and maximum.
@@ -934,7 +927,7 @@ function vitals() {
     const m = mine.resMax2?.[key] || 0;
     out[key] = v == null ? null : { v, max: Math.max(m, v) };
   }
-  if (live.hp != null) out.hp = { v: live.hp, max: Math.max(live.hpMax || mine.resMax2?.hpLive || 0, live.hp) };
+  if (live.hp != null) out.hp = { v: live.hp, max: live.hpMax };
   return out;
 }
 
@@ -991,7 +984,7 @@ function snapshot() {
   const buffs = {};
   for (const [g, o] of Object.entries(mine.skills)) skills[g] = pick(o);
   for (const [a, o] of Object.entries(mine.buffs)) if (Object.keys(pick(o)).length) buffs[a] = pick(o);
-  return { skills, buffs };
+  return { skills, buffs, barOrder: copyBarOrder(mine.barOrder) };
 }
 const activePreset = (cls = mine.cls) => {
   const set = presets[cls];
@@ -1009,6 +1002,7 @@ function applyPreset(p) {
   }
   for (const [a, o] of Object.entries(p.buffs || {})) buffs[a] = { ...(buffs[a] || { added: Date.now() }), ...o };
   mine.buffs = buffs;
+  mine.barOrder = copyBarOrder(p.barOrder);
   mine.preset = p.id;
   saveMine();
 }
@@ -1022,11 +1016,12 @@ function followPreset() {
 }
 // A change to the setup: into the preset in use.
 let presetSaving = null;
-function syncPreset() {
+function syncPreset(immediate = false) {
   const p = activePreset();
   if (!p || mine.preset !== p.id) return;
   Object.assign(p, snapshot());
   clearTimeout(presetSaving);
+  if (immediate) return savePresets();
   presetSaving = setTimeout(savePresets, 1000);
 }
 
@@ -1035,7 +1030,45 @@ function syncPreset() {
 // The slots each widget shows: skills in the order of the class's list, then
 // buffs by when they were first seen (or ticked). A buff set to keep showing
 // stays, greyed, while it isn't on you.
+function copyBarOrder(order) {
+  return Object.fromEntries(Object.entries(order || {})
+    .filter(([, keys]) => Array.isArray(keys))
+    .map(([bar, keys]) => [bar, [...keys]]));
+}
+function orderedSlots(bar, slots) {
+  const keys = mine.barOrder?.[bar];
+  if (!Array.isArray(keys) || !keys.length) return slots;
+  const rank = new Map(keys.map((key, index) => [key, index]));
+  return slots.sort((a, b) => (rank.get(a.key) ?? keys.length) - (rank.get(b.key) ?? keys.length));
+}
+// Up's visual top-to-bottom order is the inverse of the canonical order.
+function directionalOrder(bar, entries) {
+  return growsOf(barById(bar)) === "up" ? [...entries].reverse() : entries;
+}
+function assignedSlots(bar) {
+  const skills = (LISTED[mine.cls] || []).filter(({ g }) => {
+    const o = mine.skills[g];
+    return (o?.show || o?.bar === bar) && skillBarId(o) === bar;
+  }).map(({ g, icon }) => ({ key: "s" + g, name: skillName(g), icon }));
+  const buffs = Object.keys(mine.buffs).map(Number).filter((a) => {
+    const o = mine.buffs[a];
+    return DATA.buffs?.[a] && (o.show || o.bar === bar) && buffBarId(o) === bar;
+  }).sort((a, b) => buffOrder(a) - buffOrder(b) || a - b)
+    .map((a) => ({ key: "b" + a, name: buffName(a), icon: buffIcon(a) }));
+  return orderedSlots(bar, [...skills, ...buffs]);
+}
+function setBarOrder(bar, keys) {
+  const order = copyBarOrder(mine.barOrder);
+  if (keys) order[bar] = keys;
+  else delete order[bar];
+  mine.barOrder = order;
+  storeMine(charKey, mine);
+  syncPreset(true);
+  send();
+}
+
 const buffOrder = (a) => mine.buffs[a].seen || mine.buffs[a].added || 0;
+const buffOnSkill = (b, o) => prefs.ownBuffs && b.skill && (o?.show !== false || o.skill);
 function slots() {
   const now = Date.now();
   const skills = [];
@@ -1048,7 +1081,7 @@ function slots() {
     if (o?.show) {
       const cur = onBuff.get(b.a);
       if (!cur || cur.end < b.end) onBuff.set(b.a, b);
-    } else if (prefs.ownBuffs && b.skill && (!o || o.show !== false || o.skill)) {
+    } else if (buffOnSkill(b, o)) {
       const cur = onSkill.get(b.skill);
       if (!cur || cur.end < b.end) onSkill.set(b.skill, b);
     }
@@ -1152,6 +1185,14 @@ function barList() {
   return Array.isArray(prefs.bars) && prefs.bars.length ? prefs.bars : legacyBars(prefs);
 }
 const barById = (id) => (id ? barList().find((b) => b.id === id) : null);
+// A bar's name: its own, else "Skills" / "Buffs" for the split layout's, or
+// "Bar n".
+function barName(bar) {
+  if (bar.name) return bar.name;
+  if (bar.id === "skills") return words.skills;
+  if (bar.id === "buffs") return words.buffs;
+  return (words.barDefault || "Bar {n}").replace("{n}", String(barList().findIndex(b => b.id === bar.id) + 1));
+}
 // The widgets of bars no longer there, forgotten for good (meter 2.1.27 on):
 // the layout editor kept showing a removed bar as an empty outline, after a
 // restart too, for a week (Catson, 2026-12-18). The first bars were "bar", or
@@ -1160,7 +1201,9 @@ function forgetGoneBars() {
   if (typeof a2?.widgets?.forget !== "function") return;
   const have = new Set(barList().map((b) => b.id));
   const ids = ["bar", "skills", "buffs", ...Array.from({ length: MAX_BARS + 2 }, (_, i) => `bar-${i + 2}`)];
-  for (const id of ids) if (!have.has(id)) a2.widgets.forget(id).catch(() => {});
+  for (const id of ids) {
+    if (!have.has(id)) a2.widgets.forget(id).then(() => widgetCaptions.delete(id)).catch(() => {});
+  }
 }
 // The bar a skill or buff is on: its own, else the one new ones go on (the
 // first bar where that bar was removed).
@@ -1275,6 +1318,30 @@ function checkAway() {
 }
 const widgetsWanted = () => prefs.show && gameOpen;
 const openNow = new Map();
+const widgetCaptions = new Map();
+
+// The SDK exposes no host version field. This method is the capability
+// check for the Meter version that ships the caption API.
+function widgetCaption(id) {
+  if (typeof a2.widgets.setDisplayName !== "function") return;
+  if (!widgetCaptions.has(id) && widgetCaptions.size >= MAX_WIDGETS) return;
+  if (id === "control") return words.ccTitle || "Crowd control on you";
+  if (id === "vitals") return words.vitalsTitle || "Your HP and mana";
+  const bar = barById(id);
+  if (bar) return barName(bar);
+}
+
+async function updateWidgetCaption(id) {
+  const caption = widgetCaption(id);
+  if (caption === undefined || widgetCaptions.get(id) === caption) return;
+  widgetCaptions.set(id, caption);
+  try {
+    await a2.widgets.setDisplayName(id, caption);
+  } catch {
+    // The host also enforces the limit, including names from older sessions.
+    if (widgetCaptions.get(id) === caption) widgetCaptions.delete(id);
+  }
+}
 let placing = false;
 let placeAgain = false;
 // Centered (saved to prevent rounding errors).
@@ -1347,7 +1414,10 @@ async function reconcileWidgets() {
   for (const [name, size] of want) {
     if (placeAgain) return;
     const old = openNow.get(name);
-    if (old?.width === size.width && old.height === size.height) continue;
+    if (old?.width === size.width && old.height === size.height) {
+      await updateWidgetCaption(name);
+      continue;
+    }
     // The buffs above the HP bars grow up: the bars stay where they are.
     const grows = name === "vitals" ? (prefs.vitalsBuffs && vitalsDir() === "up" ? "up" : null) : growsOf(barById(name));
     const moves = old && (grows === "up" ? old.height !== size.height
@@ -1359,6 +1429,7 @@ async function reconcileWidgets() {
     const opened = await a2.widgets.open(name, size).then(() => true, () => false);
     if (!opened) continue;
     openNow.set(name, size);
+    await updateWidgetCaption(name);
     // On native Wayland the meter cannot know where a window is and says
     // 0,0. Let the window manager preserve the existing position there.
     if (at && (at.x || at.y)) {
@@ -1376,6 +1447,11 @@ async function reconcileWidgets() {
         await a2.widgets.place(name, { x, y: at.y }).catch(() => {});
       }
     }
+  }
+  // A hidden widget may still have an existing Edit Layout outline.
+  for (const name of widgetCaptions.keys()) {
+    if (placeAgain) return;
+    if (!want.has(name)) await updateWidgetCaption(name);
   }
 }
 
@@ -1426,7 +1502,7 @@ function send() {
       numbers: !!bar.numbers, readyGlow: !!bar.readyGlow, glow: !!bar.glow, ring: bar.buffStyle === "ring", show: bar.skillsShow,
       style: bar.style || "square", numberAt: bar.numberAt, timerFill: bar.timerFill, timerPaint: timerPaint(bar), away,
     };
-    sendWidget(bar.id, { look, slots: all.filter((slot) => slot.bar === bar.id), asked: asked.get(bar.id), ...(probeRead != null ? { probe: probeRead } : {}) });
+    sendWidget(bar.id, { look, slots: orderedSlots(bar.id, all.filter((slot) => slot.bar === bar.id)), asked: asked.get(bar.id), ...(probeRead != null ? { probe: probeRead } : {}) });
   }
   sendControl();
   sendVitals();
@@ -1614,7 +1690,9 @@ let voice = null;
 // `en`: the name in English, the built-in voice's clip (kokoro.js).
 const say = (text, en) => voice?.say(text, en ? [en] : undefined);
 const speak = (text, en) => prefs.voice && say(text, en);
-const ding = () => prefs.sound !== "off" && prefs.volume > 0 && typeof playSound === "function" && playSound(prefs.sound);
+const ding = (sound = prefs.sound) =>
+  prefs.sound !== "off" && prefs.volume > 0 && SOUND_ORDER.includes(sound) &&
+  typeof playSound === "function" && playSound(sound);
 // A name to try a voice on: the first skill shown, or the word "Skills".
 const sampleSkill = () => (LISTED[mine.cls] || []).find((s) => mine.skills[s.g]?.show)?.g;
 const sample = () => {
@@ -1666,7 +1744,8 @@ function checkAlerts() {
     alerted.set(key, c.end + READY_LATE_MS);
     any = true;
     const o = mine.skills[g];
-    if (o?.sound) ding();
+    if (o?.show === false) continue;
+    if (o?.sound) ding(o.sound === true ? undefined : o.sound);
     if (o?.voice) speak(skillName(g), SKILLS.get(g)?.n?.en);
   }
   const lead = prefs.lead * 1000;
@@ -1680,7 +1759,8 @@ function checkAlerts() {
     if (alerted.has(key)) continue;
     alerted.set(key, b.end);
     const o = mine.buffs[b.a];
-    if (o?.sound) ding();
+    if (o?.show === false && !(buffOnSkill(b, o) && skillShown(b.skill, mine.skills[b.skill]))) continue;
+    if (o?.sound) ding(o.sound === true ? undefined : o.sound);
     if (o?.voice) speak(buffName(b.a), DATA.buffNames?.[DATA.buffs?.[b.a]?.t]?.en);
   }
   for (const [key, until] of alerted) {
@@ -1720,6 +1800,13 @@ const barEls = Object.fromEntries([...document.querySelectorAll("[data-bl]")].ma
 let tab = "skills";
 let openRow = null;
 
+function soundOptions(offText) {
+  const names = SOUND_NAMES[lang] || SOUND_NAMES.en;
+  return [...SOUND_ORDER, "off"].map((value) => Object.assign(document.createElement("option"), {
+    value, textContent: value === "off" ? offText : names[value],
+  }));
+}
+
 function translate() {
   for (const el of document.querySelectorAll("[data-t]")) {
     const text = words[el.dataset.t];
@@ -1728,10 +1815,7 @@ function translate() {
   for (const el of document.querySelectorAll("[data-taria]")) el.setAttribute("aria-label", words[el.dataset.taria]);
   for (const el of document.querySelectorAll("[data-tp]")) el.placeholder = words[el.dataset.tp] || el.placeholder;
   for (const el of document.querySelectorAll("[data-ttitle]")) el.title = words[el.dataset.ttitle] || el.title;
-  const names = SOUND_NAMES[lang] || SOUND_NAMES.en;
-  els.sound.replaceChildren(
-    ...[...SOUND_ORDER, "off"].map((v) => Object.assign(document.createElement("option"), { value: v, textContent: v === "off" ? words.none : names[v] })),
-  );
+  els.sound.replaceChildren(...soundOptions(words.none));
   els.sound.value = prefs.sound;
   fillVoices();
 }
@@ -1777,6 +1861,34 @@ function check(text, on, change) {
   return label;
 }
 
+function soundChoice(text, sound, change) {
+  const row = document.createElement("div");
+  row.className = "opt soundChoice";
+  const label = document.createElement("label");
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", text);
+  select.append(
+    Object.assign(document.createElement("option"), { value: "default", textContent: words.soundDefault }),
+    ...soundOptions(words.soundOff),
+  );
+  select.value = sound === true ? "default" : SOUND_ORDER.includes(sound) ? sound : "off";
+
+  const test = document.createElement("button");
+  test.type = "button";
+  test.className = "btn";
+  test.textContent = words.test;
+  test.disabled = select.value === "off";
+  test.addEventListener("click", () => ding(select.value === "default" ? undefined : select.value));
+  select.addEventListener("change", () => {
+    const value = select.value;
+    test.disabled = value === "off";
+    change(value === "default" ? true : value === "off" ? false : value);
+  });
+  label.append(text, " ", select);
+  row.append(label, test);
+  return row;
+}
+
 // One skill or buff: its icon, name and time, a show switch; a click opens its
 // options under it.
 function row({ id, icon, name, nameTitle, time, timeTitle, shown, onShow, options }) {
@@ -1813,14 +1925,6 @@ function row({ id, icon, name, nameTitle, time, timeTitle, shown, onShow, option
   return li;
 }
 
-// A bar's name: its own, else "Skills" / "Buffs" for the split layout's, or
-// "Bar n".
-function barName(bar) {
-  if (bar.name) return bar.name;
-  if (bar.id === "skills") return words.skills;
-  if (bar.id === "buffs") return words.buffs;
-  return (words.barDefault || "Bar {n}").replace("{n}", String(barList().findIndex(b => b.id === bar.id) + 1));
-}
 const barOptions = (select, value) => {
   select.replaceChildren(...barList().map((b) => Object.assign(document.createElement("option"), { value: b.id, textContent: barName(b) })));
   select.value = value;
@@ -1851,6 +1955,12 @@ function renderSkills() {
       const measured = mine.learned[g] && usable(g, mine.learned[g]);
       const ch = live.charges.get(g);
       const set = (key, value) => {
+        if (key === "show" && value && mine.skills[g]?.show === false) {
+          // Consume a ready alert that the polling loop has not seen yet.
+          const end = live.cd.get(g)?.end;
+          const now = Date.now();
+          if (end <= now && now - end <= READY_LATE_MS) alerted.set(`g:${g}:${end}`, end + READY_LATE_MS);
+        }
         mine.skills[g] = { ...(mine.skills[g] || {}), [key]: value };
         saveMine();
         syncPreset();
@@ -1867,7 +1977,7 @@ function renderSkills() {
         options: [
           barChoice(skillBarId(o), (v) => set("bar", v)),
           check(words.optAlways, o.always, (v) => set("always", v)),
-          check(words.optSound, o.sound, (v) => set("sound", v)),
+          soundChoice(words.optSound, o.sound, (v) => set("sound", v)),
           check(words.optVoice, o.voice, (v) => set("voice", v)),
         ],
       });
@@ -1921,7 +2031,7 @@ function renderBuffs() {
           barChoice(buffBarId(o), (v) => set("bar", v)),
           pin,
           check(words.optBuffAlways, o.always, (v) => set("always", v)),
-          check(words.optBuffSound, o.sound, (v) => set("sound", v)),
+          soundChoice(words.optBuffSound, o.sound, (v) => set("sound", v)),
           check(words.optBuffVoice, o.voice, (v) => set("voice", v)),
         ],
       });
@@ -1945,6 +2055,7 @@ function renderAll() {
     else el.value = String(key in VITAL_HEIGHTS ? validVitalHeight(key, prefs[key]) : prefs[key] ?? "");
   }
   renderKinds();
+  renderBarOrder();
   renderPresets();
   renderSkills();
   renderBuffs();
@@ -1974,6 +2085,7 @@ function renderBars() {
     el.hidden = !el.dataset.for.split(" ").includes(bar.style || "square");
   }
   renderTimerPaint(bar);
+  renderBarOrder();
 }
 function renderTimerPaint(bar) {
   const paint = timerPaint(bar);
@@ -2001,6 +2113,7 @@ for (const [key, el] of Object.entries(barEls)) {
     if (el.type === "number") el.value = v;
     save();
     if (key === "name") {
+      placeWidgets();
       barOptions($(".barSel"), bar.id);
       barOptions(els.skillBar, skillBarId(null));
       barOptions(els.buffBar, buffBarId(null));
@@ -2009,8 +2122,9 @@ for (const [key, el] of Object.entries(barEls)) {
       return;
     }
     if (key === "style") renderBars();
+    if (key === "direction") renderBarOrder();
     if (timerColorKeys.includes(key)) renderTimerPaint(bar);
-    if (["size", "direction", "perLine", "style", "timerWidth", "numberAt", "targetDebuffs"].includes(key)) placeWidgets();
+    if (["size", "direction", "perLine", "style", "timerWidth", "numberAt", "targetDebuffs"].includes(key)) return placeWidgets();
     else send();
   };
   el.addEventListener(el.type === "range" || el.type === "text" || el.type === "color" ? "input" : "change", update);
@@ -2053,6 +2167,155 @@ $(".removeBar").addEventListener("click", () => {
   forgetGoneBars();
 });
 
+// ---- Manual bar order ---------------------------------------------------------
+
+const orderEditor = $(".barOrder");
+const orderList = $(".barOrderList");
+const orderStatus = $(".barOrderStatus");
+let reorder = null;
+
+function renderBarOrder(focusKey) {
+  stopReorder();
+  if (tab !== "look" || !orderEditor.open) return;
+  const bar = curBar().id;
+  const entries = directionalOrder(bar, assignedSlots(bar));
+  $(".barOrderReset").disabled = !mine.barOrder?.[bar]?.length;
+  $(".barOrderEmpty").hidden = entries.length > 0;
+  orderList.replaceChildren(...entries.map(({ key, name, icon }) => {
+    const item = document.createElement("li");
+    item.dataset.key = key;
+    const label = document.createElement("span");
+    label.className = "barOrderName";
+    label.textContent = label.title = name;
+    const handle = document.createElement("button");
+    handle.type = "button";
+    handle.className = "barOrderHandle";
+    handle.setAttribute("aria-label", words.orderMove + ": " + name);
+    handle.setAttribute("aria-describedby", "barOrderHelp");
+    handle.setAttribute("aria-pressed", "false");
+    handle.disabled = entries.length < 2;
+    item.append(img(icon), label, handle);
+    if (key === focusKey) requestAnimationFrame(() => handle.focus());
+    return item;
+  }));
+}
+
+function startReorder(handle, pointer) {
+  stopReorder();
+  const item = handle.closest("li");
+  const items = [...orderList.children];
+  const from = items.indexOf(item);
+  reorder = {
+    handle, item, items, from, to: from, owner: mine, bar: curBar().id,
+    pointer: pointer?.pointerId, x: pointer?.clientX, y: pointer?.clientY,
+  };
+  if (pointer) handle.setPointerCapture(pointer.pointerId);
+  else showInsertion(from);
+}
+
+function showInsertion(to) {
+  reorder.marker?.removeAttribute("data-insert");
+  reorder.marker = null;
+  reorder.to = to;
+  reorder.item.classList.add("isMoving");
+  reorder.handle.setAttribute("aria-pressed", "true");
+  if (to == null) return;
+  const remaining = reorder.items.filter((item) => item !== reorder.item);
+  const before = remaining[to];
+  reorder.marker = before || remaining.at(-1);
+  reorder.marker.dataset.insert = before ? "before" : "after";
+  const name = reorder.item.querySelector(".barOrderName").textContent;
+  orderStatus.textContent = name + " (" + (to + 1) + "/" + reorder.items.length + ")";
+}
+
+function stopReorder(commit = false) {
+  if (!reorder) return;
+  const { handle, item, items, pointer, marker, owner, bar, from, to } = reorder;
+  reorder = null;
+  if (pointer != null && handle.hasPointerCapture(pointer)) handle.releasePointerCapture(pointer);
+  item.classList.remove("isMoving");
+  marker?.removeAttribute("data-insert");
+  handle.setAttribute("aria-pressed", "false");
+  if (!commit || to == null || from === to || owner !== mine || bar !== curBar().id) {
+    orderStatus.textContent = "";
+    return;
+  }
+  const keys = items.map((entry) => entry.dataset.key);
+  if (directionalOrder(bar, assignedSlots(bar)).map(({ key }) => key).join(",") !== keys.join(",")) {
+    renderBarOrder(item.dataset.key);
+    return;
+  }
+  const [key] = keys.splice(from, 1);
+  keys.splice(to, 0, key);
+  const saved = Array.isArray(mine.barOrder?.[bar]) ? mine.barOrder[bar] : [];
+  setBarOrder(bar, [...directionalOrder(bar, keys), ...saved.filter((entry) => !keys.includes(entry))]);
+  renderBarOrder(key);
+}
+
+function pointerInsertion(event) {
+  const bounds = orderList.getBoundingClientRect();
+  if (event.clientY < 0 || event.clientY >= window.innerHeight || event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) return null;
+  const remaining = reorder.items.filter((item) => item !== reorder.item);
+  const before = remaining.findIndex((item) => {
+    const { top, height } = item.getBoundingClientRect();
+    return event.clientY < top + height / 2;
+  });
+  return before < 0 ? remaining.length : before;
+}
+
+orderEditor.addEventListener("toggle", () => renderBarOrder());
+$(".barOrderReset").addEventListener("click", () => {
+  setBarOrder(curBar().id, null);
+  renderBarOrder();
+  orderEditor.querySelector("summary").focus();
+});
+orderList.addEventListener("pointerdown", (event) => {
+  const handle = event.target.closest(".barOrderHandle");
+  if (event.button === 0 && event.isPrimary && handle && !handle.disabled) startReorder(handle, event);
+});
+orderList.addEventListener("pointermove", (event) => {
+  if (reorder?.pointer !== event.pointerId) return;
+  if (!reorder.item.classList.contains("isMoving") &&
+      Math.hypot(event.clientX - reorder.x, event.clientY - reorder.y) < 5) return;
+  if (event.clientY < 28) window.scrollBy(0, -14);
+  else if (event.clientY > window.innerHeight - 28) window.scrollBy(0, 14);
+  showInsertion(pointerInsertion(event));
+});
+orderList.addEventListener("pointerup", (event) => {
+  if (reorder?.pointer !== event.pointerId) return;
+  if (reorder.item.classList.contains("isMoving")) showInsertion(pointerInsertion(event));
+  stopReorder(true);
+});
+for (const type of ["pointercancel", "lostpointercapture"]) {
+  orderList.addEventListener(type, (event) => {
+    if (reorder?.pointer === event.pointerId) stopReorder();
+  });
+}
+orderList.addEventListener("click", (event) => {
+  const handle = event.target.closest(".barOrderHandle");
+  if (event.detail !== 0 || !handle || handle.disabled) return;
+  if (reorder?.handle === handle) stopReorder(true);
+  else startReorder(handle);
+});
+orderList.addEventListener("keydown", (event) => {
+  if (!reorder || reorder.pointer != null || event.target !== reorder.handle) return;
+  const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  showInsertion(Math.max(0, Math.min(reorder.items.length - 1, reorder.to + step)));
+  reorder.marker?.scrollIntoView({ block: "nearest" });
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !reorder) return;
+  event.preventDefault();
+  stopReorder();
+});
+orderList.addEventListener("focusout", (event) => {
+  if (reorder && reorder.pointer == null && event.target === reorder.handle) stopReorder();
+});
+window.addEventListener("blur", () => stopReorder());
+
 // ---- Presets (the page) --------------------------------------------------------
 
 function renderPresets() {
@@ -2075,6 +2338,7 @@ function usePreset(id) {
   const p = activePreset();
   if (p) applyPreset(p);
   else saveMine();
+  renderBarOrder();
   renderPresets();
   renderSkills();
   renderBuffs();
@@ -2165,6 +2429,7 @@ for (const b of document.querySelectorAll(".tab")) {
     tab = b.dataset.tab;
     for (const x of document.querySelectorAll(".tab")) x.classList.toggle("isActive", x === b);
     for (const p of document.querySelectorAll(".pane")) p.hidden = p.dataset.pane !== tab;
+    renderBarOrder();
     if (tab === "buffs") renderBuffs();
   });
 }
@@ -2270,6 +2535,7 @@ a2.on("game", (d) => {
 a2.on("language", (code) => {
   lang = UI[code] ? code : UI[String(code).split("-")[0]] ? String(code).split("-")[0] : "en";
   words = UI[lang];
+  placeWidgets();
   translate();
   renderBars();
   renderKinds();

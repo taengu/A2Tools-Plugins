@@ -1088,13 +1088,14 @@ const atOf = (meta) => {
 };
 // A map load is an encounter boundary even when its map ID is unchanged.
 // Only exact official dictionary values can supply an observed difficulty.
-// Region, category and stage remain explicit choices.
+// Region, category and stage remain explicit guide choices.
 const encounterContext = BossContext.create({ now: Date.now, dungeons: MECHANICS.dungeons || {} });
 function updateEncounter(change, at) {
   const before = encounterContext.snapshot().generation;
   const contextBefore = guideContext();
   change();
   if (encounterContext.snapshot().generation !== before) {
+    engine.clearEncounterBoss(at);
     resetLifecycle(at);
     const contextAfter = guideContext();
     if (contextBefore.category !== contextAfter.category || contextBefore.difficulty !== contextAfter.difficulty) renderBosses();
@@ -1103,7 +1104,36 @@ function updateEncounter(change, at) {
 a2.on("decoded:boss-map", (d, meta) => {
   if (gameOpen) updateEncounter(() => encounterContext.mapLoad(d, meta?.at), meta?.at);
 });
-// Older Meter versions accept the subscription and never emit this event.
+const beamClip = DATA.texts[DATA.calls.find(c => c.k === "cast:1607060:kaisinel-s-illusion")?.act]?.en;
+async function warmBeamAudio() {
+  if (!beamClip || !builtIn() || prefs.volume <= 0 || !prefs.enabled) return;
+  try {
+    if (!window.BOSS_VOICE) await clipsReady();
+    if (!gameOpen || !builtIn() || prefs.volume <= 0 || !prefs.enabled) return;
+    context();
+    await clip(beamClip)?.buffer;
+  } catch {
+    // Background preparation must stay silent if the audio device is unavailable.
+  }
+}
+let pendingBoss;
+let pendingBossAt = -Infinity;
+a2.on("encounterBoss", (boss) => {
+  if (!gameOpen) {
+    if (boss === null) pendingBoss = null;
+    else if (Number.isFinite(boss?.at) && boss.at > pendingBossAt) {
+      pendingBossAt = boss.at;
+      pendingBoss = boss;
+    }
+    return;
+  }
+  receiveEncounterBoss(boss);
+});
+function receiveEncounterBoss(boss) {
+  engine.encounterBoss(boss);
+  const tracked = boss && engine.encounterBossFor(boss.entityId);
+  if (prefs.guideRegion === "Global" && tracked?.npcCode === 2980130) void warmBeamAudio();
+}
 a2.on("decoded:boss-cast", (d, meta) => engine.cast(d, atOf(meta)));
 a2.on("decoded:boss-skill", (d, meta) => engine.use(d, atOf(meta)));
 a2.on("decoded:boss-wave", (d, meta) => engine.wave(d, atOf(meta)));
@@ -1120,7 +1150,24 @@ a2.on("game", (d) => {
   const open = !!(d && d.running);
   if (open === gameOpen) return;
   gameOpen = open;
-  updateEncounter(() => encounterContext.reset());
+  if (!open) {
+    pendingBoss = undefined;
+    engine.clearEncounterBoss();
+  }
+  const contextBefore = guideContext();
+  encounterContext.reset();
+  resetLifecycle();
+  const contextAfter = guideContext();
+  if (contextBefore.category !== contextAfter.category || contextBefore.difficulty !== contextAfter.difficulty) renderBosses();
+  if (open && pendingBoss !== undefined) {
+    if (pendingBoss === null && Number.isFinite(pendingBossAt)) {
+      engine.clearEncounterBoss(pendingBossAt);
+    } else {
+      receiveEncounterBoss(pendingBoss);
+    }
+    pendingBoss = undefined;
+  }
+  pendingBossAt = -Infinity;
   placeWidget();
 });
 a2.on("locked", (on) => {

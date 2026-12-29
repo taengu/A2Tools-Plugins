@@ -1,5 +1,44 @@
 [
   {
+    "version": "0.3.26",
+    "en": "Unticked skills and buffs no longer play their sound or say their name when ready; your choices are kept for when you tick them again. A buff shown on its skill's icon still alerts while that skill is shown.",
+    "ko": "표시를 해제한 스킬과 버프는 준비되어도 소리를 내거나 이름을 읽지 않습니다. 설정은 그대로 남아 다시 표시하면 돌아옵니다. 스킬 아이콘에 표시되는 버프는 그 스킬이 표시되는 동안 계속 알립니다.",
+    "ja": "表示をオフにしたスキルとバフは、使用可能になっても音や名前の読み上げをしなくなりました。設定は残り、再び表示すると元に戻ります。スキルアイコンに表示されるバフは、そのスキルが表示されている間は引き続き通知します。",
+    "de": "Nicht angezeigte Fertigkeiten und Buffs spielen keinen Ton mehr und sagen ihren Namen nicht, wenn sie bereit sind; deine Einstellungen bleiben fürs erneute Anzeigen erhalten. Ein Buff auf dem Symbol seiner Fertigkeit meldet sich weiter, solange sie angezeigt wird.",
+    "fr": "Les compétences et buffs décochés ne jouent plus de son et ne disent plus leur nom quand ils sont prêts ; vos choix sont gardés pour quand vous les recochez. Un buff affiché sur l’icône de sa compétence alerte toujours tant qu’elle est affichée.",
+    "es": "Las habilidades y mejoras desmarcadas ya no suenan ni dicen su nombre al estar listas; tus opciones se guardan para cuando las vuelvas a marcar. Una mejora mostrada en el icono de su habilidad sigue avisando mientras esa habilidad se muestre.",
+    "pt": "Habilidades e buffs desmarcados não tocam mais som nem falam o nome quando prontos; suas escolhas ficam guardadas para quando você os marcar de novo. Um buff mostrado no ícone da sua habilidade continua avisando enquanto ela estiver visível.",
+    "ru": "Скрытые умения и баффы больше не подают звук и не произносят название при готовности; настройки сохраняются до повторного включения. Бафф на значке своего умения по-прежнему оповещает, пока это умение показывается.",
+    "zh-Hant": "取消勾選的技能與增益在就緒時不再播放音效或朗讀名稱；設定會保留，重新勾選即可恢復。顯示在技能圖示上的增益，只要該技能仍顯示就會繼續提醒。",
+    "zh-Hans": "取消勾选的技能与增益在就绪时不再播放音效或朗读名称；设置会保留，重新勾选即可恢复。显示在技能图标上的增益，只要该技能仍显示就会继续提醒。"
+  },
+  {
+    "version": "0.3.25",
+    "en": "HP shows a dash until your maximum HP is known, instead of a percentage from an old peak that gear or buffs may have changed.",
+    "ko": "최대 HP를 알 때까지 HP를 '—'로 표시합니다. 장비나 버프로 달라졌을 수 있는 예전 최고치로 비율을 계산하지 않습니다.",
+    "ja": "最大HPがわかるまでHPは「—」と表示します。装備やバフで変わった可能性のある過去の最大値から割合を計算しなくなりました。",
+    "de": "LP zeigen einen Strich, bis deine maximalen LP bekannt sind, statt eines Prozentwerts aus einem alten Höchstwert, den Ausrüstung oder Buffs verändert haben können.",
+    "fr": "Les PV affichent un tiret tant que vos PV maximum ne sont pas connus, au lieu d’un pourcentage tiré d’un ancien pic que l’équipement ou les buffs ont pu changer.",
+    "es": "Los PS muestran un guion hasta conocer tus PS máximos, en lugar de un porcentaje calculado con un máximo antiguo que el equipo o las mejoras pueden haber cambiado.",
+    "pt": "Os PV mostram um traço até seus PV máximos serem conhecidos, em vez de uma porcentagem de um pico antigo que equipamentos ou buffs podem ter mudado.",
+    "ru": "Пока максимальный запас здоровья неизвестен, вместо процента здоровья показывается прочерк: старый максимум мог измениться из-за экипировки или баффов.",
+    "zh-Hant": "在得知最大生命值之前，生命值顯示為「—」，不再用可能因裝備或增益改變的舊最高值計算百分比。",
+    "zh-Hans": "在得知最大生命值之前，生命值显示为“—”，不再用可能因装备或增益改变的旧最高值计算百分比。"
+  },
+  {
+    "version": "0.3.24",
+    "en": "Reorder the icons on each bar by dragging or with the keyboard. Pick an alert sound for each skill and buff. Bars show their names in Edit Layout (needs the next meter update).",
+    "ko": "막대마다 아이콘 순서를 드래그나 키보드로 바꿀 수 있습니다. 스킬과 버프마다 알림 소리를 고를 수 있습니다. 위치 편집에서 막대 이름이 표시됩니다(다음 미터 업데이트 필요).",
+    "ja": "各バーのアイコンの順序をドラッグやキーボードで並べ替えられます。スキルとバフごとに通知音を選べます。レイアウト編集でバー名が表示されます（次のメーター更新が必要）。",
+    "de": "Ordne die Symbole jeder Leiste per Ziehen oder Tastatur. Wähle für jeden Skill und Buff einen eigenen Hinweiston. Leisten zeigen im Layout-Editor ihren Namen (ab dem nächsten Meter-Update).",
+    "fr": "Réordonnez les icônes de chaque barre par glisser-déposer ou au clavier. Choisissez un son d’alerte par compétence et par buff. Les barres affichent leur nom dans l’éditeur de disposition (prochaine mise à jour du meter).",
+    "es": "Reordena los iconos de cada barra arrastrando o con el teclado. Elige un sonido de aviso para cada habilidad y mejora. Las barras muestran su nombre al editar el diseño (requiere la próxima actualización del medidor).",
+    "pt": "Reordene os ícones de cada barra arrastando ou pelo teclado. Escolha um som de alerta para cada habilidade e buff. As barras mostram o nome ao editar o layout (requer a próxima atualização do medidor).",
+    "ru": "Меняйте порядок значков на каждой панели перетаскиванием или с клавиатуры. Выбирайте звук оповещения для каждого умения и баффа. Панели показывают свои названия при редактировании макета (со следующим обновлением метра).",
+    "zh-Hant": "可用拖曳或鍵盤調整每列的圖示順序。可為每個技能和增益選擇提醒音效。編輯版面時會顯示各列名稱（需下次計量器更新）。",
+    "zh-Hans": "可用拖动或键盘调整每栏的图标顺序。可为每个技能和增益选择提醒音效。编辑布局时会显示各栏名称（需下次计量器更新）。"
+  },
+  {
     "version": "0.3.23",
     "en": "Keep resource bars stable when HP is unknown or characters change. Customize HP, mana and flight bar heights and timer colors.",
     "ko": "HP를 알 수 없거나 캐릭터를 바꿔도 자원 바가 안정적으로 표시됩니다. HP, 마나, 비행 바의 높이와 타이머 색상을 설정할 수 있습니다.",
@@ -24,44 +63,5 @@
     "ru": "Умения, которые игра иногда применяет под другим ID («Попрание» Гладиатора, «Бросок тени» Убийцы и некоторые другие), теперь отсчитывают время отката.",
     "zh-Hant": "遊戲有時以其他 ID 施放的技能（劍聖的蹂躪劍、殺聖的降影等）現在也會倒數冷卻時間。",
     "zh-Hans": "游戏有时以其他 ID 施放的技能（剑圣的蹂躏剑、杀圣的降影等）现在也会倒数冷却时间。"
-  },
-  {
-    "version": "0.3.21",
-    "en": "Taking another class's summon (a Cleric's Summon Resurrection) no longer switches your bars to that class's preset.",
-    "ko": "다른 직업의 소환(치유성의 소환 부활)을 받아도 바가 그 직업의 프리셋으로 바뀌지 않습니다.",
-    "ja": "他クラスの召喚（クレリックの召喚復活）を受けても、バーがそのクラスのプリセットに切り替わらなくなりました。",
-    "de": "Eine Beschwörung durch eine andere Klasse (Wiederbelebung durch Beschwörung eines Klerikers) schaltet deine Leisten nicht mehr auf deren Vorlage um.",
-    "fr": "Accepter l'invocation d'une autre classe (Résurrection d'invocation d'un Clerc) ne fait plus passer vos barres au préréglage de cette classe.",
-    "es": "Aceptar la invocación de otra clase (Resurrección de invocación de un Clérigo) ya no cambia tus barras al ajuste de esa clase.",
-    "pt": "Aceitar a invocação de outra classe (Ressurreição por Invocação de um Clérigo) não troca mais suas barras para a predefinição dessa classe.",
-    "ru": "Призыв другим классом («Воскрешение призыванного существа» Целителя) больше не переключает ваши панели на набор этого класса.",
-    "zh-Hant": "接受其他職業的召喚（治癒聖的召喚復活）時，技能列不再切換成該職業的預設組合。",
-    "zh-Hans": "接受其他职业的召唤（治愈圣的召唤复活）时，技能栏不再切换成该职业的预设方案。"
-  },
-  {
-    "version": "0.3.20",
-    "en": "Skills with charges count as the game does: each use's charges left and time to the next come from the game itself (meter 2.1.30 or newer), cooldown cuts included.",
-    "ko": "충전형 스킬을 게임과 같이 셉니다: 사용할 때마다 남은 충전과 다음 충전까지의 시간을 게임에서 직접 받고(미터 2.1.30 이상), 재사용 시간 감소까지 반영합니다.",
-    "ja": "チャージ式スキルをゲームと同じように数えます：使用ごとの残りチャージと次のチャージまでの時間をゲームから直接受け取り（メーター2.1.30以降）、クールタイム短縮も反映されます。",
-    "de": "Fähigkeiten mit Ladungen zählen wie im Spiel: Verbleibende Ladungen und die Zeit bis zur nächsten kommen bei jedem Einsatz vom Spiel selbst (Meter 2.1.30 oder neuer), Abklingzeitverkürzungen eingeschlossen.",
-    "fr": "Les compétences à charges sont comptées comme dans le jeu : les charges restantes et le temps avant la suivante viennent du jeu à chaque utilisation (compteur 2.1.30 ou plus récent), réductions de recharge comprises.",
-    "es": "Las habilidades con cargas cuentan como en el juego: las cargas restantes y el tiempo hasta la siguiente llegan del propio juego en cada uso (medidor 2.1.30 o posterior), reducciones de reutilización incluidas.",
-    "pt": "Habilidades com cargas contam como no jogo: as cargas restantes e o tempo até a próxima vêm do próprio jogo a cada uso (medidor 2.1.30 ou mais recente), reduções de recarga incluídas.",
-    "ru": "Навыки с зарядами считаются как в игре: оставшиеся заряды и время до следующего приходят из самой игры при каждом применении (метр 2.1.30 или новее), с учётом сокращений отката.",
-    "zh-Hant": "充能技能與遊戲同步計算：每次使用後剩餘的充能與下一次充能的時間直接來自遊戲（需計量器 2.1.30 或更新版本），包含冷卻縮短。",
-    "zh-Hans": "充能技能与游戏同步计算：每次使用后剩余的充能与下一次充能的时间直接来自游戏（需计量器 2.1.30 或更新版本），包含冷却缩短。"
-  },
-  {
-    "version": "0.3.19",
-    "en": "Ruinous Blow: when the wait after using both charges ends, one charge comes back and the second one a recharge later, as the game does (it showed both back).",
-    "ko": "파멸의 맹타: 충전을 모두 사용한 뒤 대기가 끝나면 게임과 같이 충전 1회가 돌아오고 두 번째는 재충전 시간 후에 돌아옵니다(둘 다 돌아온 것으로 표시되던 문제).",
-    "ja": "破滅の猛打：チャージを両方使った後の待ち時間が終わると、ゲームと同じく1回分が戻り、2回目は再チャージ時間の後に戻ります（両方戻ったと表示していた問題）。",
-    "de": "Verheerender Schlag: Endet die Wartezeit nach beiden Ladungen, kommt wie im Spiel eine Ladung zurück und die zweite eine Aufladezeit später (es zeigte beide an).",
-    "fr": "Coup féroce anéantissant : à la fin de l'attente après les deux charges, une charge revient puis la seconde un temps de recharge plus tard, comme dans le jeu (il affichait les deux).",
-    "es": "Embestida de perdición: al terminar la espera tras usar ambas cargas, vuelve una carga y la segunda un tiempo de recarga después, como en el juego (mostraba ambas).",
-    "pt": "Golpe Feroz da Perdição: ao fim da espera após usar as duas cargas, uma carga volta e a segunda um tempo de recarga depois, como no jogo (mostrava as duas).",
-    "ru": "Резня: когда ожидание после обоих зарядов заканчивается, возвращается один заряд, а второй через время перезарядки, как в игре (раньше показывались оба).",
-    "zh-Hant": "破滅猛擊：兩次充能用完後的等待結束時，會像遊戲一樣先返還一次，第二次在再充能時間後返還（之前顯示兩次都返還）。",
-    "zh-Hans": "破灭猛击：两次充能用完后的等待结束时，会像游戏一样先返还一次，第二次在再充能时间后返还（之前显示两次都返还）。"
   }
 ]

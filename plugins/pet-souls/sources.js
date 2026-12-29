@@ -26,8 +26,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_VerteronFotress_TeleportArtifact_001_desc",
      "teleport": 19,
      "to": [
-      -9160,
-      -675
+      -9166,
+      -672
      ]
     },
     "level": 21,
@@ -292,6 +292,48 @@ const PET_SOURCES = {
     ]
    },
    {
+    "chance": "100%",
+    "level": 45,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600032,
+    "npc": "String_STR_M_PD_Draupnir_Neuth_01_body",
+    "npcId": 2300425,
+    "region": "Draupnir",
+    "spawns": 16,
+    "zones": [
+     "String_STR_Map_Draupnir_body",
+     "String_STR_Subzone_Draupnir_Subzone_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 45,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600031,
+    "npc": "String_STR_M_PD_Draupnir_Neuth_01_body",
+    "npcId": 2310425,
+    "region": "Draupnir",
+    "spawns": 9,
+    "zones": [
+     "String_STR_Map_Draupnir_body",
+     "String_STR_Subzone_Draupnir_Subzone_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 68,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600033,
+    "npc": "String_STR_M_PD_Draupnir_Neuth_01_body",
+    "npcId": 2320425,
+    "region": "Draupnir",
+    "spawns": 16,
+    "zones": [
+     "String_STR_Map_Draupnir_body",
+     "String_STR_Subzone_Draupnir_Subzone_3_body"
+    ]
+   },
+   {
     "bySide": {
      "asmodian": {
       "at": [
@@ -400,48 +442,6 @@ const PET_SOURCES = {
     "zones": [
      "String_STR_Subzone_AR4_SulfurTreeIsland_body"
     ]
-   },
-   {
-    "chance": "100%",
-    "level": 45,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600032,
-    "npc": "String_STR_M_PD_Draupnir_Neuth_01_body",
-    "npcId": 2300425,
-    "region": "Draupnir",
-    "spawns": 16,
-    "zones": [
-     "String_STR_Map_Draupnir_body",
-     "String_STR_Subzone_Draupnir_Subzone_3_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 45,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600031,
-    "npc": "String_STR_M_PD_Draupnir_Neuth_01_body",
-    "npcId": 2310425,
-    "region": "Draupnir",
-    "spawns": 9,
-    "zones": [
-     "String_STR_Map_Draupnir_body",
-     "String_STR_Subzone_Draupnir_Subzone_3_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 68,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600033,
-    "npc": "String_STR_M_PD_Draupnir_Neuth_01_body",
-    "npcId": 2320425,
-    "region": "Draupnir",
-    "spawns": 16,
-    "zones": [
-     "String_STR_Map_Draupnir_body",
-     "String_STR_Subzone_Draupnir_Subzone_3_body"
-    ]
    }
   ],
   "title": "String_STR_ITEM_VEHICLESOUL_NEUTH_01_A_01_B_body"
@@ -468,8 +468,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMidstream_TeleportArtifact_001_desc",
      "teleport": 14,
      "to": [
-      -41963,
-      -15773
+      -41959,
+      -15775
      ]
     },
     "level": 18,
@@ -494,8 +494,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMidstream_TeleportArtifact_004_desc",
      "teleport": 13,
      "to": [
-      -18740,
-      -43632
+      -18745,
+      -43627
      ]
     },
     "level": 18,
@@ -640,8 +640,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMarsh_TeleportArtifact_003_desc",
      "teleport": 10,
      "to": [
-      -4631,
-      -106483
+      -4621,
+      -106488
      ]
     },
     "level": 14,
@@ -707,6 +707,45 @@ const PET_SOURCES = {
     "spawns": 30,
     "zones": [
      "String_STR_IslandOfEternity_Subzone4_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 63,
+    "map": "String_STR_Map_HornCave_body",
+    "mapId": 600092,
+    "npc": "String_STR_M_PD_FierceHornCave_Crab_01_body",
+    "npcId": 2300920,
+    "region": "Ferocious Horn Den",
+    "spawns": 8,
+    "zones": [
+     "String_STR_Subzone_HornCave_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 63,
+    "map": "String_STR_Map_HornCave_body",
+    "mapId": 600091,
+    "npc": "String_STR_M_PD_FierceHornCave_Crab_01_body",
+    "npcId": 2310920,
+    "region": "Ferocious Horn Den",
+    "spawns": 12,
+    "zones": [
+     "String_STR_Subzone_HornCave_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_HornCave_body",
+    "mapId": 600093,
+    "npc": "String_STR_M_PD_FierceHornCave_Crab_01_body",
+    "npcId": 2320920,
+    "region": "Ferocious Horn Den",
+    "spawns": 8,
+    "zones": [
+     "String_STR_Subzone_HornCave_1_body"
     ]
    },
    {
@@ -786,45 +825,6 @@ const PET_SOURCES = {
     "zones": [
      "String_STR_Subzone_IslandofImmortality_body"
     ]
-   },
-   {
-    "chance": "100%",
-    "level": 63,
-    "map": "String_STR_Map_HornCave_body",
-    "mapId": 600092,
-    "npc": "String_STR_M_PD_FierceHornCave_Crab_01_body",
-    "npcId": 2300920,
-    "region": "Ferocious Horn Den",
-    "spawns": 8,
-    "zones": [
-     "String_STR_Subzone_HornCave_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 63,
-    "map": "String_STR_Map_HornCave_body",
-    "mapId": 600091,
-    "npc": "String_STR_M_PD_FierceHornCave_Crab_01_body",
-    "npcId": 2310920,
-    "region": "Ferocious Horn Den",
-    "spawns": 12,
-    "zones": [
-     "String_STR_Subzone_HornCave_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 72,
-    "map": "String_STR_Map_HornCave_body",
-    "mapId": 600093,
-    "npc": "String_STR_M_PD_FierceHornCave_Crab_01_body",
-    "npcId": 2320920,
-    "region": "Ferocious Horn Den",
-    "spawns": 8,
-    "zones": [
-     "String_STR_Subzone_HornCave_1_body"
-    ]
    }
   ],
   "title": "String_STR_ITEM_VEHICLESOUL_CRAB_01_A_01_B_body"
@@ -881,7 +881,8 @@ const PET_SOURCES = {
    }
   ],
   "drops": [],
-  "title": "String_STR_ITEM_VEHICLESOUL_KENEIR_01_A_01_B_body"
+  "title": "String_STR_ITEM_VEHICLESOUL_KENEIR_01_A_01_B_body",
+  "unreleased": true
  },
  "1010": {
   "chests": [
@@ -1153,8 +1154,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMidstream_TeleportArtifact_001_desc",
      "teleport": 14,
      "to": [
-      -41963,
-      -15773
+      -41959,
+      -15775
      ]
     },
     "level": 18,
@@ -1218,6 +1219,45 @@ const PET_SOURCES = {
     "spawns": 13,
     "zones": [
      "String_STR_Subzone_AltamiaHighland_Southern_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 78,
+    "map": "String_STR_Map_DeadDramataNest_body",
+    "mapId": 610044,
+    "npc": "String_STR_M_PD_Skyray_01_body",
+    "npcId": 2300157,
+    "region": "Dying Dramata's Nest",
+    "spawns": 27,
+    "zones": [
+     "String_STR_Subzone_DeadDramataNest_6_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_DeadDramataNest_body",
+    "mapId": 600041,
+    "npc": "String_STR_M_PD_Skyray_01_body",
+    "npcId": 2300511,
+    "region": "Dying Dramata's Nest",
+    "spawns": 13,
+    "zones": [
+     "String_STR_Subzone_DeadDramataNest_6_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_DeadDramataNest_body",
+    "mapId": 600042,
+    "npc": "String_STR_M_PD_Skyray_01_body",
+    "npcId": 2310511,
+    "region": "Dying Dramata's Nest",
+    "spawns": 27,
+    "zones": [
+     "String_STR_Subzone_DeadDramataNest_6_body"
     ]
    },
    {
@@ -1326,6 +1366,87 @@ const PET_SOURCES = {
    }
   ],
   "drops": [
+   {
+    "chance": "100%",
+    "level": 45,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600032,
+    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_01_body",
+    "npcId": 2300421,
+    "region": "Draupnir",
+    "spawns": 15,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_1_body",
+     "String_STR_Subzone_Draupnir_Subzone_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600121,
+    "npc": "String_STR_M_PD_CradleNihility_AbyssSwarm_01_body",
+    "npcId": 2301323,
+    "region": "Cradle of Nihility",
+    "spawns": 23,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 45,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600031,
+    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_01_body",
+    "npcId": 2310421,
+    "region": "Draupnir",
+    "spawns": 10,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_1_body",
+     "String_STR_Subzone_Draupnir_Subzone_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600122,
+    "npc": "String_STR_M_PD_CradleNihility_AbyssSwarm_01_body",
+    "npcId": 2311323,
+    "region": "Cradle of Nihility",
+    "spawns": 10,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 68,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600033,
+    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_01_body",
+    "npcId": 2320421,
+    "region": "Draupnir",
+    "spawns": 15,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_1_body",
+     "String_STR_Subzone_Draupnir_Subzone_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 78,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600123,
+    "npc": "String_STR_M_PD_CradleNihility_AbyssSwarm_01_body",
+    "npcId": 2321323,
+    "region": "Cradle of Nihility",
+    "spawns": 10,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
    {
     "chance": "100%",
     "kibelisk": {
@@ -1815,48 +1936,6 @@ const PET_SOURCES = {
     "zones": [
      "String_STR_Subzone_AR4_SulfurTreeIsland_body"
     ]
-   },
-   {
-    "chance": "100%",
-    "level": 45,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600032,
-    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_01_body",
-    "npcId": 2300421,
-    "region": "Draupnir",
-    "spawns": 15,
-    "zones": [
-     "String_STR_Subzone_Draupnir_Subzone_1_body",
-     "String_STR_Subzone_Draupnir_Subzone_3_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 45,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600031,
-    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_01_body",
-    "npcId": 2310421,
-    "region": "Draupnir",
-    "spawns": 10,
-    "zones": [
-     "String_STR_Subzone_Draupnir_Subzone_1_body",
-     "String_STR_Subzone_Draupnir_Subzone_3_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 68,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600033,
-    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_01_body",
-    "npcId": 2320421,
-    "region": "Draupnir",
-    "spawns": 15,
-    "zones": [
-     "String_STR_Subzone_Draupnir_Subzone_1_body",
-     "String_STR_Subzone_Draupnir_Subzone_3_body"
-    ]
    }
   ],
   "title": "String_STR_ITEM_VEHICLESOUL_ABYSSSWARM_01_A_01_B_body"
@@ -1922,6 +2001,47 @@ const PET_SOURCES = {
     "spawns": 16,
     "zones": [
      "String_STR_Subzone_NahidArmyGarrison_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600121,
+    "npc": "String_STR_M_PD_CradleNihility_BeritraC_03_001_body",
+    "npcId": 2301311,
+    "region": "Cradle of Nihility",
+    "spawns": 18,
+    "zones": [
+     "String_STR_Map_CradleNihility_5_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600122,
+    "npc": "String_STR_M_PD_CradleNihility_BeritraC_03_001_body",
+    "npcId": 2311311,
+    "region": "Cradle of Nihility",
+    "spawns": 4,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body",
+     "String_STR_Map_CradleNihility_5_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 78,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600123,
+    "npc": "String_STR_M_PD_CradleNihility_BeritraC_03_001_body",
+    "npcId": 2321311,
+    "region": "Cradle of Nihility",
+    "spawns": 4,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body",
+     "String_STR_Map_CradleNihility_5_body"
     ]
    },
    {
@@ -2081,8 +2201,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMidstream_TeleportArtifact_001_desc",
      "teleport": 14,
      "to": [
-      -41963,
-      -15773
+      -41959,
+      -15775
      ]
     },
     "level": 18,
@@ -2455,8 +2575,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_VerteronFotress_TeleportArtifact_001_desc",
      "teleport": 19,
      "to": [
-      -9160,
-      -675
+      -9166,
+      -672
      ]
     },
     "level": 21,
@@ -2499,41 +2619,11 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "level": 56,
-    "map": "String_STR_Map_DeusCenter_body",
-    "mapId": 600053,
-    "npc": "String_STR_M_PD_DeusCenter_KrallPrst_01_body",
-    "npcId": 2320612,
-    "region": "Deus Research Base",
-    "spawns": 17,
-    "zones": [
-     "String_STR_Subzone_DeusCenter_7_body",
-     "String_STR_Subzone_DeusCenter_2_body",
-     "String_STR_Subzone_DeusCenter_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
     "level": 60,
     "map": "String_STR_Map_DeusCenter_body",
     "mapId": 600055,
     "npc": "String_STR_M_PD_DeusCenter_KrallPrst_01_body",
     "npcId": 2340612,
-    "region": "Deus Research Base",
-    "spawns": 17,
-    "zones": [
-     "String_STR_Subzone_DeusCenter_7_body",
-     "String_STR_Subzone_DeusCenter_2_body",
-     "String_STR_Subzone_DeusCenter_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 64,
-    "map": "String_STR_Map_DeusCenter_body",
-    "mapId": 600058,
-    "npc": "String_STR_M_PD_DeusCenter_KrallPrst_01_body",
-    "npcId": 2343612,
     "region": "Deus Research Base",
     "spawns": 17,
     "zones": [
@@ -2924,8 +3014,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_VerteronFotress_TeleportArtifact_001_desc",
      "teleport": 19,
      "to": [
-      -9160,
-      -675
+      -9166,
+      -672
      ]
     },
     "level": 21,
@@ -2994,43 +3084,11 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "level": 56,
-    "map": "String_STR_Map_DeusCenter_body",
-    "mapId": 600053,
-    "npc": "String_STR_M_PD_DeusCenter_KrallReinforcedWarrior_01_body",
-    "npcId": 2320613,
-    "region": "Deus Research Base",
-    "spawns": 24,
-    "zones": [
-     "String_STR_Subzone_DeusCenter_7_body",
-     "String_STR_Subzone_DeusCenter_2_body",
-     "String_STR_Subzone_DeusCenter_6_body",
-     "String_STR_Subzone_DeusCenter_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
     "level": 60,
     "map": "String_STR_Map_DeusCenter_body",
     "mapId": 600055,
     "npc": "String_STR_M_PD_DeusCenter_KrallReinforcedWarrior_01_body",
     "npcId": 2340613,
-    "region": "Deus Research Base",
-    "spawns": 24,
-    "zones": [
-     "String_STR_Subzone_DeusCenter_7_body",
-     "String_STR_Subzone_DeusCenter_2_body",
-     "String_STR_Subzone_DeusCenter_6_body",
-     "String_STR_Subzone_DeusCenter_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 64,
-    "map": "String_STR_Map_DeusCenter_body",
-    "mapId": 600058,
-    "npc": "String_STR_M_PD_DeusCenter_KrallReinforcedWarrior_01_body",
-    "npcId": 2343613,
     "region": "Deus Research Base",
     "spawns": 24,
     "zones": [
@@ -3611,6 +3669,48 @@ const PET_SOURCES = {
   ],
   "drops": [
    {
+    "chance": "100%",
+    "level": 45,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600032,
+    "npc": "String_STR_M_PD_Draupnir_NagaElite_04_01_body",
+    "npcId": 2300405,
+    "region": "Draupnir",
+    "spawns": 8,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_1_body",
+     "String_STR_Subzone_Draupnir_Subzone_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 45,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600031,
+    "npc": "String_STR_M_PD_Draupnir_NagaElite_04_01_body",
+    "npcId": 2310405,
+    "region": "Draupnir",
+    "spawns": 4,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_1_body",
+     "String_STR_Subzone_Draupnir_Subzone_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 68,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600033,
+    "npc": "String_STR_M_PD_Draupnir_NagaElite_04_01_body",
+    "npcId": 2320405,
+    "region": "Draupnir",
+    "spawns": 8,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_1_body",
+     "String_STR_Subzone_Draupnir_Subzone_3_body"
+    ]
+   },
+   {
     "bySide": {
      "asmodian": {
       "at": [
@@ -3770,48 +3870,6 @@ const PET_SOURCES = {
     "spawns": 12,
     "zones": [
      "String_STR_Subzone_AR4_SulfurTreeIsland_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 45,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600032,
-    "npc": "String_STR_M_PD_Draupnir_NagaElite_04_01_body",
-    "npcId": 2300405,
-    "region": "Draupnir",
-    "spawns": 8,
-    "zones": [
-     "String_STR_Subzone_Draupnir_Subzone_1_body",
-     "String_STR_Subzone_Draupnir_Subzone_3_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 45,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600031,
-    "npc": "String_STR_M_PD_Draupnir_NagaElite_04_01_body",
-    "npcId": 2310405,
-    "region": "Draupnir",
-    "spawns": 4,
-    "zones": [
-     "String_STR_Subzone_Draupnir_Subzone_1_body",
-     "String_STR_Subzone_Draupnir_Subzone_3_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 68,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600033,
-    "npc": "String_STR_M_PD_Draupnir_NagaElite_04_01_body",
-    "npcId": 2320405,
-    "region": "Draupnir",
-    "spawns": 8,
-    "zones": [
-     "String_STR_Subzone_Draupnir_Subzone_1_body",
-     "String_STR_Subzone_Draupnir_Subzone_3_body"
     ]
    }
   ],
@@ -4194,8 +4252,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMarsh_TeleportArtifact_003_desc",
      "teleport": 10,
      "to": [
-      -4631,
-      -106483
+      -4621,
+      -106488
      ]
     },
     "level": 14,
@@ -4220,8 +4278,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMidstream_TeleportArtifact_004_desc",
      "teleport": 13,
      "to": [
-      -18740,
-      -43632
+      -18745,
+      -43627
      ]
     },
     "level": 18,
@@ -4591,8 +4649,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMidstream_TeleportArtifact_001_desc",
      "teleport": 14,
      "to": [
-      -41963,
-      -15773
+      -41959,
+      -15775
      ]
     },
     "level": 18,
@@ -4964,7 +5022,8 @@ const PET_SOURCES = {
    }
   ],
   "drops": [],
-  "title": "String_STR_ITEM_VEHICLESOUL_URSUSSELITE_01_A_01_B_body"
+  "title": "String_STR_ITEM_VEHICLESOUL_URSUSSELITE_01_A_01_B_body",
+  "unreleased": true
  },
  "1044": {
   "chests": [
@@ -5027,8 +5086,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMarsh_TeleportArtifact_002_desc",
      "teleport": 9,
      "to": [
-      -22695,
-      -69567
+      -22694,
+      -69568
      ]
     },
     "level": 14,
@@ -5054,8 +5113,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMidstream_TeleportArtifact_001_desc",
      "teleport": 14,
      "to": [
-      -41963,
-      -15773
+      -41959,
+      -15775
      ]
     },
     "level": 18,
@@ -5329,12 +5388,12 @@ const PET_SOURCES = {
       -12639,
       -89313
      ],
-     "m": 189,
+     "m": 190,
      "name": "EnvObjData_E_L1_EllunRiverMarsh_TeleportArtifact_003_desc",
      "teleport": 10,
      "to": [
-      -4631,
-      -106483
+      -4621,
+      -106488
      ]
     },
     "level": 13,
@@ -5477,8 +5536,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_AlamiaHighland_TeleportArtifact_003_desc",
      "teleport": 42,
      "to": [
-      162352,
-      42206
+      162356,
+      42207
      ]
     },
     "level": 36,
@@ -5779,8 +5838,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMidstream_TeleportArtifact_001_desc",
      "teleport": 14,
      "to": [
-      -41963,
-      -15773
+      -41959,
+      -15775
      ]
     },
     "level": 18,
@@ -6085,6 +6144,34 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600122,
+    "npc": "String_STR_M_PD_CradleNihility_BeritraC_06_001_body",
+    "npcId": 2311310,
+    "region": "Cradle of Nihility",
+    "spawns": 10,
+    "zones": [
+     "String_STR_Map_CradleNihility_5_body",
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 78,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600123,
+    "npc": "String_STR_M_PD_CradleNihility_BeritraC_06_001_body",
+    "npcId": 2321310,
+    "region": "Cradle of Nihility",
+    "spawns": 10,
+    "zones": [
+     "String_STR_Map_CradleNihility_5_body",
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       -165918,
@@ -6243,7 +6330,7 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "level": 74,
+    "level": 72,
     "map": "String_STR_Map_Fire_Temple_body",
     "mapId": 600023,
     "npc": "String_STR_M_PD_Fire_Temple_AshGuard_01_body",
@@ -6358,8 +6445,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMarsh_TeleportArtifact_003_desc",
      "teleport": 10,
      "to": [
-      -4631,
-      -106483
+      -4621,
+      -106488
      ]
     },
     "level": 14,
@@ -6520,6 +6607,54 @@ const PET_SOURCES = {
   "drops": [
    {
     "chance": "100%",
+    "level": 73,
+    "map": "String_STR_Map_SunkenTemple_body",
+    "mapId": 610011,
+    "npc": "String_STR_M_PD_SunkenTemple_Slime_01_body",
+    "npcId": 2300003,
+    "region": "Submerged Life Temple",
+    "spawns": 40,
+    "zones": [
+     "String_STR_Map_SunkenTemple_1_body",
+     "String_STR_Map_SunkenTemple_4_body",
+     "String_STR_Map_SunkenTemple_2_body",
+     "String_STR_Map_SunkenTemple_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 76,
+    "map": "String_STR_Map_SunkenTemple_body",
+    "mapId": 610012,
+    "npc": "String_STR_M_PD_SunkenTemple_Slime_01_body",
+    "npcId": 2300018,
+    "region": "Submerged Life Temple",
+    "spawns": 40,
+    "zones": [
+     "String_STR_Map_SunkenTemple_1_body",
+     "String_STR_Map_SunkenTemple_4_body",
+     "String_STR_Map_SunkenTemple_2_body",
+     "String_STR_Map_SunkenTemple_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 79,
+    "map": "String_STR_Map_SunkenTemple_body",
+    "mapId": 610013,
+    "npc": "String_STR_M_PD_SunkenTemple_Slime_01_body",
+    "npcId": 2300033,
+    "region": "Submerged Life Temple",
+    "spawns": 40,
+    "zones": [
+     "String_STR_Map_SunkenTemple_1_body",
+     "String_STR_Map_SunkenTemple_4_body",
+     "String_STR_Map_SunkenTemple_2_body",
+     "String_STR_Map_SunkenTemple_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       21410,
@@ -6569,8 +6704,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMarsh_TeleportArtifact_002_desc",
      "teleport": 9,
      "to": [
-      -22695,
-      -69567
+      -22694,
+      -69568
      ]
     },
     "level": 13,
@@ -7126,6 +7261,48 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
+    "level": 78,
+    "map": "String_STR_Map_DeadDramataNest_body",
+    "mapId": 610044,
+    "npc": "String_STR_M_PD_Papis_01_body",
+    "npcId": 2300156,
+    "region": "Dying Dramata's Nest",
+    "spawns": 12,
+    "zones": [
+     "String_STR_Subzone_DeadDramataNest_4_body",
+     "String_STR_Subzone_DeadDramataNest_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_DeadDramataNest_body",
+    "mapId": 600041,
+    "npc": "String_STR_M_PD_Papis_01_body",
+    "npcId": 2300510,
+    "region": "Dying Dramata's Nest",
+    "spawns": 11,
+    "zones": [
+     "String_STR_Subzone_DeadDramataNest_4_body",
+     "String_STR_Subzone_DeadDramataNest_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_DeadDramataNest_body",
+    "mapId": 600042,
+    "npc": "String_STR_M_PD_Papis_01_body",
+    "npcId": 2310510,
+    "region": "Dying Dramata's Nest",
+    "spawns": 12,
+    "zones": [
+     "String_STR_Subzone_DeadDramataNest_4_body",
+     "String_STR_Subzone_DeadDramataNest_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       175418,
@@ -7283,8 +7460,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_AlamiaHighland_TeleportArtifact_003_desc",
      "teleport": 42,
      "to": [
-      162352,
-      42206
+      162356,
+      42207
      ]
     },
     "level": 36,
@@ -8004,7 +8181,7 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "level": 70,
+    "level": 68,
     "map": "String_STR_Map_Krao_Cave_body",
     "mapId": 600004,
     "npc": "String_STR_M_L1_I2_KraoElite_03_body",
@@ -8081,7 +8258,49 @@ const PET_SOURCES = {
     "name": "String_STR_ITEM_BOX_VEHICLESOUL_A_06_B_body"
    }
   ],
-  "drops": [],
+  "drops": [
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600121,
+    "npc": "String_STR_M_PD_CradleNihility_BeritraD_04_001_body",
+    "npcId": 2301309,
+    "region": "Cradle of Nihility",
+    "spawns": 7,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600122,
+    "npc": "String_STR_M_PD_CradleNihility_BeritraD_04_001_body",
+    "npcId": 2311309,
+    "region": "Cradle of Nihility",
+    "spawns": 6,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body",
+     "String_STR_Map_CradleNihility_5_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 78,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600123,
+    "npc": "String_STR_M_PD_CradleNihility_BeritraD_04_001_body",
+    "npcId": 2321309,
+    "region": "Cradle of Nihility",
+    "spawns": 6,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body",
+     "String_STR_Map_CradleNihility_5_body"
+    ]
+   }
+  ],
   "title": "String_STR_ITEM_VEHICLESOUL_BERITRAD_04_A_01_B_body"
  },
  "1081": {
@@ -8600,8 +8819,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_AlamiaHighland_TeleportArtifact_003_desc",
      "teleport": 42,
      "to": [
-      162352,
-      42206
+      162356,
+      42207
      ]
     },
     "level": 36,
@@ -8740,37 +8959,11 @@ const PET_SOURCES = {
   "drops": [
    {
     "chance": "100%",
-    "level": 56,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600063,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_04_body",
-    "npcId": 2330704,
-    "region": "Shattered Arkanis",
-    "spawns": 9,
-    "zones": [
-     "String_STR_Map_Arkanis_2_body"
-    ]
-   },
-   {
-    "chance": "100%",
     "level": 60,
     "map": "String_STR_Map_Arkanis_body",
     "mapId": 600065,
     "npc": "String_STR_M_PD_Arkanis_WaterEle_04_body",
     "npcId": 2350704,
-    "region": "Shattered Arkanis",
-    "spawns": 9,
-    "zones": [
-     "String_STR_Map_Arkanis_2_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 64,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600068,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_04_body",
-    "npcId": 2353704,
     "region": "Shattered Arkanis",
     "spawns": 9,
     "zones": [
@@ -8832,7 +9025,7 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "level": 74,
+    "level": 72,
     "map": "String_STR_Map_Fire_Temple_body",
     "mapId": 600023,
     "npc": "String_STR_M_PD_Fire_Temple_FireGuard_01_body",
@@ -8977,7 +9170,7 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "level": 70,
+    "level": 68,
     "map": "String_STR_Map_Draupnir_body",
     "mapId": 600033,
     "npc": "String_STR_M_PD_Draupnir_NagaElite_01_body",
@@ -9214,6 +9407,48 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
+    "level": 63,
+    "map": "String_STR_Map_Fire_Temple_body",
+    "mapId": 600022,
+    "npc": "String_STR_M_PD_Fire_Temple_FireEle_03_body",
+    "npcId": 2300307,
+    "region": "Fire Temple",
+    "spawns": 32,
+    "zones": [
+     "String_STR_Subzone_Fire_Temple_Cave2_body",
+     "String_STR_Subzone_Fire_Temple_Temple_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 37,
+    "map": "String_STR_Map_Fire_Temple_body",
+    "mapId": 600021,
+    "npc": "String_STR_M_PD_Fire_Temple_FireEle_03_body",
+    "npcId": 2310307,
+    "region": "Fire Temple",
+    "spawns": 7,
+    "zones": [
+     "String_STR_Subzone_Fire_Temple_Temple_body",
+     "String_STR_Subzone_Fire_Temple_Cave2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_Fire_Temple_body",
+    "mapId": 600023,
+    "npc": "String_STR_M_PD_Fire_Temple_FireEle_03_body",
+    "npcId": 2320307,
+    "region": "Fire Temple",
+    "spawns": 32,
+    "zones": [
+     "String_STR_Subzone_Fire_Temple_Cave2_body",
+     "String_STR_Subzone_Fire_Temple_Temple_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       93186,
@@ -9288,48 +9523,6 @@ const PET_SOURCES = {
     "spawns": 4,
     "zones": [
      "String_STR_Subzone_IslandofImmortality_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 63,
-    "map": "String_STR_Map_Fire_Temple_body",
-    "mapId": 600022,
-    "npc": "String_STR_M_PD_Fire_Temple_FireEle_03_body",
-    "npcId": 2300307,
-    "region": "Fire Temple",
-    "spawns": 32,
-    "zones": [
-     "String_STR_Subzone_Fire_Temple_Cave2_body",
-     "String_STR_Subzone_Fire_Temple_Temple_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 37,
-    "map": "String_STR_Map_Fire_Temple_body",
-    "mapId": 600021,
-    "npc": "String_STR_M_PD_Fire_Temple_FireEle_03_body",
-    "npcId": 2310307,
-    "region": "Fire Temple",
-    "spawns": 7,
-    "zones": [
-     "String_STR_Subzone_Fire_Temple_Temple_body",
-     "String_STR_Subzone_Fire_Temple_Cave2_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 72,
-    "map": "String_STR_Map_Fire_Temple_body",
-    "mapId": 600023,
-    "npc": "String_STR_M_PD_Fire_Temple_FireEle_03_body",
-    "npcId": 2320307,
-    "region": "Fire Temple",
-    "spawns": 32,
-    "zones": [
-     "String_STR_Subzone_Fire_Temple_Cave2_body",
-     "String_STR_Subzone_Fire_Temple_Temple_body"
     ]
    }
   ],
@@ -9580,8 +9773,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_VerteronFotress_TeleportArtifact_001_desc",
      "teleport": 19,
      "to": [
-      -9160,
-      -675
+      -9166,
+      -672
      ]
     },
     "level": 19,
@@ -9606,8 +9799,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_VerteronFotress_TeleportArtifact_001_desc",
      "teleport": 19,
      "to": [
-      -9160,
-      -675
+      -9166,
+      -672
      ]
     },
     "level": 20,
@@ -11063,32 +11256,6 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "kibelisk": {
-     "at": [
-      -38368,
-      17065
-     ],
-     "m": 120,
-     "name": "EnvObjData_E_D1_TeleportArtifact_004_desc",
-     "teleport": 22,
-     "to": [
-      -40945,
-      28835
-     ]
-    },
-    "level": 21,
-    "map": "String_STR_Map_World_D_A_body",
-    "mapId": 1110,
-    "npc": "String_STR_M_D1_MF_OdSpider_02_body",
-    "npcId": 2400230,
-    "region": "Altgard",
-    "spawns": 48,
-    "zones": [
-     "String_STR_Subzone_MoslanForest_body"
-    ]
-   },
-   {
-    "chance": "100%",
     "level": 63,
     "map": "String_STR_Map_Fire_Temple_body",
     "mapId": 600022,
@@ -11127,6 +11294,32 @@ const PET_SOURCES = {
     "zones": [
      "String_STR_Subzone_Fire_Temple_Cave2_body",
      "String_STR_Subzone_Fire_Temple_Cave1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "kibelisk": {
+     "at": [
+      -38368,
+      17065
+     ],
+     "m": 120,
+     "name": "EnvObjData_E_D1_TeleportArtifact_004_desc",
+     "teleport": 22,
+     "to": [
+      -40945,
+      28835
+     ]
+    },
+    "level": 21,
+    "map": "String_STR_Map_World_D_A_body",
+    "mapId": 1110,
+    "npc": "String_STR_M_D1_MF_OdSpider_02_body",
+    "npcId": 2400230,
+    "region": "Altgard",
+    "spawns": 48,
+    "zones": [
+     "String_STR_Subzone_MoslanForest_body"
     ]
    }
   ],
@@ -11666,6 +11859,48 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
+    "level": 54,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600072,
+    "npc": "String_STR_M_PD_BakronIsland_Bee_01_002_body",
+    "npcId": 2300816,
+    "region": "Vakron Sky Island",
+    "spawns": 35,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_1_body",
+     "String_STR_Subzone_BakronIsland_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 54,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600071,
+    "npc": "String_STR_M_PD_BakronIsland_Bee_01_002_body",
+    "npcId": 2310816,
+    "region": "Vakron Sky Island",
+    "spawns": 28,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_1_body",
+     "String_STR_Subzone_BakronIsland_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 70,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600073,
+    "npc": "String_STR_M_PD_BakronIsland_Bee_01_002_body",
+    "npcId": 2320816,
+    "region": "Vakron Sky Island",
+    "spawns": 35,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_1_body",
+     "String_STR_Subzone_BakronIsland_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       -166212,
@@ -11719,48 +11954,6 @@ const PET_SOURCES = {
     "zones": [
      "String_STR_Subzone_UnnamedCemetery_body",
      "String_STR_Subzone_SilenceHill_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 54,
-    "map": "String_STR_Map_BakronIsland_body",
-    "mapId": 600072,
-    "npc": "String_STR_M_PD_BakronIsland_Bee_01_002_body",
-    "npcId": 2300816,
-    "region": "Vakron Sky Island",
-    "spawns": 35,
-    "zones": [
-     "String_STR_Subzone_BakronIsland_1_body",
-     "String_STR_Subzone_BakronIsland_2_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 54,
-    "map": "String_STR_Map_BakronIsland_body",
-    "mapId": 600071,
-    "npc": "String_STR_M_PD_BakronIsland_Bee_01_002_body",
-    "npcId": 2310816,
-    "region": "Vakron Sky Island",
-    "spawns": 28,
-    "zones": [
-     "String_STR_Subzone_BakronIsland_1_body",
-     "String_STR_Subzone_BakronIsland_2_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 70,
-    "map": "String_STR_Map_BakronIsland_body",
-    "mapId": 600073,
-    "npc": "String_STR_M_PD_BakronIsland_Bee_01_002_body",
-    "npcId": 2320816,
-    "region": "Vakron Sky Island",
-    "spawns": 35,
-    "zones": [
-     "String_STR_Subzone_BakronIsland_1_body",
-     "String_STR_Subzone_BakronIsland_2_body"
     ]
    }
   ],
@@ -11934,8 +12127,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMidstream_TeleportArtifact_001_desc",
      "teleport": 14,
      "to": [
-      -41963,
-      -15773
+      -41959,
+      -15775
      ]
     },
     "level": 18,
@@ -12598,8 +12791,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMidstream_TeleportArtifact_004_desc",
      "teleport": 13,
      "to": [
-      -18740,
-      -43632
+      -18745,
+      -43627
      ]
     },
     "level": 18,
@@ -12708,6 +12901,45 @@ const PET_SOURCES = {
   "drops": [
    {
     "chance": "100%",
+    "level": 54,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600072,
+    "npc": "String_STR_M_PD_BakronIsland_EarthEleOd_01_body",
+    "npcId": 2300807,
+    "region": "Vakron Sky Island",
+    "spawns": 1,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 54,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600071,
+    "npc": "String_STR_M_PD_BakronIsland_EarthEleOd_01_body",
+    "npcId": 2310807,
+    "region": "Vakron Sky Island",
+    "spawns": 1,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 70,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600073,
+    "npc": "String_STR_M_PD_BakronIsland_EarthEleOd_01_body",
+    "npcId": 2320807,
+    "region": "Vakron Sky Island",
+    "spawns": 1,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       223687,
@@ -12730,32 +12962,6 @@ const PET_SOURCES = {
     "spawns": 10,
     "zones": [
      "String_STR_IslandOfSpirit_Subzone_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 54,
-    "map": "String_STR_Map_BakronIsland_body",
-    "mapId": 600072,
-    "npc": "String_STR_M_PD_BakronIsland_EarthEleOd_01_body",
-    "npcId": 2300807,
-    "region": "Vakron Sky Island",
-    "spawns": 1,
-    "zones": [
-     "String_STR_Subzone_BakronIsland_2_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 70,
-    "map": "String_STR_Map_BakronIsland_body",
-    "mapId": 600073,
-    "npc": "String_STR_M_PD_BakronIsland_EarthEleOd_01_body",
-    "npcId": 2320807,
-    "region": "Vakron Sky Island",
-    "spawns": 1,
-    "zones": [
-     "String_STR_Subzone_BakronIsland_2_body"
     ]
    }
   ],
@@ -12960,6 +13166,47 @@ const PET_SOURCES = {
   "drops": [
    {
     "chance": "100%",
+    "level": 54,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600072,
+    "npc": "String_STR_M_PD_BakronIsland_Coradon_01_V01_body",
+    "npcId": 2300808,
+    "region": "Vakron Sky Island",
+    "spawns": 12,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 54,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600071,
+    "npc": "String_STR_M_PD_BakronIsland_Coradon_01_V01_body",
+    "npcId": 2310808,
+    "region": "Vakron Sky Island",
+    "spawns": 10,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_1_body",
+     "String_STR_Subzone_BakronIsland_2_body",
+     "String_STR_Subzone_BakronIsland_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 70,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600073,
+    "npc": "String_STR_M_PD_BakronIsland_Coradon_01_V01_body",
+    "npcId": 2320808,
+    "region": "Vakron Sky Island",
+    "spawns": 12,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       144542,
@@ -13036,47 +13283,6 @@ const PET_SOURCES = {
     "spawns": 16,
     "zones": [
      "String_STR_Subzone_WingsofSielArchipelago_B_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 54,
-    "map": "String_STR_Map_BakronIsland_body",
-    "mapId": 600072,
-    "npc": "String_STR_M_PD_BakronIsland_Coradon_01_V01_body",
-    "npcId": 2300808,
-    "region": "Vakron Sky Island",
-    "spawns": 12,
-    "zones": [
-     "String_STR_Subzone_BakronIsland_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 54,
-    "map": "String_STR_Map_BakronIsland_body",
-    "mapId": 600071,
-    "npc": "String_STR_M_PD_BakronIsland_Coradon_01_V01_body",
-    "npcId": 2310808,
-    "region": "Vakron Sky Island",
-    "spawns": 10,
-    "zones": [
-     "String_STR_Subzone_BakronIsland_1_body",
-     "String_STR_Subzone_BakronIsland_2_body",
-     "String_STR_Subzone_BakronIsland_3_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 70,
-    "map": "String_STR_Map_BakronIsland_body",
-    "mapId": 600073,
-    "npc": "String_STR_M_PD_BakronIsland_Coradon_01_V01_body",
-    "npcId": 2320808,
-    "region": "Vakron Sky Island",
-    "spawns": 12,
-    "zones": [
-     "String_STR_Subzone_BakronIsland_1_body"
     ]
    }
   ],
@@ -13183,6 +13389,45 @@ const PET_SOURCES = {
     "spawns": 21,
     "zones": [
      "String_STR_IslandofCrimson_Subzone_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600121,
+    "npc": "String_STR_M_PD_CradleNihility_Rafflesia_01_CV01_001_body",
+    "npcId": 2301321,
+    "region": "Cradle of Nihility",
+    "spawns": 21,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600122,
+    "npc": "String_STR_M_PD_CradleNihility_Rafflesia_01_CV01_001_body",
+    "npcId": 2311321,
+    "region": "Cradle of Nihility",
+    "spawns": 16,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 78,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600123,
+    "npc": "String_STR_M_PD_CradleNihility_Rafflesia_01_CV01_001_body",
+    "npcId": 2321321,
+    "region": "Cradle of Nihility",
+    "spawns": 16,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
     ]
    },
    {
@@ -13472,8 +13717,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMarsh_TeleportArtifact_003_desc",
      "teleport": 10,
      "to": [
-      -4631,
-      -106483
+      -4621,
+      -106488
      ]
     },
     "level": 14,
@@ -13756,6 +14001,48 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
+    "level": 78,
+    "map": "String_STR_Map_DeadDramataNest_body",
+    "mapId": 610044,
+    "npc": "String_STR_M_D1_SW_Dratona_01_01_body",
+    "npcId": 2300146,
+    "region": "Dying Dramata's Nest",
+    "spawns": 15,
+    "zones": [
+     "String_STR_Subzone_DeadDramataNest_3_body",
+     "String_STR_Subzone_DeadDramataNest_4_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_DeadDramataNest_body",
+    "mapId": 600041,
+    "npc": "String_STR_M_D1_SW_Dratona_01_01_body",
+    "npcId": 2300500,
+    "region": "Dying Dramata's Nest",
+    "spawns": 5,
+    "zones": [
+     "String_STR_Subzone_DeadDramataNest_3_body",
+     "String_STR_Subzone_DeadDramataNest_4_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_DeadDramataNest_body",
+    "mapId": 600042,
+    "npc": "String_STR_M_D1_SW_Dratona_01_01_body",
+    "npcId": 2310500,
+    "region": "Dying Dramata's Nest",
+    "spawns": 15,
+    "zones": [
+     "String_STR_Subzone_DeadDramataNest_3_body",
+     "String_STR_Subzone_DeadDramataNest_4_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       -165831,
@@ -14034,6 +14321,7 @@ const PET_SOURCES = {
       ]
      }
     },
+    "chance": "100%",
     "kibelisk": {
      "at": [
       2798,
@@ -14096,6 +14384,32 @@ const PET_SOURCES = {
     "spawns": 5,
     "zones": [
      "String_STR_Subzone_GardenofMiraju_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 60,
+    "map": "String_STR_Map_Arkanis_body",
+    "mapId": 600065,
+    "npc": "String_STR_M_PD_Arkanis_WaterEle_03_001_body",
+    "npcId": 2350703,
+    "region": "Shattered Arkanis",
+    "spawns": 19,
+    "zones": [
+     "String_STR_Map_Arkanis_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 68,
+    "map": "String_STR_Map_Arkanis_body",
+    "mapId": 610062,
+    "npc": "String_STR_M_PD_Arkanis_WaterEle_03_001_body",
+    "npcId": 2356703,
+    "region": "Shattered Arkanis",
+    "spawns": 23,
+    "zones": [
+     "String_STR_Map_Arkanis_1_body"
     ]
    },
    {
@@ -14174,58 +14488,6 @@ const PET_SOURCES = {
     "spawns": 7,
     "zones": [
      "String_STR_Subzone_IslandofImmortality_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 56,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600063,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_03_001_body",
-    "npcId": 2330703,
-    "region": "Shattered Arkanis",
-    "spawns": 18,
-    "zones": [
-     "String_STR_Map_Arkanis_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 60,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600065,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_03_001_body",
-    "npcId": 2350703,
-    "region": "Shattered Arkanis",
-    "spawns": 19,
-    "zones": [
-     "String_STR_Map_Arkanis_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 64,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600068,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_03_001_body",
-    "npcId": 2353703,
-    "region": "Shattered Arkanis",
-    "spawns": 23,
-    "zones": [
-     "String_STR_Map_Arkanis_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 68,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 610062,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_03_001_body",
-    "npcId": 2356703,
-    "region": "Shattered Arkanis",
-    "spawns": 23,
-    "zones": [
-     "String_STR_Map_Arkanis_1_body"
     ]
    }
   ],
@@ -14389,6 +14651,86 @@ const PET_SOURCES = {
   "drops": [
    {
     "chance": "100%",
+    "level": 45,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600032,
+    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_02_body",
+    "npcId": 2300422,
+    "region": "Draupnir",
+    "spawns": 29,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_1_body",
+     "String_STR_Subzone_Draupnir_Subzone_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600121,
+    "npc": "String_STR_M_PD_CradleNihility_AbyssSwarm_02_001_body",
+    "npcId": 2301304,
+    "region": "Cradle of Nihility",
+    "spawns": 11,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 45,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600031,
+    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_02_body",
+    "npcId": 2310422,
+    "region": "Draupnir",
+    "spawns": 6,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600122,
+    "npc": "String_STR_M_PD_CradleNihility_AbyssSwarm_02_001_body",
+    "npcId": 2311304,
+    "region": "Cradle of Nihility",
+    "spawns": 13,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 68,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600033,
+    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_02_body",
+    "npcId": 2320422,
+    "region": "Draupnir",
+    "spawns": 29,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_1_body",
+     "String_STR_Subzone_Draupnir_Subzone_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 78,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600123,
+    "npc": "String_STR_M_PD_CradleNihility_AbyssSwarm_02_001_body",
+    "npcId": 2321304,
+    "region": "Cradle of Nihility",
+    "spawns": 13,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       144541,
@@ -14411,47 +14753,6 @@ const PET_SOURCES = {
     "spawns": 11,
     "zones": [
      "String_STR_Subzone_FafniteDeposit_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 45,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600032,
-    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_02_body",
-    "npcId": 2300422,
-    "region": "Draupnir",
-    "spawns": 29,
-    "zones": [
-     "String_STR_Subzone_Draupnir_Subzone_1_body",
-     "String_STR_Subzone_Draupnir_Subzone_3_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 45,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600031,
-    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_02_body",
-    "npcId": 2310422,
-    "region": "Draupnir",
-    "spawns": 6,
-    "zones": [
-     "String_STR_Subzone_Draupnir_Subzone_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 68,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600033,
-    "npc": "String_STR_M_PD_Draupnir_AbyssSwarm_02_body",
-    "npcId": 2320422,
-    "region": "Draupnir",
-    "spawns": 29,
-    "zones": [
-     "String_STR_Subzone_Draupnir_Subzone_1_body",
-     "String_STR_Subzone_Draupnir_Subzone_3_body"
     ]
    }
   ],
@@ -14786,32 +15087,6 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "kibelisk": {
-     "at": [
-      -197447,
-      232594
-     ],
-     "m": 1556,
-     "name": "EnvObjData_E_D1_TeleportArtifact_006_desc",
-     "teleport": 15,
-     "to": [
-      -211694,
-      77640
-     ]
-    },
-    "level": 51,
-    "map": "String_STR_Map_World_D_A_body",
-    "mapId": 1110,
-    "npc": "String_STR_M_D1_IoI_EarthEle_02_001_body",
-    "npcId": 2400823,
-    "region": "Altgard",
-    "spawns": 7,
-    "zones": [
-     "String_STR_Subzone_IslandofImmortality_body"
-    ]
-   },
-   {
-    "chance": "100%",
     "level": 54,
     "map": "String_STR_Map_BakronIsland_body",
     "mapId": 600072,
@@ -14850,6 +15125,32 @@ const PET_SOURCES = {
     "zones": [
      "String_STR_Subzone_BakronIsland_1_body",
      "String_STR_Subzone_BakronIsland_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "kibelisk": {
+     "at": [
+      -197447,
+      232594
+     ],
+     "m": 1556,
+     "name": "EnvObjData_E_D1_TeleportArtifact_006_desc",
+     "teleport": 15,
+     "to": [
+      -211694,
+      77640
+     ]
+    },
+    "level": 51,
+    "map": "String_STR_Map_World_D_A_body",
+    "mapId": 1110,
+    "npc": "String_STR_M_D1_IoI_EarthEle_02_001_body",
+    "npcId": 2400823,
+    "region": "Altgard",
+    "spawns": 7,
+    "zones": [
+     "String_STR_Subzone_IslandofImmortality_body"
     ]
    }
   ],
@@ -14890,6 +15191,48 @@ const PET_SOURCES = {
     "spawns": 5,
     "zones": [
      "String_STR_Subzone_GardenofMiraju_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 54,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600072,
+    "npc": "String_STR_M_PD_BakronIsland_EarthEle_03_body",
+    "npcId": 2300803,
+    "region": "Vakron Sky Island",
+    "spawns": 71,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_2_body",
+     "String_STR_Subzone_BakronIsland_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 54,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600071,
+    "npc": "String_STR_M_PD_BakronIsland_EarthEle_03_body",
+    "npcId": 2310803,
+    "region": "Vakron Sky Island",
+    "spawns": 47,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_2_body",
+     "String_STR_Subzone_BakronIsland_3_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 70,
+    "map": "String_STR_Map_BakronIsland_body",
+    "mapId": 600073,
+    "npc": "String_STR_M_PD_BakronIsland_EarthEle_03_body",
+    "npcId": 2320803,
+    "region": "Vakron Sky Island",
+    "spawns": 71,
+    "zones": [
+     "String_STR_Subzone_BakronIsland_2_body",
+     "String_STR_Subzone_BakronIsland_3_body"
     ]
    },
    {
@@ -14942,48 +15285,6 @@ const PET_SOURCES = {
     "spawns": 6,
     "zones": [
      "String_STR_Subzone_IslandofImmortality_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 54,
-    "map": "String_STR_Map_BakronIsland_body",
-    "mapId": 600072,
-    "npc": "String_STR_M_PD_BakronIsland_EarthEle_03_body",
-    "npcId": 2300803,
-    "region": "Vakron Sky Island",
-    "spawns": 71,
-    "zones": [
-     "String_STR_Subzone_BakronIsland_2_body",
-     "String_STR_Subzone_BakronIsland_3_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 54,
-    "map": "String_STR_Map_BakronIsland_body",
-    "mapId": 600071,
-    "npc": "String_STR_M_PD_BakronIsland_EarthEle_03_body",
-    "npcId": 2310803,
-    "region": "Vakron Sky Island",
-    "spawns": 47,
-    "zones": [
-     "String_STR_Subzone_BakronIsland_2_body",
-     "String_STR_Subzone_BakronIsland_3_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 70,
-    "map": "String_STR_Map_BakronIsland_body",
-    "mapId": 600073,
-    "npc": "String_STR_M_PD_BakronIsland_EarthEle_03_body",
-    "npcId": 2320803,
-    "region": "Vakron Sky Island",
-    "spawns": 71,
-    "zones": [
-     "String_STR_Subzone_BakronIsland_2_body",
-     "String_STR_Subzone_BakronIsland_3_body"
     ]
    }
   ],
@@ -15107,19 +15408,6 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "level": 56,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600063,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_01_001_body",
-    "npcId": 2330701,
-    "region": "Shattered Arkanis",
-    "spawns": 21,
-    "zones": [
-     "String_STR_Map_Arkanis_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
     "level": 60,
     "map": "String_STR_Map_Arkanis_body",
     "mapId": 600065,
@@ -15127,19 +15415,6 @@ const PET_SOURCES = {
     "npcId": 2350701,
     "region": "Shattered Arkanis",
     "spawns": 22,
-    "zones": [
-     "String_STR_Map_Arkanis_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 64,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600068,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_01_001_body",
-    "npcId": 2353701,
-    "region": "Shattered Arkanis",
-    "spawns": 24,
     "zones": [
      "String_STR_Map_Arkanis_1_body"
     ]
@@ -15225,6 +15500,34 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
+    "level": 60,
+    "map": "String_STR_Map_Arkanis_body",
+    "mapId": 600065,
+    "npc": "String_STR_M_PD_Arkanis_WaterEle_02_001_body",
+    "npcId": 2350702,
+    "region": "Shattered Arkanis",
+    "spawns": 16,
+    "zones": [
+     "String_STR_Map_Arkanis_2_body",
+     "String_STR_Map_Arkanis_4_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 68,
+    "map": "String_STR_Map_Arkanis_body",
+    "mapId": 610062,
+    "npc": "String_STR_M_PD_Arkanis_WaterEle_02_001_body",
+    "npcId": 2356702,
+    "region": "Shattered Arkanis",
+    "spawns": 16,
+    "zones": [
+     "String_STR_Map_Arkanis_2_body",
+     "String_STR_Map_Arkanis_4_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       228609,
@@ -15273,62 +15576,6 @@ const PET_SOURCES = {
     "spawns": 11,
     "zones": [
      "String_STR_Subzone_IslandofImmortality_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 56,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600063,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_02_001_body",
-    "npcId": 2330702,
-    "region": "Shattered Arkanis",
-    "spawns": 16,
-    "zones": [
-     "String_STR_Map_Arkanis_2_body",
-     "String_STR_Map_Arkanis_4_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 60,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600065,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_02_001_body",
-    "npcId": 2350702,
-    "region": "Shattered Arkanis",
-    "spawns": 16,
-    "zones": [
-     "String_STR_Map_Arkanis_2_body",
-     "String_STR_Map_Arkanis_4_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 64,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600068,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_02_001_body",
-    "npcId": 2353702,
-    "region": "Shattered Arkanis",
-    "spawns": 16,
-    "zones": [
-     "String_STR_Map_Arkanis_2_body",
-     "String_STR_Map_Arkanis_4_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 68,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 610062,
-    "npc": "String_STR_M_PD_Arkanis_WaterEle_02_001_body",
-    "npcId": 2356702,
-    "region": "Shattered Arkanis",
-    "spawns": 16,
-    "zones": [
-     "String_STR_Map_Arkanis_2_body",
-     "String_STR_Map_Arkanis_4_body"
     ]
    }
   ],
@@ -15505,32 +15752,6 @@ const PET_SOURCES = {
   "drops": [
    {
     "chance": "100%",
-    "kibelisk": {
-     "at": [
-      102062,
-      146348
-     ],
-     "m": 145,
-     "name": "EnvObjData_E_D1_SecretRendezvousPoint_TeleportArtifact_001_desc",
-     "teleport": 56,
-     "to": [
-      87560,
-      145662
-     ]
-    },
-    "level": 41,
-    "map": "String_STR_Map_World_D_A_body",
-    "mapId": 1110,
-    "npc": "String_STR_M_D1_BCV_Duduka_01_body",
-    "npcId": 2400612,
-    "region": "Altgard",
-    "spawns": 75,
-    "zones": [
-     "String_STR_Subzone_BlackClawVillage_body"
-    ]
-   },
-   {
-    "chance": "100%",
     "level": 63,
     "map": "String_STR_Map_HornCave_body",
     "mapId": 600092,
@@ -15595,6 +15816,32 @@ const PET_SOURCES = {
      "String_STR_Subzone_HornCave_1_body",
      "String_STR_Subzone_HornCave_2_body"
     ]
+   },
+   {
+    "chance": "100%",
+    "kibelisk": {
+     "at": [
+      102062,
+      146348
+     ],
+     "m": 145,
+     "name": "EnvObjData_E_D1_SecretRendezvousPoint_TeleportArtifact_001_desc",
+     "teleport": 56,
+     "to": [
+      87560,
+      145662
+     ]
+    },
+    "level": 41,
+    "map": "String_STR_Map_World_D_A_body",
+    "mapId": 1110,
+    "npc": "String_STR_M_D1_BCV_Duduka_01_body",
+    "npcId": 2400612,
+    "region": "Altgard",
+    "spawns": 75,
+    "zones": [
+     "String_STR_Subzone_BlackClawVillage_body"
+    ]
    }
   ],
   "title": "String_STR_ITEM_VEHICLESOUL_DUDUKA_01_A_01_B_body"
@@ -15610,32 +15857,6 @@ const PET_SOURCES = {
    }
   ],
   "drops": [
-   {
-    "chance": "100%",
-    "kibelisk": {
-     "at": [
-      105510,
-      147281
-     ],
-     "m": 180,
-     "name": "EnvObjData_E_D1_SecretRendezvousPoint_TeleportArtifact_001_desc",
-     "teleport": 56,
-     "to": [
-      87560,
-      145662
-     ]
-    },
-    "level": 42,
-    "map": "String_STR_Map_World_D_A_body",
-    "mapId": 1110,
-    "npc": "String_STR_M_D1_EGC_MOB_Duduka_02_body",
-    "npcId": 2400613,
-    "region": "Altgard",
-    "spawns": 44,
-    "zones": [
-     "String_STR_Subzone_BlackClawVillage_body"
-    ]
-   },
    {
     "chance": "100%",
     "level": 63,
@@ -15702,6 +15923,32 @@ const PET_SOURCES = {
      "String_STR_Subzone_HornCave_1_body",
      "String_STR_Subzone_HornCave_2_body"
     ]
+   },
+   {
+    "chance": "100%",
+    "kibelisk": {
+     "at": [
+      105510,
+      147281
+     ],
+     "m": 180,
+     "name": "EnvObjData_E_D1_SecretRendezvousPoint_TeleportArtifact_001_desc",
+     "teleport": 56,
+     "to": [
+      87560,
+      145662
+     ]
+    },
+    "level": 42,
+    "map": "String_STR_Map_World_D_A_body",
+    "mapId": 1110,
+    "npc": "String_STR_M_D1_EGC_MOB_Duduka_02_body",
+    "npcId": 2400613,
+    "region": "Altgard",
+    "spawns": 44,
+    "zones": [
+     "String_STR_Subzone_BlackClawVillage_body"
+    ]
    }
   ],
   "title": "String_STR_ITEM_VEHICLESOUL_DUDUKA_02_A_01_B_body"
@@ -15741,6 +15988,45 @@ const PET_SOURCES = {
     "spawns": 41,
     "zones": [
      "String_STR_IslandofCrimson_Subzone_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600121,
+    "npc": "String_STR_M_PD_CradleNihility_DranaVar_03_001_body",
+    "npcId": 2301307,
+    "region": "Cradle of Nihility",
+    "spawns": 9,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600122,
+    "npc": "String_STR_M_PD_CradleNihility_DranaVar_03_001_body",
+    "npcId": 2311307,
+    "region": "Cradle of Nihility",
+    "spawns": 10,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 78,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600123,
+    "npc": "String_STR_M_PD_CradleNihility_DranaVar_03_001_body",
+    "npcId": 2321307,
+    "region": "Cradle of Nihility",
+    "spawns": 10,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
     ]
    },
    {
@@ -15823,6 +16109,19 @@ const PET_SOURCES = {
    }
   ],
   "drops": [
+   {
+    "chance": "100%",
+    "level": 70,
+    "map": "String_STR_Map_ErosionPurifier_body",
+    "mapId": 620011,
+    "npc": "String_STR_M_PD_ErosionPurifier_FafBlood_02_CV01_001_body",
+    "npcId": 2301203,
+    "region": "Corroded Decontamination Facility",
+    "spawns": 2,
+    "zones": [
+     "String_STR_Map_ErosionPurifier_2_body"
+    ]
+   },
    {
     "chance": "100%",
     "kibelisk": {
@@ -16065,6 +16364,7 @@ const PET_SOURCES = {
       ]
      }
     },
+    "chance": "100%",
     "kibelisk": {
      "at": [
       2347,
@@ -16166,8 +16466,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMidstream_TeleportArtifact_004_desc",
      "teleport": 13,
      "to": [
-      -18740,
-      -43632
+      -18745,
+      -43627
      ]
     },
     "level": 18,
@@ -16528,58 +16828,6 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "kibelisk": {
-     "at": [
-      244107,
-      -221103
-     ],
-     "m": 133,
-     "name": "EnvObjData_E_D1_IslandOfSpirit_TeleportArtifact_001_desc",
-     "teleport": 61,
-     "to": [
-      232197,
-      -215117
-     ]
-    },
-    "level": 48,
-    "map": "String_STR_Map_World_D_A_body",
-    "mapId": 1110,
-    "npc": "String_STR_M_D1_IOS_FireEle_01_01_body",
-    "npcId": 2400748,
-    "region": "Altgard",
-    "spawns": 14,
-    "zones": [
-     "String_STR_IslandOfSpirit_Subzone_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "kibelisk": {
-     "at": [
-      -194074,
-      228895
-     ],
-     "m": 1523,
-     "name": "EnvObjData_E_D1_TeleportArtifact_006_desc",
-     "teleport": 15,
-     "to": [
-      -211694,
-      77640
-     ]
-    },
-    "level": 51,
-    "map": "String_STR_Map_World_D_A_body",
-    "mapId": 1110,
-    "npc": "String_STR_M_D1_IoI_FireEle_02_001_body",
-    "npcId": 2400821,
-    "region": "Altgard",
-    "spawns": 11,
-    "zones": [
-     "String_STR_Subzone_IslandofImmortality_body"
-    ]
-   },
-   {
-    "chance": "100%",
     "level": 63,
     "map": "String_STR_Map_Fire_Temple_body",
     "mapId": 600022,
@@ -16631,6 +16879,58 @@ const PET_SOURCES = {
     "zones": [
      "String_STR_Subzone_Fire_Temple_Cave2_body",
      "String_STR_Subzone_Fire_Temple_Cave1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "kibelisk": {
+     "at": [
+      244107,
+      -221103
+     ],
+     "m": 133,
+     "name": "EnvObjData_E_D1_IslandOfSpirit_TeleportArtifact_001_desc",
+     "teleport": 61,
+     "to": [
+      232197,
+      -215117
+     ]
+    },
+    "level": 48,
+    "map": "String_STR_Map_World_D_A_body",
+    "mapId": 1110,
+    "npc": "String_STR_M_D1_IOS_FireEle_01_01_body",
+    "npcId": 2400748,
+    "region": "Altgard",
+    "spawns": 14,
+    "zones": [
+     "String_STR_IslandOfSpirit_Subzone_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "kibelisk": {
+     "at": [
+      -194074,
+      228895
+     ],
+     "m": 1523,
+     "name": "EnvObjData_E_D1_TeleportArtifact_006_desc",
+     "teleport": 15,
+     "to": [
+      -211694,
+      77640
+     ]
+    },
+    "level": 51,
+    "map": "String_STR_Map_World_D_A_body",
+    "mapId": 1110,
+    "npc": "String_STR_M_D1_IoI_FireEle_02_001_body",
+    "npcId": 2400821,
+    "region": "Altgard",
+    "spawns": 11,
+    "zones": [
+     "String_STR_Subzone_IslandofImmortality_body"
     ]
    }
   ],
@@ -16754,7 +17054,8 @@ const PET_SOURCES = {
    }
   ],
   "drops": [],
-  "title": "String_STR_ITEM_VEHICLESOUL_TOXFUNGUS_01_A_01_B_body"
+  "title": "String_STR_ITEM_VEHICLESOUL_TOXFUNGUS_01_A_01_B_body",
+  "unreleased": true
  },
  "1191": {
   "chests": [
@@ -16808,7 +17109,7 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "level": 74,
+    "level": 72,
     "map": "String_STR_Map_Fire_Temple_body",
     "mapId": 600023,
     "npc": "String_STR_M_PD_Fire_Temple_Rotan_01_body",
@@ -16958,6 +17259,7 @@ const PET_SOURCES = {
       ]
      }
     },
+    "chance": "100%",
     "kibelisk": {
      "at": [
       -53217,
@@ -17011,6 +17313,7 @@ const PET_SOURCES = {
       ]
      }
     },
+    "chance": "100%",
     "kibelisk": {
      "at": [
       -39841,
@@ -17064,6 +17367,7 @@ const PET_SOURCES = {
       ]
      }
     },
+    "chance": "100%",
     "kibelisk": {
      "at": [
       54000,
@@ -17117,6 +17421,7 @@ const PET_SOURCES = {
       ]
      }
     },
+    "chance": "100%",
     "kibelisk": {
      "at": [
       40624,
@@ -17170,6 +17475,7 @@ const PET_SOURCES = {
       ]
      }
     },
+    "chance": "100%",
     "kibelisk": {
      "at": [
       -42907,
@@ -17223,6 +17529,7 @@ const PET_SOURCES = {
       ]
      }
     },
+    "chance": "100%",
     "kibelisk": {
      "at": [
       -24168,
@@ -17276,6 +17583,7 @@ const PET_SOURCES = {
       ]
      }
     },
+    "chance": "100%",
     "kibelisk": {
      "at": [
       43641,
@@ -17329,6 +17637,7 @@ const PET_SOURCES = {
       ]
      }
     },
+    "chance": "100%",
     "kibelisk": {
      "at": [
       24902,
@@ -17369,32 +17678,6 @@ const PET_SOURCES = {
   "drops": [
    {
     "chance": "100%",
-    "kibelisk": {
-     "at": [
-      136611,
-      36181
-     ],
-     "m": 167,
-     "name": "EnvObjData_E_D1_SteelHammerCamp_TeleportArtifact_001_desc",
-     "teleport": 48,
-     "to": [
-      124592,
-      47767
-     ]
-    },
-    "level": 36,
-    "map": "String_STR_Map_World_D_A_body",
-    "mapId": 1110,
-    "npc": "String_STR_M_D1_FD_AddShulack_03_001_body",
-    "npcId": 2400455,
-    "region": "Altgard",
-    "spawns": 29,
-    "zones": [
-     "String_STR_Subzone_FafniteDeposit_body"
-    ]
-   },
-   {
-    "chance": "100%",
     "level": 63,
     "map": "String_STR_Map_HornCave_body",
     "mapId": 600092,
@@ -17431,6 +17714,32 @@ const PET_SOURCES = {
     "zones": [
      "String_STR_Subzone_HornCave_2_body"
     ]
+   },
+   {
+    "chance": "100%",
+    "kibelisk": {
+     "at": [
+      136611,
+      36181
+     ],
+     "m": 167,
+     "name": "EnvObjData_E_D1_SteelHammerCamp_TeleportArtifact_001_desc",
+     "teleport": 48,
+     "to": [
+      124592,
+      47767
+     ]
+    },
+    "level": 36,
+    "map": "String_STR_Map_World_D_A_body",
+    "mapId": 1110,
+    "npc": "String_STR_M_D1_FD_AddShulack_03_001_body",
+    "npcId": 2400455,
+    "region": "Altgard",
+    "spawns": 29,
+    "zones": [
+     "String_STR_Subzone_FafniteDeposit_body"
+    ]
    }
   ],
   "title": "String_STR_ITEM_VEHICLESOUL_ADDSHULACK_03_A_01_B_body"
@@ -17457,8 +17766,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_AlamiaHighland_TeleportArtifact_003_desc",
      "teleport": 42,
      "to": [
-      162352,
-      42206
+      162356,
+      42207
      ]
     },
     "level": 36,
@@ -17577,8 +17886,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_AlamiaHighland_TeleportArtifact_003_desc",
      "teleport": 42,
      "to": [
-      162352,
-      42206
+      162356,
+      42207
      ]
     },
     "level": 37,
@@ -17673,6 +17982,78 @@ const PET_SOURCES = {
   ],
   "drops": [
    {
+    "chance": "100%",
+    "level": 45,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600032,
+    "npc": "String_STR_M_PD_Draupnir_NagaElite_03_01_body",
+    "npcId": 2300404,
+    "region": "Draupnir",
+    "spawns": 3,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_3_body",
+     "String_STR_Subzone_Draupnir_Subzone_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 45,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600031,
+    "npc": "String_STR_M_PD_Draupnir_NagaElite_03_01_body",
+    "npcId": 2310404,
+    "region": "Draupnir",
+    "spawns": 3,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_3_body",
+     "String_STR_Subzone_Draupnir_Subzone_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 68,
+    "map": "String_STR_Map_Draupnir_body",
+    "mapId": 600033,
+    "npc": "String_STR_M_PD_Draupnir_NagaElite_03_01_body",
+    "npcId": 2320404,
+    "region": "Draupnir",
+    "spawns": 3,
+    "zones": [
+     "String_STR_Subzone_Draupnir_Subzone_3_body",
+     "String_STR_Subzone_Draupnir_Subzone_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 60,
+    "map": "String_STR_Map_Arkanis_body",
+    "mapId": 600065,
+    "npc": "String_STR_M_PD_Arkanis_NagaElite_03_001_body",
+    "npcId": 2350705,
+    "region": "Shattered Arkanis",
+    "spawns": 8,
+    "zones": [
+     "String_STR_Map_Arkanis_4_body",
+     "String_STR_Map_Arkanis_1_body",
+     "String_STR_Map_Arkanis_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 68,
+    "map": "String_STR_Map_Arkanis_body",
+    "mapId": 610062,
+    "npc": "String_STR_M_PD_Arkanis_NagaElite_03_001_body",
+    "npcId": 2356705,
+    "region": "Shattered Arkanis",
+    "spawns": 8,
+    "zones": [
+     "String_STR_Map_Arkanis_4_body",
+     "String_STR_Map_Arkanis_1_body",
+     "String_STR_Map_Arkanis_2_body"
+    ]
+   },
+   {
     "bySide": {
      "asmodian": {
       "at": [
@@ -17724,94 +18105,6 @@ const PET_SOURCES = {
     "spawns": 7,
     "zones": [
      "String_STR_Subzone_SulfurTreeIsland_B_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 45,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600032,
-    "npc": "String_STR_M_PD_Draupnir_NagaElite_03_01_body",
-    "npcId": 2300404,
-    "region": "Draupnir",
-    "spawns": 3,
-    "zones": [
-     "String_STR_Subzone_Draupnir_Subzone_3_body",
-     "String_STR_Subzone_Draupnir_Subzone_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 68,
-    "map": "String_STR_Map_Draupnir_body",
-    "mapId": 600033,
-    "npc": "String_STR_M_PD_Draupnir_NagaElite_03_01_body",
-    "npcId": 2320404,
-    "region": "Draupnir",
-    "spawns": 3,
-    "zones": [
-     "String_STR_Subzone_Draupnir_Subzone_3_body",
-     "String_STR_Subzone_Draupnir_Subzone_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 56,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600063,
-    "npc": "String_STR_M_PD_Arkanis_NagaElite_03_001_body",
-    "npcId": 2330705,
-    "region": "Shattered Arkanis",
-    "spawns": 8,
-    "zones": [
-     "String_STR_Map_Arkanis_4_body",
-     "String_STR_Map_Arkanis_1_body",
-     "String_STR_Map_Arkanis_2_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 60,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600065,
-    "npc": "String_STR_M_PD_Arkanis_NagaElite_03_001_body",
-    "npcId": 2350705,
-    "region": "Shattered Arkanis",
-    "spawns": 8,
-    "zones": [
-     "String_STR_Map_Arkanis_4_body",
-     "String_STR_Map_Arkanis_1_body",
-     "String_STR_Map_Arkanis_2_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 64,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 600068,
-    "npc": "String_STR_M_PD_Arkanis_NagaElite_03_001_body",
-    "npcId": 2353705,
-    "region": "Shattered Arkanis",
-    "spawns": 8,
-    "zones": [
-     "String_STR_Map_Arkanis_4_body",
-     "String_STR_Map_Arkanis_1_body",
-     "String_STR_Map_Arkanis_2_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 68,
-    "map": "String_STR_Map_Arkanis_body",
-    "mapId": 610062,
-    "npc": "String_STR_M_PD_Arkanis_NagaElite_03_001_body",
-    "npcId": 2356705,
-    "region": "Shattered Arkanis",
-    "spawns": 8,
-    "zones": [
-     "String_STR_Map_Arkanis_4_body",
-     "String_STR_Map_Arkanis_1_body",
-     "String_STR_Map_Arkanis_2_body"
     ]
    }
   ],
@@ -17948,6 +18241,45 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
+    "level": 63,
+    "map": "String_STR_Map_HornCave_body",
+    "mapId": 600092,
+    "npc": "String_STR_M_PD_FierceHornCave_Lufilini_01_V01_001_body",
+    "npcId": 2300921,
+    "region": "Ferocious Horn Den",
+    "spawns": 14,
+    "zones": [
+     "String_STR_Subzone_HornCave_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 63,
+    "map": "String_STR_Map_HornCave_body",
+    "mapId": 600091,
+    "npc": "String_STR_M_PD_FierceHornCave_Lufilini_01_V01_001_body",
+    "npcId": 2310921,
+    "region": "Ferocious Horn Den",
+    "spawns": 12,
+    "zones": [
+     "String_STR_Subzone_HornCave_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_HornCave_body",
+    "mapId": 600093,
+    "npc": "String_STR_M_PD_FierceHornCave_Lufilini_01_V01_001_body",
+    "npcId": 2320921,
+    "region": "Ferocious Horn Den",
+    "spawns": 14,
+    "zones": [
+     "String_STR_Subzone_HornCave_1_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       -82533,
@@ -18051,45 +18383,6 @@ const PET_SOURCES = {
      "String_STR_Subzone_TraneinHill_body",
      "String_STR_Subzone_MoslanForest_body",
      "String_STR_Subzone_MuninBridge_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 63,
-    "map": "String_STR_Map_HornCave_body",
-    "mapId": 600092,
-    "npc": "String_STR_M_PD_FierceHornCave_Lufilini_01_V01_001_body",
-    "npcId": 2300921,
-    "region": "Ferocious Horn Den",
-    "spawns": 14,
-    "zones": [
-     "String_STR_Subzone_HornCave_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 63,
-    "map": "String_STR_Map_HornCave_body",
-    "mapId": 600091,
-    "npc": "String_STR_M_PD_FierceHornCave_Lufilini_01_V01_001_body",
-    "npcId": 2310921,
-    "region": "Ferocious Horn Den",
-    "spawns": 12,
-    "zones": [
-     "String_STR_Subzone_HornCave_1_body"
-    ]
-   },
-   {
-    "chance": "100%",
-    "level": 72,
-    "map": "String_STR_Map_HornCave_body",
-    "mapId": 600093,
-    "npc": "String_STR_M_PD_FierceHornCave_Lufilini_01_V01_001_body",
-    "npcId": 2320921,
-    "region": "Ferocious Horn Den",
-    "spawns": 14,
-    "zones": [
-     "String_STR_Subzone_HornCave_1_body"
     ]
    }
   ],
@@ -18693,6 +18986,7 @@ const PET_SOURCES = {
       ]
      }
     },
+    "chance": "100%",
     "kibelisk": {
      "at": [
       -8592,
@@ -18799,32 +19093,6 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "kibelisk": {
-     "at": [
-      91418,
-      -77299
-     ],
-     "m": 178,
-     "name": "EnvObjData_E_D1_TeleportArtifact_011_desc",
-     "teleport": 33,
-     "to": [
-      108433,
-      -82420
-     ]
-    },
-    "level": 27,
-    "map": "String_STR_Map_World_D_A_body",
-    "mapId": 1110,
-    "npc": "String_STR_M_D1_PF_FireEle_02_01_body",
-    "npcId": 2400325,
-    "region": "Altgard",
-    "spawns": 25,
-    "zones": [
-     "String_STR_Subzone_PurificatoryForest_body"
-    ]
-   },
-   {
-    "chance": "100%",
     "level": 63,
     "map": "String_STR_Map_Fire_Temple_body",
     "mapId": 600022,
@@ -18876,6 +19144,32 @@ const PET_SOURCES = {
      "String_STR_Subzone_Fire_Temple_Cave1_body",
      "String_STR_Subzone_Fire_Temple_Cave2_body"
     ]
+   },
+   {
+    "chance": "100%",
+    "kibelisk": {
+     "at": [
+      91418,
+      -77299
+     ],
+     "m": 178,
+     "name": "EnvObjData_E_D1_TeleportArtifact_011_desc",
+     "teleport": 33,
+     "to": [
+      108433,
+      -82420
+     ]
+    },
+    "level": 27,
+    "map": "String_STR_Map_World_D_A_body",
+    "mapId": 1110,
+    "npc": "String_STR_M_D1_PF_FireEle_02_01_body",
+    "npcId": 2400325,
+    "region": "Altgard",
+    "spawns": 25,
+    "zones": [
+     "String_STR_Subzone_PurificatoryForest_body"
+    ]
    }
   ],
   "title": "String_STR_ITEM_VEHICLESOUL_FIREELE_01_A_01_B_body"
@@ -18902,8 +19196,8 @@ const PET_SOURCES = {
      "name": "EnvObjData_E_L1_EllunRiverMarsh_TeleportArtifact_003_desc",
      "teleport": 10,
      "to": [
-      -4631,
-      -106483
+      -4621,
+      -106488
      ]
     },
     "level": 15,
@@ -19066,7 +19360,7 @@ const PET_SOURCES = {
    },
    {
     "chance": "100%",
-    "level": 70,
+    "level": 68,
     "map": "String_STR_Map_Draupnir_body",
     "mapId": 600033,
     "npc": "String_STR_M_PD_Draupnir_NagaElite_02_body",
@@ -19159,6 +19453,45 @@ const PET_SOURCES = {
   "drops": [
    {
     "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600121,
+    "npc": "String_STR_M_PD_CradleNihility_DranaVar_06_001_body",
+    "npcId": 2301306,
+    "region": "Cradle of Nihility",
+    "spawns": 7,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 72,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600122,
+    "npc": "String_STR_M_PD_CradleNihility_DranaVar_06_001_body",
+    "npcId": 2311306,
+    "region": "Cradle of Nihility",
+    "spawns": 10,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
+    "level": 78,
+    "map": "String_STR_Map_CradleNihility_body",
+    "mapId": 600123,
+    "npc": "String_STR_M_PD_CradleNihility_DranaVar_06_001_body",
+    "npcId": 2321306,
+    "region": "Cradle of Nihility",
+    "spawns": 10,
+    "zones": [
+     "String_STR_Map_CradleNihility_2_body"
+    ]
+   },
+   {
+    "chance": "100%",
     "kibelisk": {
      "at": [
       -89090,
@@ -19244,12 +19577,12 @@ const PET_SOURCES = {
       -11849,
       -92266
      ],
-     "m": 159,
+     "m": 160,
      "name": "EnvObjData_E_L1_EllunRiverMarsh_TeleportArtifact_003_desc",
      "teleport": 10,
      "to": [
-      -4631,
-      -106483
+      -4621,
+      -106488
      ]
     },
     "level": 14,
@@ -19383,7 +19716,7 @@ const SOURCE_TEXT = {
   "ja": "東ラテスランの根",
   "ko": "라테스란의 동쪽 뿌리",
   "pt": "Raiz Leste de Latesran",
-  "ru": "Восточные корни Ратерана",
+  "ru": "База Фримума",
   "zh-Hans": "拉泰斯兰东方之根",
   "zh-Hant": "拉泰斯蘭東方之根"
  },
@@ -19395,7 +19728,7 @@ const SOURCE_TEXT = {
   "ja": "西ラテスランの根",
   "ko": "라테스란의 서쪽 뿌리",
   "pt": "Raiz Oeste de Latesran",
-  "ru": "Западные корни Ратерана",
+  "ru": "База Теминона",
   "zh-Hans": "拉泰斯兰西方之根",
   "zh-Hant": "拉泰斯蘭西方之根"
  },
@@ -19499,7 +19832,7 @@ const SOURCE_TEXT = {
   "de": "Eingestürzte Ruhmeshalle",
   "en": "Collapsed Hall of Fame",
   "es": "Salón del Honor Derrumbado",
-  "fr": "Hall de l'Honneur effondré",
+  "fr": "Hall de l'Honneur Effondré",
   "ja": "崩れた名誉の殿堂",
   "ko": "무너진 명예의 전당",
   "pt": "Salão da Fama Desmoronado",
@@ -19535,7 +19868,7 @@ const SOURCE_TEXT = {
   "de": "Provisorischer Fluchtort",
   "en": "Temporary Retreat",
   "es": "Retiro Temporal",
-  "fr": "Refuge temporaire",
+  "fr": "Refuge Temporaire",
   "ja": "臨時の逃避先",
   "ko": "임시 도피처",
   "pt": "Retiro Temporário",
@@ -19546,7 +19879,7 @@ const SOURCE_TEXT = {
  "EnvObjData_E_D1_FadedStump_TeleportArtifact_001_desc": {
   "de": "Verblasster Baumstumpf",
   "en": "Faded Stump",
-  "es": "Tocón Desgastado",
+  "es": "Tocón descolorido",
   "fr": "Souche Fanée",
   "ja": "色あせた切り株",
   "ko": "빛바랜 그루터기",
@@ -19691,7 +20024,7 @@ const SOURCE_TEXT = {
   "de": "Vergessenes Krematorium",
   "en": "Neglected Crematorium",
   "es": "Crematorio Descuidado",
-  "fr": "Crématorium abandonné",
+  "fr": "Crématorium Abandonné",
   "ja": "放置された火葬場",
   "ko": "방치된 화장터",
   "pt": "Crematório Abandonado",
@@ -19751,7 +20084,7 @@ const SOURCE_TEXT = {
   "de": "Rast der Geistführer",
   "en": "Guide Rest Stop",
   "es": "Albergue del Guía",
-  "fr": "Halte du guide",
+  "fr": "Halte du Guide",
   "ja": "引導者の休憩所",
   "ko": "인도자의 쉼터",
   "pt": "Recanto dos Guias",
@@ -19810,7 +20143,7 @@ const SOURCE_TEXT = {
  "EnvObjData_E_D1_TeleportArtifact_002_desc": {
   "de": "Luftinsel am Wachposten (Sanktuarium)",
   "en": "Sanctum Outpost Sky Island",
-  "es": "Isla Aérea del Puesto de Vigilancia del Sagrario",
+  "es": "Puesto de Vigilancia del Sagrario de la Isla Aérea",
   "fr": "Île Céleste du Poste de Surveillance du Sanctuaire",
   "ja": "聖所の監視所の空中島",
   "ko": "성소 감시초소 공중섬",
@@ -19911,7 +20244,7 @@ const SOURCE_TEXT = {
   "ja": "グリバデ丘陵地東部の断崖",
   "ko": "그리바데 구릉지 동부 낭떠러지",
   "pt": "Precipício Leste das Colinas de Gribade",
-  "ru": "Обрыв востока кряжа Грибадэ",
+  "ru": "Обрыв восточной части кряжа Грибадэ",
   "zh-Hans": "葛利巴德丘陵地东部悬崖",
   "zh-Hant": "葛利巴德丘陵地東部懸崖"
  },
@@ -19940,10 +20273,10 @@ const SOURCE_TEXT = {
   "zh-Hant": "臨時調查基地"
  },
  "EnvObjData_E_D1_VictoryDaevasStatue_TeleportArtifact_001_desc": {
-  "de": "Statue des Siegreichen Daeva",
+  "de": "Steinstatue des Siegreichen Daeva",
   "en": "Victorious Daeva's Statue",
   "es": "Estatua del Daeva Victorioso",
-  "fr": "Statue de Daeva victorieux",
+  "fr": "Statue de Daeva Victorieux",
   "ja": "勝利したディーヴァの石像",
   "ko": "승전 데바의 석상",
   "pt": "Estátua do Daeva Vitorioso",
@@ -19954,7 +20287,7 @@ const SOURCE_TEXT = {
  "EnvObjData_E_D1_Watcherstent_TeleportArtifact_001_desc": {
   "de": "Wächterszelt",
   "en": "Watcher's Tent",
-  "es": "Tienda del Velador",
+  "es": "Tienda del Vigilante",
   "fr": "Tente du Veilleur",
   "ja": "監視者のテント",
   "ko": "감시자의 천막",
@@ -19967,7 +20300,7 @@ const SOURCE_TEXT = {
   "de": "Wachposten am Felsenhügel",
   "en": "Rock Hill Outpost",
   "es": "Puesto de Vigilancia de la Colina Rocosa",
-  "fr": "Poste de surveillance de laColline rocheuse",
+  "fr": "Poste de Surveillance de la Colline rocheuse",
   "ja": "岩の丘の監視所",
   "ko": "바위 언덕 감시초소",
   "pt": "Posto de Vigilância da Colina das Rochas",
@@ -19979,7 +20312,7 @@ const SOURCE_TEXT = {
   "de": "Wachsamer Grenzposten",
   "en": "Alert Observation Post",
   "es": "Puesto Vigilante Alerta",
-  "fr": "Poste de surveillance vigilant",
+  "fr": "Poste de Surveillance Vigilant",
   "ja": "眠らぬ警戒所",
   "ko": "깨어있는 경계초소",
   "pt": "Posto Sentinela em Alerta",
@@ -19991,7 +20324,7 @@ const SOURCE_TEXT = {
   "de": "Klarhügel",
   "en": "Hill of Purification",
   "es": "Colina de la Purificación",
-  "fr": "Colline de purification",
+  "fr": "Colline de Purification",
   "ja": "浄化の丘",
   "ko": "정화의 언덕",
   "pt": "Colina da Purificação",
@@ -20015,7 +20348,7 @@ const SOURCE_TEXT = {
   "de": "Ruinen des alten Zumiontempels",
   "en": "Ancient Zumion Temple Site",
   "es": "Terreno del Antiguo Templo Divino de Zumion",
-  "fr": "Site du Temple ancien de Zumion",
+  "fr": "Site du Temple Ancien de Zumion",
   "ja": "旧ズミオン神殿跡",
   "ko": "옛 주미온 신전 터",
   "pt": "Terras do Antigo Templo Divino de Zumion",
@@ -20067,7 +20400,7 @@ const SOURCE_TEXT = {
   "ja": "カンタス渓谷西部の野営地",
   "ko": "칸타스 계곡 서부 야영지",
   "pt": "Acampamento do Vale do Kantas Ocidental",
-  "ru": "Лагерь запада долины Кантаса",
+  "ru": "Западный лагерь долины Кантаса",
   "zh-Hans": "坎塔斯溪谷西部营地",
   "zh-Hant": "坎塔斯溪谷西部營地"
  },
@@ -20079,7 +20412,7 @@ const SOURCE_TEXT = {
   "ja": "カンタス渓谷東部の野営地",
   "ko": "칸타스 계곡 동부 야영지",
   "pt": "Acampamento do Vale do Kantas Oriental",
-  "ru": "Лагерь востока долины Кантаса",
+  "ru": "Восточный лагерь Кантаса",
   "zh-Hans": "坎塔斯溪谷东部营地",
   "zh-Hant": "坎塔斯溪谷東部營地"
  },
@@ -20087,7 +20420,7 @@ const SOURCE_TEXT = {
   "de": "Küstenquartier",
   "en": "Coastal Camp",
   "es": "Cuartel Costero",
-  "fr": "Caserne côtière",
+  "fr": "Caserne Côtière",
   "ja": "海岸幕舎",
   "ko": "해안 막사",
   "pt": "Barraca Costeira",
@@ -20151,7 +20484,7 @@ const SOURCE_TEXT = {
   "ja": "ノートス レギオンの哨所",
   "ko": "노토스 레기온 초소",
   "pt": "Posto da Legião de Notos",
-  "ru": "Застава легиона Нотос",
+  "ru": "Застава легиона Нотоса",
   "zh-Hans": "诺托斯军团哨所",
   "zh-Hant": "諾托斯軍團哨所"
  },
@@ -20159,7 +20492,7 @@ const SOURCE_TEXT = {
   "de": "Rast der Fronarbeiter",
   "en": "Laborer's Rest Stop",
   "es": "Albergue de Obreros",
-  "fr": "Halte des ouvriers",
+  "fr": "Halte des Ouvriers",
   "ja": "労働者の休憩所",
   "ko": "노역꾼 쉼터",
   "pt": "Recanto dos Trabalhadores Escravos",
@@ -20171,7 +20504,7 @@ const SOURCE_TEXT = {
   "de": "Drana-Transportposten",
   "en": "Drana Transport Hub",
   "es": "Puesto de Guardia de Transporte de Drana",
-  "fr": "Poste de transport de Drana",
+  "fr": "Poste de Transport de Drana",
   "ja": "ドラナ運搬哨所",
   "ko": "드라나 운반초소",
   "pt": "Posto de Transporte de Drana",
@@ -20183,7 +20516,7 @@ const SOURCE_TEXT = {
   "de": "Wachposten in den Sümpfen",
   "en": "Marsh Outpost",
   "es": "Puesto de Vigilancia de la Ciénaga",
-  "fr": "Poste de surveillance du marais",
+  "fr": "Poste de Surveillance du Marais",
   "ja": "沼地の監視所",
   "ko": "늪지 감시초소",
   "pt": "Posto de Vigilância do Pântano",
@@ -20243,7 +20576,7 @@ const SOURCE_TEXT = {
   "de": "Lagerplatz zur Ruinenerkundung",
   "en": "Ruin Exploration Campsite",
   "es": "Campamento de Exploración de Ruinas",
-  "fr": "Campement d'exploration des Ruines",
+  "fr": "Campement d'Exploration des Ruines",
   "ja": "遺跡探険の野営地",
   "ko": "유적 탐험 야영지",
   "pt": "Acampamento de Exploração das Ruínas",
@@ -20387,7 +20720,7 @@ const SOURCE_TEXT = {
   "de": "Verlassene Brisenwind-Außenstelle",
   "en": "Abandoned Wind Breeze Office",
   "es": "Delegación de la Brisa Abandonada",
-  "fr": "Annexe abandonnée de Brise Légère",
+  "fr": "Annexe Abandonnée de Brise Légère",
   "ja": "捨てられたそよ風分所",
   "ko": "버려진 산들바람 분소",
   "pt": "Filial Abandonada da Brisa",
@@ -20411,7 +20744,7 @@ const SOURCE_TEXT = {
   "de": "Wald der Verbannten",
   "en": "Forest of Exiles",
   "es": "Bosque de los Exiliados",
-  "fr": "Forêt des exilés",
+  "fr": "Forêt des Exilés",
   "ja": "追放者の森",
   "ko": "추방자의 숲",
   "pt": "Floresta dos Exilados",
@@ -20463,7 +20796,7 @@ const SOURCE_TEXT = {
   "ja": "赤い落ち葉の樹林",
   "ko": "붉은 낙엽수림",
   "pt": "Floresta Decídua Vermelha",
-  "ru": "Красный лиственный лес",
+  "ru": "Багряный лиственный лес",
   "zh-Hans": "红落叶树林",
   "zh-Hant": "紅落葉樹林"
  },
@@ -20495,11 +20828,11 @@ const SOURCE_TEXT = {
   "de": "Nahid-Entsorgungsstätte",
   "en": "Nahid Disposal Plant",
   "es": "Planta de Desechos de Nahid",
-  "fr": "Site de traitement des déchets de Nahid",
+  "fr": "Site de Traitement des Déchets de Nahid",
   "ja": "ナヒード廃棄物処理場",
   "ko": "나히드 폐기물 처리장",
   "pt": "Usina de Resíduos de Nahid",
-  "ru": "Свалка Нахида",
+  "ru": "Очистные сооружения Нахида",
   "zh-Hans": "纳希德废弃物处理场",
   "zh-Hant": "納希德廢棄物處理場"
  },
@@ -20531,7 +20864,7 @@ const SOURCE_TEXT = {
   "de": "Grenzgebiet des Aulaudorfs",
   "en": "Aullaeu Village Border",
   "es": "Frontera de la Aldea Aullaeu",
-  "fr": "Zone frontalière du Village Aullaeu",
+  "fr": "Zone Frontalière du Village Aullaeu",
   "ja": "アウルラウの集落境界地",
   "ko": "아울라우 부락 접경지",
   "pt": "Região Fronteiriça da Aldeia Aullaeu",
@@ -20579,7 +20912,7 @@ const SOURCE_TEXT = {
   "de": "Eingestürzte Säule",
   "en": "Collapsed Pillar",
   "es": "Columna Derrumbada",
-  "fr": "Colonne effondrée",
+  "fr": "Colonne Effondrée",
   "ja": "崩れた柱",
   "ko": "무너진 기둥",
   "pt": "Pilar Desmoronado",
@@ -20637,7 +20970,7 @@ const SOURCE_TEXT = {
  },
  "String_STR_ITEM_BOX_VEHICLESOUL_A_07_B_body": {
   "de": "Seelentruhe: Fera (Gebunden)",
-  "en": "Pet Soul Chestt: Fera (Bound)",
+  "en": "Pet Soul Chest: Fera (Bound)",
   "es": "Cofre de Alma de mascota: Feras (vinculado)",
   "fr": "Coffre d'âme de familier : Bestia (lié)",
   "ja": "ペットの魂箱：野性(刻印)",
@@ -20667,7 +21000,7 @@ const SOURCE_TEXT = {
   "ja": "ペットの魂箱：変形(刻印)",
   "ko": "펫 영혼 상자: 변형 (각인)",
   "pt": "Baú de Alma de Mascote: Variante (Vinculado)",
-  "ru": "Сундук душ питомца: Метаморф (привяз.)",
+  "ru": "Сундук душ питомца: Мутант (привяз.)",
   "zh-Hans": "宠物灵魂箱：变形(刻印)",
   "zh-Hant": "寵物靈魂箱：變形(刻印)"
  },
@@ -20726,7 +21059,7 @@ const SOURCE_TEXT = {
   "fr": "Âme : Charretier Shulack intoxiqué (lié)",
   "ja": "魂：中毒になったシュラク担夫(刻印)",
   "ko": "영혼: 중독된 슈라크 수레꾼 (각인)",
-  "pt": "Alma: Shulack Carroceiro Envenenado (Vinculado)",
+  "pt": "Alma: Carroceiro Shulack Envenenado (Vinculado)",
   "ru": "Душа: Одурманенный возчик шураков (привяз.)",
   "zh-Hans": "灵魂：中毒的斯拉克车夫(刻印)",
   "zh-Hant": "靈魂：中毒的斯拉克車夫(刻印)"
@@ -20902,11 +21235,11 @@ const SOURCE_TEXT = {
  "String_STR_ITEM_VEHICLESOUL_BERITRA03_A_01_B_body": {
   "de": "Seele: Wachhund (Drakan) (Gebunden)",
   "en": "Soul: Drakan Guard Dog (Bound)",
-  "es": "Alma: Perro guardián Drakan (vinculado)",
+  "es": "Alma: Perro guardián de Drakan (vinculado)",
   "fr": "Âme : Chien de garde Drakan (lié)",
   "ja": "魂：ドラカン警備犬(刻印)",
   "ko": "영혼: 드라칸 경비견 (각인)",
-  "pt": "Alma: Cão de Guarda Drakan (Vinculado)",
+  "pt": "Alma: Cão de Guarda dos Drakan (Vinculado)",
   "ru": "Душа: Сторожевой пес драканов (привяз.)",
   "zh-Hans": "灵魂：德拉坎警备犬(刻印)",
   "zh-Hant": "靈魂：德拉坎警備犬(刻印)"
@@ -21014,7 +21347,7 @@ const SOURCE_TEXT = {
   "fr": "Âme : Sram insecte venimeux (lié)",
   "ja": "魂：猛毒虫スラム(刻印)",
   "ko": "영혼: 맹독충 스람 (각인)",
-  "pt": "Alma: Inseto Venenoso Sram (Vinculado)",
+  "pt": "Alma: Inseto Peçonhento Sram (Vinculado)",
   "ru": "Душа: Ядовитый жук Трам (привяз.)",
   "zh-Hans": "灵魂：剧毒虫斯拉姆(刻印)",
   "zh-Hant": "靈魂：劇毒蟲斯拉姆(刻印)"
@@ -21120,7 +21453,7 @@ const SOURCE_TEXT = {
   "en": "Soul: Elite Soulless Corpse Gnat (Bound)",
   "es": "Alma: Mosquito de cadáver sin alma élite (vinculado)",
   "fr": "Âme : Tipule cadavérique sans âme d'élite (lié)",
-  "ja": "魂：精鋭魂のない屍ヤブカ(刻印)",
+  "ja": "魂：精鋭魂のない棺蜘蛛(刻印)",
   "ko": "영혼: 정예 영혼 없는 송장 각다귀 (각인)",
   "pt": "Alma: Tipulídeo Moribundo Desalmado de Elite (Vinculado)",
   "ru": "Душа: Элитный бездушный трупный кровосос (привяз.)",
@@ -21132,7 +21465,7 @@ const SOURCE_TEXT = {
   "en": "Soul: Soulless Corpse Gnat (Bound)",
   "es": "Alma: Mosquito de cadáver sin alma (vinculado)",
   "fr": "Âme : Tipule cadavérique sans âme (lié)",
-  "ja": "魂：魂のない屍ヤブカ(刻印)",
+  "ja": "魂：魂のない棺蜘蛛(刻印)",
   "ko": "영혼: 영혼 없는 송장 각다귀 (각인)",
   "pt": "Alma: Tipulídeo Moribundo Desalmado (Vinculado)",
   "ru": "Душа: Бездушный трупный кровосос (привяз.)",
@@ -21250,7 +21583,7 @@ const SOURCE_TEXT = {
  "String_STR_ITEM_VEHICLESOUL_DRAKAN_02_A_01_B_body": {
   "de": "Seele: Wächter (Drakan) (Gebunden)",
   "en": "Soul: Drakan Watcher (Bound)",
-  "es": "Alma: Drakan velador (vinculado)",
+  "es": "Alma: Drakan vigilante (vinculado)",
   "fr": "Âme : Veilleur Drakan (lié)",
   "ja": "魂：ドラカン監視者(刻印)",
   "ko": "영혼: 드라칸 감시자 (각인)",
@@ -21770,7 +22103,7 @@ const SOURCE_TEXT = {
   "fr": "Âme : Statue gardienne de Pierre de flamme (lié)",
   "ja": "魂：火炎石の守護像(刻印)",
   "ko": "영혼: 화염석 수호상 (각인)",
-  "pt": "Alma: Estátua Guardiã da Pedra de Flama (Vinculado)",
+  "pt": "Alma: Estátua Guardiã da Pedra das Chamas (Vinculado)",
   "ru": "Душа: Охранная статуя пламенного камня (привяз.)",
   "zh-Hans": "灵魂：火焰石守护像(刻印)",
   "zh-Hant": "靈魂：火焰石守護像(刻印)"
@@ -23210,7 +23543,7 @@ const SOURCE_TEXT = {
   "fr": "Rotan usé d'Abysse",
   "ja": "アビスの古びたロータン",
   "ko": "어비스 낡은 로탄",
-  "pt": "Rotan Enferrujado do Abismo",
+  "pt": "Rotan Desgastado do Abismo",
   "ru": "Старый рокан Бездны",
   "zh-Hans": "深渊老旧罗坦",
   "zh-Hant": "深淵老舊羅坦"
@@ -23378,8 +23711,8 @@ const SOURCE_TEXT = {
   "fr": "Bête éclaireuse Drakan des Abysses",
   "ja": "アビス ドラカン偵察獣",
   "ko": "어비스 드라칸 정찰야수",
-  "pt": "Fera Batedora Drakan do Abismo",
-  "ru": "Зверь разведчиков драканов Бездны",
+  "pt": "Fera de Reconhecimento dos Drakan do Abismo",
+  "ru": "Разведывательный зверь драканов Бездны",
   "zh-Hans": "深渊德拉坎侦察野兽",
   "zh-Hant": "深淵德拉坎偵察野獸"
  },
@@ -23439,7 +23772,7 @@ const SOURCE_TEXT = {
   "ja": "深淵のカルクゲルム",
   "ko": "심연의 칼크겔름",
   "pt": "Kalgolem Abissal",
-  "ru": "Калькельм пропасти",
+  "ru": "Калькельм Бездны",
   "zh-Hans": "深渊卡克盖仑",
   "zh-Hant": "深淵卡克蓋崙"
  },
@@ -24057,7 +24390,7 @@ const SOURCE_TEXT = {
   "en": "Soulless Corpse Gnat",
   "es": "Mosquito de cadáver sin alma",
   "fr": "Tipule cadavérique sans âme",
-  "ja": "魂のない屍ヤブカ",
+  "ja": "魂のない棺蜘蛛",
   "ko": "영혼없는 송장 각다귀",
   "pt": "Tipulídeo Moribundo Desalmado",
   "ru": "Бездушный трупный кровосос",
@@ -24264,7 +24597,7 @@ const SOURCE_TEXT = {
   "ja": "ビロータ薬草採り",
   "ko": "비로타 약초꾼",
   "pt": "Herbalista Birota",
-  "ru": "Травник бирутов",
+  "ru": "Травник бирут",
   "zh-Hans": "维若塔采药人",
   "zh-Hant": "維若塔採藥人"
  },
@@ -24421,7 +24754,7 @@ const SOURCE_TEXT = {
   "de": "Wächter (Momo)",
   "en": "Mumu Watcher",
   "es": "Mumu guarda",
-  "fr": "Planton Mumu",
+  "fr": "Planton Mumu",
   "ja": "ムームー族の番人",
   "ko": "무무 파수꾼",
   "pt": "Atalaia Mumu",
@@ -24516,7 +24849,7 @@ const SOURCE_TEXT = {
   "fr": "Bête armée de patrouille Drakan",
   "ja": "ドラカン哨戒隊の武装野獣",
   "ko": "드라칸 초계대 무장야수",
-  "pt": "Fera Armada da Patrulha dos Drakan",
+  "pt": "Fera Armada da Patrulha Drakan",
   "ru": "Вооруженный зверь вахтового отряда драканов",
   "zh-Hans": "德拉坎巡哨队武装野兽",
   "zh-Hant": "德拉坎巡哨隊武裝野獸"
@@ -24524,7 +24857,7 @@ const SOURCE_TEXT = {
  "String_STR_M_D1_EGC_Drakan_02_01_body": {
   "de": "Patrouillenwächter (Drakan)",
   "en": "Drakan Patrol Watcher",
-  "es": "Drakan velador de unidad de patrulla",
+  "es": "Drakan vigilante de unidad de patrulla",
   "fr": "Veilleur de patrouille Drakan",
   "ja": "ドラカン哨戒隊の監視者",
   "ko": "드라칸 초계대 감시자",
@@ -25186,7 +25519,7 @@ const SOURCE_TEXT = {
   "ja": "ラグタ軍団の探索機",
   "ko": "라그타 군단 탐색기",
   "pt": "Explorador da Brigada de Lagta",
-  "ru": "Искатель армии Рагта",
+  "ru": "Детектор армии Рагта",
   "zh-Hans": "拉格塔军团探索器",
   "zh-Hant": "拉格塔軍團探索器"
  },
@@ -25291,7 +25624,7 @@ const SOURCE_TEXT = {
   "en": "Angry Kalgolem",
   "es": "Kalgolem furioso",
   "fr": "Kalgolem courroucé",
-  "ja": "怒るカルクゲルム",
+  "ja": "怒ったカルクゲルム",
   "ko": "성난 칼크겔름",
   "pt": "Kalgolem Enfurecido",
   "ru": "Яростный калькельм",
@@ -25517,7 +25850,7 @@ const SOURCE_TEXT = {
  "String_STR_M_D1_SH_AltKnifeDog_01_001_body": {
   "de": "Fossa (Abtrünniger Daeva)",
   "en": "Daeva Renegade Fossa",
-  "es": "Fossa renegado de Daeva",
+  "es": "Fossa de Daeva renegado",
   "fr": "Fossa Daeva renégat",
   "ja": "裏切り者ディーヴァ ポサ",
   "ko": "데바 변절자 포사",
@@ -27021,8 +27354,8 @@ const SOURCE_TEXT = {
   "fr": "Soldat soigneur Krall de plantation",
   "ja": "栽培地のクラル治癒兵",
   "ko": "재배지 크랄 치유병",
-  "pt": "Curandeiro Krall Modificado",
-  "ru": "Модифицированный целитель краллов",
+  "pt": "Soldado Curandeiro Krall da Plantação",
+  "ru": "Санитар краллов плантации",
   "zh-Hans": "栽培地克拉尔治愈兵",
   "zh-Hant": "栽培地克拉爾治癒兵"
  },
@@ -27465,8 +27798,8 @@ const SOURCE_TEXT = {
   "fr": "Traqueur d'intrus",
   "ja": "侵入者探知機",
   "ko": "침입자 탐색기",
-  "pt": "Intruso Explorador",
-  "ru": "Искатель-нарушитель",
+  "pt": "Detector de Intrusão",
+  "ru": "Детектор нарушителей",
   "zh-Hans": "侵入者探索器",
   "zh-Hant": "侵入者探索器"
  },
@@ -28514,6 +28847,102 @@ const SOURCE_TEXT = {
   "zh-Hans": "愤怒的大地精灵",
   "zh-Hant": "憤怒的大地精靈"
  },
+ "String_STR_M_PD_CradleNihility_AbyssSwarm_01_body": {
+  "de": "Schwarm (Limbus)",
+  "en": "Subspace Swarm",
+  "es": "Swarm del subespacio",
+  "fr": "Essaim de sous-espace",
+  "ja": "亜空間のスウォーム",
+  "ko": "아공간의 스웜",
+  "pt": "Enxame do Subespaço",
+  "ru": "Сворм подпространства",
+  "zh-Hans": "亚空间虫子",
+  "zh-Hant": "亞空間蟲子"
+ },
+ "String_STR_M_PD_CradleNihility_AbyssSwarm_02_001_body": {
+  "de": "Parasitenschwarm (Limbus)",
+  "en": "Subspace Parasite Swarm",
+  "es": "Swarm parásito del subespacio",
+  "fr": "Essaim parasitaire de sous-espace",
+  "ja": "亜空間の寄生スウォーム",
+  "ko": "아공간의 기생 스웜",
+  "pt": "Enxame Parasita do Subespaço",
+  "ru": "Паразитический сворм подпространства",
+  "zh-Hans": "亚空间寄生虫子",
+  "zh-Hant": "亞空間寄生蟲子"
+ },
+ "String_STR_M_PD_CradleNihility_BeritraC_03_001_body": {
+  "de": "Bewaffnete Vortruppbestie (Drakan)",
+  "en": "Drakan Vanguard Armed Beast",
+  "es": "Drakan bestia armada de vanguardia",
+  "fr": "Bête armée d'Avant-garde Drakan",
+  "ja": "ドラカン先遣隊の武装野獣",
+  "ko": "드라칸 선견대 무장야수",
+  "pt": "Fera Armada da Vanguarda Drakan",
+  "ru": "Вооруженный зверь авангарда драканов",
+  "zh-Hans": "德拉坎先遣队武装野兽",
+  "zh-Hant": "德拉坎先遣隊武裝野獸"
+ },
+ "String_STR_M_PD_CradleNihility_BeritraC_06_001_body": {
+  "de": "Vortruppsonde (Drakan)",
+  "en": "Drakan Vanguard Probe",
+  "es": "Drakan detector de vanguardia",
+  "fr": "Sondeur d'Avant-garde Drakan",
+  "ja": "ドラカン先遣隊の探査機",
+  "ko": "드라칸 선견대 탐사기",
+  "pt": "Dispositivo Explorador da Vanguarda Drakan",
+  "ru": "Детектор авангарда драканов",
+  "zh-Hans": "德拉坎先遣队探查器",
+  "zh-Hant": "德拉坎先遣隊探查器"
+ },
+ "String_STR_M_PD_CradleNihility_BeritraD_04_001_body": {
+  "de": "Luftangriffstruppwaffe (Bakarmabrigade)",
+  "en": "Bakarma Brigade Air Raiders Weapon",
+  "es": "Arma de Asalto Aéreo de la Brigada Bakarma",
+  "fr": "Arme de troupe aérienne du Bataillon de Bakarma",
+  "ja": "ヴォカルマ軍団空襲部隊兵器",
+  "ko": "바카르마 군단 공습부대병기",
+  "pt": "Arma de Assalto Aéreo da Brigada de Bakarma",
+  "ru": "Оружие отряда воздушного налета армии Бакрама",
+  "zh-Hans": "巴卡尔摩军团空袭部队兵器",
+  "zh-Hant": "巴卡爾摩軍團空襲部隊兵器"
+ },
+ "String_STR_M_PD_CradleNihility_DranaVar_03_001_body": {
+  "de": "Dranaverschlinger",
+  "en": "Drana Predator",
+  "es": "Depredador de Drana",
+  "fr": "Prédateur de Drana",
+  "ja": "ドラナ捕食者",
+  "ko": "드라나 포식자",
+  "pt": "Predador de Drana",
+  "ru": "Хищник драны",
+  "zh-Hans": "德拉那捕食者",
+  "zh-Hant": "德拉那捕食者"
+ },
+ "String_STR_M_PD_CradleNihility_DranaVar_06_001_body": {
+  "de": "Geronnener Dranaklumpen",
+  "en": "Congealed Drana Chunk",
+  "es": "Masa de Drana coagulado",
+  "fr": "Masse de Drana solidifié",
+  "ja": "凝固されたドラナの塊",
+  "ko": "응고된 드라나 덩어리",
+  "pt": "Massa de Drana Coagulado",
+  "ru": "Застывший сгусток драны",
+  "zh-Hans": "凝固的德拉那块状怪",
+  "zh-Hant": "凝固的德拉那塊狀怪"
+ },
+ "String_STR_M_PD_CradleNihility_Rafflesia_01_CV01_001_body": {
+  "de": "Zauber-Rafflesia (Multidimension)",
+  "en": "Multiverse Magic Rafflesia",
+  "es": "Rafflesia de magia multidimensional",
+  "fr": "Rafflesia magique multidimensionnelle",
+  "ja": "多次元の魔力ラフレシア",
+  "ko": "다차원 마력 라플레시아",
+  "pt": "Raflésia Mágica Multidimensional",
+  "ru": "Магическая рафлессия иных измерений",
+  "zh-Hans": "多次元魔力拉普蕾西亚",
+  "zh-Hant": "多次元魔力拉普蕾西亞"
+ },
  "String_STR_M_PD_DeusCenter_KrallPrst_01_body": {
   "de": "Modifizierter Heiler (Krall)",
   "en": "Modified Krall Healer",
@@ -28521,8 +28950,8 @@ const SOURCE_TEXT = {
   "fr": "Soldat soigneur Krall modifié",
   "ja": "改造クラル治癒兵",
   "ko": "개조 크랄 치유병",
-  "pt": "Curandeiro Krall Modificado",
-  "ru": "Модифицированный целитель краллов",
+  "pt": "Soldado Curandeiro Krall Modificado",
+  "ru": "Модифицированный санитар краллов",
   "zh-Hans": "改造克拉尔治愈兵",
   "zh-Hant": "改造克拉爾治癒兵"
  },
@@ -28622,6 +29051,18 @@ const SOURCE_TEXT = {
   "zh-Hans": "纽特清道夫",
   "zh-Hant": "紐特清道夫"
  },
+ "String_STR_M_PD_ErosionPurifier_FafBlood_02_CV01_001_body": {
+  "de": "Verderbtes Giftblut",
+  "en": "Defiled Poison Blood",
+  "es": "Sangre venenosa alterada",
+  "fr": "Sang toxique dénaturé",
+  "ja": "変質した毒血",
+  "ko": "변질된 독혈",
+  "pt": "Sangue Venenoso Profanado",
+  "ru": "Искаженный ядокров",
+  "zh-Hans": "变质的毒血",
+  "zh-Hant": "變質的毒血"
+ },
  "String_STR_M_PD_FierceHornCave_AddShulack_03_001_body": {
   "de": "Mutierter Kärrner (Shulak)",
   "en": "Mutated Shulak Cart Worker",
@@ -28689,8 +29130,8 @@ const SOURCE_TEXT = {
   "fr": "Catapulteur Duduka féroce",
   "ja": "獰猛なドゥドゥカ投石兵",
   "ko": "사나운 두두카 투석병",
-  "pt": "Atirador Duduka Feroz",
-  "ru": "Свирепый дудук-метатель",
+  "pt": "Soldado Fundeiro Duduka Feroz",
+  "ru": "Свирепый пращник дудуков",
   "zh-Hans": "凶猛的杜杜卡投石兵",
   "zh-Hant": "凶猛的杜杜卡投石兵"
  },
@@ -28826,6 +29267,42 @@ const SOURCE_TEXT = {
   "zh-Hans": "银刃罗坦",
   "zh-Hant": "銀刃羅坦"
  },
+ "String_STR_M_PD_Papis_01_body": {
+  "de": "Papis (Höhle)",
+  "en": "Cave Papis",
+  "es": "Paphis de la cueva",
+  "fr": "Papis de grotte",
+  "ja": "洞窟のパピス",
+  "ko": "동굴 파피스",
+  "pt": "Papis da Caverna",
+  "ru": "Пещерный папис",
+  "zh-Hans": "洞穴帕皮斯",
+  "zh-Hant": "洞穴帕皮斯"
+ },
+ "String_STR_M_PD_Skyray_01_body": {
+  "de": "Aquamantaris",
+  "en": "Aquatic Skyray",
+  "es": "Skyray acuático",
+  "fr": "Driton aquatique",
+  "ja": "水生ドリトン",
+  "ko": "수생 드리톤",
+  "pt": "Skyray Aquático",
+  "ru": "Водный тритон",
+  "zh-Hans": "水生德利顿",
+  "zh-Hant": "水生德利頓"
+ },
+ "String_STR_M_PD_SunkenTemple_Slime_01_body": {
+  "de": "Schleim der Tiefsee",
+  "en": "Deep Sea Slime",
+  "es": "Slime del mar profundo",
+  "fr": "Slime des profondeurs",
+  "ja": "深海のスライム",
+  "ko": "심해의 슬라임",
+  "pt": "Slime do Mar Profundo",
+  "ru": "Слизень пучины",
+  "zh-Hans": "深海史莱姆",
+  "zh-Hant": "深海史萊姆"
+ },
  "String_STR_M_PD_UC_Conuti_01_body": {
   "de": "Gehirngewaschener Konutin",
   "en": "Brainwashed Konutin",
@@ -28889,7 +29366,7 @@ const SOURCE_TEXT = {
  "String_STR_Map_Abyss_Reshanta_A_body": {
   "de": "Chaotische Untere Ebene von Reshanta",
   "en": "Chaotic Lower Reshanta",
-  "es": "Reshanta Inferior del Caos",
+  "es": "Piso Inferior de la Reshanta del Caos",
   "fr": "Reshanta Inférieur du Chaos",
   "ja": "混沌のエレシュランタ下層",
   "ko": "혼돈의 에레슈란타 하층",
@@ -28902,10 +29379,10 @@ const SOURCE_TEXT = {
   "de": "Chaotisches Äußeres Reshanta",
   "en": "Chaotic Outer Reshanta",
   "es": "Piso Exterior de la Reshanta del Caos",
-  "fr": "Reshanta extérieur du Chaos",
+  "fr": "Reshanta Extérieur du Chaos",
   "ja": "混沌のエレシュランタ表層",
   "ko": "혼돈의 에레슈란타 표층",
-  "pt": "Piso Exterior da Reshanta do Caos",
+  "pt": "Piso Exterior de Reshanta do Caos",
   "ru": "Внешний уровень Арэшурата хаоса",
   "zh-Hans": "浑沌艾雷修蓝塔表层",
   "zh-Hant": "渾沌艾雷修藍塔表層"
@@ -28918,7 +29395,7 @@ const SOURCE_TEXT = {
   "ja": "砕けた空中神殿",
   "ko": "조각난 공중신전",
   "pt": "Templo Divino Aéreo Despedaçado",
-  "ru": "Разбитый воздушный храм",
+  "ru": "Расколотый воздушный храм",
   "zh-Hans": "破碎的空中神殿",
   "zh-Hant": "破碎的空中神殿"
  },
@@ -28982,6 +29459,54 @@ const SOURCE_TEXT = {
   "zh-Hans": "逃兵宿营地",
   "zh-Hant": "逃兵宿營地"
  },
+ "String_STR_Map_CradleNihility_2_body": {
+  "de": "Schwebende Dimension",
+  "en": "Floating Dimension",
+  "es": "Plano Dimensional Flotante",
+  "fr": "Dimension Flottante",
+  "ja": "浮遊する次元界",
+  "ko": "부유 차원계",
+  "pt": "Plano Dimensional Flutuante",
+  "ru": "Парящее измерение",
+  "zh-Hans": "漂浮次元界",
+  "zh-Hant": "漂浮次元界"
+ },
+ "String_STR_Map_CradleNihility_5_body": {
+  "de": "Verdrehte Kristallhöhle",
+  "en": "Distorted Crystal Cave",
+  "es": "Cueva de Cristal Retorcida",
+  "fr": "Grotte de Cristal Distordue",
+  "ja": "捻れた水晶洞窟",
+  "ko": "비틀린 수정 굴",
+  "pt": "Gruta de Cristal Distorcido",
+  "ru": "Искаженная кристальная пещера",
+  "zh-Hans": "扭曲的水晶洞",
+  "zh-Hant": "扭曲的水晶洞"
+ },
+ "String_STR_Map_CradleNihility_body": {
+  "de": "Wiege des Nichts",
+  "en": "Cradle of Nihility",
+  "es": "Cuna de la Nada",
+  "fr": "Berceau du Néant",
+  "ja": "無の揺りかご",
+  "ko": "무의 요람",
+  "pt": "Berço do Vazio",
+  "ru": "Колыбель небытия",
+  "zh-Hans": "无之摇篮",
+  "zh-Hant": "無之搖籃"
+ },
+ "String_STR_Map_DeadDramataNest_body": {
+  "de": "Nest des Toten Dramatha",
+  "en": "Dying Dramata's Nest",
+  "es": "Nido del Dramata Muerto",
+  "fr": "Nid du Dramata Mort",
+  "ja": "死んだドラマタの巣",
+  "ko": "죽은 드라마타의 둥지",
+  "pt": "Ninho de Dramata Morto",
+  "ru": "Гнездо мертвой драматы",
+  "zh-Hans": "死亡德拉玛塔巢穴",
+  "zh-Hant": "死亡德拉瑪塔巢穴"
+ },
  "String_STR_Map_DeusCenter_body": {
   "de": "Forschungsbasis Deus",
   "en": "Deus Research Base",
@@ -29001,6 +29526,30 @@ const SOURCE_TEXT = {
   "ru": "Драупнир",
   "zh-Hans": "德拉乌伯尼尔",
   "zh-Hant": "德拉烏伯尼爾"
+ },
+ "String_STR_Map_ErosionPurifier_2_body": {
+  "de": "Verseuchtes Rückstandsgebiet",
+  "en": "Contamination Remnants",
+  "es": "Área Residual de Contaminación",
+  "fr": "Secteur Contaminé",
+  "ja": "汚染の残留地",
+  "ko": "오염 잔류지",
+  "pt": "Área Residual da Contaminação",
+  "ru": "Зона остаточного загрязнения",
+  "zh-Hans": "污染残留地",
+  "zh-Hant": "汙染殘留地"
+ },
+ "String_STR_Map_ErosionPurifier_body": {
+  "de": "Läuterungsstätte der Korrosion",
+  "en": "Corroded Decontamination Facility",
+  "es": "Purificatorio de Erosión",
+  "fr": "Sanctuaire de Purification de l'Érosion",
+  "ja": "侵食の浄化所",
+  "ko": "침식의 정화소",
+  "pt": "Posto de Purificação da Erosão",
+  "ru": "Чистилище скверны",
+  "zh-Hans": "侵蚀净化所",
+  "zh-Hant": "侵蝕淨化所"
  },
  "String_STR_Map_Fire_Temple_body": {
   "de": "Feuertempel",
@@ -29037,6 +29586,66 @@ const SOURCE_TEXT = {
   "ru": "Пещера крао",
   "zh-Hans": "克劳洞穴",
   "zh-Hant": "克勞洞穴"
+ },
+ "String_STR_Map_SunkenTemple_1_body": {
+  "de": "Straße zum Tempel",
+  "en": "Temple Access Path",
+  "es": "Acceso al Templo Divino",
+  "fr": "Chemin d'Accès au Temple Divin",
+  "ja": "神殿の進入路",
+  "ko": "신전 진입로",
+  "pt": "Caminho de Acesso do Templo Divino",
+  "ru": "Путь ко входу в храм",
+  "zh-Hans": "神殿通路",
+  "zh-Hant": "神殿通路"
+ },
+ "String_STR_Map_SunkenTemple_2_body": {
+  "de": "Weg des Lebens",
+  "en": "Path of Life",
+  "es": "Camino de Vida",
+  "fr": "Chemin de la Vie",
+  "ja": "生命の道",
+  "ko": "생명의 길",
+  "pt": "Caminho da Vida",
+  "ru": "Дорога жизни",
+  "zh-Hans": "生命之路",
+  "zh-Hant": "生命之路"
+ },
+ "String_STR_Map_SunkenTemple_3_body": {
+  "de": "Eingestürzte Halle",
+  "en": "Collapsed Hall",
+  "es": "Salón Derrumbado",
+  "fr": "Hall Effondré",
+  "ja": "崩れた殿堂",
+  "ko": "무너진 전당",
+  "pt": "Salão Desmoronado",
+  "ru": "Рухнувшие чертоги",
+  "zh-Hans": "倒塌的殿堂",
+  "zh-Hant": "倒塌的殿堂"
+ },
+ "String_STR_Map_SunkenTemple_4_body": {
+  "de": "Sanktuarium des Lebens",
+  "en": "Sanctum of Life",
+  "es": "Sagrario de Vida",
+  "fr": "Sanctuaire de la Vie",
+  "ja": "生命の聖所",
+  "ko": "생명의 성소",
+  "pt": "Sacrário da Vida",
+  "ru": "Святилище жизни",
+  "zh-Hans": "生命圣所",
+  "zh-Hant": "生命聖所"
+ },
+ "String_STR_Map_SunkenTemple_body": {
+  "de": "Versunkener Lebenstempel",
+  "en": "Submerged Life Temple",
+  "es": "Templo Divino de Vida Hundido",
+  "fr": "Temple Divin de la Vie Englouti",
+  "ja": "沈んだ生命の神殿",
+  "ko": "가라앉은 생명의 신전",
+  "pt": "Templo Divino da Vida Submerso",
+  "ru": "Затонувший храм жизни",
+  "zh-Hans": "沉没的生命神殿",
+  "zh-Hant": "沉沒的生命神殿"
  },
  "String_STR_Map_Urugugu_Canyon_body": {
   "de": "Uruguguschlucht",
@@ -29107,7 +29716,7 @@ const SOURCE_TEXT = {
   "en": "La Miren Fortress Northern Remnants",
   "es": "Remanentes Septentrionales de la Fortaleza La Miren",
   "fr": "Restes nord de la forteresse de La Miren",
-  "ja": "ラ ミレン要塞北側の残骸",
+  "ja": "ラミレン要塞北側の残骸",
   "ko": "라 미렌 요새 북쪽 잔해",
   "pt": "Remanentes do Norte da Fortaleza La Miren",
   "ru": "Северные обломки крепости Ла Мирен",
@@ -29119,7 +29728,7 @@ const SOURCE_TEXT = {
   "en": "La Miren Fortress Southern Remnants",
   "es": "Remanentes Meridionales de la Fortaleza La Miren",
   "fr": "Restes sud de la forteresse de La Miren",
-  "ja": "ラ ミレン要塞南側の残骸",
+  "ja": "ラミレン要塞南側の残骸",
   "ko": "라 미렌 요새 남쪽 잔해",
   "pt": "Remanentes do Sul da Fortaleza La Miren",
   "ru": "Южные обломки крепости Ла Мирен",
@@ -29390,6 +29999,54 @@ const SOURCE_TEXT = {
   "zh-Hans": "夫拉克军团哨所",
   "zh-Hant": "夫拉克軍團哨所"
  },
+ "String_STR_Subzone_DeadDramataNest_2_body": {
+  "de": "Unterwasserhöhle der Dramatha",
+  "en": "Dramata Underwater Cave",
+  "es": "Cueva Submarina de Dramata",
+  "fr": "Grotte Sous-marine de Dramata",
+  "ja": "ドラマタの水中洞窟",
+  "ko": "드라마타의 수중 동굴",
+  "pt": "Caverna Subaquática de Dramata",
+  "ru": "Подводная пещера драмат",
+  "zh-Hans": "德拉玛塔水中洞穴",
+  "zh-Hant": "德拉瑪塔水中洞穴"
+ },
+ "String_STR_Subzone_DeadDramataNest_3_body": {
+  "de": "Dratona-Brutstätte",
+  "en": "Dratona Hatchery",
+  "es": "Incubadora de Dratona",
+  "fr": "Couvoir des Dratonas",
+  "ja": "ドゥラトナ孵化場",
+  "ko": "드라토나 부화장",
+  "pt": "Incubatório de Dratona",
+  "ru": "Инкубатор дратонов",
+  "zh-Hans": "德拉多纳孵化场",
+  "zh-Hant": "德拉多納孵化場"
+ },
+ "String_STR_Subzone_DeadDramataNest_4_body": {
+  "de": "Dratona-Zuchthof",
+  "en": "Dratona Breeding Ground",
+  "es": "Criadero de Dratona",
+  "fr": "Élevage de Dratona",
+  "ja": "ドゥラトナの飼育場",
+  "ko": "드라토나 사육장",
+  "pt": "Criadouro de Dratona",
+  "ru": "Ферма дратонов",
+  "zh-Hans": "德拉多纳饲育场",
+  "zh-Hant": "德拉多納飼育場"
+ },
+ "String_STR_Subzone_DeadDramataNest_6_body": {
+  "de": "Auslass in Dramathas Tal",
+  "en": "Dramata Valley Culvert",
+  "es": "Salida del Valle de Dramata",
+  "fr": "Exutoire de la Vallée des Dramatas",
+  "ja": "ドラマタの渓谷の流出口",
+  "ko": "드라마타의 계곡 유출구",
+  "pt": "Escoadouro do Vale de Dramata",
+  "ru": "Устье Долины драмат",
+  "zh-Hans": "德拉玛塔溪谷流出口",
+  "zh-Hant": "德拉瑪塔溪谷流出口"
+ },
  "String_STR_Subzone_DestroyedDebris_A_body": {
   "de": "Zerstörte Überreste – Schlachtfeld des Zwielichts",
   "en": "Devastated Remnants - Dusk Battlefield",
@@ -29458,7 +30115,7 @@ const SOURCE_TEXT = {
   "ja": "空中研究所の廃墟",
   "ko": "공중 연구소 폐허",
   "pt": "Ruínas do Laboratório Aéreo",
-  "ru": "Развалины лаборатории полета",
+  "ru": "Развалины парящей базы",
   "zh-Hans": "空中研究所废墟",
   "zh-Hant": "空中研究所廢墟"
  },
@@ -29706,7 +30363,7 @@ const SOURCE_TEXT = {
   "ja": "激戦の丘",
   "ko": "격전의 언덕",
   "pt": "Colina da Batalha Feroz",
-  "ru": "Кровавый утес",
+  "ru": "Холм жестокого боя",
   "zh-Hans": "激战之丘",
   "zh-Hant": "激戰之丘"
  },
@@ -30128,10 +30785,10 @@ const SOURCE_TEXT = {
   "zh-Hant": "硫磺樹島 - 烙印之島"
  },
  "String_STR_Subzone_SulfurTreeIsland_B_body": {
-  "de": "Schwefelbauminsel – Fluss des verfaulten Safts",
+  "de": "Schwefelbauminsel – Fluss des Verfaulten Safts",
   "en": "Sulfur Tree Island - River of Rotten Sap",
   "es": "Isla del Árbol de Azufre - Río de Savia Podrida",
-  "fr": "Île des Arbres de Soufre - Rivière de la Sève pourrie",
+  "fr": "Île des Arbres de Soufre - Rivière de la sève pourrie",
   "ja": "硫黄木の島 - 腐った樹液の川",
   "ko": "유황 나무 섬 - 썩은 수액의 강",
   "pt": "Ilha da Árvore Sulfúrica - Rio de Seiva Putrefata",
@@ -30251,7 +30908,7 @@ const SOURCE_TEXT = {
   "de": "Zerstörtes Abyss-Tor",
   "en": "Destroyed Abyss Gate",
   "es": "Portal del Abismo Destruido",
-  "fr": "Portail de l'Abysse Détruit",
+  "fr": "Portail de l'Abysse détruit",
   "ja": "破壊されたアビス関門",
   "ko": "파괴된 어비스 관문",
   "pt": "Portal do Abismo Destruído",
@@ -30287,7 +30944,7 @@ const SOURCE_TEXT = {
   "de": "Siels Schwingen-Archipel – Siels Linkschwinge",
   "en": "Archipelago of Siel's Wings - Siel's Left Wing",
   "es": "Archipiélago Alas de Siel - Ala Izquierda de Siel",
-  "fr": "Archipel des Ailes de Siel - Aile Gauche de Siel",
+  "fr": "Archipel des Ailes de Siel - Aile gauche de Siel",
   "ja": "シエルの翼の群島 - シエルの左の翼",
   "ko": "시엘의 날개 군도 - 시엘의 왼쪽 날개",
   "pt": "Arquipélago de Asas de Siel - Asa Esquerda de Siel",
@@ -30299,7 +30956,7 @@ const SOURCE_TEXT = {
   "de": "Siels Schwingen-Archipel – Siels Rechtschwinge",
   "en": "Archipelago of Siel's Wings - Siel's Right Wing",
   "es": "Archipiélago Alas de Siel - Ala Derecha de Siel",
-  "fr": "Archipel des Ailes de Siel - Aile Droite de Siel",
+  "fr": "Archipel des Ailes de Siel - Aile droite de Siel",
   "ja": "シエルの翼の群島 - シエルの右の翼",
   "ko": "시엘의 날개 군도 - 시엘의 오른쪽 날개",
   "pt": "Arquipélago de Asas de Siel - Asa Direita de Siel",
