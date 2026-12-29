@@ -75,6 +75,7 @@ a2.ready()                            // once your handlers are set: queued even
 "kda"              // kill, assist, death, Abyss Points, Abyss entered/left       (events:kda)
 "target"           // what you selected: { entityId, player, name, class, level, gearScore,
                    //   combatPower, legion, serverId, abyssGrade, side } (events:target, meter 2.1.25 on)
+"encounterBoss"    // the meter's tracked encounter boss                        (events:encounter-boss, meter 2.1.31 on)
 "deathRecap"       // who killed you and what they did                            (events:death-recap)
 "bossMap" "bossLive" "abyss"  // field boss timers, Abyss artifacts               (feed:boss-timers)
 "fps"              // after a2.watchFps(true)                                     (fps)
@@ -98,6 +99,24 @@ a2.now()                                                 // Date.now() corrected
 A widget's page (`widget.html`) has `a2.widget.name`, `drag()`, `area(rect)`, `areas([rects])` and `post(data)`, and hears `widget`, `locked` and `layout`.
 
 Use `a2.now()` (or `a2.now?.() ?? Date.now()` for older meters) for anything compared with the game server's times, and `Date.now()` for elapsed time. A link (`<a href="https://…">`) clicked in the page opens in the player's browser.
+
+### Encounter boss state
+
+Request `events:encounter-boss` and subscribe with `a2.on("encounterBoss", handler)` before calling `a2.ready()`. The plugin page receives the current snapshot at startup and then receives an event when the boss or a tracked value changes. A boss switch replaces the snapshot. A map load, a combat reset, a death or despawn of the tracked boss, or a switch to a different kind of target clears the snapshot with `null`. The event follows the meter's combat target. Older meters emit no event under this name.
+
+| Field | Meaning |
+| --- | --- |
+| `encounterId` | Identifies this boss spawn, including when the runtime entity ID is reused |
+| `entityId` | Runtime entity ID, scoped to the current game session |
+| `npcCode` | NPC code of the tracked boss |
+| `currentHp` | Last live HP reading, or `null` |
+| `maxHp` | Confirmed maximum HP from the boss's spawn data, or `null` |
+| `hpPercent` | Current HP as a percentage of confirmed maximum HP, or `null` if either is unknown or current HP exceeds that maximum |
+| `staggerPercent` | Percentage of the stagger gauge depleted, from 0 to 100, or `null` |
+| `staggerBroken` | Whether the stagger gauge is broken, or `null` before a gauge reading |
+| `at` | Host sample time in Unix milliseconds. Opening the plugin page does not refresh this timestamp when the state is unchanged. |
+
+Only the plugin page receives this event directly.
 
 ### Older meters
 
