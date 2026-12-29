@@ -117,7 +117,8 @@
         bossState = null;
         return;
       }
-      if (!sample || !fresh(sample.at) || sample.at <= bossStateAt) return;
+      // The meter only emits a snapshot when the boss state changes.
+      if (!sample || !Number.isFinite(sample.at) || sample.at > now() || sample.at <= bossStateAt) return;
       bossStateAt = sample.at;
       const { encounterId, entityId, npcCode, at } = sample;
       const boss = validId(npcCode) && NIGHTMARE_LEVEL_ONE.get(npcCode - npcCode % 10);
@@ -130,7 +131,7 @@
     }
 
     function encounterBossFor(entity, at = now()) {
-      return bossState?.entityId === entity && bossState.since <= at && fresh(bossState.at)
+      return bossState?.entityId === entity && bossState.since <= at
         ? { ...bossState } : null;
     }
 

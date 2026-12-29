@@ -544,7 +544,7 @@ test("a clear before game startup invalidates even a replay of the previous snap
   assert.equal(h.engine.encounterBossFor(101), null);
 });
 
-test("Nightmare matches the caster and discards stale, unknown and cleared snapshots", async () => {
+test("Nightmare matches the caster and retains ordered snapshots until invalidated", async () => {
   const h = await page({ registry: "real" });
   const receive = h.handlers.get("encounterBoss");
   const unrelated = encounterSample(h, { npcCode: 2980149, hpPercent: null });
@@ -569,9 +569,9 @@ test("Nightmare matches the caster and discards stale, unknown and cleared snaps
   await h.advance();
   receive(encounterSample(h, { npcCode: 2980149 }));
   await h.advance(3001);
-  assert.equal(h.engine.encounterBossFor(101), null);
-  await h.emit(recovery); // Stale state restores the normal dialogue route.
-  assert.deepEqual(h.spoken, [summary, summary]);
+  assert.equal(h.engine.encounterBossFor(101)?.boss, "enraged-reda");
+  await h.emit(recovery); // The unchanged target still rules out the Sura cue.
+  assert.deepEqual(h.spoken, [summary]);
 
   await h.advance();
   const live = encounterSample(h);
@@ -633,6 +633,21 @@ test("a reused entity cannot apply its new spawn snapshot to an older cast", asy
   await h.emit(beam, { at: old });
   assert.deepEqual(h.spoken, []);
   await h.emit(beam);
+  assert.deepEqual(h.spoken, ["Jump over the beams!"]);
+});
+
+test("the beam call still fires 4 s after the last boss change", async () => {
+  const h = await page({ registry: "real", nightmareBeam: true, stored: { guideRegion: "Global" } });
+  h.handlers.get("encounterBoss")(encounterSample(h, { npcCode: 2980130 }));
+  await h.advance(4000);
+  await h.emit("cast:1607060:kaisinel-s-illusion");
+  assert.deepEqual(h.spoken, ["Jump over the beams!"]);
+});
+
+test("a startup snapshot whose state hasn't changed for 4 s is still the boss", async () => {
+  const h = await page({ registry: "real", nightmareBeam: true, stored: { guideRegion: "Global" } });
+  h.handlers.get("encounterBoss")(encounterSample(h, { npcCode: 2980130, at: h.now() - 4000 }));
+  await h.emit("cast:1607060:kaisinel-s-illusion");
   assert.deepEqual(h.spoken, ["Jump over the beams!"]);
 });
 
