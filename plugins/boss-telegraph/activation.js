@@ -206,7 +206,41 @@
       return result(assumed ? "active-assumed" : "active", true);
     }
 
-    return { resolve, describe: (call, context) => resolve(call, context) };
+    function previews(call, region) {
+      const result = [];
+      for (const entry of indexed.get(tuple(call)) || []) {
+        const scope = entry.scope;
+        const matchesRegion = (regions) => Array.isArray(regions) && regions.some((r) => normalized(r) === normalized(region));
+        if (!object(scope) || (!scope.universal && !matchesRegion(scope.regions))) continue;
+        const variant = entry.scopedText?.scope;
+        const scopes = [];
+        let remaining = scope;
+        if (matchesRegion(variant?.regions)) {
+          // Partition the parent into disjoint scopes. Wording outside the
+          // override keeps its own scope label, without claiming the override.
+          for (const field of ["categories", "difficulties", "stages"]) {
+            if (!Array.isArray(variant[field]) || !variant[field].length || !Array.isArray(remaining[field]) || !remaining[field].length) continue;
+            const outside = remaining[field].filter((value) => !variant[field].includes(value));
+            if (outside.length) scopes.push({ ...remaining, [field]: outside });
+            remaining = { ...remaining, [field]: variant[field] };
+          }
+        }
+        scopes.push(remaining);
+        for (const section of scopes) {
+          const context = { region, category: section.categories?.[0],
+            difficulty: section.difficulties?.[0], stage: section.stages?.[0] };
+          const preview = resolve(call, context, { preview: true });
+          if (!preview.eligible) continue;
+          result.push({ ...preview, scopeBadge: { ...preview.scopeBadge,
+            regions: preview.scopeBadge.universal ? [] : preview.scopeBadge.regions.filter((r) => normalized(r) === normalized(region)),
+            categories: section.categories || [], difficulties: section.difficulties || [],
+            stages: section.stages || [] } });
+        }
+      }
+      return result;
+    }
+
+    return { resolve, previews, describe: (call, context) => resolve(call, context) };
   }
 
   root.BossActivation = { create };

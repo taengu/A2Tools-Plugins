@@ -5,6 +5,10 @@ const $ = (s) => document.querySelector(s);
 const DATA = window.BOSS_CALLOUTS || { langs: ["en"], texts: [], groups: {}, bosses: {}, calls: [] };
 const MECHANICS = Array.isArray(window.BOSS_MECHANICS?.entries) ? window.BOSS_MECHANICS : { entries: [], dungeons: {} };
 const activation = BossActivation.create(MECHANICS);
+const LUDRA_HARD_MAP = 600083;
+const LUDRA_HARD_NPC = 2300290;
+let encounterBoss = null;
+let encounterBossAt = -Infinity;
 
 // Settings metadata only. Layer membership never selects a guide or binds an entity.
 const NIGHTMARE_LAYERS = [
@@ -45,7 +49,8 @@ function guideContext() {
   return {
     region: prefs.guideRegion,
     category: manualGuide.category,
-    difficulty: manualGuide.difficulty === "auto" ? map?.difficulty : manualGuide.difficulty,
+    difficulty: manualGuide.difficulty === "auto"
+      ? (map?.mapId === LUDRA_HARD_MAP ? null : map?.difficulty) : manualGuide.difficulty,
     stage: manualGuide.stage || null,
   };
 }
@@ -413,6 +418,21 @@ const engine = BossLogic.create(DATA, {
   actions: window.BOSS_ACTIONS,
   instruction: (call, options) => {
     const context = guideContext();
+    if (call.b === "eternal-ludra") {
+      const map = encounterContext.snapshot().map;
+      if (!options.preview && map?.mapId === LUDRA_HARD_MAP) {
+        if (!encounterBoss || encounterBoss.npcCode !== LUDRA_HARD_NPC
+          || encounterBoss.entityId !== options.entity || encounterBoss.at > options.at
+          || encounterBoss.currentHp === 0) return null;
+        context.category = "sanctuary";
+        context.difficulty = "hard";
+      } else if ((!options.preview && context.difficulty === "hard")
+        || (call.id === 1803010 && !context.difficulty)) {
+        // Select the original shared Bingo wording when Hard is unobserved.
+        // The original circle and orb entries do not apply in exploration.
+        context.difficulty = "exploration";
+      }
+    }
     const result = activation.resolve(call, context, options);
     if (result.eligible) return { text: result.text, scopeLabel: scopeLabel(result.scopeBadge), suppressLegacy: true };
     const outcome = outcomeOf(call);
@@ -431,6 +451,7 @@ const engine = BossLogic.create(DATA, {
 // Every page-level encounter reset also invalidates audio already decoding.
 // Deliberate Test/preview calls remain available even while Callouts is off.
 function resetLifecycle(at, keepBosses = false) {
+  encounterBoss = null;
   resetAudio();
   engine.clear(at, { keepBosses });
 }
@@ -530,6 +551,20 @@ function showPrefs() {
 
 // What a call is, in the list: a card with its short call (if curated) over
 // the boss's line, what sets it off as tags, and ✎ for the player's own words.
+function previewButton(key, label, instruction) {
+  const play = document.createElement("button");
+  play.type = "button";
+  play.className = "pen play";
+  play.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
+  play.title = label;
+  play.setAttribute("aria-label", label);
+  play.addEventListener("click", (e) => {
+    e.preventDefault();
+    engine.preview(key, instruction);
+  });
+  return play;
+}
+
 function callRow(c) {
   const li = document.createElement("li");
   li.className = "callCard";
@@ -551,19 +586,22 @@ function callRow(c) {
   main.className = c.act ? "act" : "said";
   main.textContent = T(c.act) || T(c.line) || T(c.n);
   what.append(main);
-  const guide = activation.describe(c, guideContext());
-  const demonstration = activation.resolve(c, guideContext(), { preview: true });
-  const outcome = !demonstration.eligible && outcomeOf(c);
+  const context = guideContext();
+  const guide = activation.describe(c, context);
+  const variants = activation.previews(c, context.region);
+  const outcome = !variants.length && outcomeOf(c);
   if (outcome) {
     const summary = document.createElement("span");
     summary.className = "said";
     summary.textContent = outcome[lang] || outcome.en;
     what.append(summary);
   }
-  if (demonstration.eligible) {
+  for (const variant of variants) {
     const instruction = document.createElement("span");
     instruction.className = "guideInstruction";
-    instruction.textContent = demonstration.text[lang] || demonstration.text.en;
+    const scope = scopeLabel(variant.scopeBadge);
+    instruction.textContent = scope + ": " + (variant.text[lang] || variant.text.en);
+    instruction.append(previewButton(c.k, words.previewCall + " (" + scope + ")", { text: variant.text, scopeLabel: scope }));
     what.append(instruction);
   }
   if (c.act && T(c.line)) {
@@ -582,9 +620,8 @@ function callRow(c) {
   const tag = (text, cls = "") => Object.assign(document.createElement("span"), { className: `tag ${cls}`.trim(), textContent: text });
   tags.append(tag(trig));
   if (outcome) tags.append(tag(words.outcome));
-  if (demonstration.eligible) {
-    tags.append(tag(guide.eligible ? (demonstration.entry.verification === "game-explicit" ? words.scopeGame : words.scopeGuide) : words.scopeNeedsContext, "scopeTag"));
-    tags.append(tag(scopeLabel(demonstration.scopeBadge), "scopeTag"));
+  if (variants.length) {
+    tags.append(tag(guide.eligible ? (guide.entry.verification === "game-explicit" ? words.scopeGame : words.scopeGuide) : words.scopeNeedsContext, "scopeTag"));
   }
   if (c.t === "abnormal" && T(c.n)) tags.append(tag(T(c.n)));
   if (c.lead) tags.append(tag(`${(c.lead / 1000).toFixed(1).replace(/\.0$/, "")} s`));
@@ -601,19 +638,9 @@ function callRow(c) {
   pen.title = words.custom;
   pen.setAttribute("aria-label", words.custom);
   // ▶: hear and see this call now, as in a fight.
-  const play = document.createElement("button");
-  play.type = "button";
-  play.className = "pen play";
-  play.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
-  play.title = words.previewCall;
-  play.setAttribute("aria-label", words.previewCall);
-  play.addEventListener("click", (e) => {
-    e.preventDefault();
-    engine.preview(c.k);
-  });
   const buttons = document.createElement("span");
   buttons.className = "buttons";
-  buttons.append(play, pen);
+  buttons.append(previewButton(c.k, words.previewCall), pen);
   row.append(box, what, buttons, tags);
   li.append(row);
 
@@ -886,6 +913,18 @@ function updateEncounter(change, at) {
 }
 a2.on("decoded:boss-map", (d, meta) => {
   if (gameOpen) updateEncounter(() => encounterContext.mapLoad(d, meta?.at), meta?.at);
+});
+a2.on("encounterBoss", (boss) => {
+  const map = encounterContext.snapshot().map;
+  if (!gameOpen || map?.mapId !== LUDRA_HARD_MAP) return;
+  if (boss == null) {
+    encounterBoss = null;
+    return;
+  }
+  if (!Number.isFinite(boss.at) || boss.at <= map.at || boss.at <= encounterBossAt
+    || boss.at > Date.now()) return;
+  encounterBossAt = boss.at;
+  encounterBoss = boss;
 });
 a2.on("decoded:boss-cast", (d, meta) => engine.cast(d, atOf(meta)));
 a2.on("decoded:boss-skill", (d, meta) => engine.use(d, atOf(meta)));

@@ -128,7 +128,9 @@
     const actions = hooks.actions || {};
     // What the call says and shows, by the player's call style; the player's
     // own words for it instead, whatever the style.
-    function words(c, preview = false) {
+    function words(c, preview = false, entity, at, previewInstruction) {
+      const selected = preview && actionText(previewInstruction?.text);
+      if (selected) return { big: selected, sub: previewInstruction.scopeLabel, say: [selected] };
       const mine = own(c);
       if (mine) return { big: mine, sub: "", say: [mine] };
       const style = prefs().style || "both";
@@ -136,7 +138,7 @@
       const act = T(c.act);
       const buff = c.t === "abnormal" ? T(c.n) : "";
       if (actionMode()) {
-        const resolved = hooks.instruction?.(c, { preview, uncertain: !!c.uncertain });
+        const resolved = hooks.instruction?.(c, { preview, uncertain: !!c.uncertain, entity, at });
         // The registry decides when a shared trigger's instruction is safe.
         const instruction = actionText(resolved?.text) || (!c.uncertain && !hooks.instruction && actionText(actions.calls?.[c.k]));
         // No instruction and no short call: a neutral call, never the boss's
@@ -192,13 +194,13 @@
       show({ key: `m:${c.mark}:${entity}`, kind: "call", sequence: true, text: order.words.join(" → "), sub, end: 0, until: at + ORDER_SHOW_MS });
     }
 
-    function fire(c, entity, at, preview = false) {
+    function fire(c, entity, at, preview = false, previewInstruction) {
       if (!fresh(at)) return;
-      if (c.mark) {
+      if (c.mark && !previewInstruction) {
         const resolved = actionMode() && !own(c) ? hooks.instruction?.(c, { preview, uncertain: !!c.uncertain }) : null;
         return mark(c, entity, at, preview, resolved);
       }
-      const w = words(c, preview);
+      const w = words(c, preview, entity, at, previewInstruction);
       lastCall.set(callKey(c, entity), at);
       for (let i = 0; i < w.say.length; i++) if (w.say[i]) hooks.say(w.say[i], i === 0 ? "high" : "low");
       const end = c.lead ? at + c.lead : 0;
@@ -347,11 +349,11 @@
     // ▶ on a call in the list: that call as a fight would bring it (its
     // words, the player's own if set, its countdown), and its phase after,
     // shortened to 5 s. Ignores the call being ticked off.
-    function preview(k) {
+    function preview(k, instruction) {
       const c = D.calls.find((x) => x.k === k);
       if (!c) return;
       const at = now();
-      fire(c, -1, at, true);
+      fire(c, -1, at, true, instruction);
       if (c.phase) {
         lastCall.set(callKey(c, -1), at);
         schedulePreview(() => startPhase(c, -1, -1, now(), 5000, true), Math.min(c.lead || 1800, 3000));

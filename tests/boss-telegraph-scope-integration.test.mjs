@@ -53,7 +53,7 @@ class Element {
 async function page({ stored = null, registry = fixture } = {}) {
   let time = 100_000, timerId = 0;
   class ClockDate extends Date { static now() { return time; } }
-  const elements = new Map(), handlers = new Map(), timers = new Map(), spoken = [], saved = [];
+  const elements = new Map(), handlers = new Map(), timers = new Map(), spoken = [], saved = [], widgetMessages = [];
   const get = (selector) => {
     if (!elements.has(selector)) elements.set(selector, new Element([".enabled", ".widget", ".lock", ".tellMeWhatToDo"].includes(selector) ? "checkbox" : ""));
     return elements.get(selector);
@@ -63,7 +63,7 @@ async function page({ stored = null, registry = fixture } = {}) {
     window: { speechSynthesis: { getVoices: () => [{ name: "Local", voiceURI: "local", lang: "en-US" }], addEventListener() {}, cancel() {}, speak: (utterance) => spoken.push(utterance.text) } },
     document: { documentElement: {}, body: { style: {} }, querySelector: get, querySelectorAll: () => [], createElement: () => new Element(), createTextNode: (text) => text },
     a2: { storage: { get: async () => structuredClone(stored), set: async (key, value) => saved.push({ key, value: structuredClone(value) }) }, on: (event, fn) => handlers.set(event, fn),
-      widgets: { locked: async () => false, open: async () => {}, close: async () => {}, send: async () => {} }, ready() {} },
+      widgets: { locked: async () => false, open: async () => {}, close: async () => {}, send: async (_, data) => widgetMessages.push(data) }, ready() {} },
     SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
     setTimeout: (fn, delay) => { const id = ++timerId; timers.set(id, { fn, at: time + delay }); return id; },
     clearTimeout: (id) => timers.delete(id), setInterval() {},
@@ -73,7 +73,7 @@ async function page({ stored = null, registry = fixture } = {}) {
   if (registry === "real") vm.runInContext(source("mechanics.js"), sandbox);
   else sandbox.window.BOSS_MECHANICS = registry(sandbox.window.BOSS_CALLOUTS);
   for (const name of ["BossLogic", "BossContext", "BossActivation"]) sandbox[name] = sandbox.window[name];
-  vm.runInContext(source("plugin.js") + "\nglobalThis.scopeTest = { ui: UI, engine, context: guideContext, prefs: () => prefs, data: DATA, registry: MECHANICS, activation };", sandbox);
+  vm.runInContext(source("plugin.js") + "\nglobalThis.scopeTest = { ui: UI, engine, callRow, context: guideContext, prefs: () => prefs, data: DATA, registry: MECHANICS, activation };", sandbox);
   await flush(); handlers.get("game")({ running: true }); time += 1;
   const advance = async (ms = 1) => {
     time += ms;
@@ -90,7 +90,7 @@ async function page({ stored = null, registry = fixture } = {}) {
     const fields = call.t === "abnormal" ? { entity, abnormal: call.id, instance, length } : { caster: entity, skill: call.id };
     handlers.get(`decoded:${event}`)(fields, { at }); await flush();
   };
-  return { ...sandbox.scopeTest, elements, handlers, spoken, saved, choose, advance, emit, now: () => time };
+  return { ...sandbox.scopeTest, elements, handlers, spoken, saved, widgetMessages, choose, advance, emit, now: () => time };
 }
 
 async function scope(h, region, category, qualifier, value) {
@@ -482,4 +482,121 @@ test("Nightmare presentation leaves all generated calls, groups and boss identit
     ["cast", 1601540, "enraged-reda", 8000],
     ["cast", 1603600, "kaisinel-s-illusion", 1670],
   ]);
+});
+
+test("Hard Ludra uses shared events only with the matching map and tracked boss for guidance", async () => {
+  const h = await page({ registry: "real" });
+  const orb = "use:1803200:eternal-ludra";
+  const bingo = "use:1803010:eternal-ludra";
+  const color = "use:1803360:eternal-ludra";
+  const hardOrb = "Jump into blue orbs. Tank blocks red.";
+  const map = (id) => h.handlers.get("decoded:boss-map")({ map: id, count: 1 }, { at: h.now() });
+  const sample = (entityId = 101, npcCode = 2300290, at = h.now()) =>
+    h.handlers.get("encounterBoss")({ entityId, npcCode, at, hpPercent: 25 });
+
+  map(600083);
+  const beforeSample = h.now();
+  await h.advance();
+  sample(101, 2301014);
+  await h.emit(orb);
+  assert.notEqual(h.engine.items()[0].text, hardOrb);
+  await h.advance(1500);
+  sample();
+  await h.emit(orb, { entity: 102 });
+  assert.notEqual(h.engine.items()[0].text, hardOrb);
+  await h.emit(orb);
+  assert.equal(h.engine.items()[0].text, hardOrb);
+  await h.emit(bingo);
+  assert.equal(h.engine.items()[0].text, "Reveal tiles with area attacks. Gather on the safe tile.");
+  await h.emit(color);
+  assert.equal(h.engine.items()[0].text, "Stay on your color’s side. Jump blue orbs and rings. Tank blocks red.");
+
+  h.handlers.get("encounterBoss")(null);
+  await h.advance(1500);
+  await h.emit(orb);
+  assert.notEqual(h.engine.items()[0].text, hardOrb);
+  await h.advance();
+  map(600083);
+  await h.advance();
+  sample(101, 2300290, beforeSample);
+  await h.emit(orb);
+  assert.notEqual(h.engine.items()[0].text, hardOrb);
+
+  await h.advance();
+  map(600082);
+  await scope(h, "Global", "sanctuary", ".guideDifficulty", "normal");
+  await h.emit(orb);
+  assert.equal(h.engine.items()[0].text, "Jump into blue orbs. Tank blocks red. Below 35%, stay on your color’s side.");
+  await h.emit(bingo);
+  assert.equal(h.engine.items()[0].text, "Reveal tiles, gather on the safe tile");
+});
+
+test("Ludra Bosses rows list the Normal and Hard wording in Auto without changing live selection", async () => {
+  const h = await page({ registry: "real" });
+  const allText = (element) => [element.textContent, ...element.children.flatMap(allText)].filter(Boolean);
+  const row = (id) => allText(h.callRow(h.data.calls.find((call) => call.id === id && call.b === "eternal-ludra")));
+  const orb = row(1803200);
+  assert(orb.some((text) => text.includes("Normal") && text.includes("Below 35%")));
+  assert(orb.some((text) => text.includes("Hard") && text.endsWith("Tank blocks red.")));
+  const bingo = row(1803010);
+  assert(bingo.some((text) => text.includes("Normal") && text.includes("Reveal tiles, gather")));
+  assert(bingo.some((text) => text.includes("Hard") && text.includes("area attacks")));
+  await h.emit("use:1803010:eternal-ludra");
+  assert.equal(h.engine.items()[0].text, "Reveal tiles, gather on the safe tile");
+  await h.choose(".guideRegion", "KR");
+  assert(!row(1803200).some((text) => text.includes("Tank blocks red.")));
+});
+
+test("Auto Ludra orb previews speak and send the chosen instruction without changing live fallback", async () => {
+  const h = await page({ registry: "real" });
+  await h.advance();
+  const key = "use:1803200:eternal-ludra";
+  const row = h.callRow(h.data.calls.find(c => c.k === key));
+  const descendants = element => [element, ...element.children.flatMap(descendants)];
+  const controls = descendants(row).filter(element => element.className === "pen play");
+  const click = control => control.events.click({ preventDefault() {} });
+  const assertOutput = text => {
+    assert.equal(h.spoken.at(-1), text);
+    assert.equal(h.widgetMessages.at(-1).items[0].text, text);
+  };
+  assert.equal(controls.length, 3);
+  click(controls[2]);
+  assertOutput("Watch the boss");
+  click(controls.find(control => control.title.includes("Normal")));
+  assertOutput("Jump into blue orbs. Tank blocks red. Below 35%, stay on your color’s side.");
+  click(controls.find(control => control.title.includes("Hard")));
+  assertOutput("Jump into blue orbs. Tank blocks red.");
+  await h.emit(key);
+  assertOutput("Watch the boss");
+  assert.equal(h.saved.length, 0);
+});
+
+test("explicit previews remain available across configured difficulty, map, and stage", async () => {
+  const h = await page({ registry: "real", stored: { guideDifficulty: "exploration" } });
+  const descendants = element => [element, ...element.children.flatMap(descendants)];
+  const controls = key => descendants(h.callRow(h.data.calls.find(c => c.k === key)))
+    .filter(element => element.className === "pen play");
+  const play = (options, label, text) => {
+    const button = options.find(control => control.title.includes(label));
+    assert.ok(button, label);
+    button.events.click({ preventDefault() {} });
+    assert.equal(h.spoken.at(-1), text);
+    assert.equal(h.widgetMessages.at(-1).items[0].text, text);
+  };
+  h.handlers.get("decoded:boss-map")({ map: 600083, count: 1 }, { at: h.now() });
+  await h.advance();
+  const orb = controls("use:1803200:eternal-ludra");
+  const original = h.registry.entries.find(e => e.k === "use:1803200:eternal-ludra");
+  play(orb, "Normal", original.text.en);
+  play(orb, "Hard", original.scopedText.text.en);
+  const berk = controls("cast:1800053:ultimate-berk");
+  play(berk, "Normal", "Stay behind the rock");
+  play(berk, "Hard", "Stay behind the glowing rock.");
+  assert.equal(h.prefs().guideDifficulty, "exploration");
+  await h.choose(".guideRegion", "KR");
+  await h.choose(".guideDifficulty", "normal");
+  const atiel = controls("use:1801460:atiel");
+  play(atiel, "Stage 1, 2, 3, 4, 5, 6", "Chained: run away from your partner");
+  play(atiel, "Stage 7, 8, 9, 10", "Linked to the central player? Move away from them.");
+  assert.equal(h.prefs().guideDifficulty, "normal");
 });
