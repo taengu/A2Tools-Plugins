@@ -43,12 +43,12 @@ SKIP = {"README.md", "changes.json"}
 # "widgets": small windows of the plugin's own (a2.widgets, meter 2.0.68).
 # "fps": the game's frame rate (a2.watchFps, a2.fpsAdmin; meter 2.0.78).
 # Frames no decoder may read (the meter's REFUSED_OPCODES): another player
-# coming into view, and players' movement.
-REFUSED_OPCODES = {"44 36", "45 36", "1E 37", "1F 37", "20 37", "28 37", "29 37", "2A 37"}
+# coming into view, players' movement, and party application identifiers.
+REFUSED_OPCODES = {"44 36", "45 36", "1E 37", "1F 37", "20 37", "28 37", "29 37", "2A 37", "07 97", "25 97"}
 # "hotkeys": global hotkeys the manifest declares, set in Settings → Keybinds
 # (a2.on("hotkey"), meter 2.1.10). An older meter installs and runs the plugin
 # and ignores them, listing the permission by its name.
-PERMISSIONS = {"storage", "notify", "events:character", "window", "feed:boss-timers", "widgets", "fps", "events:death-recap", "events:loot-rolls", "events:loot", "events:black-market", "events:kda", "events:target", "events:encounter-boss", "events:stats", "events:inventory", "events:party", "events:ready", "screenshot", "hotkeys"}
+PERMISSIONS = {"storage", "notify", "events:character", "window", "feed:boss-timers", "widgets", "fps", "events:death-recap", "events:loot-rolls", "events:loot", "events:black-market", "events:kda", "events:target", "events:encounter-boss", "events:stats", "events:inventory", "events:party", "events:ready", "events:party-requests", "screenshot", "hotkeys"}
 DECODER_TYPES = {"u8", "u16", "u32", "u64", "i32", "varint", "list"}
 
 

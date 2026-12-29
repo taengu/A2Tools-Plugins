@@ -1,0 +1,11 @@
+{
+  "id": "party-request-manager",
+  "name": "Party Request Manager",
+  "version": "0.1.0",
+  "apiVersion": 2,
+  "author": "denatril",
+  "description": "View pending party applications with class and role filters and Combat Power sorting.",
+  "permissions": ["events:party-requests"],
+  "decoders": [],
+  "ui": { "panel": { "width": 360, "height": 300 } }
+}

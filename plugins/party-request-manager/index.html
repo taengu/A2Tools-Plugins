@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Party Request Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="/_sdk/a2.js"></script>
+    <script defer src="logic.js"></script>
+    <script defer src="plugin.js"></script>
+  </head>
+  <body>
+    <main aria-label="Party Request Manager">
+      <div id="filters" class="filters" hidden>
+        <label>Class<select id="class"><option value="">All classes</option></select></label>
+        <label>Role<select id="role">
+          <option value="">All roles</option>
+          <option value="tank">Tank</option>
+          <option value="support">Healer / support</option>
+          <option value="damage">Damage</option>
+        </select></label>
+        <label>Sort<select id="sort">
+          <option value="">Default</option>
+          <option value="desc">Highest CP</option>
+          <option value="asc">Lowest CP</option>
+        </select></label>
+      </div>
+      <p id="status" role="status">Waiting for party applications…</p>
+      <ul id="requests" aria-label="Pending applicants"></ul>
+    </main>
+  </body>
+</html>
