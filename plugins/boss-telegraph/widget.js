@@ -7,6 +7,7 @@ let previewStart = 0;
 let locked = false;
 let look = { theme: "clean", effect: "none", size: 60, fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 0.85 };
 let items = [];
+let inlinePreview = false;
 let preview = { text: "Boss Callouts", sub: "" };
 const cards = CalloutView.create(stack, { fit: true });
 
@@ -16,6 +17,7 @@ function render() {
   const list = live.length ? live : locked || temporary ? [] : [{ kind: "preview", text: preview.text, sub: preview.sub, end: 0 }];
   cards.render(look, list, now);
   reportArea();
+  reportHeight();
   // Counting down every 100 ms only while a call shows, then once more as
   // the last ends; with none, nothing runs (it ran 10 a second, always).
   clearTimeout(countdown);
@@ -30,6 +32,18 @@ function render() {
   }, Math.max(0, Math.min(100, soonest - now)));
 }
 let countdown = 0;
+
+let lastHeight = "";
+function reportHeight() {
+  if (temporary || inlinePreview) return;
+  // Measure at the selected font size even if the renderer fitted the cards
+  // to the current viewport while waiting for the host to grow it.
+  const height = cards.preferredHeight();
+  const key = `${look.size}:${height}`;
+  if (key === lastHeight) return;
+  lastHeight = key;
+  a2.widget.post({ contentHeight: height, fontSize: look.size }).catch(() => {});
+}
 
 // Only the boxes take the mouse; around them clicks go through to the game.
 let lastArea = "";
@@ -56,6 +70,7 @@ a2.on("widget-preview-start", ({ at }) => { previewStart = at; });
 a2.on("widget", (d) => {
   if (!d) return;
   look = { ...look, ...(d.look || {}) };
+  inlinePreview = d.inlinePreview === true;
   if (temporary && d.test) {
     const start = previewStart || Date.now();
     const { countdown, ...item } = d.test;
@@ -64,6 +79,8 @@ a2.on("widget", (d) => {
     items = Array.isArray(d.items) ? d.items : [];
   }
   if (d.preview) preview = d.preview;
+  // The host may have reopened this page at its initial height.
+  lastHeight = "";
   render();
 });
 a2.on("locked", (on) => {

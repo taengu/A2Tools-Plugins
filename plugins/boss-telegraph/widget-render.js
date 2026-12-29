@@ -86,7 +86,15 @@ const CalloutView = (() => {
       });
       if (fitOverlay && (lookChanged || cardsChanged || fittedWidth !== window.innerWidth || fittedHeight !== window.innerHeight)) fit();
     }
-    return { fit, render };
+    function preferredHeight() {
+      const fittedSize = stack.style.getPropertyValue("--s");
+      stack.style.removeProperty("--s");
+      const height = stack.offsetHeight + 1;
+      if (fittedSize) stack.style.setProperty("--s", fittedSize);
+      return height;
+    }
+
+    return { fit, render, preferredHeight };
   }
   return { create };
 })();

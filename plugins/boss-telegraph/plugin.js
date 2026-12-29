@@ -461,9 +461,10 @@ function resetLifecycle(at, options) {
 
 let widgetOpen = false;
 let lastSize = "";
+let contentHeight = 0;
 const widgetSize = () => {
   const s = Number(prefs.size) || 60;
-  return { width: Math.round(Math.min(1100, Math.max(520, s * 13))), height: Math.round(s * 3.4 + 48) };
+  return { width: Math.round(Math.min(1100, Math.max(520, s * 13))), height: Math.max(contentHeight, Math.round(s * 3.4 + 48)) };
 };
 async function placeWidget() {
   const want = prefs.enabled && prefs.widget && gameOpen;
@@ -472,6 +473,7 @@ async function placeWidget() {
     if (widgetOpen) await a2.widgets.close("callout").catch(() => {});
     widgetOpen = false;
     lastSize = "";
+    contentHeight = 0;
     return;
   }
   if (!widgetOpen || size !== lastSize) {
@@ -489,7 +491,10 @@ function send() {
   if (!widgetOpen) return;
   const source = activeTest?.inline ? [activeTest.inline, ...shown] : shown;
   const items = source.slice(0, 2).map(({ kind, text, sub, start, end, until }) => ({ kind, text, sub, start, end, until }));
-  a2.widgets.send("callout", { look: currentLook(), items, preview: { text: words.preview, sub: words.previewSub } }).catch(() => {});
+  a2.widgets.send("callout", {
+    look: currentLook(), items, inlinePreview: !!activeTest?.inline,
+    preview: { text: words.preview, sub: words.previewSub },
+  }).catch(() => {});
 }
 
 // ---- The page ----------------------------------------------------------
@@ -1045,6 +1050,7 @@ for (const [key, el] of Object.entries(els)) {
     if (key === "enabled" || key === "volume" || key === "voiceName") showVoiceNote();
     save();
     if (key === "menuSize") return sizeMenu();
+    if (key === "size") contentHeight = 0;
     if (key === "enabled" || key === "widget" || key === "size") placeWidget();
     else send();
     if (key === "enabled" && !v) resetLifecycle();
@@ -1174,7 +1180,16 @@ a2.on("locked", (on) => {
   locked = !!on;
   $(".lock").checked = locked;
 });
-a2.on("widget-message", ({ data }) => {
+a2.on("widget-message", ({ name, data }) => {
+  if (name === "callout" && widgetOpen && data?.fontSize === (Number(prefs.size) || 60)
+    && Number.isFinite(data.contentHeight) && data.contentHeight > widgetSize().height) {
+    // Grow only so wrapping and countdown ticks cannot repeatedly resize the window.
+    const height = Math.min(800, Math.ceil(data.contentHeight));
+    if (height > widgetSize().height) {
+      contentHeight = height;
+      placeWidget();
+    }
+  }
   if (data && data.open) a2.window?.show?.();
   if (data && data.edge) engine.tick();
 });
