@@ -439,10 +439,48 @@ body.locked .bar {
   color: var(--gold);
 }
 
+.farmSizeShortcut:not([hidden]) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 20px;
+  box-sizing: border-box;
+  height: 20px;
+  margin-inline-start: auto;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.farmSizeShortcut svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  pointer-events: none;
+}
+.farmSizeShortcut select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.farmSizeShortcut:focus-within {
+  outline: 1px solid var(--accent);
+}
+.locked .farmSizeShortcut {
+  opacity: 0.55;
+}
+.locked .farmSizeShortcut select {
+  cursor: default;
+}
 .bar .farmFilterToggle {
   width: auto;
   padding: 0 6px;
-  margin-inline-start: auto;
   font: inherit;
 }
 .farmFilterToggle[aria-expanded="true"], .farmFilters button[aria-pressed="true"] {
@@ -487,4 +525,31 @@ body.locked .bar {
 }
 .locked .farmPop .bar button:disabled:hover {
   background: rgba(255, 255, 255, 0.04);
+}
+
+
+.farmCustomForm:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 6px;
+  padding: 0 3px 5px;
+}
+.farmCustomForm input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.farmCustomForm button {
+  font: inherit;
+  color: inherit;
+  padding: 3px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.farmHideMaxOption {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }

@@ -13,9 +13,54 @@ if (farmingWidget) {
   toggle.setAttribute("aria-label", "Filters");
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", "farm-filters");
+  const shortcut = $(".farmSizeShortcut");
+  const sizeSelect = shortcut.querySelector("select");
+  shortcut.hidden = false;
+  const customForm = $(".farmCustomForm");
+  const widthInput = customForm.elements.width;
+  const heightInput = customForm.elements.height;
   const filterPanel = $(".farmFilters");
+  const hideMaxInput = $(".farmHideMax");
   const content = $(".farmContent");
   content.hidden = false;
+  let savedSize;
+  let savedCustomSize;
+
+  function updateCustomFields() {
+    widthInput.value = savedCustomSize.width;
+    heightInput.value = savedCustomSize.height;
+  }
+
+  sizeSelect.addEventListener("change", () => {
+    if (locked) return;
+    if (sizeSelect.value === "custom") {
+      customForm.hidden = false;
+      updateCustomFields();
+      content.scrollTop = 0;
+      widthInput.focus({ preventScroll: true });
+      sizeSelect.value = savedSize === "custom" ? "" : savedSize;
+      return;
+    }
+    customForm.hidden = true;
+    a2.widget.post({ size: sizeSelect.value }).catch(() => {});
+  });
+  // Meter's widget iframe disallows form submission. Apply through the SDK.
+  function applyCustomSize() {
+    if (locked || customForm.hidden || !customForm.reportValidity()) return;
+    customForm.hidden = true;
+    a2.widget.post({
+      customSize: { width: widthInput.valueAsNumber, height: heightInput.valueAsNumber },
+    }).catch(() => {});
+  }
+  $(".farmCustomApply").addEventListener("click", applyCustomSize);
+  customForm.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.target.tagName !== "INPUT") return;
+    event.preventDefault();
+    applyCustomSize();
+  });
+  hideMaxInput.addEventListener("change", () => {
+    if (!locked) a2.widget.post({ hideMax: hideMaxInput.checked }).catch(() => {});
+  });
   let reportedSize = "";
   function reportFilterSize() {
     if (filterPanel.hidden) return;
@@ -91,8 +136,25 @@ if (farmingWidget) {
     return identity;
   }
   let lastSourcePet;
-  a2.on("widget", ({ active, rows: pets, layout, filtersOpen, filters, descending, source } = {}) => {
+  a2.on("widget", ({ active, rows: pets, layout, filtersOpen, filters, descending, source, size, sizes, hideMax, customSize, sizeLimits } = {}) => {
     if (!Array.isArray(pets)) return;
+    if (!sizeSelect.options.length && Array.isArray(sizes)) {
+      sizeSelect.replaceChildren(...sizes.map(([value, label]) => new Option(label, value)));
+    }
+    savedSize = size;
+    const choice = size === "custom" ? "" : size;
+    if (sizeSelect.value !== choice) sizeSelect.value = choice;
+    if (sizeLimits) {
+      for (const [axis, input] of [["width", widthInput], ["height", heightInput]]) {
+        input.min = sizeLimits[axis].min;
+        input.max = sizeLimits[axis].max;
+      }
+    }
+    if (customSize && (customSize.width !== savedCustomSize?.width || customSize.height !== savedCustomSize?.height)) {
+      savedCustomSize = customSize;
+      updateCustomFields();
+    }
+    hideMaxInput.checked = !!hideMax;
     const scroll = content.scrollTop;
     const focusedPet = document.activeElement?.closest(".farmCard")?.dataset.pet;
     $(".title").textContent = active ? "Pet farming" : "Incomplete pets";
@@ -229,6 +291,8 @@ a2.on("locked", (on) => {
   document.body.classList.toggle("locked", locked);
   if (farmingWidget) {
     $(".farmFilterToggle").disabled = locked;
+    $(".farmSizeShortcut select").disabled = locked;
+    if (locked) $(".farmCustomForm").hidden = true;
     $(".dock").disabled = locked;
     $(".farmFilters").inert = locked;
     $(".farmRows").inert = locked;
@@ -244,7 +308,7 @@ document.addEventListener("pointerdown", (e) => {
   if (e.button !== 0 || locked) return;
   const r = bar.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
-  if (document.elementsFromPoint(e.clientX, e.clientY).some((el) => el.closest?.("button"))) return;
+  if (document.elementsFromPoint(e.clientX, e.clientY).some((el) => el.closest?.("button, .farmSizeShortcut"))) return;
   e.preventDefault();
   a2.widget.drag().catch(() => {});
 }, true);

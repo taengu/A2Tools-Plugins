@@ -24,6 +24,10 @@
         <span class="title">Around you</span>
         <span class="where"></span>
         <span class="count"></span>
+        <label class="farmSizeShortcut" title="Widget Size" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h10v10" /></svg>
+          <select aria-label="Widget Size"></select>
+        </label>
         <button type="button" class="size" title="Bigger (then back to the smallest)" aria-label="Size">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
         </button>
@@ -40,11 +44,17 @@
         <a class="mapCredit" href="https://www.aion2timers.com/" title="Open the live map on aion2timers.com"><img class="creditLogo" src="a2t-logo.webp" alt="Aion 2 Timers" /><span class="creditText"><span class="creditLive">Live map ↗</span><span class="creditBy">by Aion 2 Timers</span></span></a>
       </div>
       <div class="farmContent" hidden>
+        <form class="farmCustomForm" aria-label="Custom widget size" hidden>
+          <label>Width (px) <input name="width" type="number" step="1" required /></label>
+          <label>Height (px) <input name="height" type="number" step="1" required /></label>
+          <button type="button" class="farmCustomApply">Apply</button>
+        </form>
         <div class="farmFilters" id="farm-filters" hidden>
           <div class="farmFilterActions">
             <button type="button" data-filter="sort"></button>
             <button type="button" data-filter="reset">Reset filters</button>
           </div>
+          <label class="farmHideMaxOption"><input type="checkbox" class="farmHideMax" /> Hide pets at level 3</label>
           <fieldset data-group="genus"><legend>Genus</legend></fieldset>
           <fieldset data-group="region"><legend>Location / dungeon</legend></fieldset>
           <fieldset data-group="level"><legend>Pet level</legend></fieldset>

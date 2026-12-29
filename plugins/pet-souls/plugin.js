@@ -423,7 +423,9 @@ function render() {
   listStale = !listSeen();
   if (!listStale) els.list.replaceChildren(...shown.map((p) => rowOf(p, pinned, farming)));
   if (farmWidgetOpen) {
-    sendFarmWidget(farmedPets(), shown.filter((p) => p.level < MAX_LEVEL && ofGenus(p) && ofLevel(p)));
+    const activePets = farmedPets();
+    sendFarmWidget(prefs.hideMax ? activePets.filter((p) => p.level < MAX_LEVEL) : activePets,
+      shown.filter((p) => p.level < MAX_LEVEL && ofGenus(p) && ofLevel(p)));
   }
   renderFarm(pinned, farming);
 }
@@ -1449,6 +1451,13 @@ function sendFarmWidget(active, incomplete) {
   a2.widgets.send(FARM_WIDGET, {
     active: active.length > 0, rows, layout: petLayout(prefs.layout), filtersOpen: farmFiltersOpen,
     filters: farmFiltersOpen ? farmFilters() : null, descending,
+    size: farmSizeChoice(), hideMax: !!prefs.hideMax,
+    customSize: customFarmSize(),
+    sizeLimits: {
+      width: { min: els.farmWidth.min, max: els.farmWidth.max },
+      height: { min: els.farmHeight.min, max: els.farmHeight.max },
+    },
+    sizes: Array.from(els.farmSize.options, (option) => [option.value, option.textContent]),
     source: farmSourcePet ? { pet: farmSourcePet, markup: whereOf(farmSourcePet).outerHTML } : null,
   }).catch(() => {});
 }
@@ -1527,21 +1536,24 @@ els.toggleFarmWidget.addEventListener("click", () => {
   else openFarmWidget(true);
 });
 
-els.farmSize.addEventListener("change", () => {
-  prefs.farmSize = els.farmSize.value;
+function setFarmSize(choice) {
+  if (!Array.from(els.farmSize.options).some((option) => option.value === choice)) return;
+  prefs.farmSize = choice;
   updateFarmSizeFields();
   savePrefs();
   if (farmWidgetOpen) render();
-});
+}
+els.farmSize.addEventListener("change", () => setFarmSize(els.farmSize.value));
+function setCustomFarmSize(values, apply = false) {
+  const current = customFarmSize();
+  prefs.farmCustomSize = {
+    width: boundedFarmSize(values.width, els.farmWidth, current.width),
+    height: boundedFarmSize(values.height, els.farmHeight, current.height),
+  };
+  setFarmSize(apply ? "custom" : farmSizeChoice());
+}
 for (const [axis, input] of [["width", els.farmWidth], ["height", els.farmHeight]]) {
-  input.addEventListener("change", () => {
-    const size = customFarmSize();
-    size[axis] = boundedFarmSize(input.valueAsNumber, input, size[axis]);
-    prefs.farmCustomSize = size;
-    updateFarmSizeFields();
-    savePrefs();
-    if (farmWidgetOpen) render();
-  });
+  input.addEventListener("change", () => setCustomFarmSize({ [axis]: input.valueAsNumber }));
 }
 
 const popSize = () => POP_SIZES[Math.max(0, Math.min(POP_SIZES.length - 1, Number(prefs.popSize) || 1))];
@@ -1590,6 +1602,19 @@ a2.on("widget-message", (msg) => {
       }
     }
     if (msg.data?.filter && farmWidgetOpen) applyFarmFilter(msg.data.filter);
+    if (farmWidgetOpen && typeof msg.data?.hideMax === "boolean" && msg.data.hideMax !== els.hideMax.checked) {
+      farmWidgetUsedAt = Date.now();
+      els.hideMax.checked = msg.data.hideMax;
+      els.hideMax.dispatchEvent(new Event("change"));
+    }
+    if (farmWidgetOpen && Number.isFinite(msg.data?.customSize?.width) && Number.isFinite(msg.data?.customSize?.height)) {
+      farmWidgetUsedAt = Date.now();
+      setCustomFarmSize(msg.data.customSize, true);
+    }
+    if (typeof msg.data?.size === "string" && farmWidgetOpen) {
+      farmWidgetUsedAt = Date.now();
+      setFarmSize(msg.data.size);
+    }
     const size = msg.data?.filterSize;
     if (farmWidgetOpen && farmFiltersOpen && Number.isFinite(size?.height) && Number.isFinite(size?.limit)) {
       farmFilterSize = size;
