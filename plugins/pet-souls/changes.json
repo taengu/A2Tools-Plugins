@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.23",
+    "en": "Drops: rewards from every Dimensional Invasion and Shugo Festival count, the Asmodians' too (only one invasion and Taiwan's festival did), and loot you pick up after one no longer counts as its reward.",
+    "ko": "드롭: 모든 차원 침공과 슈고 축제의 보상이 마족 쪽까지 집계됩니다(전에는 침공 하나와 대만 축제만). 끝난 뒤 주운 아이템은 더 이상 보상으로 세지 않습니다.",
+    "ja": "ドロップ：すべての次元侵攻とシュゴ祭りの報酬が魔族側も含めて集計されます（以前は侵攻1種と台湾の祭りのみ）。終了後に拾ったアイテムは報酬として数えなくなりました。",
+    "de": "Beute: Belohnungen jeder Dimensionsinvasion und jedes Shugo-Fests zählen, auch die der Asmodier (bisher nur eine Invasion und Taiwans Fest); Beute, die du danach aufhebst, zählt nicht mehr als Belohnung.",
+    "fr": "Butin : les récompenses de chaque Invasion dimensionnelle et de chaque Festival Shugo comptent, côté asmodien aussi (seuls une invasion et le festival de Taïwan comptaient) ; le butin ramassé ensuite ne compte plus comme récompense.",
+    "es": "Botín: cuentan las recompensas de cada Invasión dimensional y cada Festival Shugo, también las de los asmodianos (antes solo una invasión y el festival de Taiwán); el botín que recoges después ya no cuenta como recompensa.",
+    "pt": "Saque: as recompensas de toda Invasão Dimensional e todo Festival Shugo contam, também as dos Asmodianos (antes só uma invasão e o festival de Taiwan); o saque recolhido depois não conta mais como recompensa.",
+    "ru": "Добыча: учитываются награды каждого пространственного вторжения и фестиваля шугов, в том числе у асмодиан (раньше только одно вторжение и тайваньский фестиваль); добыча, поднятая после, больше не считается наградой.",
+    "zh-Hant": "掉落：所有次元侵略與修果慶典的獎勵都會計入，魔族也是（之前只有一種侵略與台灣的慶典）；結束後撿到的物品不再算作獎勵。",
+    "zh-Hans": "掉落：所有次元侵略与修果庆典的奖励都会计入，魔族也是（之前只有一种侵略与台湾的庆典）；结束后捡到的物品不再算作奖励。"
+  },
+  {
     "version": "0.8.22",
     "en": "Pets: with Show pets only from chests ticked, the pets only chests give are listed again after you pick regions yourself.",
     "ko": "펫: 상자 전용 펫 표시를 켜면 지역을 직접 고른 뒤에도 상자에서만 얻는 펫이 다시 표시됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Источники душ по данным игры от 23 декабря: Страж Кнаш выпадает в Колыбели небытия, добавлены монстры других подземелий. Если выбрать регионы самому, питомцы, которых не роняет ни один монстр, уходят из списка.",
     "zh-Hant": "靈魂來源依12月23日的遊戲資料更新：監視兵器克納許在無之搖籃掉落，並新增無之搖籃、死亡德拉瑪塔巢穴、沉沒的生命神殿、侵蝕淨化所的怪物。自行選擇地區後，沒有怪物掉落的寵物會移出清單。",
     "zh-Hans": "灵魂来源依12月23日的游戏资料更新：监视兵器克纳许在无之摇篮掉落，并新增无之摇篮、死亡德拉玛塔巢穴、沉没的生命神殿、侵蚀净化所的怪物。自行选择地区后，没有怪物掉落的宠物会移出清单。"
-  },
-  {
-    "version": "0.8.18",
-    "en": "Overview: Pretor Veil Administrator, Elite Karnif and Elite Dratona are listed again. Their monsters aren't out yet, but battle pass chests and the Black Market have their souls; any pet you have souls in always shows.",
-    "ko": "개요: 프렐 장막 관리자, 정예 칼니프, 정예 드라토나가 다시 표시됩니다. 몬스터는 아직 없지만 배틀 패스 상자와 암시장에서 영혼을 얻을 수 있으며, 영혼이 있는 펫은 항상 표시됩니다.",
-    "ja": "概要：プレル帳管理者、精鋭カルニフ、精鋭ドゥラトナが再び表示されます。モンスターはまだいませんが、バトルパスの箱と闇市場で魂が手に入ります。魂のあるペットは常に表示されます。",
-    "de": "Übersicht: Pretor-Schleierverwalter, Karnif (Elite) und Dratona (Elite) werden wieder gelistet. Ihre Monster gibt es noch nicht, aber Battle-Pass-Truhen und der Schwarzmarkt haben ihre Seelen; Begleiter mit Seelen erscheinen immer.",
-    "fr": "Aperçu : l'Intendant du voile de Pretor, Karnif d'élite et Dratona d'élite réapparaissent. Leurs monstres ne sont pas encore là, mais les coffres du passe de combat et le marché noir ont leurs âmes ; un familier avec des âmes s'affiche toujours.",
-    "es": "Resumen: Administrador del velo de Pretor, Karnif élite y Dratona de élite vuelven a aparecer. Sus monstruos aún no están, pero los cofres del pase de batalla y el mercado negro tienen sus almas; una mascota con almas siempre se muestra.",
-    "pt": "Visão geral: Gestor do Véu Pretor, Karnif de Elite e Dratona de Elite voltam à lista. Os monstros ainda não saíram, mas os baús do passe de batalha e o mercado negro têm as almas; um mascote com almas sempre aparece.",
-    "ru": "Обзор: снова видны Управляющий покрова фрэлов, Элитный каллиф и Элитный дратон. Их монстров ещё нет, но души есть в сундуках боевого пропуска и на чёрном рынке; питомец с душами показывается всегда.",
-    "zh-Hant": "總覽：普雷爾帳幕管理者、精銳劍齒豹、精銳德拉多納再次顯示。牠們的怪物尚未開放，但戰鬥通行證寶箱和黑市有牠們的靈魂；有靈魂的寵物一律顯示。",
-    "zh-Hans": "总览：普雷尔帐幕管理者、精锐剑齿豹、精锐德拉多纳再次显示。它们的怪物尚未开放，但战斗通行证宝箱和黑市有它们的灵魂；有灵魂的宠物一律显示。"
   }
 ]

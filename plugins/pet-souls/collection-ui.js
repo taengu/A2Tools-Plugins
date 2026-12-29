@@ -607,8 +607,27 @@
 
   const DROPS_KEY = "dropStats";
   const KEEP_DROP_DAYS = 90;
-  // The timed contents whose rewards are counted, by the game's content id.
-  const CONTENTS = { 500043: "festival", 500032: "invasion" };
+  // The timed contents whose rewards are counted, by the content id the
+  // meter reports: each event's MapId in the game's FieldEvent table, of
+  // kind Invasion or ShugoFesta (Global 2026-12-24, and Taiwan 2026-11-11's
+  // fourth invasion and Dilemma game), and the Defence game (500043, 510038),
+  // whose festival reward cube is still there. Each side has its own ids, a
+  // few per event; only 500032 and 500043 counted before 0.8.23.
+  const INVASIONS = [500031, 500032, 500033, 500054, 510026, 510027, 510028, 510049];
+  const FESTIVALS = [
+    500030, 500035, 500036, 500037, 500038, 500039, 500040, 500041, 500042, 500043, 500052, 500053,
+    510025, 510030, 510031, 510032, 510033, 510034, 510035, 510036, 510037, 510038, 510047, 510048,
+  ];
+  const CONTENTS = Object.fromEntries([
+    ...INVASIONS.map((id) => [id, "invasion"]),
+    ...FESTIVALS.map((id) => [id, "festival"]),
+  ]);
+  // A run's rewards come with the reward cards at its end (0.1 s after them).
+  // The game states no end after "cleared", so the loot you pick up in the
+  // field afterwards comes "cleared" too: only items this soon after the
+  // cards are the reward.
+  const REWARD_WINDOW_MS = 5_000;
+  const cardsAt = {};
   // A reward burst this long after the last of its content is a new run.
   const RUN_GAP_MS = 120_000;
   const ROWS_SHOWN = 120;
@@ -653,9 +672,15 @@
       if (g.status !== 2) bump(s.got, g.item, count + (bonus > 0 ? Math.max(bonus, count) : 0));
       if (g.bonus > 0) bump(s.bonus, g.item);
       if (g.extraItem) bump(s.extras, `${g.item}:${g.extraItem}`, g.extraCount || 1);
+    } else if (e.kind === "cards") {
+      const place = e.atPlace || {};
+      if (place.contentState === 3 && CONTENTS[place.content]) cardsAt[place.content] = at;
+      return;
     } else if (e.kind === "items") {
       const place = e.atPlace || {};
       if (place.contentState !== 3 || !CONTENTS[place.content]) return;
+      const since = at - (cardsAt[place.content] ?? -Infinity);
+      if (!(since >= 0 && since <= REWARD_WINDOW_MS)) return;
       const key = String(place.content);
       const gained = (e.items || []).filter((i) => i.gained > 0);
       if (!gained.length) return;
