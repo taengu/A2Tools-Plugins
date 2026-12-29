@@ -185,13 +185,13 @@ const volumeGain = (percent) => Math.pow(Math.max(0, Math.min(100, Number(percen
 // a boss's line still being read ("low") or a backlog, so the call that
 // matters now is heard now; a line that comes while two wait is dropped.
 const saying = new Map(); // utterance -> { at, prio }
-function say(text, prio = "high") {
-  if (!text || prefs.volume <= 0) return;
+function say(text, prio = "high", valid) {
+  if (!text || prefs.volume <= 0 || valid?.() === false) return;
   // The built-in voice says only its own lines: the player's own words for a
   // call go to the computer's voices, when it has any.
   // Its clips not run yet: once they are (or failed), the call again.
-  if (builtIn() && !window.BOSS_VOICE) return void clipsReady().then(() => say(text, prio));
-  if (builtIn() && (clip(text) || !synth || !voices.length)) return sayBuiltIn(text, prio);
+  if (builtIn() && !window.BOSS_VOICE) return void clipsReady().then(() => say(text, prio, valid));
+  if (builtIn() && (clip(text) || !synth || !voices.length)) return sayBuiltIn(text, prio, valid);
   if (!synth) return;
   const now = Date.now();
   for (const [u, s] of saying) if (now - s.at > 15_000) saying.delete(u);
@@ -256,7 +256,7 @@ function clip(text) {
   }
   return { en, buffer: decoded.get(en) };
 }
-function sayBuiltIn(text, prio) {
+function sayBuiltIn(text, prio, valid) {
   if (!clip(text)) return;
   // A clip whose end never came (the audio output stopped) holds no one up.
   if (playing && Date.now() > playing.until) stopPlaying();
@@ -268,7 +268,7 @@ function sayBuiltIn(text, prio) {
   } else if (prio === "low" && count >= 2) {
     return;
   }
-  waiting.push({ text, prio });
+  waiting.push({ text, prio, valid });
   if (!playing) playNext();
 }
 function stopPlaying() {
@@ -301,6 +301,7 @@ function resetAudio() {
 async function playNext() {
   const next = waiting.shift();
   if (!next) return;
+  if (next.valid?.() === false) return playNext();
   const c = clip(next.text);
   const rate = Number(prefs.rate) || 1;
   const slot = { node: null, prio: next.prio, until: Date.now() + 5000, generation: audioGeneration };
@@ -318,7 +319,7 @@ async function playNext() {
     buffer = null;
   }
   if (playing !== slot || slot.generation !== audioGeneration) return; // cut off while it decoded
-  if (!buffer) {
+  if (!buffer || next.valid?.() === false) {
     playing = null;
     return playNext();
   }
@@ -911,9 +912,9 @@ a2.on("locked", (on) => {
   locked = !!on;
   $(".lock").checked = locked;
 });
-a2.on("widget-message", ({ data }) => {
+a2.on("widget-message", ({ name, data }) => {
   if (data && data.open) a2.window?.show?.();
-  if (data && data.edge) engine.tick();
+  if (name === "callout" && data?.edge) engine.tick();
 });
 
 (async () => {

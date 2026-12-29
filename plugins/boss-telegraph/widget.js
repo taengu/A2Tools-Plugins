@@ -36,6 +36,11 @@ function style() {
 let lastKey = "";
 function render() {
   const now = Date.now();
+  // A message can render before the due timer and replace it.
+  if (now >= countdownEdge) {
+    countdownEdge = Infinity;
+    a2.widget?.post?.({ edge: true }).catch(() => {});
+  }
   const live = items.filter((x) => x.until > now);
   const list = live.length ? live : locked ? [] : [{ kind: "preview", text: preview.text, sub: preview.sub, end: 0 }];
   // Rebuilt only when the words (or the effect, so an entrance plays again on
@@ -87,14 +92,12 @@ function render() {
   const next = live.reduce((m, x) => Math.min(m, x.until), Infinity);
   // A countdown's end, for the plugin: its page's own timers run late
   // hidden, and "safe" is said at the end (plugin.js tickSoon).
-  const edge = live.reduce((m, x) => (x.end > now && x.end < m ? x.end : m), Infinity);
-  const soonest = Math.min(next, edge);
-  if (soonest < Infinity) countdown = setTimeout(() => {
-    if (edge < Infinity && Date.now() >= edge) a2.widget?.post?.({ edge: true }).catch(() => {});
-    render();
-  }, Math.max(0, Math.min(100, soonest - now)));
+  countdownEdge = live.reduce((m, x) => (x.end > now && x.end < m ? x.end : m), Infinity);
+  const soonest = Math.min(next, countdownEdge);
+  if (soonest < Infinity) countdown = setTimeout(render, Math.max(0, Math.min(100, soonest - now)));
 }
 let countdown = 0;
+let countdownEdge = Infinity;
 
 // Only the boxes take the mouse; around them clicks go through to the game.
 let lastArea = "";
