@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.22",
+    "en": "Pets: with Show pets only from chests ticked, the pets only chests give are listed again after you pick regions yourself.",
+    "ko": "펫: 상자 전용 펫 표시를 켜면 지역을 직접 고른 뒤에도 상자에서만 얻는 펫이 다시 표시됩니다.",
+    "ja": "ペット：宝箱のみのペットを表示をオンにすると、地域を自分で選んだ後も宝箱でしか手に入らないペットが再び表示されます。",
+    "de": "Begleiter: Mit „Nur Begleiter aus Truhen zeigen“ erscheinen die Begleiter, die es nur aus Truhen gibt, wieder, auch wenn du Regionen selbst gewählt hast.",
+    "fr": "Familiers : avec l'option des familiers issus des coffres cochée, ceux qu'on n'obtient que dans des coffres sont de nouveau listés, même après avoir choisi des régions.",
+    "es": "Mascotas: con la opción de mascotas solo de cofres marcada, las que solo salen de cofres vuelven a listarse aunque hayas elegido regiones.",
+    "pt": "Mascotes: com a opção de mascotes só de baús marcada, os que só vêm de baús voltam à lista mesmo depois de escolher regiões.",
+    "ru": "Питомцы: с включённым показом питомцев только из сундуков они снова видны, даже если вы сами выбрали регионы.",
+    "zh-Hant": "寵物：勾選顯示只來自寶箱的寵物時，即使自行選擇了地區，只能從寶箱取得的寵物也會再次列出。",
+    "zh-Hans": "宠物：勾选显示只来自宝箱的宠物时，即使自行选择了地区，只能从宝箱获得的宠物也会再次列出。"
+  },
+  {
     "version": "0.8.21",
     "en": "Unique drops also count the newer gear Korea and Taiwan get before Global, from the Taiwan client's 26 December data.",
     "ko": "유일 획득에 한국과 대만에서 글로벌보다 먼저 나온 최신 장비도 집계됩니다(대만 클라이언트 12월 26일 데이터).",
@@ -50,18 +63,5 @@
     "ru": "Обзор: снова видны Управляющий покрова фрэлов, Элитный каллиф и Элитный дратон. Их монстров ещё нет, но души есть в сундуках боевого пропуска и на чёрном рынке; питомец с душами показывается всегда.",
     "zh-Hant": "總覽：普雷爾帳幕管理者、精銳劍齒豹、精銳德拉多納再次顯示。牠們的怪物尚未開放，但戰鬥通行證寶箱和黑市有牠們的靈魂；有靈魂的寵物一律顯示。",
     "zh-Hans": "总览：普雷尔帐幕管理者、精锐剑齿豹、精锐德拉多纳再次显示。它们的怪物尚未开放，但战斗通行证宝箱和黑市有它们的灵魂；有灵魂的宠物一律显示。"
-  },
-  {
-    "version": "0.8.17",
-    "en": "Spending log: names for the December 16 patch's currencies and chests (Growth Support coins, Festival Coin, Festive Bell, Ancient Spirit and Cradle of Nihility chests) and the game's updated translations.",
-    "ko": "소비 기록: 12월 16일 패치의 화폐와 상자 이름(성장 지원 주화, 축제 주화, 축제의 종, 고대 정령·무의 요람 상자)과 게임의 갱신된 번역.",
-    "ja": "支出ログ：12月16日のパッチの通貨と箱の名前（成長サポートコイン、フェスティバルコイン、祝祭の鐘、古代精霊・無の揺りかごの箱）とゲームの更新された翻訳。",
-    "de": "Ausgabenprotokoll: Namen der Währungen und Truhen des Patches vom 16. Dezember (Wachstumshilfe-Münzen, Festmünze, Festglocke, Truhen der Wiege des Nichts) und aktualisierte Übersetzungen.",
-    "fr": "Journal des dépenses : noms des monnaies et coffres du patch du 16 décembre (pièces d'aide à la progression, pièce et cloche de fête, coffres du Berceau du Néant) et traductions mises à jour.",
-    "es": "Registro de gastos: nombres de monedas y cofres del parche del 16 de diciembre (monedas de apoyo al crecimiento, moneda y campana festivas, cofres de la Cuna de la Nada) y traducciones actualizadas.",
-    "pt": "Registro de gastos: nomes de moedas e baús do patch de 16 de dezembro (moedas de apoio ao crescimento, moeda e sino festivos, baús do Berço do Vazio) e traduções atualizadas.",
-    "ru": "Журнал расходов: названия валют и сундуков патча 16 декабря (монеты поддержки развития, праздничные монета и колокол, сундуки Колыбели небытия) и обновлённые переводы.",
-    "zh-Hant": "花費紀錄：12 月 16 日改版的貨幣與箱子名稱（成長支援硬幣、慶典硬幣、慶典之鐘、無之搖籃箱子）與遊戲更新的翻譯。",
-    "zh-Hans": "花费记录：12 月 16 日更新的货币与箱子名称（成长支援硬币、庆典硬币、庆典之钟、无之摇篮箱子）与游戏更新的翻译。"
   }
 ]

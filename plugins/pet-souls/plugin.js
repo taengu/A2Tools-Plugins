@@ -216,6 +216,21 @@ const unreleased = (id) => {
   const src = PET_SOURCES[id];
   return !!src?.unreleased && !src.chests.length && !started(id);
 };
+// With a region turned off, the pets whose souls drop only there leave the
+// list. Chests don't count (nearly every pet has one, from the battle pass).
+// A pet no monster drops is in no region: it stays while the regions are as
+// they start (the other side's maps off), and leaves once you pick regions
+// yourself (Verteron alone: Verteron's pets only), unless it's pinned or it's
+// a chest-only pet with "Show pets only from chests" ticked (0.8.19 to 0.8.21
+// took those out too, so the option showed none of them).
+const inRegions = (id, hidden, pinned) => {
+  const src = PET_SOURCES[id];
+  if (!hidden.size) return true;
+  if (!src || !src.drops.length) {
+    return !prefs.regionsPicked || pinned.includes(id) || (!!prefs.chestOnly && chestOnly(id));
+  }
+  return src.drops.some((d) => !regionOf(d) || !hidden.has(regionOf(d)));
+};
 const genusName = (genus) => GENUS_NAMES[genus]?.[language] || GENUS_NAMES[genus]?.en || genus;
 
 const SORTS = {
@@ -357,19 +372,8 @@ function render() {
   const listed = els.hideMax.checked && !prefs.level.includes(String(MAX_LEVEL)) ? open : pets;
   const ofGenus = (p) => !prefs.genus.length || prefs.genus.includes(p.genus);
   const ofLevel = (p) => !prefs.level.length || prefs.level.includes(String(Math.min(p.level, MAX_LEVEL)));
-  // With a region turned off, the pets whose souls drop only there leave the
-  // list. Chests don't count (nearly every pet has one, from the battle pass).
-  // A pet no monster drops is in no region: it stays while the regions are as
-  // they start (the other side's maps off), and leaves once you pick regions
-  // yourself (Verteron alone: Verteron's pets only), unless it's pinned.
   const hidden = new Set(hiddenRegions());
-  const picking = hidden.size > 0 && !!prefs.regionsPicked;
-  const ofRegion = (p) => {
-    const src = PET_SOURCES[p.id];
-    if (!hidden.size) return true;
-    if (!src || !src.drops.length) return !picking || pinned.includes(p.id);
-    return src.drops.some((d) => !regionOf(d) || !hidden.has(regionOf(d)));
-  };
+  const ofRegion = (p) => inRegions(p.id, hidden, pinned);
   renderChips(els.genus, "genus", listed.filter(ofLevel).filter(ofRegion), (p) => p.genus,
     GENUS_ORDER.map((g) => [g, genusName(g)]));
   // The level row counts every pet, level 3 included, so it shows how far along each level is.
