@@ -29,7 +29,7 @@ const DEFAULTS = {
   offBoss: {}, offCall: {}, waves: {}, custom: {},
   // This window's own text size (Look): the whole page scaled, for reduced vision.
   menuSize: "1",
-  guideRegion: "Global",
+  guideRegion: "Global", pydeonWallsPrep: false,
 };
 let prefs = { ...DEFAULTS };
 let lang = "en";
@@ -73,7 +73,12 @@ const T = (i) => {
   const t = DATA.texts[i];
   return (t && (t[lang] || t.en)) || "";
 };
-const save = () => a2.storage.set("prefs", prefs).catch(() => {});
+const save = () => {
+  if (!prefs.pydeonWallsPrep || !prefs.enabled || !prefs.tellMeWhatToDo || prefs.offBoss["deep-sea-pydeon"]) {
+    engine.dismissPydeonPreparation();
+  }
+  return a2.storage.set("prefs", prefs).catch(() => {});
+};
 
 // ---- The voice ---------------------------------------------------------
 
@@ -410,6 +415,9 @@ const engine = BossLogic.create(DATA, {
   now: () => Date.now(),
   prefs: () => prefs,
   lang: () => lang,
+  guideContext,
+  encounterMap: () => encounterContext.snapshot().map,
+  pydeonPreparation: () => ({ text: words.pydeonWallsPrep, sub: words.preparationAlert }),
   actions: window.BOSS_ACTIONS,
   instruction: (call, options) => {
     const context = guideContext();
@@ -714,6 +722,20 @@ function bossBlock(key, b, calls) {
   ul.className = "calls";
   // Curated mechanics first.
   for (const c of [...calls].sort((x, y) => !!y.act - !!x.act)) ul.append(callRow(c));
+  if (key === "deep-sea-pydeon") {
+    const row = document.createElement("li");
+    const label = document.createElement("label");
+    const walls = document.createElement("input");
+    walls.type = "checkbox";
+    walls.checked = prefs.pydeonWallsPrep;
+    walls.addEventListener("change", () => {
+      prefs.pydeonWallsPrep = walls.checked;
+      save();
+    });
+    label.append(walls, document.createTextNode(words.pydeonWallsPrep));
+    row.append(label);
+    ul.append(row);
+  }
   div.append(head, ul);
   return div;
 }
@@ -965,6 +987,7 @@ a2.on("widget-message", ({ data }) => {
   if (stored && typeof stored === "object") {
     prefs = { ...DEFAULTS, ...stored };
     prefs.tellMeWhatToDo = stored.tellMeWhatToDo !== false;
+    prefs.pydeonWallsPrep = stored.pydeonWallsPrep === true;
     // Themes came in 0.2.2: before, the colours were the look. Colours left
     // as they were (high contrast) get Clean; colours the player changed
     // stay theirs as Custom.

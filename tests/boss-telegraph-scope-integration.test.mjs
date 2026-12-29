@@ -674,3 +674,53 @@ test("Kaisinel beam call requires the confirmed Global Level 1 caster and fires 
     assert.deepEqual(h.spoken, expected);
   }
 });
+
+test("Pydeon walls show localized preparation once for each validated Global stage", async () => {
+  for (const [map, npcCode] of [[610010, 2301502], [610011, 2300001], [610012, 2300016]]) {
+    const h = await page({ registry: "real", stored: { pydeonWallsPrep: true } });
+    const receive = h.handlers.get("encounterBoss");
+    const cue = () => h.engine.items().find(item => item.key === "pydeon-walls-preparation");
+    const sample = async (hpPercent, fields) => {
+      await h.advance();
+      receive(encounterSample(h, { npcCode, hpPercent, ...fields }));
+    };
+    h.handlers.get("language")("ko");
+    h.handlers.get("decoded:boss-map")({ count: 1, map }, { at: h.now() });
+    await sample(43);
+    await sample(42);
+    assert.equal(cue()?.text, h.ui.ko.pydeonWallsPrep);
+    assert.equal(cue()?.sub, h.ui.ko.preparationAlert);
+    assert.deepEqual(h.spoken, []);
+    await sample(36);
+    assert.equal(cue(), undefined);
+    await sample(44);
+    await sample(42);
+    assert.equal(cue(), undefined);
+    receive(null);
+    await sample(44, { encounterId: 2 });
+    await sample(42, { encounterId: 2 });
+    assert.ok(cue());
+    await h.advance();
+    h.handlers.get("decoded:boss-map")({ count: 2, map }, { at: h.now() });
+    assert.equal(cue(), undefined);
+  }
+});
+
+test("Pydeon walls suppress skips, late snapshots and out-of-scope encounters", async () => {
+  for (const { map = 610010, npcCode = 2301502, stored = {}, hp = [44, 42] } of [
+    { map: 610011 }, { map: 610013, npcCode: 2300031 }, { map: 0 },
+    { stored: { guideRegion: "KR" } }, { stored: { guideStage: 2 } },
+    { stored: { guideCategory: "nightmare" } }, { stored: { pydeonWallsPrep: false } },
+    { stored: { offBoss: { "deep-sea-pydeon": true } } }, { stored: { tellMeWhatToDo: false } },
+    { hp: [44, 28, 44, 42] }, { hp: [42, 44, 42] }, { hp: [44, null, 42] },
+  ]) {
+    const h = await page({ registry: "real", stored: { pydeonWallsPrep: true, ...stored } });
+    if (map) h.handlers.get("decoded:boss-map")({ count: 1, map }, { at: h.now() });
+    for (const hpPercent of hp) {
+      await h.advance();
+      h.handlers.get("encounterBoss")(encounterSample(h, { npcCode, hpPercent }));
+      assert.equal(h.engine.items().length, 0);
+    }
+    assert.deepEqual(h.spoken, []);
+  }
+});
