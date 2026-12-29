@@ -2,51 +2,154 @@
 // sends it (plugin.js), the same map as in the window (minimap.js).
 const $ = (s) => document.querySelector(s);
 const bar = $(".bar");
-const where = $(".where");
-let zoomFromWindow = false;
-const map = new PetMiniMap.MiniMap(
-  { canvas: $(".minimap"), zoomIn: $(".zoomIn"), zoomOut: $(".zoomOut"), follow: $(".follow"), note: $(".mapNote") },
-  { onZoom: (zoom) => a2.widget.post({ zoom }).catch(() => {}) },
-);
-
-a2.on("widget", (scene) => {
-  if (!scene || typeof scene !== "object") return;
-  // Its zoom is kept by the window: taken once, then this widget's own.
-  if (!zoomFromWindow && scene.zoom != null) {
-    zoomFromWindow = true;
-    map.setZoom(scene.zoom);
+const farmingWidget = a2.widget.name === "farming";
+if (farmingWidget) {
+  document.title = "Pet farming";
+  $(".title").textContent = "Pet farming";
+  const toggle = $(".size");
+  toggle.className = "farmFilterToggle";
+  toggle.textContent = "Filters";
+  toggle.title = "Filters";
+  toggle.setAttribute("aria-label", "Filters");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "farm-filters");
+  const filterPanel = $(".farmFilters");
+  const content = $(".farmContent");
+  content.hidden = false;
+  let reportedSize = "";
+  function reportFilterSize() {
+    if (filterPanel.hidden) return;
+    const height = Math.ceil(filterPanel.getBoundingClientRect().height);
+    const limit = Math.min(640, Math.floor((screen.availHeight || 720) * 0.75));
+    const key = `${height}:${limit}`;
+    if (key === reportedSize) return;
+    reportedSize = key;
+    a2.widget.post({ filterSize: { height, limit } }).catch(() => {});
   }
-  $(".title").textContent = scene.title || "Around you";
-  label(scene.labels || {});
-  where.textContent = scene.where || "";
-  where.title = scene.whereTitle || "";
-  where.className = `where ${scene.whereClass || ""}`.trim();
-  $(".count").textContent = scene.count || "";
-  map.set(scene);
-  reportArea();
-});
+  new ResizeObserver(reportFilterSize).observe(filterPanel);
+  addEventListener("resize", reportFilterSize);
+  const postFilter = (group, value) => a2.widget.post({ filter: { group, value } }).catch(() => {});
+  toggle.addEventListener("click", () => postFilter("toggle"));
+  filterPanel.addEventListener("click", (e) => {
+    const button = e.target.closest("button[data-filter]");
+    if (button) postFilter(button.dataset.filter, button.dataset.value);
+  });
 
-// The page's words in the meter's language, as the window sends them.
-function label(t) {
-  const set = (sel, title, text) => {
-    const node = $(sel);
-    if (!node) return;
-    if (title) node.title = title;
-    if (text) node.textContent = text;
-  };
-  set(".bar", t.drag);
-  set(".size", t.bigger);
-  set(".dock", t.backIn);
-  set(".zoomIn", t.zoomIn);
-  set(".zoomOut", t.zoomOut);
-  set(".follow", t.back);
-  set(".minimap", t.mapTip);
-  // Aion 2 Timers' badge: its tooltip, and its two lines (not its text,
-  // which holds the logo).
-  set(".mapCredit", t.credit);
-  set(".creditLive", null, t.creditLive);
-  set(".creditBy", null, t.creditBy);
-  if (t.mapLabel) $(".minimap").setAttribute("aria-label", t.mapLabel);
+  function updateFilters(open, groups, descending) {
+    toggle.setAttribute("aria-expanded", String(open));
+    if (filterPanel.hidden === open) {
+      content.scrollTop = 0;
+      reportedSize = "";
+    }
+    filterPanel.hidden = !open;
+    if (groups) {
+      for (const field of filterPanel.querySelectorAll("fieldset")) {
+        const group = field.dataset.group;
+        const buttons = field.querySelectorAll("button");
+        groups[group].forEach(({ value, label, pressed }, index) => {
+          const button = buttons[index] || el("button");
+          if (!buttons[index]) {
+            button.type = "button";
+            button.dataset.filter = group;
+            field.append(button);
+          }
+          button.dataset.value = value;
+          if (button.textContent !== label) button.textContent = label;
+          button.setAttribute("aria-pressed", String(pressed));
+        });
+      }
+      filterPanel.querySelector('[data-filter="sort"]').textContent = descending
+        ? "Souls left: most first" : "Souls left: fewest first";
+    }
+    reportFilterSize();
+    reportArea();
+  }
+  $(".mapBox").remove();
+  $(".dock").title = "Close farming widget";
+  const panel = $(".pop");
+  panel.classList.add("farmPop");
+  panel.style.setProperty("--farm-row", `${FARM_WIDGET_ROW}px`);
+  const rows = $(".farmRows");
+  let lastActive;
+  a2.on("widget", ({ active, rows: pets, filtersOpen, filters, descending } = {}) => {
+    if (!Array.isArray(pets)) return;
+    const scroll = filtersOpen || active === lastActive ? content.scrollTop : 0;
+    lastActive = active;
+    $(".title").textContent = active ? "Pet farming" : "Incomplete pets";
+    rows.replaceChildren(...pets.map((p) => {
+      const row = el("li");
+      if (p.colour) row.style.setProperty("--g", p.colour);
+      row.classList.toggle("max", p.level >= MAX_LEVEL);
+      const name = el("strong", "farmName", p.name);
+      name.title = p.name;
+      const identity = el("div", "farmIdentity");
+      identity.append(name);
+      if (p.genus) identity.append(el("span", "farmGenus", p.genus));
+      const left = el("span", "farmLeftCount", `${p.left} left`);
+      left.title = `${p.left} souls to level 3`;
+      const progress = stepsOf(p);
+      const details = el("div", "farmDetails");
+      details.append(identity, left, progress.firstElementChild, progress.lastElementChild);
+      row.append(levelRing(p), details);
+      return row;
+    }));
+    if (!pets.length) rows.append(el("li", "", "No incomplete pets match your filters"));
+    content.scrollTop = scroll;
+    updateFilters(filtersOpen, filters, descending);
+  });
+  const used = () => a2.widget.post({ used: true }).catch(() => {});
+  for (const type of ["pointerdown", "keydown", "wheel"]) {
+    document.addEventListener(type, used, { passive: true });
+  }
+  setInterval(() => { if (!locked && panel.matches(":hover")) used(); }, 1000);
+} else {
+  const where = $(".where");
+  let zoomFromWindow = false;
+  const map = new PetMiniMap.MiniMap(
+    { canvas: $(".minimap"), zoomIn: $(".zoomIn"), zoomOut: $(".zoomOut"), follow: $(".follow"), note: $(".mapNote") },
+    { onZoom: (zoom) => a2.widget.post({ zoom }).catch(() => {}) },
+  );
+
+  a2.on("widget", (scene) => {
+    if (!scene || typeof scene !== "object") return;
+    // Its zoom is kept by the window: taken once, then this widget's own.
+    if (!zoomFromWindow && scene.zoom != null) {
+      zoomFromWindow = true;
+      map.setZoom(scene.zoom);
+    }
+    $(".title").textContent = scene.title || "Around you";
+    label(scene.labels || {});
+    where.textContent = scene.where || "";
+    where.title = scene.whereTitle || "";
+    where.className = `where ${scene.whereClass || ""}`.trim();
+    $(".count").textContent = scene.count || "";
+    map.set(scene);
+    reportArea();
+  });
+
+  // The page's words in the meter's language, as the window sends them.
+  function label(t) {
+    const set = (sel, title, text) => {
+      const node = $(sel);
+      if (!node) return;
+      if (title) node.title = title;
+      if (text) node.textContent = text;
+    };
+    set(".bar", t.drag);
+    set(".size", t.bigger);
+    set(".dock", t.backIn);
+    set(".zoomIn", t.zoomIn);
+    set(".zoomOut", t.zoomOut);
+    set(".follow", t.back);
+    set(".minimap", t.mapTip);
+    // Aion 2 Timers' badge: its tooltip, and its two lines (not its text,
+    // which holds the logo).
+    set(".mapCredit", t.credit);
+    set(".creditLive", null, t.creditLive);
+    set(".creditBy", null, t.creditBy);
+    if (t.mapLabel) $(".minimap").setAttribute("aria-label", t.mapLabel);
+  }
+
 }
 
 // What takes the mouse (CONTRIBUTING: only what is drawn). Unlocked, the
@@ -58,6 +161,7 @@ function reportArea() {
   const several = typeof a2.widget.areas === "function";
   if (!several && typeof a2.widget.area !== "function") return;
   const parts = locked ? [...document.querySelectorAll(".bar button, .mapButtons button:not([hidden]), .mapCredit")] : [$(".pop")];
+  if (locked && farmingWidget) parts.length = 0;
   const boxes = parts.map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height).map((r) => ({
     x: Math.max(0, Math.floor(r.left)),
     y: Math.max(0, Math.floor(r.top)),
@@ -89,6 +193,11 @@ let locked = false;
 a2.on("locked", (on) => {
   locked = !!on;
   document.body.classList.toggle("locked", locked);
+  if (farmingWidget) {
+    $(".farmFilterToggle").disabled = locked;
+    $(".dock").disabled = locked;
+    $(".farmFilters").inert = locked;
+  }
   reportArea();
 });
 // Heard on the page and placed by where the press is, not by its target: a
@@ -104,7 +213,7 @@ document.addEventListener("pointerdown", (e) => {
   e.preventDefault();
   a2.widget.drag().catch(() => {});
 }, true);
-$(".size").addEventListener("click", () => a2.widget.post({ size: true }).catch(() => {}));
+$(".size")?.addEventListener("click", () => a2.widget.post({ size: true }).catch(() => {}));
 $(".dock").addEventListener("click", () => a2.widget.post({ close: true }).catch(() => {}));
 
 a2.ready();

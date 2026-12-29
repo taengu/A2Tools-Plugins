@@ -10,10 +10,6 @@
 // is shared by all your characters on a server), so they
 // survive restarts; logging in again resyncs them from the game.
 
-// Souls a pet needs to go from level N to N + 1. The first is inferred: 26
-// pets at level 0 held 1 to 4 souls, none 5 or more.
-const NEEDED = [5, 25, 75];
-const MAX_LEVEL = NEEDED.length;
 // Souls from the start of each level to level 3: [105, 100, 75].
 const TO_MAX = NEEDED.map((_, level) => NEEDED.slice(level).reduce((n, x) => n + x, 0));
 
@@ -42,6 +38,8 @@ const els = {
   toFull: document.querySelector(".toFull"),
   toFarm: document.querySelector(".toFarm"),
   farmHide: document.querySelector(".farmHide"),
+  farmWidget: document.querySelector(".farmWidget"),
+  toggleFarmWidget: document.querySelector(".toggleFarmWidget"),
   farmPopup: document.querySelector(".farmPopup"),
   marketPopup: document.querySelector(".marketPopup"),
   toMarket: document.querySelector(".toMarket"),
@@ -82,7 +80,7 @@ let language = "en";
 let openId = null; // the pet whose sources are shown
 // How the list is sorted, and whether maxed pets show; kept across restarts.
 // hiddenRegions: null until the user picks; until then the other side's maps hide.
-let prefs = { sort: "left", desc: false, hideMax: true, genus: [], level: [], pinned: [], hiddenRegions: null, scale: 1, filtersOpen: false, chestOnly: false, layout: "cards", farmPopup: false, marketPopup: true, marketTab: "pets", hideAfter: 20, nearby: false, allNpcs: false, mapZoom: 2, popZoom: 2, popSize: 1, mapPopped: false };
+let prefs = { sort: "left", desc: false, hideMax: true, genus: [], level: [], pinned: [], hiddenRegions: null, scale: 1, filtersOpen: false, chestOnly: false, layout: "cards", farmPopup: false, farmWidget: false, farmWidgetShown: false, farmWidgetFiltersOpen: false, marketPopup: true, marketTab: "pets", hideAfter: 20, nearby: false, allNpcs: false, mapZoom: 2, popZoom: 2, popSize: 1, mapPopped: false };
 // Text size: the whole page scaled, spacing and controls with the text. 100%
 // is BASE_ZOOM, a little larger than the stylesheet's own sizes.
 const SCALES = [0.9, 1, 1.1, 1.25, 1.5];
@@ -419,6 +417,9 @@ function render() {
 
   listStale = !listSeen();
   if (!listStale) els.list.replaceChildren(...shown.map((p) => rowOf(p, pinned, farming)));
+  if (farmWidgetOpen) {
+    sendFarmWidget(farmedPets(), shown.filter((p) => p.level < MAX_LEVEL && ofGenus(p) && ofLevel(p)));
+  }
   renderFarm(pinned, farming);
 }
 
@@ -533,6 +534,7 @@ function hideFarm() {
 }
 setInterval(() => {
   const after = Number(prefs.hideAfter) * 1000;
+  if (farmWidgetOpen && !prefs.farmWidgetShown && after > 0 && Date.now() - farmWidgetUsedAt > after) closeFarmWidget();
   if (view === "farm" && after > 0 && Date.now() - Math.max(poppedAt, usedAt, hoveredAt) > after) hideFarm();
 }, 1000);
 for (const type of ["pointerdown", "keydown", "wheel"]) {
@@ -1347,6 +1349,142 @@ function renderNearby() {
 const POP = "map";
 const POP_SIZES = [[300, 270], [380, 340], [480, 420], [600, 520], [760, 660]];
 const canPop = () => !!(a2.widgets && typeof a2.widgets.open === "function");
+const FARM_WIDGET = "farming";
+let farmWidgetOpen = false;
+let farmWidgetPending = null;
+let farmWidgetUsedAt = 0;
+let farmWidgetHeight = 0;
+let farmFiltersOpen = false;
+let farmFilterSize = null;
+
+function farmWidgetSize(count) {
+  const compact = FARM_WIDGET_CHROME + FARM_WIDGET_ROW * Math.min(6, Math.max(1, count));
+  const height = farmFiltersOpen && farmFilterSize
+    ? Math.min(compact + farmFilterSize.height, farmFilterSize.limit) : compact;
+  return { width: 310, height };
+}
+
+// Mirror the Ledger's filter controls and route actions through their handlers.
+const farmFilterGroups = { genus: els.genus, level: els.levels, region: els.regions };
+function farmFilters() {
+  return Object.fromEntries(Object.entries(farmFilterGroups).map(([group, row]) => [
+    group, [...row.querySelectorAll("button")].map((button) => ({
+      value: button.dataset.value ?? button.dataset.region,
+      label: button.textContent,
+      pressed: button.getAttribute("aria-pressed") === "true",
+    })),
+  ]));
+}
+
+function applyFarmFilter({ group, value }) {
+  if (group === "toggle") {
+    farmFiltersOpen = !farmFiltersOpen;
+    farmFilterSize = null;
+    if (prefs.farmWidgetShown) {
+      prefs.farmWidgetFiltersOpen = farmFiltersOpen;
+      savePrefs();
+    }
+  } else if (group === "sort") {
+    els.head.querySelector('[data-sort="left"]').click();
+    return;
+  } else if (group === "reset") {
+    Object.assign(prefs, { genus: [], level: [], hiddenRegions: null, regionsPicked: false, sort: "left", desc: false });
+    savePrefs();
+  } else if (Object.hasOwn(farmFilterGroups, group)) {
+    [...farmFilterGroups[group].querySelectorAll("button")]
+      .find((button) => (button.dataset.value ?? button.dataset.region) === value)?.click();
+    return;
+  } else return;
+  render();
+}
+
+function sendFarmWidget(active, incomplete) {
+  if (!farmWidgetOpen) return;
+  const descending = prefs.sort === "left" && prefs.desc;
+  const pets = active.length ? active
+    : incomplete.sort((a, b) => (descending ? b.left - a.left : a.left - b.left) || a.id - b.id);
+  resizeFarmWidget(pets.length);
+  const rows = pets.map(({ name, genus, level, points, target, left, progress }) => ({
+    name, level, points, target, left, progress, genus: genusName(genus), colour: GENUS_COLOURS[genus],
+  }));
+  a2.widgets.send(FARM_WIDGET, {
+    active: active.length > 0, rows, filtersOpen: farmFiltersOpen,
+    filters: farmFiltersOpen ? farmFilters() : null, descending,
+  }).catch(() => {});
+}
+
+function updateFarmWidgetControls() {
+  els.farmWidget.checked = !!prefs.farmWidget;
+  els.farmWidget.disabled = !canPop();
+  els.toggleFarmWidget.hidden = !canPop() || !prefs.farmWidget;
+  els.toggleFarmWidget.textContent = farmWidgetOpen ? "Close farming widget" : "Show farming widget";
+  els.farmAfter.hidden = !prefs.farmPopup && !prefs.farmWidget;
+}
+
+function openFarmWidget(manual = false) {
+  if (!canPop() || !prefs.farmWidget) return;
+  farmWidgetUsedAt = Date.now();
+  if (farmWidgetOpen || farmWidgetPending) return;
+  if (manual && !prefs.farmWidgetShown) {
+    prefs.farmWidgetShown = true;
+    savePrefs();
+  }
+  farmFiltersOpen = manual && !!prefs.farmWidgetFiltersOpen;
+  farmWidgetOpen = true;
+  updateFarmWidgetControls();
+  render();
+}
+
+function resizeFarmWidget(count) {
+  const size = farmWidgetSize(count);
+  if (farmWidgetPending || size.height === farmWidgetHeight) return;
+  const openingWidget = farmWidgetHeight === 0;
+  farmWidgetHeight = size.height;
+  const opening = a2.widgets.open(FARM_WIDGET, size).then(() => {
+    if (farmWidgetPending === opening) farmWidgetPending = null;
+    if (farmWidgetOpen) render();
+  }, () => {
+    if (openingWidget) {
+      farmWidgetOpen = false;
+      farmWidgetHeight = 0;
+    }
+  }).finally(() => {
+    if (farmWidgetPending === opening) farmWidgetPending = null;
+    updateFarmWidgetControls();
+  });
+  farmWidgetPending = opening;
+}
+
+function closeFarmWidget() {
+  if (prefs.farmWidgetShown || prefs.farmWidgetFiltersOpen) {
+    prefs.farmWidgetShown = false;
+    prefs.farmWidgetFiltersOpen = false;
+    savePrefs();
+  }
+  if (!farmWidgetOpen) return;
+  farmWidgetOpen = false;
+  farmWidgetHeight = 0;
+  farmFiltersOpen = false;
+  farmFilterSize = null;
+  updateFarmWidgetControls();
+  const pending = farmWidgetPending;
+  farmWidgetPending = Promise.resolve(pending)
+    .then(() => a2.widgets.close(FARM_WIDGET))
+    .catch(() => {})
+    .finally(() => { farmWidgetPending = null; });
+}
+
+els.farmWidget.addEventListener("change", () => {
+  prefs.farmWidget = els.farmWidget.checked;
+  if (!prefs.farmWidget) closeFarmWidget();
+  updateFarmWidgetControls();
+  savePrefs();
+});
+els.toggleFarmWidget.addEventListener("click", () => {
+  if (farmWidgetOpen) closeFarmWidget();
+  else openFarmWidget(true);
+});
+
 const popSize = () => POP_SIZES[Math.max(0, Math.min(POP_SIZES.length - 1, Number(prefs.popSize) || 1))];
 let popOpen = false;
 async function popOut() {
@@ -1372,6 +1510,18 @@ function sendPop(scene) {
 }
 let lastScene = null;
 a2.on("widget-message", (msg) => {
+  if (msg?.name === FARM_WIDGET) {
+    if (msg.data?.hello && farmWidgetOpen) render();
+    if (farmWidgetOpen && (msg.data?.used || msg.data?.filter)) farmWidgetUsedAt = Date.now();
+    if (msg.data?.filter && farmWidgetOpen) applyFarmFilter(msg.data.filter);
+    const size = msg.data?.filterSize;
+    if (farmWidgetOpen && farmFiltersOpen && Number.isFinite(size?.height) && Number.isFinite(size?.limit)) {
+      farmFilterSize = size;
+      render();
+    }
+    if (msg.data?.close) closeFarmWidget();
+    return;
+  }
   if (msg?.name !== POP) return;
   const d = msg.data || {};
   if (d.hello && lastScene) sendPop(lastScene);
@@ -1437,12 +1587,6 @@ a2.on("decoded:teleport", (d, meta) => {
 
 // ---- The layouts: how each pet's row is drawn (Settings → Layout) --------
 
-const el = (tag, cls, text) => {
-  const node = document.createElement(tag);
-  if (cls) node.className = cls;
-  if (text != null) node.textContent = text;
-  return node;
-};
 // Its pin, its name (double-click to rename), its genus (unless the layout
 // shows it elsewhere) and, while farmed, the tag.
 function nameOf(p, { pinned, farming }, { genus = true } = {}) {
@@ -1462,21 +1606,6 @@ function nameOf(p, { pinned, farming }, { genus = true } = {}) {
     name.append(tag);
   }
   return name;
-}
-// The way to level 3 in its three steps (5, 25 and 75 souls): the steps
-// done full, the current one by its souls, the count beside it.
-function stepsOf(p) {
-  const souls = el("span", "souls");
-  const steps = el("span", "steps");
-  steps.title = p.target ? `${p.points}/${p.target} souls toward level ${p.level + 1}` : "Level 3";
-  for (let l = 0; l < MAX_LEVEL; l += 1) {
-    const step = el("i");
-    const fill = l < p.level ? 1 : l === p.level && p.target ? p.points / p.target : 0;
-    step.style.setProperty("--f", `${Math.min(100, fill * 100)}%`);
-    steps.append(step);
-  }
-  souls.append(steps, el("span", "count", p.target ? `${p.points}/${p.target}` : "MAX"));
-  return souls;
 }
 const leftTitle = (p) => (p.target ? `${p.left} souls to level 3` : "");
 
@@ -1563,31 +1692,6 @@ function genusIcon(genus) {
 
 // A pet's level in a ring of its genus colour, the ring filling with the
 // souls toward the next level (full and gold at level 3).
-function levelRing(p) {
-  const NS = "http://www.w3.org/2000/svg";
-  const box = document.createElement("span");
-  box.className = "ring";
-  box.title = `Level ${Math.min(p.level, MAX_LEVEL)}`;
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", "0 0 36 36");
-  svg.setAttribute("aria-hidden", "true");
-  const circle = (cls, part) => {
-    const c = document.createElementNS(NS, "circle");
-    c.setAttribute("class", cls);
-    c.setAttribute("cx", "18");
-    c.setAttribute("cy", "18");
-    c.setAttribute("r", "15");
-    c.setAttribute("pathLength", "100");
-    if (part != null) c.setAttribute("stroke-dasharray", `${part} 100`);
-    return c;
-  };
-  svg.append(circle("track"), circle("arc", Math.round(Math.min(1, p.progress) * 100)));
-  const n = document.createElement("b");
-  n.textContent = String(Math.min(p.level, MAX_LEVEL));
-  box.append(svg, n);
-  return box;
-}
-
 // When the pet list came: the time today, else the date and time.
 function syncedText(at) {
   const d = new Date(at);
@@ -1916,7 +2020,12 @@ for (const event of Object.keys(handle)) {
     // Not for the souls of before the window opened, which the meter sends
     // again as it opens.
     const live = meta?.at != null ? Date.now() - Number(meta.at) < 15_000 : Date.now() - startedAt > 5_000;
-    if (farmed && live) popFarm();
+    if (farmed && live) {
+      if (prefs.farmWidget && canPop()) {
+        if (view === "farm") hideFarm();
+        openFarmWidget();
+      } else popFarm();
+    }
   }));
 }
 // Who is playing as the window opens.
@@ -1990,7 +2099,7 @@ els.chestOnly.addEventListener("change", () => {
 });
 els.farmPopup.addEventListener("change", () => {
   prefs.farmPopup = els.farmPopup.checked;
-  els.farmAfter.hidden = !prefs.farmPopup;
+  updateFarmWidgetControls();
   savePrefs();
   render();
 });
@@ -2074,7 +2183,7 @@ els.head.addEventListener("click", (e) => {
   els.hideMax.checked = prefs.hideMax;
   els.chestOnly.checked = !!prefs.chestOnly;
   els.farmPopup.checked = !!prefs.farmPopup;
-  els.farmAfter.hidden = !prefs.farmPopup;
+  updateFarmWidgetControls();
   els.marketPopup.checked = prefs.marketPopup !== false;
   market = (await a2.storage.get(MARKET_KEY).catch(() => null)) || {};
   marketBought = (await a2.storage.get(BOUGHT_KEY).catch(() => null)) || {};
@@ -2104,5 +2213,9 @@ els.head.addEventListener("click", (e) => {
   // How old your position is, as it ages.
   setInterval(() => { if (field.me || field.arrivals.length) queueNearby(); }, 1000);
   // Without a character from the meter, show the last one tracked.
-  queued(async () => { if (!key) await show(await fallbackKey()); });
+  queued(async () => {
+    if (!key) await show(await fallbackKey());
+    // A fresh Meter plugin page closes its named widgets, as with the map.
+    if (prefs.farmWidgetShown) openFarmWidget(true);
+  });
 })();

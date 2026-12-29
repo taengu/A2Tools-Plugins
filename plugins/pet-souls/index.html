@@ -42,6 +42,8 @@
           <label class="option" title="A map of where the monsters that drop a soul for a pet below level 3 spawn, with you on it"><input type="checkbox" class="nearbyOn" /> Show the map</label>
           <label class="option" title="When you open the Black Cloud Merchants' shop, the window shows the pets on sale and what you have of each"><input type="checkbox" class="marketPopup" /> Pop up at the Black Market</label>
           <label class="option farmOption" title="When you pick up a soul for a pet below level 3, the window shows just the pets you are farming, then hides itself. Open it from Settings for the whole list"><input type="checkbox" class="farmPopup" /> Pop up while farming</label>
+          <label class="option" title="Open the standalone widget on soul gain instead of the farming popup"><input type="checkbox" class="farmWidget" /> Standalone farming widget</label>
+          <button type="button" class="toggleFarmWidget" hidden>Show farming widget</button>
           <label class="option sizeRow farmAfter">Hide after <select class="hideAfterSelect"></select></label>
           <label class="option sizeRow">Layout <select class="layoutSelect"></select></label>
           <label class="option sizeRow"><span class="scaleLabel">Text size</span> <select class="scaleSelect"></select></label>
@@ -122,6 +124,7 @@
     <script src="maps.js"></script>
     <script src="minimap.js"></script>
     <script src="nearby.js"></script>
+    <script src="pet-progress.js"></script>
     <script src="plugin.js"></script>
     <script src="collection.js"></script>
     <script src="coins-data.js"></script>
