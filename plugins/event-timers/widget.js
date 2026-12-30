@@ -255,7 +255,8 @@ function renderList(g) {
     }
     row.querySelector(".lname").textContent = d.name || "";
     const tp = row.querySelector(".ltp");
-    tp.textContent = d.tp ? `#${d.tp}` : "";
+    // A teleport number with "#"; an Abyss place (d.place: "Low", "BR") as it is.
+    tp.textContent = d.tp ? (d.place ? d.tp : `#${d.tp}`) : "";
     tp.hidden = !d.tp;
     const sub = row.querySelector(".lsub");
     sub.textContent = d.sub || "";

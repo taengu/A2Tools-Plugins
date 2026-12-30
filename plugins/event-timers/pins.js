@@ -670,6 +670,7 @@ async function updatePins(now) {
       // An event that lasts a while (the rift's 10 minutes, an entrance's 3):
       // the time it has left, and under it "Enter" or "Open".
       const lasts = state.running && state.end != null && state.end > now && state.kind !== "field";
+      const place = abyssPlace(id);
       const countdown = state.killed ? p.killed
         : fight ? p.fighting
         : state.running
@@ -683,7 +684,9 @@ async function updatePins(now) {
         order: { id, fight: !!fight, running: !!state.running && !state.killed, hp: state.hp ?? null, until, killed: !!state.killed },
         // The icon's tooltip: its name, and a boss's nearest teleport.
         data: { name: state.name, tip: teleportTip(id) && [state.name, teleportTip(id)].join("\n"),
-          showName: !!pin.name || !pinBadge(), badge: pinBadge(), tp: pin.tp ? teleportBadge(id) : "", opacity: pinOpacity(), countdown, sub, hp: state.killed ? 0 : state.hp ?? null,
+          // An Abyss boss's or event's place (abyssPlace) where a teleport number goes.
+          showName: !!pin.name || !pinBadge(), badge: pinBadge(), tp: place || (pin.tp ? teleportBadge(id) : ""), place: !!place,
+          opacity: pinOpacity(), countdown, sub, hp: state.killed ? 0 : state.hp ?? null,
           running: state.running, due: due && !state.killed, effect: pin.effect, kind: state.kind, icon: pinIcon(id, state.kind),
           copy: pinLine(id, state, now, fight),
           abyss: id.startsWith("field:") && isAbyssBoss(FIELD_BOSSES[id.slice(6)] || {}),

@@ -192,7 +192,8 @@ const EVENTS = [
   "kind": "event",
   "name": "String_UI_ARTIFACTWAR_HUD_EVENT_TITLE_body",
   "where": [
-   "String_STR_Map_Abyss_Reshanta_A_body"
+   "String_STR_Map_Abyss_Reshanta_A_body",
+   "String_STR_Map_Abyss_Reshanta_C_body"
   ],
   "side": null,
   "days": [
@@ -203,6 +204,40 @@ const EVENTS = [
    1260
   ],
   "minutes": 0
+ },
+ {
+  "id": "outland",
+  "kind": "event",
+  "name": "String_STR_Map_Abyss_Outland_01_body",
+  "where": [],
+  "side": null,
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "starts": [
+   670,
+   700,
+   730,
+   760,
+   790,
+   820,
+   1210,
+   1240,
+   1270,
+   1300,
+   1330,
+   1360,
+   1390,
+   1420
+  ],
+  "minutes": 23,
+  "enter": 180
  },
  {
   "id": "boss-kaira",
@@ -294,6 +329,45 @@ const EVENTS = [
   "starts": [
    630,
    1350
+  ],
+  "minutes": 15
+ },
+ {
+  "id": "boss-nahma-22",
+  "kind": "boss",
+  "name": "String_STR_M_AR3_ABBOSS_01_001_body",
+  "also": [],
+  "where": [
+   "String_STR_Map_Abyss_Reshanta_C_body"
+  ],
+  "side": null,
+  "days": [
+   0,
+   5
+  ],
+  "starts": [
+   1260
+  ],
+  "minutes": 15
+ },
+ {
+  "id": "boss-dramos-ducal-marakha",
+  "kind": "boss",
+  "name": "String_STR_M_AR3_KASHAPA_01_CV02_001_body",
+  "also": [
+   "String_STR_M_AR3_EVSPIRIT_02_CV02_001_body",
+   "String_STR_M_AR3_NAHID_01_CV02_001_body"
+  ],
+  "where": [
+   "String_STR_Map_Abyss_Reshanta_C_body"
+  ],
+  "side": null,
+  "days": [
+   4,
+   6
+  ],
+  "starts": [
+   1290
   ],
   "minutes": 15
  },
@@ -4335,6 +4409,54 @@ const EVENT_TEXT = {
   "zh-Hans": "执行者阿格罗",
   "zh-Hant": "執行者阿格羅"
  },
+ "String_STR_M_AR3_ABBOSS_01_001_body": {
+  "de": "Wütender Wächtergott Nahma",
+  "en": "Enraged Guardian Lord Nahma",
+  "es": "Gran Vigía Nahma iracundo",
+  "fr": "Nahma le seigneur gardien enragé",
+  "ja": "怒りの守護神将ナフマ",
+  "ko": "분노한 수호신장 나흐마",
+  "pt": "Senhor Guardião Nahma Furioso",
+  "ru": "Разъяренный страж Нахма",
+  "zh-Hans": "愤怒的守护神将纳赫玛",
+  "zh-Hant": "憤怒的守護神將納赫瑪"
+ },
+ "String_STR_M_AR3_EVSPIRIT_02_CV02_001_body": {
+  "de": "Verräter Ducal",
+  "en": "Turncoat Ducal",
+  "es": "Desleal Ducal",
+  "fr": "Ducal le traître",
+  "ja": "反逆者デュカル",
+  "ko": "반역자 듀칼",
+  "pt": "Traidor Ducal",
+  "ru": "Изменник Дюгал",
+  "zh-Hans": "反逆者杜卡尔",
+  "zh-Hant": "反逆者杜卡爾"
+ },
+ "String_STR_M_AR3_KASHAPA_01_CV02_001_body": {
+  "de": "Scharfrichter Dhramos",
+  "en": "Executioner Dramos",
+  "es": "Sayón Dramos",
+  "fr": "Dramos l'exécuteur",
+  "ja": "処刑官ドラモス",
+  "ko": "처형관 드라모스",
+  "pt": "Carrasco Dramos",
+  "ru": "Палач Драмос",
+  "zh-Hans": "处刑官德拉莫斯",
+  "zh-Hant": "處刑官德拉莫斯"
+ },
+ "String_STR_M_AR3_NAHID_01_CV02_001_body": {
+  "de": "Verwüster Maraka",
+  "en": "Ravager Marakha",
+  "es": "Desintegrador Maraka",
+  "fr": "Maraka d'anéantissement",
+  "ja": "破滅者マラカ",
+  "ko": "파멸자 마라카",
+  "pt": "Destruidor Marakha",
+  "ru": "Уничтожитель Марака",
+  "zh-Hans": "破灭者玛拉卡",
+  "zh-Hant": "破滅者瑪拉卡"
+ },
  "String_STR_M_D1_BCV_KrallElite_01_01_body": {
   "en": "Veteran Shujakan",
   "es": "Veterano Shujakan",
@@ -4510,7 +4632,7 @@ const EVENT_TEXT = {
   "ja": "黒闇のビシュベダ",
   "ko": "흑암의 비슈베다",
   "pt": "Vishwada da Escuridão",
-  "ru": "Вишвада темной тени",
+  "ru": "Вишвада темноты",
   "zh-Hans": "黑暗比修贝达",
   "zh-Hant": "黑闇比修貝達"
  },
@@ -4627,7 +4749,7 @@ const EVENT_TEXT = {
   "ja": "不滅のガルトゥア",
   "ko": "불멸의 가르투아",
   "pt": "Gartua Imortal",
-  "ru": "Бессмертный Гартуа",
+  "ru": "Вечный Гартуа",
   "zh-Hans": "不灭卡尔吐亚",
   "zh-Hant": "不滅卡爾吐亞"
  },
@@ -4746,7 +4868,7 @@ const EVENT_TEXT = {
   "ja": "収穫管理者モシャブ",
   "ko": "수확관리자 모샤브",
   "pt": "Gestor de Colheita Moshav",
-  "ru": "Управляющий сбором Мошав",
+  "ru": "Жнец Мошав",
   "zh-Hans": "收获管理者莫夏夫",
   "zh-Hant": "收穫管理者莫夏夫"
  },
@@ -4870,6 +4992,18 @@ const EVENT_TEXT = {
   "zh-Hans": "护卫兵提甘特",
   "zh-Hant": "護衛兵提甘特"
  },
+ "String_STR_Map_Abyss_Outland_01_body": {
+  "de": "Abyss-Outland",
+  "en": "Abyss Outland",
+  "es": "Confines del Abismo",
+  "fr": "Outreterre de l'Abysse",
+  "ja": "アビス アウトランド",
+  "ko": "어비스 아웃랜드",
+  "pt": "Vastidão do Abismo",
+  "ru": "Бездна: Чужеземье",
+  "zh-Hans": "深渊边陲之地",
+  "zh-Hant": "深淵邊陲之地"
+ },
  "String_STR_Map_Abyss_Reshanta_A_body": {
   "de": "Chaotische Untere Ebene von Reshanta",
   "en": "Chaotic Lower Reshanta",
@@ -4881,6 +5015,18 @@ const EVENT_TEXT = {
   "ru": "Нижний уровень Арэшурата хаоса",
   "zh-Hans": "浑沌艾雷修蓝塔下层",
   "zh-Hant": "渾沌艾雷修藍塔下層"
+ },
+ "String_STR_Map_Abyss_Reshanta_C_body": {
+  "de": "Chaotische Mittlere Ebene von Reshanta",
+  "en": "Chaotic Middle Reshanta",
+  "es": "Piso Intermedio de la Reshanta del Caos",
+  "fr": "Reshanta Intermédiaire du Chaos",
+  "ja": "混沌のエレシュランタ中層",
+  "ko": "혼돈의 에레슈란타 중층",
+  "pt": "Piso Intermediário de Reshanta do Caos",
+  "ru": "Средний уровень Арэшурата хаоса",
+  "zh-Hans": "浑沌艾雷修蓝塔中层",
+  "zh-Hant": "渾沌艾雷修藍塔中層"
  },
  "String_STR_Map_World_D_A_body": {
   "en": "Altgard",
