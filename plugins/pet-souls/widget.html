@@ -24,6 +24,9 @@
         <span class="title">Around you</span>
         <span class="where"></span>
         <span class="count"></span>
+        <button type="button" class="farmSizeShortcut" aria-expanded="false" aria-controls="farm-size-choices" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h10v10" /></svg>
+        </button>
         <button type="button" class="size" title="Bigger (then back to the smallest)" aria-label="Size">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
         </button>
@@ -39,10 +42,34 @@
         <p class="mapNote" hidden></p>
         <a class="mapCredit" href="https://www.aion2timers.com/" title="Open the live map on aion2timers.com"><img class="creditLogo" src="a2t-logo.webp" alt="Aion 2 Timers" /><span class="creditText"><span class="creditLive">Live map ↗</span><span class="creditBy">by Aion 2 Timers</span></span></a>
       </div>
+      <div class="farmContent" hidden>
+        <div class="farmSizeChoices" id="farm-size-choices" role="group" hidden></div>
+        <form class="farmCustomForm" hidden>
+          <label><span data-farm-label="width"></span> <input name="width" type="number" step="1" required /></label>
+          <label><span data-farm-label="height"></span> <input name="height" type="number" step="1" required /></label>
+          <button type="button" class="farmCustomApply"></button>
+          <div class="farmDimensionKeys" role="group" hidden></div>
+        </form>
+        <div class="farmFilters" id="farm-filters" hidden>
+          <div class="farmFilterActions">
+            <button type="button" data-filter="sort"></button>
+            <button type="button" data-filter="reset"></button>
+          </div>
+          <label class="farmHideMaxOption"><input type="checkbox" class="farmHideMax" /> <span data-farm-label="hideMax"></span></label>
+          <label class="farmHideMaxOption"><input type="checkbox" class="farmChestOnly" /> <span data-farm-label="chestOnly"></span></label>
+          <fieldset data-group="genus"><legend></legend></fieldset>
+          <fieldset data-group="region"><legend></legend></fieldset>
+          <fieldset data-group="level"><legend></legend></fieldset>
+        </div>
+        <ul class="farmRows"></ul>
+      </div>
     </div>
     <script src="/_sdk/a2.js"></script>
     <script src="maps.js"></script>
     <script src="minimap.js"></script>
+    <script src="farming.js"></script>
+    <script src="farm-text.js"></script>
+    <script src="pet-progress.js"></script>
     <script src="widget.js"></script>
   </body>
 </html>

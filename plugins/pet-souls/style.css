@@ -798,6 +798,7 @@ body.farmOnly .foot {
   font-variant-numeric: tabular-nums;
 }
 .farmHead button,
+.toggleFarmWidget,
 .toFarm {
   font: inherit;
   font-size: 11px;
@@ -809,6 +810,7 @@ body.farmOnly .foot {
   cursor: pointer;
 }
 .farmHead button:hover,
+.toggleFarmWidget:hover,
 .toFarm:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.12);
@@ -823,8 +825,17 @@ body.farmOnly .foot {
   border-color: rgba(126, 224, 160, 0.4);
 }
 .toFarm[hidden],
+.toggleFarmWidget[hidden],
 .farmAfter[hidden] {
   display: none;
+}
+.farmCustomSize:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.farmCustomSize input {
+  width: 5em;
 }
 .farmList {
   margin-bottom: 0;
