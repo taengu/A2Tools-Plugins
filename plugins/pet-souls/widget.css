@@ -62,7 +62,7 @@ body.locked.farmEditing .bar {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.bar button {
+.bar button:not([hidden]) {
   flex: none;
   display: grid;
   place-items: center;
@@ -509,28 +509,6 @@ body.locked.farmEditing .bar {
   margin: 3px 0;
   padding: 0;
   border: 0;
-}
-.farmSearch {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  margin-bottom: 4px;
-}
-.farmSearchInput {
-  min-width: 0;
-  width: 100%;
-  font: inherit;
-  color: inherit;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
-  padding: 4px 6px;
-}
-.farmSearchInput::-webkit-search-cancel-button {
-  display: none;
-}
-.farmRows > [hidden] {
-  display: none;
 }
 .farmFilters legend {
   padding: 0;

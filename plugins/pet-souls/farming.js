@@ -1,4 +1,4 @@
-﻿const FARM_WIDGET_PRESETS = {
+const FARM_WIDGET_PRESETS = {
   compact: { width: 260, rows: 3 },
   normal: { width: 310, rows: 6 },
   large: { width: 420, rows: 11 },
@@ -39,8 +39,6 @@ function orderedFarmPets(active, listed, descending) {
   return [...active, ...listed.filter((pet) => !activeIds.has(pet.id))
     .sort((a, b) => (descending ? b.left - a.left : a.left - b.left) || a.id - b.id)];
 }
-
-const farmSearchText = (text, language) => text.normalize("NFKC").trim().toLocaleLowerCase(language);
 
 function farmFilterPreferences(source = {}) {
   return {

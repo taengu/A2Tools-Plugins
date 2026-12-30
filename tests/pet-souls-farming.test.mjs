@@ -11,12 +11,12 @@ for (const file of ["farming.js", "farm-text.js", "pet-progress.js"]) {
 const {
   boundedFarmSize, farmViewport, farmSizeKey, FARM_SIZE_LIMITS, farmingDisplay,
   showCompletedPets, showFarmLevel, orderedFarmPets, farmMessages, farmMessageReader,
-  farmMessageSender, throttleFarmUsage, farmText, farmSearchText, FARM_UI, LAYOUT_NAMES,
+  farmMessageSender, throttleFarmUsage, farmText, FARM_UI, LAYOUT_NAMES,
   farmFilterPreferences, toggleFarmChoice, farmDimensionKey,
 } = vm.runInContext(`({
   boundedFarmSize, farmViewport, farmSizeKey, FARM_SIZE_LIMITS, farmingDisplay,
   showCompletedPets, showFarmLevel, orderedFarmPets, farmMessages, farmMessageReader,
-  farmMessageSender, throttleFarmUsage, farmText, farmSearchText, FARM_UI, LAYOUT_NAMES,
+  farmMessageSender, throttleFarmUsage, farmText, FARM_UI, LAYOUT_NAMES,
   farmFilterPreferences, toggleFarmChoice, farmDimensionKey,
 })`, context);
 
@@ -107,16 +107,6 @@ test("usage notifications are limited to one per second", () => {
   const used = throttleFarmUsage(() => calls++);
   for (const at of [0, 1, 999, 1000, 1001, 2000]) used(at);
   assert.equal(calls, 3);
-});
-
-test("widget search normalizes localized names and user input", () => {
-  assert.equal(farmSearchText("  ÉLAN  ", "fr"), farmSearchText("E\u0301lan", "fr"));
-  assert.ok(farmSearchText("シルバーウルフ", "ja").includes(farmSearchText(" ｳﾙﾌ ", "ja")));
-  assert.equal(farmSearchText("  ", "en"), "");
-  for (const language of Object.keys(FARM_UI)) {
-    assert.ok(farmText(language).search, language);
-    assert.ok(farmText(language).clearSearch, language);
-  }
 });
 
 test("widget filters inherit existing values once and reset independently", () => {

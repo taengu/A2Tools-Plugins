@@ -61,9 +61,9 @@ Tick **Pop up while farming** under Filters, and you don't need the window open 
 
 Enable **Standalone farming widget** to show soul gains in a separate overlay. It takes the place of the automatic farming pop-up. **Farming** in the Ledger still opens the farming view by hand when there are recent gains. The widget and the popped-out map can be open together.
 
-Use **Show farming widget** to keep it open between sessions and plugin refreshes. A widget opened by a soul gain follows **Hide after**. When locked in Meter, the widget stays visible and lets clicks pass through. Close it from the Ledger, or unlock it to use the header controls. **Edit layout** shows a stand-in while the enabled widget is closed, so you can place it before farming.
+Use **Show farming widget** to keep it open between sessions and plugin refreshes. A widget opened by a soul gain follows **Hide after**. When locked in Meter, the widget stays visible. **×** is the only control the widget offers as a click target while locked. On Meter versions that pass all clicks through locked widgets, close it from the Ledger. **Edit layout** shows a stand-in while the enabled widget is closed, so you can place it before farming.
 
-Recently farmed pets appear first, followed by the other matching pets. The widget shares the Ledger’s layout and has its own saved filters, including **Hide pets at level 3** and its explicit **Lv 3** override. **Search pets** matches displayed pet names. Clear it with **×**. **Reset filters** resets the widget’s filters, search, and sorting. Select a pet to see its monster, location and chest sources and the available Map links.
+Recently farmed pets appear first, followed by the other matching pets. The widget shares the Ledger’s layout and has its own saved filters, including **Hide pets at level 3** and its explicit **Lv 3** override. **Reset filters** resets the widget’s filters and sorting. Select a pet to see its monster, location and chest sources and the available Map links.
 
 Choose **Compact**, **Normal**, **Large**, or **Custom** from the header or the Ledger. Click a dimension to show its number pad when the widget does not have keyboard focus. **Apply** saves the dimensions and keeps the editor open. The viewport is limited by the available screen height. The pet list and expanded filters scroll inside the widget.
 

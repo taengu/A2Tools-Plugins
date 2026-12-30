@@ -17,8 +17,6 @@ if (farmingWidget) {
   const heightInput = customForm.elements.height;
   const dimensionKeys = $(".farmDimensionKeys");
   const filterPanel = $(".farmFilters");
-  const search = $(".farmSearchInput");
-  const clearSearch = $(".farmSearchClear");
   const hideMaxInput = $(".farmHideMax");
   const chestOnlyInput = $(".farmChestOnly");
   const content = $(".farmContent");
@@ -138,7 +136,6 @@ if (farmingWidget) {
   toggle.addEventListener("click", () => postFilter("toggle"));
   filterPanel.addEventListener("click", (e) => {
     const button = e.target.closest("button[data-filter]");
-    if (button?.dataset.filter === "reset") resetSearch();
     if (button) postFilter(button.dataset.filter, button.dataset.value);
   });
 
@@ -201,27 +198,6 @@ if (farmingWidget) {
   let labels;
   let labelLanguage;
   let hasSnapshot = false;
-  function filterFarmSearch() {
-    if (!hasSnapshot) return;
-    const query = farmSearchText(search.value, labelLanguage);
-    clearSearch.hidden = !search.value;
-    let matches = false;
-    for (const card of rows.querySelectorAll(".farmCard")) {
-      const visible = !query || farmSearchText(card.querySelector(".farmName").textContent, labelLanguage).includes(query);
-      card.parentElement.hidden = !visible;
-      matches ||= visible;
-    }
-    $(".farmSearchEmpty").hidden = matches;
-  }
-  function resetSearch() {
-    search.value = "";
-    filterFarmSearch();
-  }
-  search.addEventListener("input", filterFarmSearch);
-  clearSearch.addEventListener("click", () => {
-    resetSearch();
-    search.focus();
-  });
   const choices = [...Object.keys(FARM_WIDGET_PRESETS), "custom"];
   function labelFarming(language, drag) {
     if (labelLanguage === language) return;
@@ -241,10 +217,6 @@ if (farmingWidget) {
     customForm.querySelector('[data-farm-label="height"]').textContent = labels.height;
     $(".farmCustomApply").textContent = labels.apply;
     $('[data-filter="reset"]').textContent = labels.reset;
-    search.placeholder = labels.search;
-    search.setAttribute("aria-label", labels.search);
-    clearSearch.title = labels.clearSearch;
-    clearSearch.setAttribute("aria-label", labels.clearSearch);
     $('[data-farm-label="hideMax"]').textContent = labels.hideMax;
     $('[data-farm-label="chestOnly"]').textContent = labels.chestOnly;
     const backspace = $('[data-dimension-key="backspace"]');
@@ -254,7 +226,7 @@ if (farmingWidget) {
       $(`[data-group="${group}"] legend`).textContent = labels[group];
     }
     $(".dock").setAttribute("aria-label", labels.close);
-    $(".dock").title = $(".dock").disabled ? labels.lockHint : labels.close;
+    $(".dock").title = labels.close;
     if (!sizeChoices.children.length) {
       for (const choice of choices) {
         const button = el("button");
@@ -344,8 +316,7 @@ if (farmingWidget) {
       }
       return row;
     }));
-    rows.append(el("li", "farmEmpty farmSearchEmpty", labels.empty));
-    filterFarmSearch();
+    if (!pets.length) rows.append(el("li", "farmEmpty", labels.empty));
     content.scrollTop = scroll;
     const cards = [...rows.querySelectorAll(".farmCard")];
     if (focusedPet) cards.find((card) => card.dataset.pet === focusedPet)?.focus({ preventScroll: true });
@@ -415,17 +386,15 @@ if (farmingWidget) {
 
 // What takes the mouse (CONTRIBUTING: only what is drawn). Unlocked, the
 // whole panel: its bar moves the widget, and the map pans and zooms. Locked,
-// only its buttons: the map is something to look at, and clicks on it go
-// through to the game like the plugin's other locked widgets.
+// report only Close for farming and the existing action regions for the map.
+// Meter decides whether a locked window receives clicks at all.
 let lastArea = "";
 function reportArea() {
   const several = typeof a2.widget.areas === "function";
   if (!several && typeof a2.widget.area !== "function") return;
-  const parts = locked ? [...document.querySelectorAll(".bar button, .mapButtons button:not([hidden]), .mapCredit")] : [$(".pop")];
-  if (locked && farmingWidget) {
-    parts.length = 0;
-    if (farmEditing) parts.push(bar);
-  }
+  const parts = !locked ? [$(".pop")] : farmingWidget
+    ? [farmEditing ? bar : $(".dock")]
+    : [...document.querySelectorAll(".bar button, .mapButtons button:not([hidden]), .mapCredit")];
   const boxes = parts.map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height).map((r) => ({
     x: Math.max(0, Math.floor(r.left)),
     y: Math.max(0, Math.floor(r.top)),
@@ -466,8 +435,6 @@ a2.on("locked", (on) => {
       $(".farmSizeChoices").hidden = true;
       shortcut.setAttribute("aria-expanded", "false");
     }
-    $(".dock").disabled = locked;
-    $(".dock").title = locked ? farmText(document.documentElement.lang).lockHint : $(".dock").getAttribute("aria-label");
     $(".farmFilters").inert = locked;
     $(".farmRows").inert = locked;
   }
