@@ -14,14 +14,16 @@ const el = (tag, cls, text) => {
 function stepsOf(p) {
   const souls = el("span", "souls");
   const steps = el("span", "steps");
-  steps.title = p.target ? `${p.points}/${p.target} souls toward level ${p.level + 1}` : "Level 3";
+  steps.title = p.target
+    ? (p.words ? farmFormat(p.words.towards, p.points, p.target, p.level + 1) : `${p.points}/${p.target} souls toward level ${p.level + 1}`)
+    : levelTitle(p);
   for (let l = 0; l < MAX_LEVEL; l += 1) {
     const step = el("i");
     const fill = l < p.level ? 1 : l === p.level && p.target ? p.points / p.target : 0;
     step.style.setProperty("--f", `${Math.min(100, fill * 100)}%`);
     steps.append(step);
   }
-  souls.append(steps, el("span", "count", p.target ? `${p.points}/${p.target}` : "MAX"));
+  souls.append(steps, el("span", "count", p.target ? `${p.points}/${p.target}` : (p.words?.max ?? "MAX")));
   return souls;
 }
 
@@ -29,7 +31,7 @@ function levelRing(p) {
   const NS = "http://www.w3.org/2000/svg";
   const box = document.createElement("span");
   box.className = "ring";
-  box.title = `Level ${Math.min(p.level, MAX_LEVEL)}`;
+  box.title = levelTitle(p);
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("viewBox", "0 0 36 36");
   svg.setAttribute("aria-hidden", "true");
@@ -50,10 +52,8 @@ function levelRing(p) {
   return box;
 }
 
-const FARM_WIDGET_ROW = 52;
-const FARM_WIDGET_CHROME = 39;
-
-const leftTitle = (p) => (p.target ? `${p.left} souls to level 3` : "");
+const levelTitle = (p) => p.words ? farmFormat(p.words.levelShort, Math.min(p.level, MAX_LEVEL)) : `Level ${Math.min(p.level, MAX_LEVEL)}`;
+const leftTitle = (p) => (p.target ? (p.words ? `${p.left} ${p.words.toMax}` : `${p.left} souls to level 3`) : "");
 
 const LAYOUTS = {
   // A card: the level ring, the name and the souls left in its corner, and
@@ -61,7 +61,7 @@ const LAYOUTS = {
   cards(p, flags, nameOf) {
     const li = el("li");
     const left = el("span", "left");
-    if (p.target) left.append(el("b", "", String(p.left)), " left");
+    if (p.target) left.append(el("b", "", String(p.left)), ` ${p.words?.left ?? "left"}`);
     left.title = leftTitle(p);
     const top = el("div", "line");
     top.append(nameOf(p, flags), left);
@@ -78,15 +78,15 @@ const LAYOUTS = {
     const main = el("div", "main");
     const sub = el("div", "line sub");
     const pips = el("span", "pips");
-    pips.title = `Level ${Math.min(p.level, MAX_LEVEL)}`;
+    pips.title = levelTitle(p);
     for (let l = 0; l < MAX_LEVEL; l += 1) pips.append(el("i", l < p.level ? "on" : ""));
-    sub.append(pips, el("span", "count", p.target ? `${p.points}/${p.target}` : "MAX"));
+    sub.append(pips, el("span", "count", p.target ? `${p.points}/${p.target}` : (p.words?.max ?? "MAX")));
     if (p.genus) sub.append(el("span", "genusName", (p.genusLabel ?? genusName(p.genus))));
     const top = el("div", "line");
     top.append(nameOf(p, flags, { genus: false }));
     main.append(top, sub);
     const left = el("span", "left");
-    if (p.target) left.append(el("b", "", String(p.left)), el("small", "", "to Lv 3"));
+    if (p.target) left.append(el("b", "", String(p.left)), el("small", "", p.words?.toMax ?? "to Lv 3"));
     left.title = leftTitle(p);
     li.append(genusIcon(p.genus), main, left);
     return li;
@@ -109,11 +109,11 @@ const LAYOUTS = {
     bar.append(fill, el("span", "count", p.target ? `${p.points}/${p.target}` : ""));
     const left = el("span", "left", p.target ? String(p.left) : "");
     left.title = leftTitle(p);
-    li.append(el("span", "level", p.level >= MAX_LEVEL ? "MAX" : `Lv ${p.level}`), nameOf(p, flags), bar, left);
+    li.append(el("span", "level", p.level >= MAX_LEVEL ? (p.words?.max ?? "MAX") : (p.words ? levelTitle(p) : `Lv ${p.level}`)), nameOf(p, flags), bar, left);
     return li;
   },
 };
-const LAYOUT_NAMES = { cards: "Cards", rows: "Rows", classic: "Compact", filled: "Filled" };
+const LAYOUT_NAMES = { cards: "Cards", filled: "Filled cards", rows: "Rows", classic: "Classic" };
 
 // Each genus's mark: an eye (Cogni), a paw (Fera), a leaf (Natura), a
 // spiral (Varian).

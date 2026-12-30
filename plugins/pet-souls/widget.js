@@ -3,51 +3,103 @@
 const $ = (s) => document.querySelector(s);
 const bar = $(".bar");
 const farmingWidget = a2.widget.name === "farming";
+let farmEditing = false;
 if (farmingWidget) {
-  document.title = "Pet farming";
-  $(".title").textContent = "Pet farming";
   const toggle = $(".size");
   toggle.className = "farmFilterToggle";
-  toggle.textContent = "Filters";
-  toggle.title = "Filters";
-  toggle.setAttribute("aria-label", "Filters");
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", "farm-filters");
   const shortcut = $(".farmSizeShortcut");
-  const sizeSelect = shortcut.querySelector("select");
+  const sizeChoices = $(".farmSizeChoices");
   shortcut.hidden = false;
   const customForm = $(".farmCustomForm");
   const widthInput = customForm.elements.width;
   const heightInput = customForm.elements.height;
+  const dimensionKeys = $(".farmDimensionKeys");
   const filterPanel = $(".farmFilters");
+  const search = $(".farmSearchInput");
+  const clearSearch = $(".farmSearchClear");
   const hideMaxInput = $(".farmHideMax");
+  const chestOnlyInput = $(".farmChestOnly");
   const content = $(".farmContent");
   content.hidden = false;
   let savedSize;
   let savedCustomSize;
+  let dimensionInput;
+  let replaceDimension;
+
+  // Meter's Windows widget can receive pointer events without owning the
+  // foreground keyboard. Its inputs remain usable by mouse in that state.
+  for (const key of "1234567890".split("").concat("backspace")) {
+    const button = el("button", "", key === "backspace" ? "⌫" : key);
+    button.type = "button";
+    button.dataset.dimensionKey = key;
+    dimensionKeys.append(button);
+  }
+  for (const input of [widthInput, heightInput]) {
+    input.addEventListener("click", () => {
+      if (locked) return;
+      dimensionInput = input;
+      replaceDimension = true;
+      dimensionKeys.hidden = false;
+      dimensionKeys.setAttribute("aria-label", labels[input.name]);
+      input.select();
+    });
+    input.addEventListener("input", () => {
+      if (input === dimensionInput) replaceDimension = false;
+    });
+  }
+  dimensionKeys.addEventListener("click", (event) => {
+    const key = event.target.closest("[data-dimension-key]")?.dataset.dimensionKey;
+    if (locked || !dimensionInput || !key) return;
+    dimensionInput.value = farmDimensionKey(dimensionInput.value, key, replaceDimension, dimensionInput.max.length);
+    replaceDimension = false;
+  });
 
   function updateCustomFields() {
     widthInput.value = savedCustomSize.width;
     heightInput.value = savedCustomSize.height;
   }
 
-  sizeSelect.addEventListener("change", () => {
-    if (locked) return;
-    if (sizeSelect.value === "custom") {
+  function showSizeChoices(open) {
+    if (sizeChoices.hidden === !open) return;
+    sizeChoices.hidden = !open;
+    shortcut.setAttribute("aria-expanded", String(open));
+  }
+  shortcut.addEventListener("click", () => {
+    if (locked || !savedCustomSize) return;
+    customForm.hidden = true;
+    showSizeChoices(sizeChoices.hidden);
+    if (!sizeChoices.hidden) content.scrollTop = 0;
+  });
+  sizeChoices.addEventListener("click", (event) => {
+    const choice = event.target.closest("[data-size]")?.dataset.size;
+    if (locked || !choice || !savedCustomSize) return;
+    showSizeChoices(false);
+    if (choice === "custom") {
       customForm.hidden = false;
+      dimensionKeys.hidden = true;
       updateCustomFields();
       content.scrollTop = 0;
       widthInput.focus({ preventScroll: true });
-      sizeSelect.value = savedSize === "custom" ? "" : savedSize;
       return;
     }
     customForm.hidden = true;
-    a2.widget.post({ size: sizeSelect.value }).catch(() => {});
+    if (choice !== savedSize) a2.widget.post({ size: choice }).catch(() => {});
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || (sizeChoices.hidden && customForm.hidden)) return;
+    showSizeChoices(false);
+    customForm.hidden = true;
+    shortcut.focus();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!shortcut.contains(event.target) && !sizeChoices.contains(event.target)) showSizeChoices(false);
   });
   // Meter's widget iframe disallows form submission. Apply through the SDK.
   function applyCustomSize() {
     if (locked || customForm.hidden || !customForm.reportValidity()) return;
-    customForm.hidden = true;
+    dimensionKeys.hidden = true;
     a2.widget.post({
       customSize: { width: widthInput.valueAsNumber, height: heightInput.valueAsNumber },
     }).catch(() => {});
@@ -58,9 +110,9 @@ if (farmingWidget) {
     event.preventDefault();
     applyCustomSize();
   });
-  hideMaxInput.addEventListener("change", () => {
-    if (!locked) a2.widget.post({ hideMax: hideMaxInput.checked }).catch(() => {});
-  });
+  for (const [group, input] of [["hideMax", hideMaxInput], ["chestOnly", chestOnlyInput]]) {
+    input.addEventListener("change", () => { if (!locked) postFilter(group, input.checked); });
+  }
   let reportedScreenHeight = 0;
   function reportScreenHeight() {
     const height = screen.availHeight;
@@ -86,6 +138,7 @@ if (farmingWidget) {
   toggle.addEventListener("click", () => postFilter("toggle"));
   filterPanel.addEventListener("click", (e) => {
     const button = e.target.closest("button[data-filter]");
+    if (button?.dataset.filter === "reset") resetSearch();
     if (button) postFilter(button.dataset.filter, button.dataset.value);
   });
 
@@ -100,7 +153,7 @@ if (farmingWidget) {
       for (const field of filterPanel.querySelectorAll("fieldset")) {
         const group = field.dataset.group;
         const buttons = field.querySelectorAll("button");
-        groups[group].forEach(({ value, label, pressed }, index) => {
+        groups[group].forEach(({ value, label, count, pressed }, index) => {
           const button = buttons[index] || el("button");
           if (!buttons[index]) {
             button.type = "button";
@@ -108,18 +161,18 @@ if (farmingWidget) {
             field.append(button);
           }
           button.dataset.value = value;
-          if (button.textContent !== label) button.textContent = label;
+          const caption = count == null ? label : `${label} (${count})`;
+          if (button.textContent !== caption) button.textContent = caption;
           button.setAttribute("aria-pressed", String(pressed));
         });
       }
       filterPanel.querySelector('[data-filter="sort"]').textContent = descending
-        ? "Souls left: most first" : "Souls left: fewest first";
+        ? labels.most : labels.least;
     }
     reportFilterSize();
     reportArea();
   }
   $(".mapBox").remove();
-  $(".dock").title = "Close farming widget";
   const panel = $(".pop");
   panel.classList.add("farmPop");
   panel.style.setProperty("--farm-row", `${FARM_WIDGET_ROW}px`);
@@ -145,39 +198,138 @@ if (farmingWidget) {
     return identity;
   }
   let lastSourcePet;
-  a2.on("widget", ({ active, rows: pets, layout, filtersOpen, filters, descending, source, size, sizes, hideMax, customSize, sizeLimits } = {}) => {
-    if (!Array.isArray(pets)) return;
-    if (!sizeSelect.options.length && Array.isArray(sizes)) {
-      sizeSelect.replaceChildren(...sizes.map(([value, label]) => new Option(label, value)));
+  let labels;
+  let labelLanguage;
+  let hasSnapshot = false;
+  function filterFarmSearch() {
+    if (!hasSnapshot) return;
+    const query = farmSearchText(search.value, labelLanguage);
+    clearSearch.hidden = !search.value;
+    let matches = false;
+    for (const card of rows.querySelectorAll(".farmCard")) {
+      const visible = !query || farmSearchText(card.querySelector(".farmName").textContent, labelLanguage).includes(query);
+      card.parentElement.hidden = !visible;
+      matches ||= visible;
     }
-    savedSize = size;
-    const choice = size === "custom" ? "" : size;
-    if (sizeSelect.value !== choice) sizeSelect.value = choice;
-    if (sizeLimits) {
-      for (const [axis, input] of [["width", widthInput], ["height", heightInput]]) {
-        input.min = sizeLimits[axis].min;
-        input.max = sizeLimits[axis].max;
+    $(".farmSearchEmpty").hidden = matches;
+  }
+  function resetSearch() {
+    search.value = "";
+    filterFarmSearch();
+  }
+  search.addEventListener("input", filterFarmSearch);
+  clearSearch.addEventListener("click", () => {
+    resetSearch();
+    search.focus();
+  });
+  const choices = [...Object.keys(FARM_WIDGET_PRESETS), "custom"];
+  function labelFarming(language, drag) {
+    if (labelLanguage === language) return;
+    labelLanguage = language;
+    labels = farmText(language);
+    document.documentElement.lang = language;
+    document.title = labels.title;
+    if (!hasSnapshot) $(".title").textContent = labels.title;
+    bar.title = drag || labels.drag;
+    toggle.textContent = toggle.title = labels.filters;
+    toggle.setAttribute("aria-label", labels.filters);
+    shortcut.title = labels.size;
+    shortcut.setAttribute("aria-label", labels.size);
+    sizeChoices.setAttribute("aria-label", labels.size);
+    customForm.setAttribute("aria-label", labels.custom);
+    customForm.querySelector('[data-farm-label="width"]').textContent = labels.width;
+    customForm.querySelector('[data-farm-label="height"]').textContent = labels.height;
+    $(".farmCustomApply").textContent = labels.apply;
+    $('[data-filter="reset"]').textContent = labels.reset;
+    search.placeholder = labels.search;
+    search.setAttribute("aria-label", labels.search);
+    clearSearch.title = labels.clearSearch;
+    clearSearch.setAttribute("aria-label", labels.clearSearch);
+    $('[data-farm-label="hideMax"]').textContent = labels.hideMax;
+    $('[data-farm-label="chestOnly"]').textContent = labels.chestOnly;
+    const backspace = $('[data-dimension-key="backspace"]');
+    backspace.title = labels.deleteDigit;
+    backspace.setAttribute("aria-label", labels.deleteDigit);
+    for (const group of ["genus", "region", "level"]) {
+      $(`[data-group="${group}"] legend`).textContent = labels[group];
+    }
+    $(".dock").setAttribute("aria-label", labels.close);
+    $(".dock").title = $(".dock").disabled ? labels.lockHint : labels.close;
+    if (!sizeChoices.children.length) {
+      for (const choice of choices) {
+        const button = el("button");
+        button.type = "button";
+        button.dataset.size = choice;
+        sizeChoices.append(button);
       }
+    }
+    for (const button of sizeChoices.children) button.textContent = labels[button.dataset.size];
+  }
+  labelFarming("en");
+  let preview = false;
+  let widgetLanguage = "en";
+  function renderStandIn() {
+    if (hasSnapshot) return;
+    labelFarming(widgetLanguage);
+    shortcut.hidden = toggle.hidden = $(".dock").hidden = true;
+    rows.replaceChildren(...(farmEditing || preview ? [el("li", "farmEmpty", labels.preview)] : []));
+  }
+  a2.on("language", (language) => { widgetLanguage = language; renderStandIn(); });
+  a2.on("layout", ({ editing } = {}) => {
+    farmEditing = !!editing;
+    document.body.classList.toggle("farmEditing", farmEditing);
+    renderStandIn();
+    reportArea();
+  });
+  renderStandIn();
+  for (const [axis, input] of [["width", widthInput], ["height", heightInput]]) {
+    input.min = FARM_SIZE_LIMITS[axis].min;
+    input.max = FARM_SIZE_LIMITS[axis].max;
+  }
+  const readFarmMessage = farmMessageReader();
+  a2.on("widget", (message) => {
+    const data = readFarmMessage(message);
+    if (data?.closed || data?.preview) {
+      hasSnapshot = false;
+      preview = !!data.preview;
+      if (typeof data.language === "string") widgetLanguage = data.language;
+      customForm.hidden = true;
+      showSizeChoices(false);
+      filterPanel.hidden = true;
+      renderStandIn();
+      reportArea();
+      return;
+    }
+    if (!Array.isArray(data?.rows)) return;
+    const { active, rows: pets, layout, filtersOpen, filters, descending, source, size, hideMax, chestOnly, customSize, language, drag } = data;
+    hasSnapshot = true;
+    preview = false;
+    labelFarming(language, drag);
+    shortcut.hidden = toggle.hidden = $(".dock").hidden = false;
+    savedSize = size;
+    for (const button of sizeChoices.children) {
+      button.setAttribute("aria-pressed", String(size === button.dataset.size));
     }
     if (customSize && (customSize.width !== savedCustomSize?.width || customSize.height !== savedCustomSize?.height)) {
       savedCustomSize = customSize;
       updateCustomFields();
     }
     hideMaxInput.checked = !!hideMax;
+    chestOnlyInput.checked = !!chestOnly;
     const scroll = content.scrollTop;
     const focusedPet = document.activeElement?.closest(".farmCard")?.dataset.pet;
-    $(".title").textContent = active ? "Pet farming" : "Incomplete pets";
+    $(".title").textContent = active ? labels.title : labels.pets;
     rows.dataset.layout = petLayout(layout);
     const build = LAYOUTS[rows.dataset.layout];
     rows.replaceChildren(...pets.map((p) => {
-      const row = build(p, null, farmNameOf);
+      const row = build({ ...p, words: labels }, null, farmNameOf);
       if (p.colour) row.style.setProperty("--g", p.colour);
       row.classList.toggle("max", p.level >= MAX_LEVEL);
       const card = el("button", "farmCard");
       card.append(...row.childNodes);
       card.type = "button";
       card.dataset.pet = p.id;
-      card.title = "Toggle pet sources";
+      card.title = labels.sources;
       const expanded = source?.pet === p.id;
       card.setAttribute("aria-expanded", String(expanded));
       card.append(el("span", "farmSourceArrow"));
@@ -192,7 +344,8 @@ if (farmingWidget) {
       }
       return row;
     }));
-    if (!pets.length) rows.append(el("li", "farmEmpty", "No incomplete pets match your filters"));
+    rows.append(el("li", "farmEmpty farmSearchEmpty", labels.empty));
+    filterFarmSearch();
     content.scrollTop = scroll;
     const cards = [...rows.querySelectorAll(".farmCard")];
     if (focusedPet) cards.find((card) => card.dataset.pet === focusedPet)?.focus({ preventScroll: true });
@@ -202,7 +355,10 @@ if (farmingWidget) {
     lastSourcePet = source?.pet;
     updateFilters(filtersOpen, filters, descending);
   });
-  const used = () => a2.widget.post({ used: true }).catch(() => {});
+  const notifyUsed = throttleFarmUsage(() => a2.widget.post({ used: true }).catch(() => {}));
+  const used = () => {
+    if (hasSnapshot && !locked) notifyUsed(performance.now());
+  };
   for (const type of ["pointerdown", "keydown", "wheel"]) {
     document.addEventListener(type, used, { passive: true });
   }
@@ -266,7 +422,10 @@ function reportArea() {
   const several = typeof a2.widget.areas === "function";
   if (!several && typeof a2.widget.area !== "function") return;
   const parts = locked ? [...document.querySelectorAll(".bar button, .mapButtons button:not([hidden]), .mapCredit")] : [$(".pop")];
-  if (locked && farmingWidget) parts.length = 0;
+  if (locked && farmingWidget) {
+    parts.length = 0;
+    if (farmEditing) parts.push(bar);
+  }
   const boxes = parts.map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height).map((r) => ({
     x: Math.max(0, Math.floor(r.left)),
     y: Math.max(0, Math.floor(r.top)),
@@ -300,9 +459,15 @@ a2.on("locked", (on) => {
   document.body.classList.toggle("locked", locked);
   if (farmingWidget) {
     $(".farmFilterToggle").disabled = locked;
-    $(".farmSizeShortcut select").disabled = locked;
-    if (locked) $(".farmCustomForm").hidden = true;
+    const shortcut = $(".farmSizeShortcut");
+    shortcut.disabled = locked;
+    if (locked) {
+      $(".farmCustomForm").hidden = true;
+      $(".farmSizeChoices").hidden = true;
+      shortcut.setAttribute("aria-expanded", "false");
+    }
     $(".dock").disabled = locked;
+    $(".dock").title = locked ? farmText(document.documentElement.lang).lockHint : $(".dock").getAttribute("aria-label");
     $(".farmFilters").inert = locked;
     $(".farmRows").inert = locked;
   }
@@ -314,7 +479,7 @@ a2.on("locked", (on) => {
 document.addEventListener("pointerdown", (e) => {
   // Any capture left over goes first (the map takes a new one for its own drag).
   for (const el of document.querySelectorAll("canvas")) if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId);
-  if (e.button !== 0 || locked) return;
+  if (e.button !== 0 || (locked && !farmEditing)) return;
   const r = bar.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
   if (document.elementsFromPoint(e.clientX, e.clientY).some((el) => el.closest?.("button, .farmSizeShortcut"))) return;
