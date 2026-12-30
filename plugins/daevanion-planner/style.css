@@ -159,7 +159,7 @@ main {
 }
 .zoom { justify-content:flex-end; gap:3px; margin-bottom:3px; }
 #viewport { display:flex; overflow:auto; min-width:0; min-height:0; }
-aside { display:grid; align-content:start; gap:6px; min-width:0; min-height:0; overflow:auto; }
+aside { display:grid; grid-auto-rows:max-content; align-content:start; gap:6px; min-width:0; min-height:0; overflow:auto; }
 aside section { min-width:0; }
 .comparison { overflow-x:auto; }
 .builds .controls > * { max-width:100%; min-width:0; }

@@ -43,7 +43,7 @@ function fit() {
   grid.style.gridTemplateColumns = tracks(data.grid[1], minCol, maxCol);
   const cell = Math.min((view.clientWidth - 4) / (maxCol - minCol + 1),
     (view.clientHeight - 4) / (maxRow - minRow + 1));
-  $("grid").style.setProperty("--cell", Math.max(1, cell * zoom) + "px");
+  $("grid").style.setProperty("--cell", Math.max(14, cell * zoom) + "px");
 }
 
 function render() {
@@ -114,7 +114,7 @@ function render() {
     button.style.gridArea = item.r + "/" + item.c;
     button.textContent = symbols[grade] || "✦";
     button.title = title(item);
-    button.setAttribute("aria-label", dormant ? button.title + " (" + t(51) + ")" : button.title);
+    button.setAttribute("aria-label", dormant ? button.title + " (" + t(54) + ")" : button.title);
     button.setAttribute("aria-pressed", selected || dormant);
     button.onclick = () => {
       focus = item.id;
@@ -123,7 +123,7 @@ function render() {
     };
     return button;
   }));
-  $("legend").replaceChildren(...[28,29,30,31,32,33,34,51].map((index, i) => {
+  $("legend").replaceChildren(...[28,29,30,31,32,33,34,54].map((index, i) => {
     const label = document.createElement("span");
     const swatch = document.createElement("i");
     swatch.className = "node swatch " + (i < 4 ? data.grades[i].toLowerCase() : ["active", "available", "locked", "dormant"][i - 4]);
