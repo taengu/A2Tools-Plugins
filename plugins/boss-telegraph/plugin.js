@@ -773,12 +773,13 @@ function callRow(c, description, onChanged) {
     const scope = scopeLabel(variant.scopeBadge);
     const line = document.createElement("span");
     line.className = "guideInstruction";
-    line.textContent = scope + ": " + (variant.text[lang] || variant.text.en);
+    const text = variant.text[lang] || variant.text.en;
+    line.textContent = scope + ": " + text;
     const play = document.createElement("button");
     play.type = "button";
     play.className = "btn previewMode";
     play.textContent = words.test;
-    play.title = words.previewCall + " · " + scope;
+    play.title = [words.previewCall, scope, text].join(" · ");
     play.setAttribute("aria-label", play.title);
     play.addEventListener("click", (event) => {
       event.preventDefault();

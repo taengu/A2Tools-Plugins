@@ -927,10 +927,18 @@ test("Auto Ludra orb previews speak and send the chosen instruction without chan
     assert.equal(h.spoken.at(-1), text);
     assert.equal(h.widgetMessages.at(-1).items[0].text, text);
   };
-  assert.equal(controls.length, 3);
-  for (const control of controls.filter(button => button.className === "btn previewMode")) {
-    assert.ok(control.title.startsWith(h.ui.en.previewCall + " · "));
-    assert.equal(control.attributes["aria-label"], control.title);
+  assert.deepEqual(controls.map(button => button.className), ["btn previewMode", "btn previewMode", "btn play"]);
+  assert.ok(controls.every(button => button.type === "button"));
+  assert.ok(controls.every(button => button.attributes.tabindex === undefined && button.tabIndex === undefined));
+  assert.ok(descendants(row).every(element => !element.className?.split(" ").includes("scopeTag")));
+  const orb = h.registry.entries.find(entry => entry.k === key);
+  for (const [button, difficulty, text] of [
+    [controls[0], h.ui.en.difficultyNormal, orb.text.en],
+    [controls[1], h.ui.en.difficultyHard, orb.scopedText.text.en],
+  ]) {
+    assert.ok(button.title.startsWith(h.ui.en.previewCall + " · "));
+    assert.ok(button.title.endsWith(" · " + difficulty + " · " + text));
+    assert.equal(button.attributes["aria-label"], button.title);
   }
   click(controls.find(control => control.className === "btn play"));
   assertOutput("Watch the boss");
@@ -942,6 +950,13 @@ test("Auto Ludra orb previews speak and send the chosen instruction without chan
   await h.emit(key);
   assertOutput("Watch the boss");
   assert.equal(h.saved.length, 0);
+
+  h.handlers.get("language")("de");
+  const localizedRow = renderCall(h, h.data.calls.find(c => c.k === key));
+  const hardButton = descendants(localizedRow).filter(element => element.className === "btn previewMode")[1];
+  assert.ok(hardButton.title.startsWith(h.ui.de.previewCall + " · "));
+  assert.ok(hardButton.title.endsWith(" · " + h.ui.de.difficultyHard + " · " + orb.scopedText.text.de));
+  assert.equal(hardButton.attributes["aria-label"], hardButton.title);
 });
 
 test("explicit previews remain available across configured difficulty, map, and stage", async () => {
