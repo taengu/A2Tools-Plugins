@@ -274,7 +274,7 @@ const UI = {
     voiceProvider: "Fournisseur vocal",
     filterAll: "Tout",
     enableBoss: "Activer le boss",
-    advanced: "Avanc?",
+    advanced: "Avancé",
     themeTactical: "Tactique",
     sampleSafe: "Vous pouvez attaquer",
     samplePhase: "Attendez la disparition du bouclier",
