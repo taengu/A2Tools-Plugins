@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.2.13",
+    "en": "\"Safe to attack\" ends with its phase again, in Test and in play, even with live callouts off; the green widget text and the voice match, and its countdown keeps going when the widget redraws (thanks denatril).",
+    "ko": "'공격해도 안전'이 테스트와 실제 전투에서, 실시간 알림을 꺼 두어도 다시 단계와 함께 끝납니다. 위젯의 초록 글자와 음성이 일치하고, 위젯을 다시 그려도 카운트다운이 이어집니다 (denatril님 감사합니다).",
+    "ja": "「攻撃可能」がテストでも実戦でも、ライブ通知をオフにしていても、再びフェーズとともに終わります。ウィジェットの緑の文字と音声が一致し、ウィジェットが描き直されてもカウントダウンが続きます（denatril さんに感謝）。",
+    "de": "„Angriff möglich“ endet wieder mit seiner Phase, im Test und im Spiel, auch mit ausgeschalteten Live-Ansagen; grüner Widget-Text und Stimme passen zusammen, und der Countdown läuft weiter, wenn das Widget neu zeichnet (danke, denatril).",
+    "fr": "« Vous pouvez attaquer » se termine de nouveau avec sa phase, en test comme en jeu, même avec les annonces en direct coupées ; le texte vert du widget et la voix concordent, et son compte à rebours continue quand le widget se redessine (merci denatril).",
+    "es": "«Ya puedes atacar» vuelve a terminar con su fase, en la prueba y en juego, incluso con los avisos en vivo apagados; el texto verde del widget y la voz coinciden, y su cuenta atrás sigue cuando el widget se redibuja (gracias, denatril).",
+    "pt": "“Pode atacar” volta a terminar com sua fase, no teste e em jogo, mesmo com os avisos ao vivo desligados; o texto verde do widget e a voz coincidem, e a contagem continua quando o widget é redesenhado (obrigado, denatril).",
+    "ru": "«Можно атаковать» снова заканчивается вместе со своей фазой, в тесте и в игре, даже с выключенными живыми подсказками; зелёный текст виджета и голос совпадают, а отсчёт продолжается при перерисовке виджета (спасибо, denatril).",
+    "zh-Hant": "「可以攻擊」在測試與實戰中，即使關閉即時提示，也會再次隨其階段結束；小工具的綠色文字與語音一致，小工具重新繪製時倒數仍會繼續（感謝 denatril）。",
+    "zh-Hans": "「可以攻击」在测试与实战中，即使关闭实时提示，也会再次随其阶段结束；小组件的绿色文字与语音一致，小组件重新绘制时倒数仍会继续（感谢 denatril）。"
+  },
+  {
     "version": "0.2.12",
     "en": "New settings: search and filter bosses, a Tactical look with a countdown bar, and Test on every call (shown over the game for 5 s with meter 2.1.31 on Windows). On Global, Dying Dramata's Nest calls follow its difficulty, and Rahu's and Ketu's instructions are updated.",
     "ko": "설정을 새로 꾸몄습니다: 보스 검색과 필터, 카운트다운 바가 있는 전술 테마, 모든 알림의 테스트 버튼(미터 2.1.31 Windows에서는 게임 위에 5초간 표시). 글로벌에서는 죽은 드라마타의 둥지 알림이 난이도를 따르고, 라후와 케투의 안내가 갱신되었습니다.",
@@ -50,18 +63,5 @@
     "ru": "Больше подсказок для Global (Лудра, Кромеде, Вакрон, Дурвати…), если выбрать занятие и этап в гиде; волны и синий камень Пидеона в глобальном Превосходстве; боссы Кошмара сгруппированы в настройках, восстановление Суры объявляется.",
     "zh-Hant": "新增更多全球版指示（盧德萊、克羅美德、巴克隆、杜爾巴蒂等），在指南中選擇內容與階段後提供；全球版超越中提示深海派迪恩的波浪與藍色石頭；設定中將惡夢首領分組，並提示蘇拉恢復。",
     "zh-Hans": "新增更多全球版指示（卢德莱、克罗美德、巴克隆、杜尔巴蒂等），在指南中选择内容与阶段后提供；全球版超越中提示深海派迪恩的波浪与蓝色石头；设置中将噩梦首领分组，并提示苏拉恢复。"
-  },
-  {
-    "version": "0.2.8",
-    "en": "\"Safe\" at a countdown's end and the follow-up advice are spoken on time: they could come up to a second late.",
-    "ko": "카운트다운이 끝날 때의 \"안전\" 알림과 후속 안내가 제때 나옵니다: 최대 1초 늦게 나올 수 있었습니다.",
-    "ja": "カウントダウン終了時の「安全」と続く案内が時間どおりに読み上げられます：最大1秒遅れることがありました。",
-    "de": "„Sicher“ am Ende eines Countdowns und der Folgehinweis kommen pünktlich: Sie konnten bis zu einer Sekunde zu spät kommen.",
-    "fr": "« Sûr » à la fin d'un compte à rebours et le conseil qui suit sont dits à temps : ils pouvaient arriver jusqu'à une seconde en retard.",
-    "es": "\"Seguro\" al final de una cuenta atrás y el consejo posterior se dicen a tiempo: podían llegar hasta un segundo tarde.",
-    "pt": "\"Seguro\" no fim de uma contagem e a orientação seguinte são ditos na hora: podiam chegar até um segundo atrasados.",
-    "ru": "«Безопасно» в конце отсчёта и следующая подсказка звучат вовремя: раньше они могли опаздывать до секунды.",
-    "zh-Hant": "倒數結束時的「安全」與後續提示準時播報：先前可能晚一秒。",
-    "zh-Hans": "倒数结束时的“安全”与后续提示准时播报：之前可能晚一秒。"
   }
 ]
