@@ -47,7 +47,7 @@ class Element {
   replaceChildren(...children) { this.children = children; }
   append(...children) { this.children.push(...children); }
   prepend(...children) { this.children.unshift(...children); }
-  setAttribute() {}
+  setAttribute(name, value) { this.attributes ??= {}; this.attributes[name] = String(value); }
   focus() {}
 }
 
@@ -868,7 +868,7 @@ test("Hard Ludra uses shared events only with the matching map and tracked boss 
   await h.emit(orb, { at: castAt });
   assert.equal(h.engine.items()[0].text, hardOrb);
   await h.emit(color, { at: spawnedAt - 1 });
-  assert.notEqual(h.engine.items()[0].text, "Stay on your color?s side. Jump blue orbs and rings. Tank blocks red.");
+  assert.notEqual(h.engine.items()[0].text, "Stay on your color’s side. Jump blue orbs and rings. Tank blocks red.");
   await h.advance(1500);
   await h.emit(bingo);
   assert.equal(h.engine.items()[0].text, "Reveal tiles with area attacks. Gather on the safe tile.");
@@ -928,6 +928,10 @@ test("Auto Ludra orb previews speak and send the chosen instruction without chan
     assert.equal(h.widgetMessages.at(-1).items[0].text, text);
   };
   assert.equal(controls.length, 3);
+  for (const control of controls.filter(button => button.className === "btn previewMode")) {
+    assert.ok(control.title.startsWith(h.ui.en.previewCall + " · "));
+    assert.equal(control.attributes["aria-label"], control.title);
+  }
   click(controls.find(control => control.className === "btn play"));
   assertOutput("Watch the boss");
   click(controls.find(control => control.title.includes("Normal")));
@@ -968,4 +972,15 @@ test("explicit previews remain available across configured difficulty, map, and 
   play(atiel, "Stage 1, 2, 3, 4, 5, 6", "Chained: run away from your partner");
   play(atiel, "Stage 7, 8, 9, 10", "Linked to the central player? Move away from them.");
   assert.equal(h.prefs().guideDifficulty, "normal");
+});
+
+test("Hard Ludra tiles guidance has distinct text in all ten locales and an existing English clip", async () => {
+  const h = await page({ registry: "real" });
+  const tiles = h.registry.entries.find(entry => entry.k === "use:1803010:eternal-ludra");
+  for (const locale of locales) {
+    assert.ok(tiles.scopedText.text[locale]?.trim(), locale);
+    assert.notEqual(tiles.scopedText.text[locale], tiles.text[locale], locale);
+  }
+  const voice = vm.runInNewContext(source("voice.js") + "\nwindow.BOSS_VOICE", { window: {} });
+  assert.equal(Buffer.from(voice[tiles.scopedText.text.en], "base64").subarray(0, 4).toString(), "OggS");
 });

@@ -53,9 +53,11 @@ a2.on("widget", (d) => {
   card.dataset.style = d.style || "toast";
   card.style.setProperty("--bg-a", String(d.opacity ?? 1));
   document.documentElement.style.setProperty("--scale", String(d.scale || 1));
-  // An arena match found: a title and a line, nothing of a death's.
-  card.classList.toggle("arena", d.kind === "arena");
-  if (d.kind === "arena") {
+  // An arena match found, or the Abyss time running low: a title and a
+  // line, nothing of a death's.
+  const notice = d.kind === "arena" || d.kind === "abyss";
+  card.classList.toggle("arena", notice);
+  if (notice) {
     for (const icon of document.querySelectorAll(".classIcon")) icon.hidden = true;
     $(".dismiss").setAttribute("aria-label", d.hideLabel || "Hide");
     $(".dismiss").title = d.hideLabel || "Hide";

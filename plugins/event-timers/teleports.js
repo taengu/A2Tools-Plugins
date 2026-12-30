@@ -4,6 +4,41 @@
 // spawner, per side: tp = the teleport list's number (absent where it says
 // nothing), name = TELEPORT_TEXT key, dist = metres to the spawn point.
 const TELEPORTS = {
+ "boss-dramos-ducal-marakha": [
+  {
+   "asmodian": {
+    "dist": 609,
+    "name": "1061032"
+   },
+   "boss": "String_STR_M_AR3_KASHAPA_01_CV02_001_body",
+   "elyos": {
+    "dist": 609,
+    "name": "1061031"
+   }
+  },
+  {
+   "asmodian": {
+    "dist": 868,
+    "name": "1061032"
+   },
+   "boss": "String_STR_M_AR3_EVSPIRIT_02_CV02_001_body",
+   "elyos": {
+    "dist": 775,
+    "name": "1061031"
+   }
+  },
+  {
+   "asmodian": {
+    "dist": 772,
+    "name": "1061032"
+   },
+   "boss": "String_STR_M_AR3_NAHID_01_CV02_001_body",
+   "elyos": {
+    "dist": 792,
+    "name": "1061031"
+   }
+  }
+ ],
  "boss-king": [
   {
    "asmodian": {
@@ -49,6 +84,30 @@ const TELEPORTS = {
    "elyos": {
     "dist": 428,
     "name": "1061003"
+   }
+  }
+ ],
+ "boss-nahma-22": [
+  {
+   "asmodian": {
+    "dist": 666,
+    "name": "1061032"
+   },
+   "boss": "String_STR_M_AR3_ABBOSS_01_001_body",
+   "elyos": {
+    "dist": 878,
+    "name": "1061031"
+   }
+  },
+  {
+   "asmodian": {
+    "dist": 914,
+    "name": "1061032"
+   },
+   "boss": "String_STR_M_AR3_ABBOSS_01_001_body",
+   "elyos": {
+    "dist": 625,
+    "name": "1061031"
    }
   }
  ],
@@ -1084,5 +1143,29 @@ const TELEPORT_TEXT = {
   "ru": "Правое крыло Сиэль",
   "zh-Hans": "希埃尔右翼",
   "zh-Hant": "希埃爾右翼"
+ },
+ "1061031": {
+  "de": "Weststamm von Latesran",
+  "en": "Latesran Western Ridge",
+  "es": "Rama Occidental de Latesran",
+  "fr": "Aile Ouest de Latesran",
+  "ja": "西ラテスランの尾根",
+  "ko": "라테스란의 서쪽 줄기",
+  "pt": "Ramo Oeste de Latesran",
+  "ru": "Западная гряда Ратерана",
+  "zh-Hans": "拉泰斯兰西方枝干",
+  "zh-Hant": "拉泰斯蘭西方枝幹"
+ },
+ "1061032": {
+  "de": "Oststamm von Latesran",
+  "en": "Latesran Eastern Ridge",
+  "es": "Rama Oriental de Latesran",
+  "fr": "Aile Est de Latesran",
+  "ja": "東ラテスランの尾根",
+  "ko": "라테스란의 동쪽 줄기",
+  "pt": "Ramo Leste de Latesran",
+  "ru": "Восточная гряда Ратерана",
+  "zh-Hans": "拉泰斯兰东方枝干",
+  "zh-Hant": "拉泰斯蘭東方枝幹"
  }
 };

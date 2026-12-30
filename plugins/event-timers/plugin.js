@@ -851,7 +851,9 @@ const killedAtZero = (t) => (t?.state === "up" && t.hp === 0 && t.hpAt
 // His timer: the spawner he is up at, with its HP, if any is; once that one
 // is reported dead, it; all three reported dead, the newest; else none, and
 // his schedule says when he is up. `spawn`: the spawner he is up at.
-const SPAWN_POINTS = { "2003": ["2003", "2004", "2005"] };
+// Middle Reshanta's Enraged Guardian Lord Nahma (2026-12-30) is the same at
+// two spawners (2201 and 2202: M_AR3_AbBoss_01_2 and _3, PeriodSpawn 1151-1152).
+const SPAWN_POINTS = { "2003": ["2003", "2004", "2005"], "2201": ["2201", "2202"] };
 const upAt = new Map();
 const spawnEntry = (id) => {
   const ids = SPAWN_POINTS[id];
@@ -885,9 +887,54 @@ const fieldTimer = (id) => {
   }
   return t;
 };
-// The Abyss's bosses (Reshanta) are listed apart from the world bosses, all on
-// a fixed schedule from it.
-const isAbyssBoss = (b) => b.where === "String_STR_Map_Abyss_Reshanta_A_body";
+// The Abyss's bosses (Lower and Middle Reshanta) are listed apart from the
+// world bosses, all on a fixed schedule from it.
+const ABYSS_MAPS = ["String_STR_Map_Abyss_Reshanta_A_body", "String_STR_Map_Abyss_Reshanta_C_body"];
+// Events listed hidden until the player shows them: Abyss Outland's
+// battle royale matches (2026-12-30), 14 a day.
+const OFF_BY_DEFAULT = ["outland"];
+// Hides each of them once (prefs.offApplied keeps which), at start: shown
+// again from the hidden list, one stays shown. True when prefs changed.
+function applyOffByDefault(p, events) {
+  p.hidden = Array.isArray(p.hidden) ? p.hidden : [];
+  p.offApplied = Array.isArray(p.offApplied) ? p.offApplied : [];
+  let changed = false;
+  for (const id of OFF_BY_DEFAULT) {
+    if (p.offApplied.includes(id) || !events.some((e) => e.id === id)) continue;
+    if (!p.hidden.includes(id)) p.hidden.push(id);
+    p.offApplied.push(id);
+    changed = true;
+  }
+  return changed;
+}
+const isAbyssBoss = (b) => ABYSS_MAPS.includes(b.where);
+// The Abyss's bosses and events by their place, on the icon where a world
+// boss's teleport number goes (the Abyss's teleports have none): Lower,
+// Middle or Outer Reshanta, the game's own words for its layers, and BR for
+// Abyss Outland's battle royale. Shown whether or not teleport numbers are.
+const ABYSS_PLACES = {
+  "String_STR_Map_Abyss_Reshanta_A_body": "low", "String_STR_Map_Abyss_Reshanta_B_body": "mid",
+  "String_STR_Map_Abyss_Reshanta_C_body": "mid", "String_STR_Map_Abyss_Reshanta_D_body": "out",
+};
+const PLACE_UI = {
+  en: { low: "Low", mid: "Mid", out: "Out", br: "BR" },
+  ko: { low: "하층", mid: "중층", out: "표층", br: "BR" },
+  ja: { low: "下層", mid: "中層", out: "表層", br: "BR" },
+  de: { low: "Unt", mid: "Mit", out: "Äuß", br: "BR" },
+  fr: { low: "Inf", mid: "Int", out: "Ext", br: "BR" },
+  es: { low: "Inf", mid: "Int", out: "Ext", br: "BR" },
+  pt: { low: "Inf", mid: "Int", out: "Ext", br: "BR" },
+  ru: { low: "Ниж", mid: "Сред", out: "Внеш", br: "BR" },
+  "zh-Hant": { low: "下層", mid: "中層", out: "表層", br: "BR" },
+  "zh-Hans": { low: "下层", mid: "中层", out: "表层", br: "BR" },
+};
+// "" for anything else; both layers', "Low/Mid", for the Artifact Siege.
+const abyssPlace = (id) => {
+  const words = PLACE_UI[language] || PLACE_UI.en;
+  if (id === "outland") return words.br;
+  const where = id.startsWith("field:") ? [FIELD_BOSSES[id.slice(6)]?.where] : EVENTS.find((e) => e.id === id)?.where || [];
+  return [...new Set(where.map((w) => ABYSS_PLACES[w]).filter(Boolean))].map((p) => words[p]).join("/");
+};
 // The Abyss's scheduled bosses are world bosses, as the feed has them
 // (WorldMapFieldNamed: Argo, the Spirit King 2001; Watcher Kaira 2002;
 // Guardian Lord Nahma 2003, with his other two spawners 2004 and 2005 (see
@@ -898,7 +945,13 @@ const isAbyssBoss = (b) => b.where === "String_STR_Map_Abyss_Reshanta_A_body";
 // Argo, the Spirit King was a feed boss (2001) until the 2026-11-04 data put
 // him on the schedule (boss-king, daily): left out here, he went from the
 // list, its icons and its alerts in 0.6.32.
-const ABYSS_SPAWNS = { "boss-king": ["2001"], "boss-kaira": ["2002"], "boss-nahma": ["2003"], "boss-tamasa-argo-kaira": ["2006", "2007", "2008"] };
+// Middle Reshanta (2026-12-30): Enraged Guardian Lord Nahma 2201 (and 2202,
+// SPAWN_POINTS); Executioner Dramos, Turncoat Ducal and Ravager Marakha
+// 2203-2205.
+const ABYSS_SPAWNS = {
+  "boss-king": ["2001"], "boss-kaira": ["2002"], "boss-nahma": ["2003"], "boss-tamasa-argo-kaira": ["2006", "2007", "2008"],
+  "boss-nahma-22": ["2201"], "boss-dramos-ducal-marakha": ["2203", "2204", "2205"],
+};
 for (const [evId, ids] of Object.entries(ABYSS_SPAWNS)) {
   const ev = EVENTS.find((e) => e.id === evId);
   if (!ev) continue;
@@ -2842,6 +2895,7 @@ a2.on("compact", (on) => document.body.classList.toggle("compact", !!on));
   // 0.6.22 and before listed the Abyss's scheduled bosses as events: their
   // alerts, times and icon settings go to the world bosses they are.
   let moved = false;
+  if (applyOffByDefault(prefs, EVENTS)) moved = true;
   for (const [evId, ids] of Object.entries(ABYSS_SPAWNS)) {
     for (const store of [prefs.alerts, prefs.leads, prefs.closedLeads, prefs.overrides || {}]) {
       if (!store || !(evId in store)) continue;

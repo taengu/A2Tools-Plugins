@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.15",
+    "en": "December 30 patch: Middle Reshanta's Artifact Siege (Thursday and Saturday 21:00), Enraged Guardian Lord Nahma, and Dramos, Ducal and Marakha, with alerts and teleports; Abyss Outland's matches, hidden until shown. Abyss icons show Low, Mid, Out or BR.",
+    "ko": "12월 30일 패치: 에레슈란타 중층 아티팩트 점령전(목·토 21:00), 분노한 수호신장 나흐마, 드라모스·듀칼·마라카를 알림과 이동 장소와 함께 표시합니다. 어비스 아웃랜드 매치는 직접 표시하기 전까지 숨겨집니다. 어비스 아이콘에 하층·중층·표층·BR이 표시됩니다.",
+    "ja": "12月30日のパッチ：エレシュランタ中層のアーティファクト占領戦（木・土 21:00）、怒りの守護神将ナフマ、ドラモス・デュカル・マラカをアラームとテレポート付きで表示。アビス アウトランドのマッチは表示するまで非表示。アビスのアイコンに下層・中層・表層・BR を表示します。",
+    "de": "Patch vom 30. Dezember: Artefakt-Eroberung der Mittleren Ebene (Do. und Sa. 21:00), Wütender Wächtergott Nahma, Dhramos, Ducal und Maraka mit Alarmen und Teleports; Abyss-Outland-Runden, bis zum Einblenden ausgeblendet. Abyss-Symbole zeigen Unt, Mit, Äuß oder BR.",
+    "fr": "Patch du 30 décembre : Siège d'artefact de Reshanta Intermédiaire (jeudi et samedi 21:00), Nahma le seigneur gardien enragé, Dramos, Ducal et Maraka, avec alertes et téléporteurs ; parties de l'Outreterre, masquées par défaut. Les icônes de l'Abysse montrent Inf, Int, Ext ou BR.",
+    "es": "Parche del 30 de diciembre: Asedio de artefactos de la Reshanta intermedia (jueves y sábado 21:00), Gran Vigía Nahma iracundo, Dramos, Ducal y Maraka, con alertas y teletransportes; partidas de los Confines, ocultas al principio. Los iconos del Abismo muestran Inf, Int, Ext o BR.",
+    "pt": "Patch de 30 de dezembro: Cerco de Artefatos do Piso Intermediário (quinta e sábado 21:00), Senhor Guardião Nahma Furioso, Dramos, Ducal e Marakha, com alertas e teleportes; partidas da Vastidão, ocultas até mostrá-las. Ícones do Abismo mostram Inf, Int, Ext ou BR.",
+    "ru": "Патч 30 декабря: захват артефактов на среднем уровне (четверг и суббота, 21:00), Разъяренный страж Нахма, Драмос, Дюгал и Марака с оповещениями и телепортами; матчи «Чужеземья» скрыты, пока их не покажете. Значки Бездны показывают Ниж, Сред, Внеш или BR.",
+    "zh-Hant": "12 月 30 日改版：艾雷修藍塔中層的神器占領戰（週四、週六 21:00）、憤怒的守護神將納赫瑪，以及德拉莫斯、杜卡爾、瑪拉卡，含提醒與傳送點；深淵邊陲之地的場次預設隱藏。深淵圖示標示下層、中層、表層或 BR。",
+    "zh-Hans": "12 月 30 日更新：艾雷修蓝塔中层的神器占领战（周四、周六 21:00）、愤怒的守护神将纳赫玛，以及德拉莫斯、杜卡尔、玛拉卡，含提醒与传送点；深渊边陲之地的场次默认隐藏。深渊图标标示下层、中层、表层或 BR。"
+  },
+  {
     "version": "0.9.14",
     "en": "Rebuilt from the December 16 patch's data: server names as the game spells them (Tahavatha, Kasaka, Gauss, Lamuatan and others), updated teleport names, and Boss requests from today's tables.",
     "ko": "12월 16일 패치 데이터로 다시 만들었습니다: 게임과 같은 서버 이름, 갱신된 이동 장소 이름, 오늘 테이블 기준의 보스 의뢰.",
@@ -50,18 +63,5 @@
     "ru": "Межпространственное вторжение: когда оно открывается, таймер и оповещение называют, какое именно (Воздушный налет Бритры, Проклятый меч или Нападение духов).",
     "zh-Hant": "次元進攻：開啟後，計時器與提醒會顯示是哪一種（布里特拉空襲、被詛咒的劍或精靈的襲擊）。",
     "zh-Hans": "次元进攻：开启后，计时器与提醒会显示是哪一种（布里特拉空袭、被诅咒的剑或精灵的袭击）。"
-  },
-  {
-    "version": "0.9.10",
-    "en": "Artifact Siege: when your server is paired with one of the same faction, each side shows its servers' names instead of Elyos and Asmodian.",
-    "ko": "아티팩트 공성전: 같은 진영의 서버와 매칭되면 천족·마족 대신 각 진영의 서버 이름을 표시합니다.",
-    "ja": "アーティファクト攻城戦：同じ種族のサーバーとマッチングされた場合、天族・魔族の代わりに各陣営のサーバー名を表示します。",
-    "de": "Artefakt-Belagerung: Ist dein Server mit einem derselben Fraktion gepaart, zeigt jede Seite die Namen ihrer Server statt Elyos und Asmodier.",
-    "fr": "Siège des artefacts : quand votre serveur est apparié à un serveur de la même faction, chaque camp affiche le nom de ses serveurs au lieu d'Élyséens et Asmodiens.",
-    "es": "Asedio de artefactos: si tu servidor se empareja con uno de la misma facción, cada bando muestra el nombre de sus servidores en lugar de Elyos y Asmodianos.",
-    "pt": "Cerco de Artefatos: quando seu servidor é pareado com um da mesma facção, cada lado mostra o nome dos seus servidores em vez de Elyos e Asmodianos.",
-    "ru": "Осада артефактов: если ваш сервер в паре с сервером той же расы, для каждой стороны показываются названия её серверов вместо элийцев и асмодиан.",
-    "zh-Hant": "神器攻城戰：當你的伺服器與同種族的伺服器配對時，各陣營改為顯示其伺服器名稱，而非天族與魔族。",
-    "zh-Hans": "神器攻城战：当你的服务器与同种族的服务器配对时，各阵营改为显示其服务器名称，而非天族与魔族。"
   }
 ]

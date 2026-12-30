@@ -321,9 +321,13 @@
         ? own(c) || T(c.phase.label) || actionText(actions.calls?.[c.k]) || actionText(actions.watch)
         : (prefs().style === "line" && T(c.phase.n)) || T(c.phase.label) || T(c.act);
       const was = phases.get(key);
+      if (was && at < was.item.start) return;
+      for (const safe of items) {
+        if (safe.kind === "safe" && (safe.entity === entity || safe.entity === -1)) drop(safe.key);
+      }
       const sub = [preview ? resolved?.scopeLabel : "", !actionMode() && prefs().style === "line" ? "" : T(c.phase.n)].filter(Boolean).join(" · ");
       const item = show({ key: `p:${c.k}:${entity}:${instance}`, kind: "phase", text: label, sub, start: at, end, until: end });
-      phases.set(key, { call: c, end, item, entity });
+      phases.set(key, { call: c, end, item, entity, preview });
       // Said again only when its call wasn't just heard (a cast seen before).
       const heard = lastCall.get(callKey(c, entity));
       if (!was && (heard == null || at - heard > 6000)) {
@@ -333,19 +337,19 @@
     }
     function endPhase(key, at, confirmed = false) {
       const p = phases.get(key);
-      if (!p) return;
-      drop(p.item.key);
-      // Preserve the original countdown completion cue. A delayed page tick
-      // must not announce an old estimate as a current safe window.
-      if (!confirmed && now() > p.end + REMOVAL_GRACE_MS) { phases.delete(key); return; }
+      if (!p || at < p.item.start) return;
       phases.delete(key);
-      if (now() > p.end + REMOVAL_GRACE_MS || !fresh(at) || !on(p.call)) return;
-      // Any other active or awaiting-confirmation hazard on this entity keeps
-      // its completion from becoming an unsafe resume-attack announcement.
-      for (const q of phases.values()) if (q.entity === p.entity) return;
+      drop(p.item.key);
+      // Delayed ticks must not announce old estimates as current safe windows.
+      if (!fresh(at) || (!confirmed && now() > p.end + REMOVAL_GRACE_MS)
+        || (!p.preview && !on(p.call))) return;
+      // Live phases are scoped to their entity. Preview safety waits for all hazards.
+      const hasHazard = () => [...phases.values()].some((q) => p.preview || q.entity === p.entity);
+      if (hasHazard()) return;
       const safe = T(D.safe);
-      hooks.say(safe, "high");
-      show({ key: `s:${p.call.k}:${p.entity}`, kind: "safe", text: safe, sub: "", end: 0, until: at + SAFE_MS });
+      const item = show({ key: `s:${p.call.k}:${p.entity}`, kind: "safe", entity: p.entity,
+        text: safe, sub: "", end: 0, until: now() + SAFE_MS });
+      hooks.say(safe, "high", () => item.until > now() && items.includes(item) && !hasHazard());
     }
     function removed(d, at) {
       const entity = Number(d.entity), instance = Number(d.instance);
@@ -474,6 +478,7 @@
         resetAt = Math.max(resetAt, boundary);
         for (const timer of previewTimers) if (typeof clearTimeout === "function") clearTimeout(timer);
         previewTimers.clear();
+        phases.delete("-1:-1");
         if (!keepBosses) {
           entities.clear();
           phases.clear();

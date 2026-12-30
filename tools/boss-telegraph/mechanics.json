@@ -16857,15 +16857,15 @@
         "actionId": "mechanic-0447c5ccd4188672",
         "text": {
           "en": "Reveal tiles with area attacks. Gather on the safe tile.",
-          "ko": "타일을 확인하고 안전한 타일에 모이세요",
-          "ja": "床を確認し、安全な床に集合",
-          "de": "Felder aufdecken, auf dem sicheren Feld sammeln",
-          "fr": "Révélez les dalles, groupez-vous sur la dalle sûre",
-          "es": "Revela las baldosas, reuníos en la segura",
-          "pt": "Revelem os ladrilhos, juntem-se no seguro",
-          "ru": "Откройте плиты, соберитесь на безопасной",
-          "zh-Hant": "揭開地板，在安全地板集合",
-          "zh-Hans": "揭开地板，在安全地板集合"
+          "ko": "범위 공격으로 타일을 드러내세요. 안전한 타일에 모이세요.",
+          "ja": "範囲攻撃で床タイルを露出させ、安全なタイルに集まってください。",
+          "de": "Deckt die Felder mit Flächenangriffen auf. Sammelt euch auf dem sicheren Feld.",
+          "fr": "Révélez les dalles avec des attaques de zone. Regroupez-vous sur la dalle sûre.",
+          "es": "Revelad las baldosas con ataques de área. Reuníos en la baldosa segura.",
+          "pt": "Revelem os ladrilhos com ataques em área. Juntem-se no ladrilho seguro.",
+          "ru": "Откройте плиты атаками по области. Соберитесь на безопасной плите.",
+          "zh-Hant": "用範圍攻擊揭開地板方格。到安全的方格集合。",
+          "zh-Hans": "用范围攻击揭开地板方格。到安全的方格集合。"
         },
         "scope": {
           "regions": [

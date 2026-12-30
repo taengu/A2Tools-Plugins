@@ -135,8 +135,8 @@ body { padding: 8px 10px 12px; }
   height: 11px;
   border-radius: 50%;
   background: #e9f0f8;
-.guideInstruction .previewMode { display: inline-grid; margin-inline-start: 6px; vertical-align: middle; }
 }
+.guideInstruction .previewMode { display: inline-grid; margin-inline-start: 6px; vertical-align: middle; }
 .switch input:checked { background: var(--accent); }
 .switch input:checked::before { margin-left: 15px; background: #101722; }
 @media (forced-colors: active) {

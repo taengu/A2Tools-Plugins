@@ -50,8 +50,11 @@
       if (!variant) return entry;
       if (!object(variant) || !object(variant.scope) || !object(context)
           || !object(variant.text) || LOCALES.some((locale) => !string(variant.text[locale]))) return null;
-      // A known mismatch rules the override out. With incomplete context,
-      // only an explicitly context-gated override permits the shared parent wording.
+      // A known mismatch rules out the override. scopedText.requireContext
+      // also rules it out when facts are missing, so the parent may supply
+      // shared wording. Entry-level requireContext instead blocks that
+      // entry's wording without context. An unflagged correction with missing
+      // facts suppresses both versions to avoid falling back to stale advice.
       let incomplete = false;
       for (const [plural, singular] of Object.entries(DIMENSIONS)) {
         const allowed = variant.scope[plural];

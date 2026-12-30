@@ -50,6 +50,8 @@ OWN_TEXT = {
                "ru": "Еженедельный сброс", "zh-Hant": "每週重置", "zh-Hans": "每周重置"},
 }
 DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+# The Artifact Sieges' EventSchedule keys, by the Abyss map each is on.
+ARTIFACT_WARS = {"abyss_ar1_artifactwar": 20, "abyss_ar2_artifactwar": 22}
 
 
 # How long a scheduled boss shows as up after it spawns: the tables give it
@@ -165,10 +167,28 @@ def main():
                 # game an hour): keep one entry per side.
                 if not any(x["id"] == ev["id"] for x in events):
                     events.append(ev)
-            elif key == "abyss_ar1_artifactwar" and 20 in live:
-                events.append({"id": "artifact", "kind": "event", "name": tk(TITLE_KEYS["artifact"]),
-                               "where": [map_text(20)], "side": None, "days": days_of(r),
-                               "starts": starts, "minutes": 0})
+            elif key in ARTIFACT_WARS and ARTIFACT_WARS[key] in live:
+                # Each Abyss layer's siege (Lower Reshanta's ar1, Middle's ar2
+                # from 2026-12-30): one event while they share a schedule, so
+                # it stays "artifact", the siege panel's.
+                mid = ARTIFACT_WARS[key]
+                same = next((x for x in events if x["id"].startswith("artifact")
+                             and x["days"] == days_of(r) and x["starts"] == starts), None)
+                if same:
+                    same["where"].append(map_text(mid))
+                else:
+                    taken = any(x["id"] == "artifact" for x in events)
+                    events.append({"id": f"artifact-{mid}" if taken else "artifact", "kind": "event",
+                                   "name": tk(TITLE_KEYS["artifact"]), "where": [map_text(mid)], "side": None,
+                                   "days": days_of(r), "starts": starts, "minutes": 0})
+            elif key == "Group_AbyssOutland" and rows:
+                # Abyss Outland (2026-12-30): the solo battle royale's matches,
+                # entered from the Abyss menu for ReadyDuration (seconds) after
+                # each start, then ProgressTime to the end.
+                events.append({"id": "outland", "kind": "event", "name": tk(rows[0]["Title"]["Key"]),
+                               "where": [], "side": None, "days": days_of(r), "starts": starts,
+                               "minutes": max(x["ReadyDuration"] + x["ProgressTime"] for x in rows) // 60,
+                               "enter": min(x["ReadyDuration"] for x in rows)})
 
     # Scheduled field bosses and rift portals.
     bosses = defaultdict(lambda: {"names": [], "where": set()})
@@ -188,13 +208,21 @@ def main():
         npc = npcs.get(spawner_npc.get(r["SpawnerName"]))
         if not npc:
             continue
-        slot = bosses[(tuple(starts), tuple(days_of(r)))]
+        # One event per schedule on each map: Middle Reshanta's day bosses
+        # (2026-12-30) keep their own times apart from Lower Reshanta's.
+        slot = bosses[(tuple(starts), tuple(days_of(r)), mid)]
         name = tk(npc["Desc"]["Key"])
         if name not in slot["names"]:
             slot["names"].append(name)
         slot["where"].add(mid)
-    for (starts, days), slot in bosses.items():
-        events.append({"id": "boss-" + "-".join(text[n]["en"].split()[-1].lower() for n in slot["names"]),
+    for (starts, days, mid), slot in bosses.items():
+        # Ids by the bosses' last names (players' alerts and pins are kept
+        # by them), the map added where two would share one: Middle
+        # Reshanta's Enraged Guardian Lord Nahma is boss-nahma-22.
+        eid = "boss-" + "-".join(text[n]["en"].split()[-1].lower() for n in slot["names"])
+        if any(x["id"] == eid for x in events):
+            eid += f"-{mid}"
+        events.append({"id": eid,
                        "kind": "boss", "name": slot["names"][0], "also": slot["names"][1:],
                        "where": [map_text(m) for m in sorted(slot["where"])], "side": None,
                        "days": list(days), "starts": list(starts), "minutes": BOSS_UP_MINUTES})

@@ -2,7 +2,9 @@
 // it since): your kills, deaths and assists against players, with a sound
 // for each kill that climbs as you chain them, and the Abyss Points earned
 // in the Abyss (the PvP tab, a2.on("kda"), permission "events:kda", meter
-// 2.0.94 on); and who killed you, once you are dead.
+// 2.0.94 on); each Abyss zone's time left, with a low-time alert (a2.on(
+// "character"), permission "events:character", meter 2.1.7 on); and who
+// killed you, once you are dead.
 //
 // Death Recap: who killed you, once you are dead. The meter hands it over
 // only then (a2.on("deathRecap"), permission "events:death-recap", meter
@@ -441,9 +443,11 @@ a2.on("widget-message", async ({ name, data }) => {
     return;
   }
   if (!data || !data.open) return;
+  // The Abyss time alert opens the PvP tab, where the times are.
+  const was = popupNow?.kind;
   await closePopup();
   shown = 0;
-  setTab("last");
+  setTab(was === "abyss" ? "pvp" : "last");
   a2.window?.show?.();
 });
 a2.on("language", (code) => {
@@ -544,7 +548,7 @@ let kdaWords = globalThis.KDA_UI.en;
 const KDA_STALE_MS = 5_000;
 // Off at first: Death Recap's players never asked for sounds or a window
 // opening by itself, so these wait to be turned on in Settings.
-const kdaPrefs = { volume: 0, assistSound: true, deathSound: false, abyssPopup: false, arenaAlert: false, spreeAt: globalThis.KdaSounds.SPREE_DEFAULT };
+const kdaPrefs = { volume: 0, assistSound: true, deathSound: false, abyssPopup: false, arenaAlert: false, spreeAt: globalThis.KdaSounds.SPREE_DEFAULT, abyssAlert: 0 };
 let kdaState = kdaFresh();
 // Kept apart from the counts: the reset clears those, not this.
 let kdaVictims = kdaFreshVictims();
@@ -680,11 +684,16 @@ function kdaTranslate(code) {
   for (const e of document.querySelectorAll("[data-k-title]")) e.title = kdaWords[e.dataset.kTitle];
   kdaDraw();
   drawClips();
+  drawAbyssAlert();
+  abyssDraw();
 }
 
 a2.on("kda", (e, meta) => {
   kdaHeard = true;
   K(".kdaOld").hidden = true;
+  // In the Abyss or not, for its time left: each event, those the counts
+  // already took too (the meter tells them again to a window opened later).
+  if (e?.kind === "zone") abyssZone(e);
   if (!kdaApply(kdaState, e)) return;
   kdaLogVictim(kdaVictims, e);
   const live = Date.now() - (e.at || meta?.at || Date.now()) <= KDA_STALE_MS;
@@ -758,15 +767,17 @@ const ARENA_STALE_MS = 15_000;
 let arenaShown = false;
 let arenaTimer = null;
 
-function arenaChime() {
+// The alert sound: an arena match found ("arena", the player's own sound for
+// it when they chose one), and the Abyss time running low (slot null).
+function alertChime(slot) {
   try {
     audio ||= new AudioContext();
     if (audio.state !== "running") audio.resume().catch(() => {});
     // The Volume slider's level, or 70 % where it is at 0 (the kill sounds
-    // off): a match found must be heard. The player's own sound for it when
+    // off): an alert must be heard. The player's own sound for it when
     // they chose one, else three rising pairs, unlike any kill sound.
     const level = (kdaPrefs.volume || 70) / 100;
-    if (Snd.slotFor("arena", 0, kdaPrefs.spreeAt, clipBuffers)) return playClip("arena", level);
+    if (slot && Snd.slotFor(slot, 0, kdaPrefs.spreeAt, clipBuffers)) return playClip(slot, level);
     const volume = 0.5 * level;
     for (const at of [0, 0.7, 1.4]) {
       for (const [freq, start] of [[880, 0], [1318.5, 0.16]]) {
@@ -815,13 +826,141 @@ a2.on("decoded:arena-queue", (d, meta) => {
     return;
   }
   if (!kdaPrefs.arenaAlert || !ARENA_NAMES[Number(d.arena)]) return;
-  arenaChime();
+  alertChime("arena");
   arenaPopup(Number(d.arena));
 });
 K(".kdaArenaTest").addEventListener("click", () => {
-  arenaChime();
+  alertChime("arena");
   arenaPopup(1);
 });
+
+// ----- Abyss time left -----
+// Each Abyss zone's usage time, the current character's, from the meter's
+// "character" event (contentTimes, contentAdded; meter 2.1.7 on): kept as the
+// game last said it, and run down here while you are in the zone (abyss.js).
+// The low-time alert sounds and pops up once while inside, when the time left
+// falls to the minutes set, and again after a Rift Stone or a new week.
+const AT = globalThis.AbyssTime;
+const ABYSS_POPUP_S = 20;
+// Each character's zones: { "<name>@<server>": AbyssTime state }.
+let abyssChars = {};
+let abyssWho = null;
+// { since } while in the Abyss (the kda event "zone"), and the newest such
+// event's time. Not saved: the meter tells its events again when this page
+// opens, and a meter started again has none from before.
+let abyssInside = null;
+let abyssZoneAt = 0;
+// A static block is drawn again only at the next weekly reset.
+let abyssStaticUntil = 0;
+const abyssState = () => (abyssWho ? abyssChars[abyssWho] : null);
+const abyssSave = () => a2.storage.set("abyssTime", abyssChars).catch(() => {});
+
+function abyssZone(e) {
+  const at = Number(e.at) || Date.now();
+  if (at < abyssZoneAt) return;
+  abyssZoneAt = at;
+  // The map entered (meter 2.1.32 on): the zone is known at once.
+  abyssInside = e.abyss === true ? { since: at, map: Number.isFinite(Number(e.map)) && e.map != null ? Number(e.map) : null } : null;
+  abyssDraw();
+}
+
+function abyssDraw() {
+  const box = K(".kdaZones");
+  const s = abyssState();
+  const now = Date.now();
+  const rows = s ? AT.zonesNow(s, abyssInside, now) : [];
+  box.hidden = !rows.some((r) => r.seen);
+  abyssStaticUntil = AT.nextWeekly(now);
+  if (box.hidden) return;
+  const u = kdaWords.units;
+  const max = AT.span(AT.ADDED_MAX, u);
+  K(".kdaZonesList").replaceChildren(
+    ...rows.map((r) => {
+      const row = el("li", r.inside ? "here" : "");
+      const name = el("div", "zName");
+      name.append(el("span", null, kdaWords.zones[r.name]));
+      if (r.inside) name.append(el("span", "badge is-here", kdaWords.here));
+      const side = el("div", "zLeft");
+      // The zone you're in to the second, the others to the minute.
+      const total = !r.seen ? "—" : r.inside ? kdaClock(r.total) : AT.span(r.total, u);
+      side.append(el("b", !r.seen ? "none" : r.total <= 0 ? "spent" : "", total));
+      if (r.seen && r.added > 0) side.append(el("div", "zAdded", kdaWords.basicAdded(AT.span(r.basic, u), AT.span(r.added, u))));
+      row.title = `${kdaWords.zones[r.name]}: ${r.seen ? kdaWords.zoneTip(AT.span(r.basic, u), AT.span(r.added, u), max) : kdaWords.notSeen}`;
+      row.append(name, side);
+      return row;
+    }),
+  );
+  // In the Abyss, the zone not known yet.
+  K(".kdaZonesWhere").hidden = !abyssInside || rows.some((r) => r.inside);
+}
+
+// While you're in a zone: the low-time alert when it's due; for the others,
+// armed again once their time is back above the minutes set.
+function abyssCheck() {
+  const s = abyssState();
+  if (!s) return;
+  const minutes = AT.alertMinutes(kdaPrefs.abyssAlert);
+  const now = Date.now();
+  let changed = false;
+  for (const r of AT.zonesNow(s, abyssInside, now)) {
+    if (!r.seen) continue;
+    if (r.inside && AT.alertNow(s, r.id, r.total, minutes, now)) {
+      changed = true;
+      abyssAlert(r.name, r.total);
+    } else if (!r.inside && AT.rearm(s, r.id, r.total, minutes, now)) changed = true;
+  }
+  if (changed) abyssSave();
+}
+
+// Once a second: drawn and checked only while a zone runs down.
+function abyssTick() {
+  const s = abyssState();
+  if (!s) return;
+  const running = AT.zoneIn(s, abyssInside) != null;
+  if (running || Date.now() >= abyssStaticUntil) abyssDraw();
+  if (running) abyssCheck();
+}
+
+// The sound, and the popup the arena match uses: "Abyss time low", the zone
+// and its time left. Clicking it opens the PvP tab.
+async function abyssAlert(name, total) {
+  alertChime(null);
+  const [w, hgt] = POPUP_SIZE.toast;
+  const scale = Number(prefs.size) || 1;
+  await a2.widgets.open("popup", { width: Math.round(w * scale), height: Math.round(hgt * scale) }).catch(() => {});
+  popupNow = { kind: "abyss", style: "toast", scale, title: kdaWords.abyssLow, sub: `${kdaWords.zones[name]} · ${kdaWords.timeLeft(AT.span(total, kdaWords.units))}`, hideLabel: words.hide };
+  await a2.widgets.send("popup", popupNow).catch(() => {});
+  clearTimeout(popupTimer);
+  popupTimer = setTimeout(closePopup, ABYSS_POPUP_S * 1000);
+}
+
+function drawAbyssAlert() {
+  const select = K(".kdaAbyssAlert");
+  if (select.dataset.lang !== lang) {
+    select.replaceChildren(...AT.ALERT_MINUTES.map((n) => new Option(n ? kdaWords.minutes(n) : kdaWords.alertOff, String(n))));
+    select.dataset.lang = lang;
+  }
+  select.value = String(AT.alertMinutes(kdaPrefs.abyssAlert));
+}
+
+a2.on("character", (c, meta) => {
+  if (!c?.name) return;
+  abyssWho = `${c.name}@${c.serverId ?? ""}`;
+  const s = (abyssChars[abyssWho] ||= AT.fresh());
+  if (AT.read(s, c, Number(meta?.at) || Date.now())) {
+    abyssCheck();
+    abyssSave();
+  }
+  abyssDraw();
+});
+K(".kdaAbyssAlert").addEventListener("change", (e) => {
+  kdaPrefs.abyssAlert = AT.alertMinutes(e.target.value);
+  kdaSavePrefs();
+  abyssCheck();
+});
+// A test plays even with the alert off, as it would at the time set (10
+// minutes where it is off).
+K(".kdaAbyssTest").addEventListener("click", () => abyssAlert("lower", (AT.alertMinutes(kdaPrefs.abyssAlert) || 10) * 60_000));
 
 // ----- The player's own sounds (kill, assist, spree, death) -----
 // A chosen file is kept in the plugin's storage in pieces (KdaSounds) and
@@ -971,6 +1110,13 @@ K(".kdaSpreeAt").addEventListener("change", (e) => {
   const kp = await a2.storage.get("kdaPrefs").catch(() => null);
   if (kp && typeof kp === "object") Object.assign(kdaPrefs, kp);
   kdaPrefs.spreeAt = Snd.spreeAt(kdaPrefs.spreeAt);
+  kdaPrefs.abyssAlert = AT.alertMinutes(kdaPrefs.abyssAlert);
+  const ab = await a2.storage.get("abyssTime").catch(() => null);
+  if (ab && typeof ab === "object") {
+    for (const [who, s] of Object.entries(ab)) {
+      if (s && typeof s.zones === "object" && !abyssChars[who]) abyssChars[who] = { ...AT.fresh(), ...s, fired: s.fired || {} };
+    }
+  }
   await Promise.all(Snd.SLOTS.map(loadClip));
   const ks = await a2.storage.get("kdaState").catch(() => null);
   if (ks && typeof ks.kills === "number") kdaState = { ...kdaFresh(), ...ks };
@@ -992,7 +1138,10 @@ K(".kdaSpreeAt").addEventListener("change", (e) => {
   K(".kdaArenaAlert").checked = kdaPrefs.arenaAlert;
   kdaTranslate(lang);
   kdaTick();
-  setInterval(kdaTick, 1000);
+  setInterval(() => {
+    kdaTick();
+    abyssTick();
+  }, 1000);
   // A meter before 2.0.94 sends no kda events: say so once it has had time.
   setTimeout(() => { if (!kdaHeard && !kdaState.kills && !kdaState.deaths && !kdaState.assists) K(".kdaOld").hidden = false; }, 15_000);
   const stored = await a2.storage.get("prefs").catch(() => null);

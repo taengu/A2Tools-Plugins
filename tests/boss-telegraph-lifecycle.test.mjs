@@ -212,3 +212,48 @@ test("disabling a mechanic before removal prevents a completion announcement", (
   const h = harness(); h.added(); h.config.offCall = { "phase-a": true }; h.removed();
   assert.deepEqual(h.spoken, ["Stop magic"]); assert.equal(h.engine.items().length, 0);
 });
+
+test("Test and Play complete with matching safety text even when live callouts are disabled", () => {
+  for (const play of [(engine) => engine.test(), (engine) => engine.preview("phase-a")]) {
+    const h = harness(data(), { enabled: false });
+    play(h.engine);
+    h.advance(1800);
+    h.advance(5000);
+    assert.equal(h.engine.items()[0].kind, "safe");
+    assert.equal(h.engine.items()[0].text, h.spoken.at(-1));
+    assert.equal(h.spoken.at(-1), "Safe to attack");
+  }
+});
+
+test("overlapping live hazards suppress preview safety and retire an existing safe card", () => {
+  const h = harness();
+  h.engine.test();
+  h.advance(1800);
+  h.added();
+  h.advance(5000);
+  assert.ok(!h.spoken.includes("Safe to attack"));
+  h.removed();
+  assert.equal(h.engine.items()[0].kind, "safe");
+  h.added(101, 1, 2);
+  assert.ok(h.engine.items().every((item) => item.kind !== "safe"));
+});
+
+test("an older removal cannot finish a newer phase with the same instance ID", () => {
+  const h = harness();
+  h.advance(100);
+  h.added();
+  h.removed(1, 1, h.now() - 50);
+  assert.equal(h.engine.items()[0].kind, "phase");
+  h.removed();
+  assert.equal(h.spoken.at(-1), "Safe to attack");
+});
+
+test("keeping live boss state across a settings reset still cancels an active preview", () => {
+  const h = harness();
+  h.engine.test();
+  h.advance(1800);
+  h.engine.clear(h.now(), { keepBosses: true });
+  h.advance(5000);
+  assert.ok(!h.spoken.includes("Safe to attack"));
+  assert.equal(h.engine.items().length, 0);
+});

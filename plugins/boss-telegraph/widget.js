@@ -13,6 +13,11 @@ const cards = CalloutView.create(stack, { fit: true });
 
 function render() {
   const now = Date.now();
+  // A message can render before the due timer and replace it.
+  if (!temporary && now >= countdownEdge) {
+    countdownEdge = Infinity;
+    a2.widget?.post?.({ edge: true }).catch(() => {});
+  }
   const live = items.filter((x) => x.until > now);
   const list = live.length ? live : locked || temporary ? [] : [{ kind: "preview", text: preview.text, sub: preview.sub, end: 0 }];
   cards.render(look, list, now);
@@ -24,14 +29,12 @@ function render() {
   const next = live.reduce((m, x) => Math.min(m, x.until), Infinity);
   // A countdown's end, for the plugin: its page's own timers run late
   // hidden, and "safe" is said at the end (plugin.js tickSoon).
-  const edge = live.reduce((m, x) => (x.end > now && x.end < m ? x.end : m), Infinity);
-  const soonest = Math.min(next, edge);
-  if (soonest < Infinity) countdown = setTimeout(() => {
-    if (!temporary && edge < Infinity && Date.now() >= edge) a2.widget?.post?.({ edge: true }).catch(() => {});
-    render();
-  }, Math.max(0, Math.min(100, soonest - now)));
+  countdownEdge = live.reduce((m, x) => (x.end > now && x.end < m ? x.end : m), Infinity);
+  const soonest = Math.min(next, countdownEdge);
+  if (soonest < Infinity) countdown = setTimeout(render, Math.max(0, Math.min(100, soonest - now)));
 }
 let countdown = 0;
+let countdownEdge = Infinity;
 
 let lastHeight = "";
 function reportHeight() {

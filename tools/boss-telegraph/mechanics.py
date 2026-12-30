@@ -99,7 +99,13 @@ def _validate_wording(entry, location):
 
 
 def _validate_scoped_text(entry, location):
-    """A narrower wording inherits the exact tuple, source and review."""
+    """A narrower wording inherits the exact tuple, source and review.
+
+    scopedText.requireContext makes the override ineligible when facts are
+    missing and lets the resolver consider the parent under its own scope.
+    Entry-level requireContext requires facts before that entry can speak.
+    Leave the variant flag unset when the parent advice would be unsafe.
+    """
     variant = entry["scopedText"]
     if (not isinstance(variant, dict) or set(variant) - {"actionId", "text", "scope", "informational", "requireContext"}
             or not isinstance(variant.get("actionId"), str) or not variant["actionId"].strip()):

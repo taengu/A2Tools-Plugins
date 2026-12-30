@@ -778,7 +778,7 @@ function callRow(c, description, onChanged) {
     play.type = "button";
     play.className = "btn previewMode";
     play.textContent = words.test;
-    play.title = words.previewCall + " ? " + scope;
+    play.title = words.previewCall + " · " + scope;
     play.setAttribute("aria-label", play.title);
     play.addEventListener("click", (event) => {
       event.preventDefault();
@@ -1225,7 +1225,7 @@ a2.on("widget-message", ({ name, data }) => {
     }
   }
   if (data && data.open) a2.window?.show?.();
-  if (data && data.edge) engine.tick();
+  if (name === "callout" && data?.edge) engine.tick();
 });
 
 (async () => {
