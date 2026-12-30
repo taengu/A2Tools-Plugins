@@ -723,12 +723,16 @@ const PASSAGES = [10000001, 10000002, 10000003];
 const PITY = 10000009;
 // The Abyss zones' usage time, each character's own (the game's
 // ContentsTicket: Abyss 3, Abyss_Reshanta_B 9, Abyss_Reshanta_D 13; time
-// entries in ms). It falls only while inside (Lower Abyss on map 20, read
-// 2026-11-28) and is back to its basic time at the weekly reset.
+// entries in ms; MapEntrance: 3 Lower Reshanta (map 20), 9 Middle Reshanta
+// (map 22, open from 2026-12-30), 13 Outer Reshanta (map 23)). It falls
+// only while inside (Lower Abyss on map 20, read 2026-11-28) and is back to
+// its basic time at the weekly reset: 1 h each (RechargeMaxTime 3600; all
+// three at 1 h after the 2026-12-30 reset, where 7 h, 7 h and 3 h were
+// listed), the time items added kept apart (contentAdded, ADDED_MAX).
 const ABYSS_ZONES = [
-  { id: 3, name: "lower", max: 7 * 3_600_000 },
-  { id: 9, name: "middle", max: 7 * 3_600_000 },
-  { id: 13, name: "outer", max: 3 * 3_600_000 },
+  { id: 3, name: "lower", max: 3_600_000 },
+  { id: 9, name: "middle", max: 3_600_000 },
+  { id: 13, name: "outer", max: 3_600_000 },
 ];
 // A zone's time left now: the basic time again once a weekly reset has
 // passed since the game said it.
@@ -1041,7 +1045,6 @@ function heldOf(ch, now) {
   return out;
 }
 const ODYLE = 60000001;
-const LOWER_ABYSS = 3;
 // What items can add to an Abyss zone at most (the game's "Added Usage
 // Time", ContentsTicket ItemChargeMaxTime): 7 h each.
 const ADDED_MAX = 7 * 3_600_000;
@@ -1108,13 +1111,15 @@ function extrasOf(ch, now, entries) {
       + (ms == null ? "" : `\n${t.tipAdded(span(added), span(ADDED_MAX))}`);
     zones.append(item);
   }
-  // Rift Stones held for the Lower Abyss, and how much of them fits.
-  const stones = held.adds[LOWER_ABYSS] || 0;
-  if (stones > 0) {
-    const room = Math.max(0, ADDED_MAX - (ch.abyss?.[LOWER_ABYSS]?.added || 0));
+  // Rift Stones held for each zone (the Middle Abyss's own from 2026-12-30),
+  // and how much of them fits.
+  for (const z of ABYSS_ZONES) {
+    const stones = held.adds[z.id] || 0;
+    if (stones <= 0) continue;
+    const room = Math.max(0, ADDED_MAX - (ch.abyss?.[z.id]?.added || 0));
     const item = el("span", "facet held");
-    item.append(el("b", null, t.short.stones), el("span", "v", span(stones)));
-    item.title = t.tipStones(span(stones), span(room));
+    item.append(el("b", null, `${t.short.stones} ${t.short[z.name]}`), el("span", "v", span(stones)));
+    item.title = t.tipStones(t.zones[z.name], span(stones), span(room));
     zones.append(item);
   }
   line.append(keys, zones);

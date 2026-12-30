@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.43",
+    "en": "December 30 patch: each Abyss zone gets 1 hour back at the weekly reset (it said 7 and 3 hours), Middle Abyss Rift Stones are counted and shown per zone, and the new Middle Abyss commands, achievements and items are listed.",
+    "ko": "12월 30일 패치: 각 어비스 지역은 주간 초기화에 1시간으로 돌아갑니다(7시간·3시간으로 표시되던 문제 수정). 어비스 중층 균열석을 지역별로 세어 표시하고, 새 어비스 중층 지령서·업적·아이템을 표시합니다.",
+    "ja": "12月30日のパッチ：各アビス地域は週間リセットで1時間に戻ります（7時間・3時間と表示されていた問題を修正）。アビス中層の亀裂石を地域ごとに数えて表示し、新しいアビス中層の指令書・業績・アイテムを表示します。",
+    "de": "Patch vom 30. Dezember: Jede Abyss-Ebene bekommt beim wöchentlichen Reset 1 Stunde zurück (angezeigt waren 7 und 3 Stunden), Rissteine der Mittleren Ebene zählen und stehen je Ebene, und die neuen Schriftrollen, Erfolge und Gegenstände der Mittleren Ebene sind dabei.",
+    "fr": "Patch du 30 décembre : chaque zone de l’Abysse revient à 1 heure à la réinitialisation hebdomadaire (7 et 3 heures étaient affichées), les pierres de faille de l’Abysse intermédiaire comptent et s’affichent par zone, avec ses nouvelles consignes, ses succès et ses objets.",
+    "es": "Parche del 30 de diciembre: cada zona del Abismo vuelve a 1 hora en el reinicio semanal (mostraba 7 y 3 horas), las piedras de grieta del Abismo intermedio cuentan y se muestran por zona, y se listan sus nuevas órdenes, logros y objetos.",
+    "pt": "Patch de 30 de dezembro: cada zona do Abismo volta a 1 hora no reinício semanal (mostrava 7 e 3 horas), as Pedras da Fenda do Abismo Intermediário contam e aparecem por zona, e suas novas ordens, conquistas e itens são listados.",
+    "ru": "Патч 30 декабря: каждая зона Бездны возвращается к 1 часу при еженедельном сбросе (показывалось 7 и 3 часа), камни разлома Средней Бездны учитываются и показываются по зонам, добавлены её новые приказы, достижения и предметы.",
+    "zh-Hant": "12 月 30 日改版：各深淵區域在每週重置時回到 1 小時（原本顯示 7 與 3 小時）；深淵中層的裂縫石依區域計算並顯示，並列出新的深淵中層指令書、成就與道具。",
+    "zh-Hans": "12 月 30 日更新：各深渊区域在每周重置时回到 1 小时（原本显示 7 与 3 小时）；深渊中层的裂缝石按区域计算并显示，并列出新的深渊中层指令书、成就与道具。"
+  },
+  {
     "version": "1.4.42",
     "en": "Odyle and Cubes alerts explain how to dismiss or move them based on whether the widget is locked.",
     "ko": "오드 에너지와 미획득 큐브 알림에 위젯 잠금 상태에 따라 닫거나 이동하는 방법이 표시됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Мастер кулака теперь называется Кулачник, как в игре.",
     "zh-Hant": "俄語：拳聖依遊戲名稱顯示為 Кулачник。",
     "zh-Hans": "俄语：拳圣按游戏名称显示为 Кулачник。"
-  },
-  {
-    "version": "1.4.38",
-    "en": "New Progress tab: each character's combat power, gear score and level over time, with the change since yesterday, last week and last month, and targets to aim for. Kept on your PC only, 90 days. By denatril.",
-    "ko": "새 성장 탭: 캐릭터별 전투력, 장비 점수, 레벨의 변화를 기록하고 어제, 지난주, 지난달 대비 변화와 목표를 보여 줍니다. PC에만 90일간 저장됩니다. 제작: denatril.",
-    "ja": "新しい成長タブ：キャラクターごとの戦闘力、装備スコア、レベルの推移を記録し、昨日・先週・先月からの変化と目標を表示します。PCにのみ90日間保存されます。作成：denatril。",
-    "de": "Neuer Reiter Fortschritt: Kampfkraft, Ausrüstungswert und Stufe jedes Charakters im Verlauf, mit der Änderung seit gestern, letzter Woche und letztem Monat, und Ziele. Nur auf deinem PC gespeichert, 90 Tage. Von denatril.",
-    "fr": "Nouvel onglet Progression : puissance de combat, score d'équipement et niveau de chaque personnage dans le temps, avec l'évolution depuis hier, la semaine et le mois derniers, et des objectifs. Gardé sur votre PC uniquement, 90 jours. Par denatril.",
-    "es": "Nueva pestaña Progreso: poder de combate, puntuación de equipo y nivel de cada personaje a lo largo del tiempo, con el cambio desde ayer, la semana y el mes pasados, y objetivos. Solo se guarda en tu PC, 90 días. Por denatril.",
-    "pt": "Nova aba Progresso: poder de combate, pontuação de equipamento e nível de cada personagem ao longo do tempo, com a mudança desde ontem, a semana e o mês passados, e metas. Guardado só no seu PC, 90 dias. Por denatril.",
-    "ru": "Новая вкладка «Прогресс»: боевая мощь, оценка снаряжения и уровень каждого персонажа со временем, с изменением за день, неделю и месяц, и цели. Хранится только на вашем ПК, 90 дней. Автор: denatril.",
-    "zh-Hant": "新增「成長」分頁：記錄每個角色的戰鬥力、裝備分數與等級變化，顯示與昨天、上週、上個月相比的差異，並可設定目標。僅儲存在你的電腦上，保留 90 天。作者：denatril。",
-    "zh-Hans": "新增“成长”标签页：记录每个角色的战斗力、装备评分和等级变化，显示与昨天、上周、上个月相比的差异，并可设定目标。仅保存在你的电脑上，保留 90 天。作者：denatril。"
   }
 ]

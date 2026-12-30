@@ -6,7 +6,7 @@
 globalThis.ROSTER_UI = {
   en: {
     endsIn: (t) => `ends in ${t}`, tipAdded: (a, max) => `Added by Rift Stones: ${a} (up to ${max})`,
-    tipStones: (h, room) => `Lower Abyss Rift Stones held: ${h} of time. Up to ${room} more can be added now.`,
+    tipStones: (zone, h, room) => `${zone} Rift Stones held: ${h} of time. Up to ${room} more can be added now.`,
     tipHeld: "Odyle energy in items, in the bag and personal warehouse", tipTotal: (b, c, h) => `${b} basic + ${c} charged + ${h} in items`, tipEnds: (n, at) => `${n} Odyle energy in items ends ${at}`,
     tipTickets: (name, n) => `${name}: ${n} more from tickets held`, tipChests: "Content Usage Ticket Selection Chests: each gives a Shugo Festival key, or one entry to Unknown Fissure, Nightmare or the Ascension Trial",
     endingTitle: "Ending soon:", endingLine: (name, n, t) => `${name} · ${n} Odyle energy in ${t}`, heldTickets: (n) => `+${n} in tickets`, tipHeldCell: "Tickets held in the bag and personal warehouse",
@@ -81,7 +81,7 @@ globalThis.ROSTER_UI = {
   },
   ko: {
     endsIn: (t) => `${t} 후 만료`, tipAdded: (a, max) => `균열석으로 추가: ${a} (최대 ${max})`,
-    tipStones: (h, room) => `보유한 어비스 하층 균열석: ${h}. 지금 최대 ${room} 더 추가할 수 있습니다.`,
+    tipStones: (zone, h, room) => `보유한 ${zone} 균열석: ${h}. 지금 최대 ${room} 더 추가할 수 있습니다.`,
     tipHeld: "가방과 개인 창고의 아이템에 담긴 오드 에너지", tipTotal: (b, c, h) => `기본 ${b} + 충전 ${c} + 아이템 ${h}`, tipEnds: (n, at) => `아이템의 오드 에너지 ${n}: ${at} 만료`,
     tipTickets: (name, n) => `${name}: 보유한 티켓으로 ${n} 추가`, tipChests: "콘텐츠 이용권 선택 상자: 슈고 페스타 열쇠 또는 미지의 균열·악몽·각성전 입장 1회",
     endingTitle: "곧 만료:", endingLine: (name, n, t) => `${name} · 오드 에너지 ${n} ${t} 후`, heldTickets: (n) => `티켓 +${n}`, tipHeldCell: "가방과 개인 창고에 보유한 티켓",
@@ -155,7 +155,7 @@ globalThis.ROSTER_UI = {
   },
   ja: {
     endsIn: (t) => `${t}後に期限`, tipAdded: (a, max) => `亀裂石で追加: ${a} (最大 ${max})`,
-    tipStones: (h, room) => `所持しているアビス下層の亀裂石: ${h}。今は最大 ${room} 追加できます。`,
+    tipStones: (zone, h, room) => `所持している${zone}の亀裂石: ${h}。今は最大 ${room} 追加できます。`,
     tipHeld: "かばんと個人倉庫のアイテムにあるオードエネルギー", tipTotal: (b, c, h) => `基本 ${b} + チャージ ${c} + アイテム ${h}`, tipEnds: (n, at) => `アイテムのオードエネルギー ${n}: ${at} に期限`,
     tipTickets: (name, n) => `${name}: 所持チケットで +${n}`, tipChests: "コンテンツ利用券選択箱: シューゴ フェスタの鍵、または未知の亀裂・悪夢・覚醒戦の入場1回",
     endingTitle: "まもなく期限:", endingLine: (name, n, t) => `${name} · オードエネルギー ${n} あと${t}`, heldTickets: (n) => `チケット +${n}`, tipHeldCell: "かばんと個人倉庫に所持しているチケット",
@@ -229,7 +229,7 @@ globalThis.ROSTER_UI = {
   },
   de: {
     endsIn: (t) => `endet in ${t}`, tipAdded: (a, max) => `Von Rissteinen hinzugefügt: ${a} (bis ${max})`,
-    tipStones: (h, room) => `Rissteine der unteren Ebene: ${h} Zeit. Jetzt passen noch bis zu ${room}.`,
+    tipStones: (zone, h, room) => `Rissteine (${zone}): ${h} Zeit. Jetzt passen noch bis zu ${room}.`,
     tipHeld: "Odyle-Energie in Gegenständen, im Inventar und im persönlichen Lager", tipTotal: (b, c, h) => `${b} Basis + ${c} aufgeladen + ${h} in Gegenständen`, tipEnds: (n, at) => `${n} Odyle-Energie in Gegenständen endet ${at}`,
     tipTickets: (name, n) => `${name}: ${n} mehr aus gelagerten Tickets`, tipChests: "Auswahltruhen für Inhaltstickets: je ein Shugofesta-Schlüssel oder ein Eintritt für Unbekannter Riss, Albtraum oder Aufstiegsprüfung",
     endingTitle: "Endet bald:", endingLine: (name, n, t) => `${name} · ${n} Odyle-Energie in ${t}`, heldTickets: (n) => `+${n} in Tickets`, tipHeldCell: "Tickets im Inventar und im persönlichen Lager",
@@ -303,7 +303,7 @@ globalThis.ROSTER_UI = {
   },
   fr: {
     endsIn: (t) => `expire dans ${t}`, tipAdded: (a, max) => `Ajouté par des Pierres de faille : ${a} (jusqu’à ${max})`,
-    tipStones: (h, room) => `Pierres de faille de l’Abysse inférieur : ${h} de temps. Jusqu’à ${room} peuvent encore être ajoutées.`,
+    tipStones: (zone, h, room) => `Pierres de faille (${zone}) : ${h} de temps. Jusqu’à ${room} peuvent encore être ajoutées.`,
     tipHeld: "Énergie d’Odyle dans les objets du sac et de l’entrepôt personnel", tipTotal: (b, c, h) => `${b} de base + ${c} chargée + ${h} en objets`, tipEnds: (n, at) => `${n} d’énergie d’Odyle en objets expire ${at}`,
     tipTickets: (name, n) => `${name} : ${n} de plus grâce aux tickets en stock`, tipChests: "Coffres de sélection de tickets de contenu : une clé du Festival des Shugos, ou une entrée en Faille inconnue, Cauchemar ou Épreuve d’Ascension",
     endingTitle: "Expire bientôt :", endingLine: (name, n, t) => `${name} · ${n} d’énergie d’Odyle dans ${t}`, heldTickets: (n) => `+${n} en tickets`, tipHeldCell: "Tickets dans le sac et l’entrepôt personnel",
@@ -377,7 +377,7 @@ globalThis.ROSTER_UI = {
   },
   es: {
     endsIn: (t) => `caduca en ${t}`, tipAdded: (a, max) => `Añadido con Piedras de grieta: ${a} (hasta ${max})`,
-    tipStones: (h, room) => `Piedras de grieta del Abismo inferior: ${h} de tiempo. Ahora caben hasta ${room} más.`,
+    tipStones: (zone, h, room) => `Piedras de grieta (${zone}): ${h} de tiempo. Ahora caben hasta ${room} más.`,
     tipHeld: "Energía de Odyle en objetos de la bolsa y el almacén personal", tipTotal: (b, c, h) => `${b} básica + ${c} cargada + ${h} en objetos`, tipEnds: (n, at) => `${n} de energía de Odyle en objetos caduca ${at}`,
     tipTickets: (name, n) => `${name}: ${n} más con los tickets guardados`, tipChests: "Cofres de selección de tickets de contenido: una llave del Festival de Shugo o una entrada a Grieta desconocida, Pesadilla o Prueba de Ascensión",
     endingTitle: "Caduca pronto:", endingLine: (name, n, t) => `${name} · ${n} de energía de Odyle en ${t}`, heldTickets: (n) => `+${n} en tickets`, tipHeldCell: "Tickets en la bolsa y el almacén personal",
@@ -451,7 +451,7 @@ globalThis.ROSTER_UI = {
   },
   pt: {
     endsIn: (t) => `expira em ${t}`, tipAdded: (a, max) => `Adicionado por Pedras da Fenda: ${a} (até ${max})`,
-    tipStones: (h, room) => `Pedras da Fenda do Abismo Inferior: ${h} de tempo. Ainda cabem até ${room}.`,
+    tipStones: (zone, h, room) => `Pedras da Fenda (${zone}): ${h} de tempo. Ainda cabem até ${room}.`,
     tipHeld: "Energia de Odyle em itens da bolsa e do armazém pessoal", tipTotal: (b, c, h) => `${b} básica + ${c} carregada + ${h} em itens`, tipEnds: (n, at) => `${n} de energia de Odyle em itens expira ${at}`,
     tipTickets: (name, n) => `${name}: mais ${n} com os bilhetes guardados`, tipChests: "Baús de seleção de bilhetes de conteúdo: uma chave da Shugo Festa ou uma entrada na Fenda Desconhecida, Pesadelo ou Provação da Ascensão",
     endingTitle: "Expira em breve:", endingLine: (name, n, t) => `${name} · ${n} de energia de Odyle em ${t}`, heldTickets: (n) => `+${n} em bilhetes`, tipHeldCell: "Bilhetes na bolsa e no armazém pessoal",
@@ -525,7 +525,7 @@ globalThis.ROSTER_UI = {
   },
   ru: {
     endsIn: (t) => `истекает через ${t}`, tipAdded: (a, max) => `Добавлено камнями разлома: ${a} (до ${max})`,
-    tipStones: (h, room) => `Камни разлома нижней Бездны: ${h} времени. Сейчас можно добавить ещё до ${room}.`,
+    tipStones: (zone, h, room) => `Камни разлома (${zone}): ${h} времени. Сейчас можно добавить ещё до ${room}.`,
     tipHeld: "Энергия Одила в предметах в сумке и личном хранилище", tipTotal: (b, c, h) => `${b} базовой + ${c} заряженной + ${h} в предметах`, tipEnds: (n, at) => `${n} энергии Одила в предметах истекает ${at}`,
     tipTickets: (name, n) => `${name}: ещё ${n} из билетов в запасе`, tipChests: "Сундуки выбора билетов контента: ключ Фестиваля шиго или вход в Неизвестный разлом, Кошмар или Испытание возвышения",
     endingTitle: "Скоро истекает:", endingLine: (name, n, t) => `${name} · ${n} энергии Одила через ${t}`, heldTickets: (n) => `+${n} в билетах`, tipHeldCell: "Билеты в сумке и личном хранилище",
@@ -599,7 +599,7 @@ globalThis.ROSTER_UI = {
   },
   "zh-Hans": {
     endsIn: (t) => `${t}后到期`, tipAdded: (a, max) => `裂缝石增加：${a}（最多 ${max}）`,
-    tipStones: (h, room) => `持有的深渊下层裂缝石：${h}。现在最多还能增加 ${room}。`,
+    tipStones: (zone, h, room) => `持有的${zone}裂缝石：${h}。现在最多还能增加 ${room}。`,
     tipHeld: "背包与个人仓库物品中的奥德能量", tipTotal: (b, c, h) => `基本 ${b} + 充能 ${c} + 物品 ${h}`, tipEnds: (n, at) => `物品中的奥德能量 ${n}：${at} 到期`,
     tipTickets: (name, n) => `${name}：持有的票券可再增加 ${n}`, tipChests: "内容使用券选择宝箱：树古庆典钥匙，或未知裂缝、噩梦、觉醒战入场 1 次",
     endingTitle: "即将到期：", endingLine: (name, n, t) => `${name} · 奥德能量 ${n}，${t}后`, heldTickets: (n) => `票券 +${n}`, tipHeldCell: "背包与个人仓库中的票券",
@@ -673,7 +673,7 @@ globalThis.ROSTER_UI = {
   },
   "zh-Hant": {
     endsIn: (t) => `${t}後到期`, tipAdded: (a, max) => `裂縫石增加：${a}（最多 ${max}）`,
-    tipStones: (h, room) => `持有的深淵下層裂縫石：${h}。現在最多還能增加 ${room}。`,
+    tipStones: (zone, h, room) => `持有的${zone}裂縫石：${h}。現在最多還能增加 ${room}。`,
     tipHeld: "背包與個人倉庫物品中的奧德能量", tipTotal: (b, c, h) => `基本 ${b} + 充能 ${c} + 物品 ${h}`, tipEnds: (n, at) => `物品中的奧德能量 ${n}：${at} 到期`,
     tipTickets: (name, n) => `${name}：持有的票券可再增加 ${n}`, tipChests: "內容使用券選擇寶箱：樹古慶典鑰匙，或未知裂縫、噩夢、覺醒戰入場 1 次",
     endingTitle: "即將到期：", endingLine: (name, n, t) => `${name} · 奧德能量 ${n}，${t}後`, heldTickets: (n) => `票券 +${n}`, tipHeldCell: "背包與個人倉庫中的票券",
