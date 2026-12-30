@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.24",
+    "en": "Standalone farming widget (under Filters; thanks denatril): soul gains in a small window of their own, recently farmed pets first, with its own filters, sort and size. It takes the farming pop-up's place; close it from Shugo's Ledger.",
+    "ko": "독립 파밍 위젯(필터에서 켜기, denatril 님 감사합니다): 영혼 획득을 별도의 작은 창에 보여 주며, 최근 파밍한 펫이 먼저 나오고 필터·정렬·크기를 따로 정할 수 있습니다. 파밍 팝업 대신 열리며, Shugo's Ledger에서 닫을 수 있습니다.",
+    "ja": "スタンドアロンのファーミングウィジェット（フィルターでオン、denatrilさんに感謝）：魂の獲得を専用の小さなウィンドウに表示し、最近ファーミングしたペットが先頭に並び、フィルター・並び順・サイズを個別に設定できます。ファーミングのポップアップの代わりに開き、Shugo's Ledgerから閉じられます。",
+    "de": "Eigenständiges Farm-Widget (unter Filter; danke denatril): Seelengewinne in einem eigenen kleinen Fenster, zuletzt gefarmte Begleiter zuerst, mit eigenen Filtern, eigener Sortierung und Größe. Es ersetzt das Farm-Pop-up; schließen lässt es sich in Shugo's Ledger.",
+    "fr": "Widget de farm autonome (dans Filtres ; merci denatril) : les âmes obtenues dans une petite fenêtre à part, les familiers farmés récemment en premier, avec ses propres filtres, tri et taille. Il remplace la fenêtre de farm ; on le ferme depuis Shugo's Ledger.",
+    "es": "Widget de farmeo independiente (en Filtros; gracias, denatril): las almas obtenidas en una ventana pequeña propia, primero las mascotas farmeadas hace poco, con sus propios filtros, orden y tamaño. Sustituye a la ventana emergente de farmeo; se cierra desde Shugo's Ledger.",
+    "pt": "Widget de farm independente (em Filtros; obrigado, denatril): as almas obtidas numa janela pequena própria, primeiro os mascotes farmados há pouco, com filtros, ordem e tamanho próprios. Substitui o pop-up de farm; feche-o pelo Shugo's Ledger.",
+    "ru": "Отдельный виджет фарма (в фильтрах; спасибо denatril): полученные души в собственном небольшом окне, недавно фармленные питомцы первыми, со своими фильтрами, сортировкой и размером. Заменяет всплывающее окно фарма; закрывается из Shugo's Ledger.",
+    "zh-Hans": "独立刷宠小工具（在筛选中开启；感谢 denatril）：在单独的小窗口显示获得的灵魂，最近刷的宠物排在前面，可单独设置筛选、排序和大小。它取代刷宠弹窗，可在 Shugo's Ledger 中关闭。",
+    "zh-Hant": "獨立刷寵小工具（在篩選中開啟；感謝 denatril）：在獨立的小視窗顯示獲得的靈魂，最近刷的寵物排在前面，可單獨設定篩選、排序與大小。它取代刷寵彈窗，可在 Shugo's Ledger 中關閉。"
+  },
+  {
     "version": "0.8.23",
     "en": "Drops: rewards from every Dimensional Invasion and Shugo Festival count, the Asmodians' too (only one invasion and Taiwan's festival did), and loot you pick up after one no longer counts as its reward.",
     "ko": "드롭: 모든 차원 침공과 슈고 축제의 보상이 마족 쪽까지 집계됩니다(전에는 침공 하나와 대만 축제만). 끝난 뒤 주운 아이템은 더 이상 보상으로 세지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Уникальная добыча теперь учитывает боевые перчатки (например, «Боевые перчатки видения») и новейшее снаряжение подземелий. Облики и списки добычи монстров взяты из данных игры от 23 декабря.",
     "zh-Hant": "獨特掉落現在會計入拳甲（如幻象拳甲）與最新的副本裝備。外觀與怪物掉落清單依12月23日的遊戲資料更新。",
     "zh-Hans": "独特掉落现在会计入拳甲（如幻象拳甲）与最新的副本装备。外观与怪物掉落清单依12月23日的游戏资料更新。"
-  },
-  {
-    "version": "0.8.19",
-    "en": "Where souls drop, from the game's 23 December data: Sentinel K'nash drops in Cradle of Nihility, and more dungeon monsters are listed. Once you pick regions yourself, pets no monster drops leave the list.",
-    "ko": "영혼 출처를 12월 23일 게임 데이터로 갱신: 감시병기 크나쉬가 무의 요람에서 나오며, 무의 요람, 죽은 드라마타의 둥지, 가라앉은 생명의 신전, 침식의 정화소의 몬스터가 추가됩니다. 지역을 직접 고르면 몬스터가 드롭하지 않는 펫은 목록에서 빠집니다.",
-    "ja": "魂の入手先を12月23日のゲームデータで更新：監視兵器クナッシュが無の揺りかごで落ち、無の揺りかご、死んだドラマタの巣、沈んだ生命の神殿、侵食の浄化所のモンスターを追加。地域を自分で選ぶと、モンスターが落とさないペットは一覧から外れます。",
-    "de": "Seelenquellen aus den Spieldaten vom 23. Dezember: Überwachungswaffe K'nash droppt in der Wiege des Nichts, und mehr Dungeon-Monster sind gelistet. Wählst du Regionen selbst, fallen Begleiter, die kein Monster droppt, aus der Liste.",
-    "fr": "Sources d'âmes d'après les données du jeu du 23 décembre : K'nash la sentinelle tombe dans le Berceau du Néant, et davantage de monstres de donjon sont listés. Si vous choisissez vous-même des régions, les familiers qu'aucun monstre ne lâche quittent la liste.",
-    "es": "Origen de las almas según los datos del juego del 23 de diciembre: Celador K'nash cae en la Cuna de la Nada, y se listan más monstruos de mazmorra. Al elegir tú mismo las regiones, las mascotas que ningún monstruo suelta salen de la lista.",
-    "pt": "Origem das almas pelos dados do jogo de 23 de dezembro: as almas de K’nash, Arma de Vigilância, caem no Berço do Vazio, e mais monstros de masmorra aparecem. Ao escolher regiões você mesmo, mascotes que nenhum monstro dropa saem da lista.",
-    "ru": "Источники душ по данным игры от 23 декабря: Страж Кнаш выпадает в Колыбели небытия, добавлены монстры других подземелий. Если выбрать регионы самому, питомцы, которых не роняет ни один монстр, уходят из списка.",
-    "zh-Hant": "靈魂來源依12月23日的遊戲資料更新：監視兵器克納許在無之搖籃掉落，並新增無之搖籃、死亡德拉瑪塔巢穴、沉沒的生命神殿、侵蝕淨化所的怪物。自行選擇地區後，沒有怪物掉落的寵物會移出清單。",
-    "zh-Hans": "灵魂来源依12月23日的游戏资料更新：监视兵器克纳许在无之摇篮掉落，并新增无之摇篮、死亡德拉玛塔巢穴、沉没的生命神殿、侵蚀净化所的怪物。自行选择地区后，没有怪物掉落的宠物会移出清单。"
   }
 ]
