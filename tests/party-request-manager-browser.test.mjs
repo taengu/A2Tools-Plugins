@@ -12,11 +12,13 @@ const browser = process.env.PARTY_REQUEST_TEST_BROWSER;
 const plugin = new URL("../plugins/party-request-manager/", import.meta.url);
 const mock = `
   let update;
+  let serverNow = 1798569540000;
   window.a2 = {
     on(event, fn) {
       if (event !== "partyRequests") throw new Error("unexpected SDK event");
       update = fn;
     },
+    now: () => serverNow,
     ready() {
       if (location.search !== "?legacy") update([]);
     },
@@ -34,9 +36,9 @@ const mock = `
     const check = (condition, message) => {
       if (!condition) throw new Error(message);
     };
-    const report = (verify) => {
+    const report = async (verify) => {
       try {
-        verify();
+        await verify();
         document.body.dataset.smoke = "passed";
       } catch (error) {
         document.body.dataset.smoke = error.message;
@@ -53,15 +55,23 @@ const mock = `
       return;
     }
 
-    report(() => {
+    report(async () => {
       check(status.textContent === "No pending applications.", "initial snapshot missing");
       update([
-        { characterId: "9007199254740993", name: null, class: "chanter", level: 45, combatPower: 220000 },
+        { characterId: "9007199254740993", name: null, class: "chanter", level: 45, combatPower: 220000, deadline: serverNow + 24000 },
         { characterId: "9007199254740994", name: "<img src=x>", class: "cleric", level: 45, combatPower: 310000 },
         { characterId: "9007199254740995", name: "Guard", class: "templar", level: 45 },
       ]);
       check(list.children.length === 3, "missing concurrent applicants");
       check(list.textContent.includes("Name hidden"), "masked name missing");
+      const masked = list.firstElementChild;
+      check(masked.textContent.includes("Chanter") && masked.textContent.includes("Lv. 45"), "missing class or level");
+      check(masked.textContent.includes(new Intl.NumberFormat().format(220000) + " CP"), "missing Combat Power");
+      check(masked.textContent.includes("24s left"), "countdown did not use SDK time");
+      serverNow += 24000;
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      check(masked.textContent.includes("0s left"), "countdown did not reach zero");
+      check(list.children.length === 3, "countdown removed an SDK-owned row");
       check(!list.querySelector("img"), "name interpreted as markup");
       check(!list.innerHTML.includes("9007199254740993"), "applicant ID reached the DOM");
       select("sort", "desc");
