@@ -5,6 +5,8 @@ const $ = (s) => document.querySelector(s);
 const DATA = window.BOSS_CALLOUTS || { langs: ["en"], texts: [], groups: {}, bosses: {}, calls: [] };
 const MECHANICS = Array.isArray(window.BOSS_MECHANICS?.entries) ? window.BOSS_MECHANICS : { entries: [], dungeons: {} };
 const activation = BossActivation.create(MECHANICS);
+const LUDRA_HARD_MAP = 600083;
+const LUDRA_HARD_NPC = 2300290;
 
 // Settings metadata only. Layer membership never selects a guide or binds an entity.
 const NIGHTMARE_LAYERS = [
@@ -428,6 +430,19 @@ const engine = BossLogic.create(DATA, {
     if (options.preview && options.previewDifficulty) {
       context.category = "conquest";
       context.difficulty = options.previewDifficulty;
+    } else if (!options.preview && call.b === "eternal-ludra") {
+      const map = encounterContext.snapshot().map;
+      if (map?.mapId === LUDRA_HARD_MAP) {
+        const boss = engine.encounterBossFor(options.entity, options.at);
+        if (boss?.npcCode === LUDRA_HARD_NPC && boss.since > map.at && boss.currentHp !== 0) {
+          context.category = "sanctuary";
+          context.difficulty = "hard";
+        } else {
+          context.difficulty = null;
+        }
+      } else if (context.difficulty === "hard") {
+        context.difficulty = null;
+      }
     }
     const result = activation.resolve(call, context, options);
     if (result.eligible) {
@@ -665,7 +680,8 @@ function callDescription(c, context) {
   const previewContext = rockPreview && !["normal", "hard"].includes(context.difficulty)
     ? { ...context, category: "conquest", difficulty: "normal" } : context;
   const demonstration = activation.resolve(c, previewContext, { preview: true });
-  return { guide, rockPreview, demonstration };
+  const variants = rockPreview ? [] : activation.previews(c, context.region);
+  return { guide, rockPreview, demonstration, variants: variants.length > 1 ? variants : [] };
 }
 
 function callRow(c, description, onChanged) {
@@ -690,7 +706,7 @@ function callRow(c, description, onChanged) {
   main.className = c.act ? "act" : "said";
   main.textContent = T(c.act) || T(c.line) || T(c.n);
   what.append(main);
-  const { guide, rockPreview, demonstration } = description;
+  const { guide, rockPreview, demonstration, variants } = description;
   const outcome = !demonstration.eligible && outcomeOf(c);
   if (outcome) {
     const summary = document.createElement("span");
@@ -698,7 +714,7 @@ function callRow(c, description, onChanged) {
     summary.textContent = outcome[lang] || outcome.en;
     what.append(summary);
   }
-  const instruction = demonstration.eligible ? document.createElement("span") : null;
+  const instruction = demonstration.eligible && !variants.length ? document.createElement("span") : null;
   if (instruction) {
     instruction.className = "guideInstruction";
     instruction.textContent = demonstration.text[lang] || demonstration.text.en;
@@ -752,6 +768,25 @@ function callRow(c, description, onChanged) {
       runTest(status, engine.previewSample(c.k, difficulty));
     });
     buttons.append(play);
+  }
+  for (const variant of variants) {
+    const scope = scopeLabel(variant.scopeBadge);
+    const line = document.createElement("span");
+    line.className = "guideInstruction";
+    const text = variant.text[lang] || variant.text.en;
+    line.textContent = scope + ": " + text;
+    const play = document.createElement("button");
+    play.type = "button";
+    play.className = "btn previewMode";
+    play.textContent = words.test;
+    play.title = [words.previewCall, scope, text].join(" · ");
+    play.setAttribute("aria-label", play.title);
+    play.addEventListener("click", (event) => {
+      event.preventDefault();
+      runTest(status, engine.previewSample(c.k, undefined, { text: variant.text, scopeLabel: scope }));
+    });
+    line.append(play);
+    what.append(line);
   }
   row.append(box, what, tags, buttons);
   const advanced = document.createElement("details");

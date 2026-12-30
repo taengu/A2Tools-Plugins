@@ -4116,7 +4116,8 @@
           "sanctuary"
         ],
         "difficulties": [
-          "normal"
+          "normal",
+          "hard"
         ],
         "stages": []
       },
@@ -4186,6 +4187,10 @@
           "receipt": "BC1",
           "liveVerified": false,
           "actionId": "mechanic-3521ddcd8c7b10d0"
+        },
+        "hardMode": {
+          "basis": "BC-LUDRA-HM.2 and shared-mechanic reuse approved for the Dev candidate",
+          "liveVerified": false
         }
       },
       "provenance": {
@@ -4230,7 +4235,8 @@
           "sanctuary"
         ],
         "difficulties": [
-          "normal"
+          "normal",
+          "hard"
         ],
         "stages": []
       },
@@ -4305,6 +4311,10 @@
           "receipt": "BC1",
           "liveVerified": false,
           "actionId": "mechanic-aa392e9da6117657"
+        },
+        "hardMode": {
+          "basis": "BC-LUDRA-HM.2 and shared-mechanic reuse approved for the Dev candidate",
+          "liveVerified": false
         }
       },
       "provenance": {
@@ -4314,7 +4324,35 @@
         "region": "Global",
         "liveVerified": false
       },
-      "requireContext": true
+      "requireContext": true,
+      "scopedText": {
+        "requireContext": true,
+        "actionId": "mechanic-c82b73c9bf10d606",
+        "text": {
+          "en": "Jump into blue orbs. Tank blocks red.",
+          "ko": "파란 구슬로 뛰어드세요. 빨간 구슬은 탱커가 막으세요.",
+          "ja": "青い玉に飛び込んで。赤い玉はタンクが防ぐ。",
+          "de": "Spring in blaue Kugeln. Tank blockt Rot.",
+          "fr": "Sautez dans les orbes bleus. Le tank bloque les rouges.",
+          "es": "Salta a los orbes azules. El tanque bloquea los rojos.",
+          "pt": "Pule nos orbes azuis. O tanque bloqueia os vermelhos.",
+          "ru": "Прыгайте в синие сферы. Танк блокирует красные.",
+          "zh-Hant": "跳進藍球，坦克擋紅球。",
+          "zh-Hans": "跳进蓝球，坦克挡红球。"
+        },
+        "scope": {
+          "regions": [
+            "Global"
+          ],
+          "categories": [
+            "sanctuary"
+          ],
+          "difficulties": [
+            "hard"
+          ],
+          "stages": []
+        }
+      }
     },
     {
       "k": "use:1803360:eternal-ludra",
@@ -4349,7 +4387,8 @@
           "sanctuary"
         ],
         "difficulties": [
-          "normal"
+          "normal",
+          "hard"
         ],
         "stages": []
       },
@@ -4424,6 +4463,10 @@
           "receipt": "BC1",
           "liveVerified": false,
           "actionId": "mechanic-79fcc46935038cf9"
+        },
+        "hardMode": {
+          "basis": "BC-LUDRA-HM.2 and shared-mechanic reuse approved for the Dev candidate",
+          "liveVerified": false
         }
       },
       "provenance": {
@@ -16797,13 +16840,46 @@
         "basis": "boss guide research",
         "confidence": "medium",
         "researchEn": "Reveal tiles, gather on the safe tile",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "hardMode": {
+          "basis": "BC-LUDRA-HM.2 and shared-mechanic reuse approved for the Dev candidate",
+          "liveVerified": false
+        }
       },
       "provenance": {
         "language": "en",
         "sourceField": "line",
         "sourceKind": "guide-research",
         "liveVerified": false
+      },
+      "scopedText": {
+        "requireContext": true,
+        "actionId": "mechanic-0447c5ccd4188672",
+        "text": {
+          "en": "Reveal tiles with area attacks. Gather on the safe tile.",
+          "ko": "범위 공격으로 타일을 드러내세요. 안전한 타일에 모이세요.",
+          "ja": "範囲攻撃で床タイルを露出させ、安全なタイルに集まってください。",
+          "de": "Deckt die Felder mit Flächenangriffen auf. Sammelt euch auf dem sicheren Feld.",
+          "fr": "Révélez les dalles avec des attaques de zone. Regroupez-vous sur la dalle sûre.",
+          "es": "Revelad las baldosas con ataques de área. Reuníos en la baldosa segura.",
+          "pt": "Revelem os ladrilhos com ataques em área. Juntem-se no ladrilho seguro.",
+          "ru": "Откройте плиты атаками по области. Соберитесь на безопасной плите.",
+          "zh-Hant": "用範圍攻擊揭開地板方格。到安全的方格集合。",
+          "zh-Hans": "用范围攻击揭开地板方格。到安全的方格集合。"
+        },
+        "scope": {
+          "regions": [
+            "KR",
+            "Global"
+          ],
+          "categories": [
+            "sanctuary"
+          ],
+          "difficulties": [
+            "hard"
+          ],
+          "stages": []
+        }
       }
     },
     {
@@ -16860,7 +16936,11 @@
         "basis": "boss guide research",
         "confidence": "medium",
         "researchEn": "Break the boss's barrier first",
-        "scopeWidestForBoss": true
+        "scopeWidestForBoss": true,
+        "hardMode": {
+          "basis": "BC-LUDRA-HM.2 and shared-mechanic reuse approved for the Dev candidate",
+          "liveVerified": false
+        }
       },
       "provenance": {
         "language": "en",
@@ -21722,6 +21802,10 @@
     ]
   },
   "dungeons": {
+    "600083": {
+      "name": "Abyssal Forge: Ludra",
+      "difficulty": "hard"
+    },
     "600001": {
       "name": "Krao Cave",
       "difficulty": "normal"
@@ -22061,6 +22145,12 @@
     }
   },
   "contextProvenance": {
+    "ludraHard": {
+      "basis": "BC-LUDRA-HM.2 Meter NPC dictionary",
+      "path": "src/data/i18n/npcs/en.json",
+      "npcCode": 2300290,
+      "dungeonId": 600083
+    },
     "dungeons": {
       "repository": "https://github.com/taengu/A2Tools-DPS-Meter",
       "path": "src/data/i18n/dungeons/en.json",

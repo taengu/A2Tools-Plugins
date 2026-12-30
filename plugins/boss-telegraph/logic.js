@@ -120,12 +120,13 @@
       // The meter only emits a snapshot when the boss state changes.
       if (!sample || !Number.isFinite(sample.at) || sample.at > now() || sample.at <= bossStateAt) return;
       bossStateAt = sample.at;
-      const { encounterId, entityId, npcCode, at } = sample;
-      const boss = validId(npcCode) && NIGHTMARE_LEVEL_ONE.get(npcCode - npcCode % 10);
+      const { encounterId, entityId, npcCode, at, currentHp } = sample;
+      const boss = npcCode === 2300290 ? "eternal-ludra"
+        : validId(npcCode) && NIGHTMARE_LEVEL_ONE.get(npcCode - npcCode % 10);
       const sameSpawn = bossState && bossState.encounterId === encounterId &&
         bossState.entityId === entityId && bossState.npcCode === npcCode;
       bossState = boss && validId(encounterId) && validId(entityId) ? {
-        encounterId, entityId, npcCode, boss, at,
+        encounterId, entityId, npcCode, boss, at, currentHp,
         since: sameSpawn ? bossState.since : at,
       } : null;
     }
@@ -180,7 +181,7 @@
     const actions = hooks.actions || {};
     // What the call says and shows, by the player's call style; the player's
     // own words for it instead, whatever the style.
-    function words(c, preview = false, previewDifficulty) {
+    function words(c, preview = false, previewDifficulty, entity, at) {
       const mine = own(c);
       if (mine) return { big: mine, sub: "", say: [mine] };
       const style = prefs().style || "both";
@@ -188,7 +189,7 @@
       const act = T(c.act);
       const buff = c.t === "abnormal" ? T(c.n) : "";
       if (actionMode()) {
-        const resolved = hooks.instruction?.(c, { preview, uncertain: !!c.uncertain, previewDifficulty });
+        const resolved = hooks.instruction?.(c, { preview, uncertain: !!c.uncertain, previewDifficulty, entity, at });
         // The registry decides when a shared trigger's instruction is safe.
         const instruction = actionText(resolved?.text) || (!c.uncertain && !hooks.instruction && actionText(actions.calls?.[c.k]));
         // No instruction and no short call: a neutral call, never the boss's
@@ -250,7 +251,7 @@
         const resolved = actionMode() && !own(c) ? hooks.instruction?.(c, { preview, uncertain: !!c.uncertain }) : null;
         return mark(c, entity, at, preview, resolved);
       }
-      const w = words(c, preview, previewDifficulty);
+      const w = words(c, preview, previewDifficulty, entity, at);
       lastCall.set(callKey(c, entity), at);
       for (let i = 0; i < w.say.length; i++) if (w.say[i]) hooks.say(w.say[i], i === 0 ? "high" : "low");
       const end = c.lead ? at + c.lead : 0;
@@ -406,11 +407,13 @@
 
     // The first frame and its speech, independent of encounter items and
     // timers. The page starts this sample only when its preview is authorized.
-    function previewSample(k, difficulty) {
+    function previewSample(k, difficulty, instruction) {
       const c = k == null
         ? D.calls.find((x) => x.k === "thamon-violet") || D.calls.find((x) => x.act) || D.calls[0]
         : D.calls.find((x) => x.k === k);
       if (!c) return;
+      const selected = actionText(instruction?.text);
+      if (selected) return { kind: "call", text: selected, sub: instruction.scopeLabel, lead: c.lead, speech: [selected] };
       if (c.mark) {
         const resolved = actionMode() && !own(c) ? hooks.instruction?.(c, { preview: true, uncertain: !!c.uncertain }) : null;
         const shortSign = c.k === "talisra-dark-spear" || c.k === "talisra-light-spear";
