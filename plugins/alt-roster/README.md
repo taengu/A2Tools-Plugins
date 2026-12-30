@@ -71,7 +71,13 @@ move it to a second monitor: it never hides by itself.
   reset): Odyle Energy crafts (16 a week on the server, 4 per character),
   Buy Odyle Energy (20) and Buy Rift Stones (7) per character; and from
   each login, the Kinah gained today (1,000,000 a day) and the week's Abyss
-  Points with the limit the game sends. Under **Command Shop**, your side's
+  Points with the limit the game sends. **Wanderer's Coin**, from the
+  Outland's Battle Royale: the coins your characters on the server earned
+  this week, of the game's 15,000 (shared by the server's characters), and
+  each one's balance in its column. The game sends the balance but no
+  count of the week's, so the week's is what the balances rose by since the
+  reset, as the meter saw them: coins earned and spent while it wasn't
+  running don't count. Under **Command Shop**, your side's
   Command scrolls bought this week (shared by your characters on a
   server): each shop's count comes as it opens, and goes up as you buy.
 
@@ -111,7 +117,8 @@ server, class and level, and from meter 2.0.78 on combat power, gear score
 and Odyle energy (basic and charged). On older meters the roster shows the
 characters without those. The Content counts (`contentCounts`) come from
 the same event from meter 2.0.78 on; without them the Content tab shows
-`?`. The Other tab's (`shopLimits`, `crafts`, `kinahToday`, `abyssPoints`) and the
+`?`. The Other tab's (`shopLimits`, `crafts`, `kinahToday`, `abyssPoints`; the
+Wanderer's Coin from `inventory`, item 930100052, with `events:inventory`) and the
 Abyss passages (`contentTimes`) come from newer meters too. The Artifact
 Siege comes with `feed:boss-timers`: the meter's `abyss` event and
 `a2.abyssSiege` (who holds each artifact, and when the next siege is).

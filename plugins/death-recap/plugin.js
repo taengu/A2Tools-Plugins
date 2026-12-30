@@ -855,6 +855,43 @@ let abyssStaticUntil = 0;
 const abyssState = () => (abyssWho ? abyssChars[abyssWho] : null);
 const abyssSave = () => a2.storage.set("abyssTime", abyssChars).catch(() => {});
 
+// Wanderer's Coin (abyss.js): each character's balance ({ "<name>@<server>":
+// { n, at } }) and each server's coins earned this week ({ "<server>": { n,
+// at } }), counted from the balances' rises.
+let coinData = { chars: {}, servers: {} };
+const coinSave = () => a2.storage.set("outlandCoins", coinData).catch(() => {});
+// A character event's coins into coinData: true when anything changed.
+function coinRead(c, who) {
+  const n = AT.coinsOf(c.inventory);
+  if (n == null) return false;
+  const server = String(c.serverId ?? "");
+  const now = Date.now();
+  const before = coinData.chars[who]?.n ?? null;
+  const week = AT.coinWeek(coinData.servers[server], before, n, now);
+  let changed = false;
+  if (week !== (coinData.servers[server] ?? null)) {
+    coinData.servers[server] = week;
+    changed = true;
+  }
+  if (before !== n) {
+    coinData.chars[who] = { n, at: now };
+    changed = true;
+  }
+  return changed;
+}
+// The coins of who is playing, and their server's this week against the cap.
+function coinDraw() {
+  const box = K(".kdaCoins");
+  const mine = abyssWho ? coinData.chars[abyssWho] : null;
+  box.hidden = !mine;
+  if (!mine) return;
+  const server = abyssWho.slice(abyssWho.lastIndexOf("@") + 1);
+  const week = AT.coinWeekNow(coinData.servers[server], Date.now());
+  K(".kdaCoinsHave").textContent = mine.n.toLocaleString(lang);
+  K(".kdaCoinsOf").textContent = kdaWords.weekOf(week.toLocaleString(lang), AT.COIN_WEEK.toLocaleString(lang));
+  K(".kdaCoinsBar i").style.width = `${Math.min(100, (week / AT.COIN_WEEK) * 100)}%`;
+}
+
 function abyssZone(e) {
   const at = Number(e.at) || Date.now();
   if (at < abyssZoneAt) return;
@@ -865,6 +902,7 @@ function abyssZone(e) {
 }
 
 function abyssDraw() {
+  coinDraw();
   const box = K(".kdaZones");
   const s = abyssState();
   const now = Date.now();
@@ -951,6 +989,7 @@ a2.on("character", (c, meta) => {
     abyssCheck();
     abyssSave();
   }
+  if (coinRead(c, abyssWho)) coinSave();
   abyssDraw();
 });
 K(".kdaAbyssAlert").addEventListener("change", (e) => {
@@ -1117,6 +1156,9 @@ K(".kdaSpreeAt").addEventListener("change", (e) => {
       if (s && typeof s.zones === "object" && !abyssChars[who]) abyssChars[who] = { ...AT.fresh(), ...s, fired: s.fired || {} };
     }
   }
+  // Before a2.ready() below: the meter's kept character events come after.
+  const oc = await a2.storage.get("outlandCoins").catch(() => null);
+  if (oc && typeof oc === "object") coinData = { chars: oc.chars || {}, servers: oc.servers || {} };
   await Promise.all(Snd.SLOTS.map(loadClip));
   const ks = await a2.storage.get("kdaState").catch(() => null);
   if (ks && typeof ks.kills === "number") kdaState = { ...kdaFresh(), ...ks };

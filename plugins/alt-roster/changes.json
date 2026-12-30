@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.4.44",
+    "en": "Wanderer's Coin from the Outland: the Other tab shows what your characters on each server earned this week, of the game's 15,000, counted from their balances, and each character's balance.",
+    "ko": "아웃랜드의 방랑자의 주화: 기타 탭에 서버의 캐릭터들이 이번 주에 얻은 주화(게임 한도 15,000)를 보유량으로 세어 표시하고, 캐릭터별 보유량도 표시합니다.",
+    "ja": "アウトランドの放浪者のコイン：その他タブに、サーバーのキャラクターが今週獲得したコイン（ゲームの上限 15,000）を所持数から数えて表示し、キャラクターごとの所持数も表示します。",
+    "de": "Münze des Wanderers aus dem Outland: Der Tab Sonstiges zeigt, was deine Charaktere je Server diese Woche verdient haben, von 15.000 im Spiel, aus ihren Beständen gezählt, und den Bestand jedes Charakters.",
+    "fr": "Pièce du vagabond de l’Outreterre : l’onglet Autres montre ce que vos personnages ont gagné cette semaine sur chaque serveur, sur les 15 000 du jeu, compté d’après leurs réserves, et la réserve de chaque personnage.",
+    "es": "Moneda del Errante de los Confines: la pestaña Otros muestra lo que tus personajes de cada servidor ganaron esta semana, de las 15.000 del juego, contado a partir de sus saldos, y el saldo de cada personaje.",
+    "pt": "Moeda do Andarilho da Vastidão: a aba Outros mostra quanto seus personagens de cada servidor ganharam nesta semana, das 15.000 do jogo, contado pelos saldos, e o saldo de cada personagem.",
+    "ru": "Монета скитальца из Чужеземья: на вкладке «Прочее» видно, сколько ваши персонажи на каждом сервере получили за эту неделю из 15 000 по правилам игры (по росту их запасов), и запас каждого персонажа.",
+    "zh-Hans": "边陲之地的流浪者铸币：其他页显示各服务器的角色本周获得的铸币（游戏上限 15,000），按持有量计算，并显示每个角色的持有量。",
+    "zh-Hant": "邊陲之地的流浪者鑄幣：其他頁顯示各伺服器的角色本週獲得的鑄幣（遊戲上限 15,000），依持有量計算，並顯示每個角色的持有量。"
+  },
+  {
     "version": "1.4.43",
     "en": "December 30 patch: each Abyss zone gets 1 hour back at the weekly reset (it said 7 and 3 hours), Middle Abyss Rift Stones are counted and shown per zone, and the new Middle Abyss commands, achievements and items are listed.",
     "ko": "12월 30일 패치: 각 어비스 지역은 주간 초기화에 1시간으로 돌아갑니다(7시간·3시간으로 표시되던 문제 수정). 어비스 중층 균열석을 지역별로 세어 표시하고, 새 어비스 중층 지령서·업적·아이템을 표시합니다.",
@@ -50,18 +63,5 @@
     "ru": "Вкладка поручений: награды-кастеты Кулачника из патча 16 декабря подписаны.",
     "zh-Hant": "任務分頁：顯示 12 月 16 日改版拳聖拳甲獎勵的名稱。",
     "zh-Hans": "任务分页：显示 12 月 16 日更新拳圣拳甲奖励的名称。"
-  },
-  {
-    "version": "1.4.39",
-    "en": "Russian: the Brawler class is now Кулачник, as the game names it.",
-    "ko": "러시아어: 권성이 게임과 같이 Кулачник로 표시됩니다.",
-    "ja": "ロシア語：ファイターをゲームと同じ Кулачник と表示します。",
-    "de": "Russisch: Faustkämpfer heißt jetzt Кулачник, wie im Spiel.",
-    "fr": "Russe : le Pugiliste s'appelle désormais Кулачник, comme dans le jeu.",
-    "es": "Ruso: el Luchador ahora se llama Кулачник, como en el juego.",
-    "pt": "Russo: o Lutador agora se chama Кулачник, como no jogo.",
-    "ru": "Мастер кулака теперь называется Кулачник, как в игре.",
-    "zh-Hant": "俄語：拳聖依遊戲名稱顯示為 Кулачник。",
-    "zh-Hans": "俄语：拳圣按游戏名称显示为 Кулачник。"
   }
 ]

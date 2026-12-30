@@ -268,7 +268,7 @@ async function startRoster(stored) {
     clearTimeout() { pendingSave = undefined; },
     setInterval() {},
   });
-  for (const file of ["logic.js", "i18n.js", "plugin.js"]) vm.runInContext(read(file), page, { filename: file });
+  for (const file of ["logic.js", "i18n.js", "items.js", "plugin.js"]) vm.runInContext(read(file), page, { filename: file });
   await started;
   return { controls, select, setTime(value) { at = value; }, flushSave() { pendingSave?.(); }, listeners };
 }
@@ -328,4 +328,58 @@ test("Roster renders coverage states and keeps identical Duty snapshots stale af
   assert.deepEqual(summary(), ["0", "Today’s records: 1 of 2 characters"]);
   character("Main", 1, 2);
   assert.deepEqual(summary(), ["1", "Today’s records: 1 of 2 characters"]);
+});
+
+// Wanderer's Coin (item 930100052): the balance from the bag's stacks, and the
+// week's coins for a server counted from the balances' rises.
+test("Wanderer's Coin: the balance comes from the inventory's coin stacks", () => {
+  assert.equal(L.coinsOf(null), null, "no inventory: not known");
+  assert.equal(L.coinsOf([]), 0, "an inventory without coins: none");
+  assert.equal(L.coinsOf([
+    { item: 930100052, count: 1500, place: "bag" },
+    { item: 930100003, count: 99897, place: "bag" },
+    { item: 930100052, count: 500, place: "server" },
+  ]), 1500, "only the character's own stacks count");
+});
+
+test("Wanderer's Coin: rises add to the server's week, which a weekly reset starts again", () => {
+  // Monday 28 December 2026 12:00 UTC; the weekly reset is Wednesday 07:00.
+  const monday = Date.UTC(2026, 11, 28, 12);
+  const wednesday = Date.UTC(2026, 11, 30, 7);
+  let week = L.coinWeek(null, null, 2000, monday);
+  assert.equal(week, null, "the first balance seen is only the base");
+  week = L.coinWeek(week, 2000, 5000, monday + 1000);
+  assert.deepEqual(plain(week), { n: 3000, at: monday + 1000 });
+  assert.equal(L.coinWeek(week, 5000, 4000, monday + 2000), week, "coins spent add nothing");
+  week = L.coinWeek(week, 500, 2500, monday + 3000);
+  assert.equal(week.n, 5000, "another character's rise adds to the same week");
+  assert.equal(L.coinWeekNow(week, wednesday - 1), 5000);
+  assert.equal(L.coinWeekNow(week, wednesday), 0, "nothing earned since the reset");
+  week = L.coinWeek(week, 4000, 5000, wednesday + 1000);
+  assert.deepEqual(plain(week), { n: 1000, at: wednesday + 1000 }, "a new week starts from the rise");
+});
+
+test("Roster counts the server's Wanderer's Coin from each character's balance", async () => {
+  const monday = Date.UTC(2026, 11, 28, 12);
+  const stored = { prefs: { rewardsRefiled: true } };
+  const roster = await startRoster(stored);
+  const coins = (name, n) => roster.listeners.character({
+    name, serverId: 1001, inventory: n == null ? [] : [{ item: 930100052, count: n, place: "bag", expires: null }],
+  });
+  roster.setTime(monday);
+  coins("Main", 1000);
+  coins("Alt", null);
+  roster.setTime(monday + 60_000);
+  coins("Main", 4000);
+  coins("Main", 3500);
+  coins("Alt", 2000);
+  roster.flushSave();
+  assert.equal(stored.servers["1001"].coinWeek.n, 5000, "3,000 and 2,000 earned; 500 spent");
+  assert.deepEqual(stored.servers["1001"].counts["outland:week"].v, [5000, 0]);
+  assert.deepEqual([stored.chars["Main@1001"].coins.n, stored.chars["Alt@1001"].coins.n], [3500, 2000]);
+  // After Wednesday's reset, the same balances: none this week yet.
+  roster.setTime(Date.UTC(2026, 11, 30, 8));
+  coins("Main", 3500);
+  roster.flushSave();
+  assert.deepEqual(stored.servers["1001"].counts["outland:week"].v, [0, 0]);
 });

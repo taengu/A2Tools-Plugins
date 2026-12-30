@@ -161,5 +161,35 @@ globalThis.AbyssTime = (() => {
     return `${m}${u.m}`;
   }
 
-  return { ZONES, BASIC_MAX, ADDED_MAX, ENTRY_MS, ALERT_MINUTES, fresh, alertMinutes, nextWeekly, weeklyResets, read, zoneIn, left, zonesNow, rearm, alertNow, span };
+  // Wanderer's Coin (CoinOutland, item 930100052), from the Battle Royale in
+  // the Outland (the game's 30 December 2026 update): at most 15,000 earned
+  // a week (AbyssOutlandCoinLimit, reset with the weekly one), by a server's
+  // characters together. The balance comes with the bag (the "character"
+  // event's inventory, permission "events:inventory": the login's list and
+  // each change), but the game sends no count of the week's as it does for
+  // the Abyss Points. So the week's is what the server's characters'
+  // balances rose by since the reset, as seen here: coins earned while the
+  // meter was off count at the next login, unless some were spent meanwhile.
+  const COIN = 930100052;
+  const COIN_WEEK = 15_000;
+  // A character event's coins, or null when it has no inventory.
+  function coinsOf(inventory) {
+    if (!Array.isArray(inventory)) return null;
+    return inventory.reduce((n, s) => n + (s?.item === COIN && s.place !== "server" ? Number(s.count) || 0 : 0), 0);
+  }
+  // The server's week ({ n, at }, `at` the last rise) after a character's
+  // balance went from `before` to `after` at `now`: the rise added, anew
+  // after a weekly reset. The first balance seen (`before` null) only sets
+  // the base; a fall (coins spent) adds nothing. The same object when
+  // nothing was added.
+  function coinWeek(week, before, after, now) {
+    if (before == null || !(after > before)) return week ?? null;
+    const n = week && weeklyResets(week.at, now).length === 0 ? week.n : 0;
+    return { n: n + (after - before), at: now };
+  }
+  // The week's coins at `now`: 0 once a weekly reset has passed since.
+  const coinWeekNow = (week, now) => (week && weeklyResets(week.at, now).length === 0 ? week.n : 0);
+
+  return { ZONES, BASIC_MAX, ADDED_MAX, ENTRY_MS, ALERT_MINUTES, fresh, alertMinutes, nextWeekly, weeklyResets, read, zoneIn, left, zonesNow, rearm, alertNow, span,
+    COIN, COIN_WEEK, coinsOf, coinWeek, coinWeekNow };
 })();

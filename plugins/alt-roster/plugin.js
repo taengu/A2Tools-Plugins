@@ -4,7 +4,8 @@
 // likely is now (≈), until the game says again.
 const { CAPS, STEP, ALERT_MODES, nextRefill, estimate, fullAt, EVERY, wastesNext, alertsDue, abyssSide: sideIn, corridorsOpen, shortPower, cubesDue, dungeonOf, rewardGoal,
   achvState, achvMerge, achvToggle, achvGoal, achvShown,
-  nextDaily, nextWeekly, nextCycle, resetsBetween, countNow, sumOfChars, serverGroupId, rosterDutyTotals, rosterContentPrefs } =
+  nextDaily, nextWeekly, nextCycle, resetsBetween, countNow, sumOfChars, serverGroupId, rosterDutyTotals, rosterContentPrefs,
+  COIN_WEEK, coinsOf, coinWeek, coinWeekNow } =
   globalThis.RosterLogic;
 const SERVERS = globalThis.ROSTER_SERVERS || {};
 const UI = globalThis.ROSTER_UI;
@@ -187,11 +188,22 @@ a2.on("character", (c) => {
       home.counts[x.id] = kept(home.counts[x.id], { v: [Number(v[0]) || 0, Number(v[1]) || 0], at });
     }
   }
+  // Wanderer's Coin (logic.js): this character's balance, and what it rose
+  // by added to the server's week. Only with an inventory (meter 2.1.7 on).
+  const coins = coinsOf(c.inventory);
+  let coinsWeek;
+  if (coins != null) {
+    const server = (state.servers[ch.serverId ?? ""] ||= {});
+    const now = Date.now();
+    server.coinWeek = coinWeek(server.coinWeek, ch.coins?.n ?? null, coins, now);
+    if (ch.coins?.n !== coins) ch.coins = { n: coins, at: now };
+    coinsWeek = coinWeekNow(server.coinWeek, now);
+  }
   // The shop's weekly limits and the crafts made (meter 2.0.78 on), once the
   // shop or the crafting window has opened: each kept the same way.
   // Kinah gained today and the week's Abyss Points, with its limit (it
   // grows each week).
-  const from = { shop: c.shopLimits, craft: c.crafts, kinah: { today: c.kinahToday }, abyss: { week: c.abyssPoints } };
+  const from = { shop: c.shopLimits, craft: c.crafts, kinah: { today: c.kinahToday }, abyss: { week: c.abyssPoints }, outland: { week: coinsWeek } };
   for (const x of OTHER) {
     const [kind, id] = x.id.split(":");
     // An Elyos character's own recipe first: the game lists both sides'
@@ -678,6 +690,9 @@ const OTHER = [
   // showed them (2026-10-25). The Abyss limit comes with the points.
   { name: "kinah", id: "kinah:today", scope: "char", cap: 1_000_000, add: 0, every: "daily", used: true },
   { name: "abyss", id: "abyss:week", scope: "char", cap: 2_000_000, add: 0, every: "weekly", used: true, capFromGame: true },
+  // Wanderer's Coin earned this week by the server's characters, counted
+  // here from their balances (logic.js); each one's balance in its column.
+  { name: "outlandCoin", id: "outland:week", scope: "server", cap: COIN_WEEK, add: 0, every: "weekly", used: true, coins: true },
 ];
 // The Command Shops (shops.js, the game's tables): each scroll's weekly
 // limit, shared by your characters on a server. The shop says how many were
@@ -841,7 +856,7 @@ function renderContent() {
       // the server's characters'.
       const heldBy = (list) => list.reduce((n, m) => n + (heldOf(m.ch, now).adds[c.id] || 0), 0);
       tr.append(c.scope === "server" ? withHeld(cellOf(c, shared, rowAt, now, "serverCol"), heldBy(mine)) : el("td", "serverCol na"));
-      for (const m of visible) tr.append(c.scope === "char" ? withHeld(cellOf(c, m.ch.counts?.[c.id], rowAt, now), heldBy([m])) : el("td", "na"));
+      for (const m of visible) tr.append(c.scope === "char" ? withHeld(cellOf(c, m.ch.counts?.[c.id], rowAt, now), heldBy([m])) : c.coins ? coinCell(m.ch, now) : el("td", "na"));
       tbody.append(tr);
     }
   }
@@ -933,6 +948,18 @@ function withHeld(td, n) {
   return td;
 }
 
+// A character's Wanderer's Coin balance, under the server's week: "?" until
+// the meter has sent its inventory.
+function coinCell(ch, now) {
+  const td = el("td", "cell");
+  const n = ch.coins?.n;
+  const value = el("div", `cellValue${n == null ? " unknownValue" : ""}`);
+  value.append(el("b", null, n == null ? "?" : fmt.format(n)));
+  td.append(value, el("div", "bar"), el("div", "cellNote", n == null ? "" : t.coinsHeld));
+  td.title = n == null ? t.tipNotSeen : t.tipCoinsHeld(ago(ch.coins.at, now));
+  return td;
+}
+
 // A count: left / cap (+extra), a bar, and when it next recharges. "?" when
 // the game hasn't said it yet (or its entry isn't known).
 function cellOf(c, seen, at, now, cls = "") {
@@ -975,6 +1002,8 @@ function cellOf(c, seen, at, now, cls = "") {
       : t.tipSaid(ago(seen.at, now), est.extra);
   if (seen?.pity) td.title = `${t.tipPity}
 ${td.title}`.trim();
+  // Wanderer's Coin: counted here from the balances, not the game's count.
+  if (c.coins) td.title = t.tipCoins(fmt.format(c.cap));
   // Unobtained cubes: all left is the usual state, not a refill going to
   // waste; low is the warning (cubesDue).
   if (c.cubes) {

@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.4",
+    "en": "Wanderer's Coin from the Outland: the PvP tab shows your coins and what your characters on the server earned this week of the game's 15,000, counted from their balances. Asks to read your inventory for this.",
+    "ko": "아웃랜드의 방랑자의 주화: PvP 탭에 보유 주화와 서버의 캐릭터들이 이번 주에 얻은 주화(게임 한도 15,000)를 보유량으로 세어 표시합니다. 이를 위해 인벤토리 읽기 권한을 요청합니다.",
+    "ja": "アウトランドの放浪者のコイン：PvPタブに所持コインと、サーバーのキャラクターが今週獲得したコイン（ゲームの上限 15,000）を所持数から数えて表示します。そのためインベントリの読み取りを求めます。",
+    "de": "Münze des Wanderers aus dem Outland: Der PvP-Tab zeigt deine Münzen und was deine Charaktere auf dem Server diese Woche verdient haben, von 15.000 im Spiel, aus ihren Beständen gezählt. Dafür wird das Lesen des Inventars erbeten.",
+    "fr": "Pièce du vagabond de l’Outreterre : l’onglet PvP montre vos pièces et ce que vos personnages du serveur ont gagné cette semaine, sur les 15 000 du jeu, compté d’après leurs réserves. Demande pour cela à lire votre inventaire.",
+    "es": "Moneda del Errante de los Confines: la pestaña PvP muestra tus monedas y lo que tus personajes del servidor ganaron esta semana, de las 15.000 del juego, contado a partir de sus saldos. Para ello pide leer tu inventario.",
+    "pt": "Moeda do Andarilho da Vastidão: a aba PvP mostra suas moedas e quanto seus personagens do servidor ganharam nesta semana, das 15.000 do jogo, contado pelos saldos. Para isso, pede para ler seu inventário.",
+    "ru": "Монета скитальца из Чужеземья: на вкладке PvP видны ваши монеты и сколько ваши персонажи на сервере получили за неделю из 15 000 по правилам игры (по росту запасов). Для этого плагин просит доступ к инвентарю.",
+    "zh-Hans": "边陲之地的流浪者铸币：PvP 页显示你持有的铸币，以及本服务器的角色本周获得的铸币（游戏上限 15,000），按持有量计算。为此需要读取背包的权限。",
+    "zh-Hant": "邊陲之地的流浪者鑄幣：PvP 頁顯示你持有的鑄幣，以及本伺服器的角色本週獲得的鑄幣（遊戲上限 15,000），依持有量計算。為此需要讀取背包的權限。"
+  },
+  {
     "version": "0.8.3",
     "en": "Abyss time left on the PvP tab: the Lower, Middle and Outer Abyss, with the time Rift Stones added, counting down in the zone you're in. And an alert when it runs low (Settings: 5 to 60 minutes; off at first). Needs meter 2.1.7.",
     "ko": "PvP 탭에 어비스 남은 시간: 하층·중층·표층과 균열석으로 추가된 시간을 표시하며, 지금 있는 층은 실시간으로 줄어듭니다. 시간이 얼마 남지 않으면 알림이 옵니다(설정: 5~60분, 처음에는 꺼짐). 미터 2.1.7이 필요합니다.",
@@ -50,18 +63,5 @@
     "ru": "Метка цели: боевая мощь и оценка снаряжения выбранного игрока рядом с целью в игре, вверху экрана. Для любых игроков, только врагов или выключено (Настройки). Нужен метр 2.1.25.",
     "zh-Hant": "目標圖釘：在畫面上方、遊戲目標旁顯示你選取的玩家的戰鬥力與裝備評分。可選任何玩家、僅敵人或關閉（設定）。需要計量器 2.1.25。",
     "zh-Hans": "目标图钉：在屏幕上方、游戏目标旁显示你选中的玩家的战斗力和装备评分。可选任何玩家、仅敌人或关闭（设置）。需要计量器 2.1.25。"
-  },
-  {
-    "version": "0.7.2",
-    "en": "Arena match found also for the Arena of Tactics.",
-    "ko": "전략의 투기장에서도 투기장 매칭 알림이 옵니다.",
-    "ja": "戦略の闘技場でも闘技場のマッチング通知が出ます。",
-    "de": "Arena-Match gefunden jetzt auch für die Arena der Strategie.",
-    "fr": "Match d'arène trouvé aussi pour l'Arène de stratégie.",
-    "es": "Partida de arena encontrada también para la Arena de Estrategia.",
-    "pt": "Partida de arena encontrada também para a Arena da Estratégia.",
-    "ru": "Оповещение о найденном матче арены теперь и для Арены стратегии.",
-    "zh-Hant": "戰略競技場也會提示競技場配對成功。",
-    "zh-Hans": "战略竞技场也会提示竞技场匹配成功。"
   }
 ]

@@ -187,3 +187,25 @@ test("spans read as Roster writes them", () => {
   assert.equal(A.span(45 * MIN + 20_000, u), "45m");
   assert.equal(A.span(-5, u), "0m");
 });
+
+// Wanderer's Coin (item 930100052): the balance from the inventory, and the
+// server's week counted from the balances' rises.
+test("the Wanderer's Coin balance comes from the inventory's coin stacks", () => {
+  assert.equal(A.coinsOf(undefined), null, "no inventory: not known");
+  assert.equal(A.coinsOf([{ item: 930100003, count: 5, place: "bag" }]), 0);
+  assert.equal(A.coinsOf([{ item: 930100052, count: 2500, place: "bag" }, { item: 930100052, count: 9, place: "server" }]), 2500);
+  assert.equal(A.COIN_WEEK, 15_000);
+});
+
+test("coins earned add to the server's week; spent ones don't; the weekly reset starts it again", () => {
+  let week = A.coinWeek(undefined, null, 1000, TUE);
+  assert.equal(week, null, "the first balance is the base");
+  week = A.coinWeek(week, 1000, 4000, TUE + MIN);
+  assert.deepEqual(plain(week), { n: 3000, at: TUE + MIN });
+  assert.equal(A.coinWeek(week, 4000, 2500, TUE + 2 * MIN), week, "spent: unchanged");
+  week = A.coinWeek(week, 0, 1500, TUE + 3 * MIN);
+  assert.equal(A.coinWeekNow(week, RESET - 1), 4500, "another character's coins count too");
+  assert.equal(A.coinWeekNow(week, RESET), 0);
+  week = A.coinWeek(week, 2500, 3500, RESET + MIN);
+  assert.deepEqual(plain(week), { n: 1000, at: RESET + MIN });
+});

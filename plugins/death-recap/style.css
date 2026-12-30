@@ -228,6 +228,12 @@ select option { background: var(--a2-panel, #0e1420); color: #fff; }
 .kdaZonesList .zLeft b.spent { color: var(--red); }
 .kdaZonesList .zAdded { color: var(--text-3); font-size: 11.5px; }
 .kdaZones .note { margin: 4px 0 0; }
+/* Wanderer's Coin: the balance, then the server's week against its cap. */
+.kdaCoins { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.kdaCoins .kdaWeekLine + .kdaWeekLine { margin-top: 4px; }
+.kdaCoins .kdaWeekLine b { color: var(--text); }
+.kdaCoinsBar i { background: #7fcfc4; }
+.kdaCoins .note { margin: 4px 0 0; }
 .badge.is-here { color: var(--green); border: 1px solid var(--green); }
 .kdaAbyssAlertSet { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 .kdaVictimsHead { margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08); text-transform: uppercase; font-size: 11.5px; letter-spacing: 0.06em; color: var(--text-3); }
