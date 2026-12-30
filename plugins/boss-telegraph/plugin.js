@@ -1191,7 +1191,7 @@ a2.on("widget-message", ({ name, data }) => {
     }
   }
   if (data && data.open) a2.window?.show?.();
-  if (data && data.edge) engine.tick();
+  if (name === "callout" && data?.edge) engine.tick();
 });
 
 (async () => {
