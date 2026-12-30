@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 const data = window.DAEVANION;
 const planner = window.createPlanner(data);
 const $ = id => document.getElementById(id);
@@ -13,16 +13,20 @@ let zoom = 1;
 let saved = [];
 let undo = null;
 const drafts = new Map();
+const baselines = new Map();
+let saveTimer;
+let writingDraft = Promise.resolve();
+const warnings = new Set();
 const sdk = window.a2;
-const words = () => locales[lang].split("|");
-const t = index => words()[index];
+const t = index => locales[lang][index];
+const className = key => window.plannerClasses[lang][key.toUpperCase()];
 const nameOf = names => names?.[lang] || names?.en;
 const number = value => value.toLocaleString(lang);
 const format = (key, value) => data.stats[key]?.percent ? number(value / 100) + "%" : number(value);
 const message = index => { $("status").textContent = index == null ? "" : t(index); };
 const option = (value, name) => new Option(name, value);
 const boardFor = () => data.boards.find(board => board.class === build.class && board.order === order);
-const title = node => nameOf(data.titles[node.title]) || (node.skill ? nameOf(data.skills[node.skill[0]].name) : t(19));
+const title = node => nameOf(data.titles[node.title]) || (node.skill ? nameOf(data.skills[node.skill[0]].name) : t(16));
 const symbols = ["✧", "Ⅱ", "Σ", "◈"];
 
 function fit() {
@@ -49,9 +53,10 @@ function render() {
     el.placeholder = t(+el.dataset.placeholder);
     el.setAttribute("aria-label", el.placeholder);
   }
-  $("language").value = lang;
-  $("saved").setAttribute("aria-label", t(45));
-  if ($("saved").options.length) $("saved").options[0].textContent = t(45);
+  $("class").replaceChildren(...classes.map(key => option(key, className(key))));
+  $("warnings").textContent = [...warnings].map(key => t({ legacy: 47, client: 48, adjusted: 49, invalid: 50 }[key])).join(" ");
+  $("saved").setAttribute("aria-label", t(42));
+  if ($("saved").options.length) $("saved").options[0].textContent = t(42);
   $("class").value = build.class;
   $("level").value = build.level;
   const board = boardFor();
@@ -69,6 +74,8 @@ function render() {
   const totals = planner.totals(build);
   const budget = build.budgets[board.pool];
   const spent = totals.spent[board.pool] || 0;
+  const reserved = planner.reserved(build)[board.pool] || 0;
+  const availablePoints = budget - reserved;
   const grid = $("grid");
   const cells = new Map(board.nodes.map(item => [item.r + "," + item.c, item]));
   const edges = [];
@@ -94,7 +101,7 @@ function render() {
     button.classList.toggle("active", selected);
     const adjacent = board.nodes.some(other => active.has(other.id) &&
       Math.abs(item.r - other.r) + Math.abs(item.c - other.c) === 1);
-    const available = adjacent && planner.eligible(board, item, build.level) && item.cost <= budget - spent;
+    const available = adjacent && planner.eligible(board, item, build.level) && item.cost <= availablePoints;
     button.classList.toggle("locked", !selected && !available);
     button.classList.toggle("available", !selected && available);
     button.classList.toggle("route", pathIds.has(item.id));
@@ -111,7 +118,7 @@ function render() {
     };
     return button;
   }));
-  $("legend").replaceChildren(...[31,32,33,34,35,36,37].map((index, i) => {
+  $("legend").replaceChildren(...[28,29,30,31,32,33,34].map((index, i) => {
     const label = document.createElement("span");
     const swatch = document.createElement("i");
     swatch.className = "node swatch " + (i < 4 ? data.grades[i].toLowerCase() : ["active", "available", "locked"][i - 4]);
@@ -121,17 +128,16 @@ function render() {
     return label;
   }));
   const picks = planner.picked(build, board);
-  $("boardName").textContent = nameOf(board.name);
-  $("boardName").title = nameOf(board.about) || "";
   $("poolLabel").textContent = nameOf(data.pools[board.pool].name);
   $("budget").max = data.pools[board.pool].max;
   $("budget").value = budget;
   $("progress").max = budget || 1;
   $("progress").value = spent;
   $("progress").setAttribute("aria-label", nameOf(data.pools[board.pool].name));
-  $("points").textContent = t(17) + " " + number(spent) + " / " + number(budget) + " · " + t(36) + " " + number(budget - spent);
+  $("points").textContent = t(15) + " " + number(spent) + " / " + number(budget) + " · " + t(46) + " " + number(availablePoints) +
+    (reserved > spent ? " · " + t(51) + " " + number(reserved - spent) : "");
   const boardGold = board.nodes.reduce((sum, item) => sum + (picks.includes(item.id) ? item.gold || 0 : 0), 0);
-  $("kinah").textContent = t(48) + " · " + t(46) + " " + number(boardGold) + " · " + t(47) + " " + number(totals.gold);
+  $("kinah").textContent = t(45) + " · " + t(43) + " " + number(boardGold) + " · " + t(44) + " " + number(planner.totals({ ...build, level: 999 }).gold);
   $("reset").disabled = !picks.length;
   $("resetAll").disabled = !Object.values(build.nodes).some(ids => ids.length);
   $("undo").disabled = !undo;
@@ -145,22 +151,22 @@ function render() {
   }));
   const remove = picks.includes(node.id);
   const reset = remove ? window.previewPlannerReset(planner, build, [board], node.id) : null;
-  const canAfford = route && route.cost <= budget - spent;
+  const canAfford = route && route.cost <= availablePoints;
   const required = Math.max(board.level, node.lv || 0);
-  $("requirement").textContent = build.level < required ? t(23) + " " + required :
-    planner.free(node) ? t(29) : remove ? (reset.affected.length > 1 ? t(30) : "") :
-    !route ? t(24) : !canAfford ? t(25) : "";
-  $("apply").textContent = remove ? t(20) : route ? t(route.ids.length > 1 ? 22 : 21) + " · " + number(route.cost) : t(21);
+  $("requirement").textContent = build.level < required ? t(20) + " " + required :
+    planner.free(node) ? t(26) : remove ? (reset.affected.length > 1 ? t(27) : "") :
+    !route ? t(21) : !canAfford ? t(22) : "";
+  $("apply").textContent = remove ? t(17) : route ? t(route.ids.length > 1 ? 19 : 18) + " · " + number(route.cost) : t(18);
   $("apply").hidden = planner.free(node);
   $("apply").disabled = planner.free(node) || (!remove && !canAfford);
   $("apply").onclick = () => {
     if (reset) {
-      confirmReset(reset, t(20) + " · " + title(node));
+      confirmReset(reset, t(17) + " · " + title(node));
       return;
     }
     undo = null;
     build.nodes[board.id] = [...picks, ...route.ids];
-    render();
+    changed();
   };
   const baseline = current || planner.create(build.class, 1);
   const before = planner.totals(baseline);
@@ -184,7 +190,7 @@ function render() {
     const cell = row.insertCell();
     cell.colSpan = 4;
     cell.className = "comparison-empty";
-    cell.textContent = t(44);
+    cell.textContent = t(41);
     rows.push(row);
   }
   $("bonuses").replaceChildren(...rows);
@@ -193,13 +199,13 @@ function render() {
 
 function change(value) {
   message();
-  try { build = planner.validate(value); undo = null; }
-  catch { message(26); }
+  try { build = planner.validate(value); undo = null; changed(); return; }
+  catch { message(23); }
   render();
 }
 
 function savedOptions() {
-  const placeholder = option("", t(45));
+  const placeholder = option("", t(42));
   placeholder.disabled = true;
   $("saved").replaceChildren(placeholder, ...saved.map((item, index) => option(index, item.name)));
   $("saved").value = "";
@@ -217,35 +223,66 @@ async function persist(next) {
     if (!sdk) throw Error("storage");
     await sdk.storage.set("builds", next);
     saved = next;
-    message(28);
-  } catch { message(27); }
+    message(25);
+  } catch { message(24); }
   finally {
     $("save").disabled = false;
     savedOptions();
   }
 }
 
-$("class").replaceChildren(...classes.map(key => option(key, key === "Fighter" ? "Brawler" : key)));
-$("language").replaceChildren(...Object.keys(locales).map(key => option(key, new Intl.DisplayNames([key], { type: "language" }).of(key))));
-$("language").onchange = () => { lang = $("language").value; message(); render(); };
+function stash() {
+  drafts.set(build.class, build);
+  if (current) baselines.set(build.class, current);
+}
+
+function flushDraft() {
+  if (saveTimer == null) return;
+  clearTimeout(saveTimer);
+  saveTimer = undefined;
+  stash();
+  const encode = entries => Object.fromEntries([...entries].map(([key, value]) => [key, planner.encode(value)]));
+  const snapshot = { class: build.class, drafts: encode(drafts), baselines: encode(baselines) };
+  writingDraft = writingDraft.then(() => sdk.storage.set("drafts", snapshot)).catch(() => message(24));
+}
+
+function changed() {
+  if (sdk) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(flushDraft, 300);
+  }
+  render();
+}
+
+function restoreDraft(snapshot) {
+  if (snapshot == null) return;
+  function restore(source, target) {
+    for (const [key, code] of Object.entries(source || {})) {
+      try {
+        const result = planner.decode(code);
+        if (result.build.class !== key) throw Error("class");
+        target.set(key, result.build);
+        for (const warning of result.warnings) warnings.add(warning);
+      } catch { warnings.add("invalid"); }
+    }
+  }
+  restore(snapshot.drafts, drafts);
+  restore(snapshot.baselines, baselines);
+  build = drafts.get(snapshot.class) || build;
+  current = baselines.get(build.class) || null;
+}
+
 $("class").onchange = () => {
   undo = null;
-  drafts.set(build.class, build);
+  stash();
   build = drafts.get($("class").value) || planner.create($("class").value, build.level);
   order = 1;
   focus = null;
-  current = null;
+  current = baselines.get(build.class) || null;
   message();
-  render();
+  changed();
 };
-$("level").onchange = () => {
-  const value = { ...build, level: $("level").valueAsNumber, nodes: {} };
-  for (const board of data.boards.filter(board => board.class === build.class)) {
-    const reachable = planner.reachable(value, board, planner.picked(build, board));
-    value.nodes[board.id] = planner.picked(build, board).filter(id => reachable.has(id));
-  }
-  change(value);
-};
+$("level").onchange = () => change({ ...build, level: $("level").valueAsNumber });
 $("budget").onchange = () => change({ ...build, budgets: { ...build.budgets, [boardFor().pool]: $("budget").valueAsNumber } });
 function confirmReset(preview, label) {
   if (!preview.affected.length) return;
@@ -253,7 +290,7 @@ function confirmReset(preview, label) {
   $("confirmReset").textContent = label;
   const refunds = Object.entries(preview.refunds).map(([pool, value]) =>
     nameOf(data.pools[pool].name) + " +" + number(value));
-  $("resetEstimate").textContent = [t(48) + " " + number(preview.kinah), ...refunds].join(" · ");
+  $("resetEstimate").textContent = [t(45) + " " + number(preview.kinah), ...refunds].join(" · ");
   $("resetNodes").replaceChildren(...preview.affected.map(({ board, node }) => {
     const item = document.createElement("li");
     item.textContent = nameOf(board.name) + " · " + title(node) + " (" + node.r + ", " + node.c + ")";
@@ -265,19 +302,19 @@ function confirmReset(preview, label) {
     dialog.close();
     undo = build;
     build = preview.next;
-    render();
+    changed();
   };
   dialog.showModal();
 }
 $("reset").onclick = () => confirmReset(window.previewPlannerReset(planner, build, [boardFor()]), t(4));
-$("resetAll").onclick = () => confirmReset(window.previewPlannerReset(planner, build, data.boards), t(38));
+$("resetAll").onclick = () => confirmReset(window.previewPlannerReset(planner, build, data.boards), t(35));
 $("undo").onclick = () => {
   if (!undo) return;
   build = undo;
   undo = null;
-  render();
+  changed();
 };
-$("capture").onclick = () => { current = planner.validate(build); render(); };
+$("capture").onclick = () => { current = planner.validate(build); changed(); };
 $("plus").onclick = () => { zoom = Math.min(3, zoom * 1.2); fit(); };
 $("minus").onclick = () => { zoom = Math.max(.4, zoom / 1.2); fit(); };
 $("fit").onclick = () => { zoom = 1; fit(); };
@@ -286,37 +323,48 @@ $("export").onclick = () => { $("code").value = planner.encode(build); $("code")
 function load(code) {
   message();
   try {
-    const next = planner.decode(code.trim());
+    const result = planner.decode(code.trim());
+    const next = result.build;
     if (next.class !== build.class) {
-      drafts.set(build.class, build);
-      current = null;
+      stash();
+      current = baselines.get(next.class) || null;
     }
+    warnings.clear();
+    for (const warning of result.warnings) warnings.add(warning);
     undo = null;
     build = next;
     order = 1;
     focus = null;
-    render();
-  } catch { message(26); }
+    changed();
+  } catch { message(23); }
 }
 $("import").onclick = () => load($("code").value);
 $("saved").onchange = updateSavedActions;
 $("load").onclick = () => load(saved[+$("saved").value].code);
 $("delete").onclick = () => persist(saved.filter((_, index) => index !== +$("saved").value));
 $("save").onclick = () => {
-  const name = $("name").value.trim() || build.class + " " + (saved.length + 1);
+  const name = $("name").value.trim() || className(build.class) + " " + (saved.length + 1);
   persist([...saved, { name, code: planner.encode(build) }]);
 };
 render();
 savedOptions();
 if (sdk) {
-  $("save").disabled = true;
+  document.body.inert = true;
   sdk.on("language", code => {
     const aliases = { zh: "zh-Hans", tw: "zh-Hant", "zh-TW": "zh-Hant", "zh-CN": "zh-Hans" };
     lang = Object.hasOwn(locales, code) ? code : aliases[code] || "en";
     render();
   });
-  sdk.storage.get("builds").then(items => {
-    if (Array.isArray(items)) saved = items.filter(item => typeof item?.name === "string" && typeof item.code === "string");
-  }).catch(() => message(27)).finally(() => { $("save").disabled = false; savedOptions(); });
+  Promise.all([
+    sdk.storage.get("builds").then(items => {
+      if (Array.isArray(items)) saved = items.filter(item => typeof item?.name === "string" && typeof item.code === "string");
+    }).catch(() => message(24)),
+    sdk.storage.get("drafts").then(restoreDraft).catch(() => message(24))
+  ]).finally(() => {
+    document.body.inert = false;
+    savedOptions();
+    render();
+  });
+  window.addEventListener("pagehide", flushDraft);
   sdk.ready();
 }

@@ -3,8 +3,8 @@
   "name": "Daevanion Board Planner",
   "version": "0.1.0",
   "apiVersion": 2,
-  "author": "A2Tools",
+  "author": "A2 Tools",
   "description": "Plan Daevanion boards and compare and save builds offline.",
   "permissions": ["storage"],
-  "ui": { "panel": { "width": 1160, "height": 790 } }
+  "ui": { "panel": { "width": 960, "height": 640 } }
 }

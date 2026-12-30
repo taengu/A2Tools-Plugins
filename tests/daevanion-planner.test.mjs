@@ -56,11 +56,80 @@ test("versioned code round-trips and rejects invalid or disconnected picks", () 
   const build = fresh();
   build.nodes[1] = [3, 4];
   const code = model.encode(build);
-  assert.equal(model.encode(model.decode(code)), code);
+  assert.equal(model.encode(model.decode(code).build), code);
   assert.throws(() => model.decode(code.replace("DAEV1", "DAEV2")));
   assert.throws(() => model.decode("DAEV1.invalid"));
   for (const ids of [[4], [3, 3], [3, 4, 5], [100]]) {
     build.nodes[1] = ids;
     assert.throws(() => model.encode(build));
   }
+});
+
+const sorcererBoards = data.boards.filter(board => board.class === "Sorcerer");
+function firstPick(build, board) {
+  const start = board.nodes.find(node => node.t === "Start");
+  const node = board.nodes.find(node => Math.abs(node.r - start.r) + Math.abs(node.c - start.c) === 1 &&
+    !planner.free(node) && planner.eligible(board, node, build.level));
+  return node.id;
+}
+const codeOf = json => "DAEV1." + btoa(json).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
+
+test("real board selections, bonuses and reservations survive a level decrease", () => {
+  const board = sorcererBoards.find(board => board.level === 45);
+  const build = planner.create("Sorcerer");
+  const id = firstPick(build, board);
+  build.nodes[board.id] = [id];
+  const low = planner.validate({ ...build, level: 44 });
+  assert.deepEqual([...planner.picked(low, board)], [id]);
+  assert.equal(planner.reachable(low, board).size, 0);
+  assert.equal(planner.totals(low).spent[board.pool], undefined);
+  assert.equal(planner.reserved(low)[board.pool], planner.totals(build).spent[board.pool]);
+  const restored = planner.validate({ ...low, level: 45 });
+  assert.ok(planner.reachable(restored, board).has(id));
+  assert.deepEqual(planner.totals(restored), planner.totals(build));
+});
+
+test("real shared pool reserves dormant picks and stays separate from other pools", () => {
+  const [first, second, , , separate] = sorcererBoards;
+  const build = planner.create("Sorcerer");
+  for (const board of [first, second, separate]) build.nodes[board.id] = [firstPick(build, board)];
+  const low = planner.validate({ ...build, level: second.level - 1 });
+  const reserved = planner.reserved(low);
+  assert.ok(reserved[first.pool] > planner.totals(low).spent[first.pool]);
+  assert.ok(reserved[separate.pool] > 0);
+  low.budgets[first.pool] = reserved[first.pool] - 1;
+  assert.throws(() => planner.validate(low), /budget/);
+});
+
+test("real codes round-trip with their client and migrate old or incompatible selections with warnings", () => {
+  const [first, second] = sorcererBoards;
+  const build = planner.create("Sorcerer");
+  for (const board of [first, second]) build.nodes[board.id] = [firstPick(build, board)];
+  const encoded = planner.encode(build);
+  const decoded = planner.decode(encoded);
+  assert.equal(decoded.build.client, data.client);
+  assert.equal(planner.encode(decoded.build), encoded);
+  assert.deepEqual([...decoded.warnings], []);
+  const legacy = JSON.parse(JSON.stringify(build));
+  delete legacy.client;
+  assert.deepEqual([...planner.decode(codeOf(JSON.stringify(legacy))).warnings], ["legacy"]);
+  legacy.client = "Older dataset";
+  legacy.nodes[second.id] = [99999999];
+  legacy.budgets[first.pool] = data.pools[first.pool].max + 1;
+  const migrated = planner.decode(codeOf(JSON.stringify(legacy)));
+  assert.deepEqual([...migrated.warnings], ["client", "adjusted"]);
+  assert.deepEqual([...planner.picked(migrated.build, first)], [...planner.picked(build, first)]);
+  assert.equal(planner.picked(migrated.build, second).length, 0);
+  assert.equal(migrated.build.budgets[first.pool], data.pools[first.pool].max);
+});
+
+test("real planner rejects malformed and hostile codes", () => {
+  const build = planner.create("Sorcerer");
+  for (const json of ["null", "[]", JSON.stringify({ ...build, v: 9 }),
+    JSON.stringify({ ...build, client: null }),
+    JSON.stringify(build).replace('"nodes":{}', '"nodes":{"__proto__":[1]}'),
+    JSON.stringify(build).replace('"nodes":{}', '"nodes":{"4100":["1"]}')]) {
+    assert.throws(() => planner.decode(codeOf(json)));
+  }
+  assert.throws(() => planner.decode("DAEV1." + "z".repeat(32000)), /code/);
 });

@@ -1,11 +1,11 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daevanion Board Planner</title>
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
-<header><img class="crest" src="icon.svg" width="26" height="26" alt=""><h1 data-t="0"></h1><select id="language" aria-label="Language"></select></header>
+<header><img class="crest" src="icon.svg" width="26" height="26" alt=""><h1 data-t="0"></h1></header>
 <div class="controls">
   <label><span data-t="1"></span> <select id="class"></select></label>
   <nav id="boards"></nav>
@@ -18,25 +18,25 @@
     <div id="legend"></div>
   </section>
   <aside>
-    <section><h2 id="boardName"></h2><label id="poolLabel" for="budget"></label> <input id="budget" type="number" min="0"><progress id="progress"></progress><div id="points"></div><div id="kinah"></div><div class="reset-controls"><button id="reset" data-t="4"></button><button id="resetAll" data-t="38"></button><button id="undo" data-t="39"></button></div></section>
+    <section><label id="poolLabel" for="budget"></label> <input id="budget" type="number" min="0"><progress id="progress"></progress><div id="points"></div><div id="kinah"></div><div class="reset-controls"><button id="reset" data-t="4"></button><button id="resetAll" data-t="35"></button><button id="undo" data-t="36"></button></div></section>
     <section class="node-detail"><h2 id="nodeName"></h2><div id="effects"></div><p id="requirement"></p><button id="apply"></button></section>
-    <section><details open><summary data-t="5"></summary><button id="capture" data-t="6"></button><table><thead><tr><th></th><th data-t="42"></th><th data-t="43"></th><th>Δ</th></tr></thead><tbody id="bonuses"></tbody></table></details></section>
+    <section><details open><summary data-t="5"></summary><button id="capture" data-t="6"></button><table><thead><tr><th></th><th data-t="39"></th><th data-t="40"></th><th>Δ</th></tr></thead><tbody id="bonuses"></tbody></table></details></section>
   </aside>
 
-<section class="builds"><h2 data-t="9"></h2><div class="controls">
-  <input id="name" maxlength="80" data-placeholder="10"><button id="save" data-t="11"></button>
-  <select id="saved" aria-label="Saved builds"></select><button id="load" data-t="12"></button><button id="delete" data-t="13"></button>
-</div><div class="controls"><input id="code" maxlength="32000" data-placeholder="14"><button id="export" data-t="15"></button><button id="import" data-t="16"></button></div>
-<p id="status" role="status"></p></section>
+<section class="builds"><h2 data-t="7"></h2><div class="controls">
+  <input id="name" maxlength="80" data-placeholder="8"><button id="save" data-t="9"></button>
+  <select id="saved" aria-label="Saved builds"></select><button id="load" data-t="10"></button><button id="delete" data-t="11"></button>
+</div><div class="controls"><input id="code" maxlength="32000" data-placeholder="12"><button id="export" data-t="13"></button><button id="import" data-t="14"></button></div>
+<p id="status" role="status"></p><p id="warnings" role="status"></p></section>
 </main>
 <dialog id="resetDialog" aria-labelledby="resetTitle">
   <div>
     <h2 id="resetTitle"></h2>
-    <p data-t="41"></p>
+    <p data-t="38"></p>
     <p id="resetEstimate"></p>
     <ul id="resetNodes"></ul>
     <div class="controls">
-      <button type="button" id="cancelReset" autofocus data-t="40"></button>
+      <button type="button" id="cancelReset" autofocus data-t="37"></button>
       <button type="button" id="confirmReset"></button>
     </div>
   </div>
