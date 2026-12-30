@@ -81,6 +81,9 @@
     let resetAt = -Infinity;
     let bossStateAt = -Infinity;
     let bossState = null;
+    let pydeonPull = null;
+    const pydeonStages = { 610011: [1, 2300001], 610012: [2, 2300016], 610013: [3, 2300031] };
+    const pydeonWallsKey = "pydeon-walls-preparation";
     let items = []; // on the widget: { id, kind, text, sub, end, until }
     let seq = 0;
 
@@ -105,7 +108,59 @@
     };
     const wavesOn = (c) => c.waves && (prefs().waves || {})[c.k] !== false;
 
+    function clearPydeon() {
+      pydeonPull = null;
+      drop(pydeonWallsKey);
+    }
+
+    function preparePydeon(sample) {
+      const { encounterId, entityId, npcCode, hpPercent, at } = sample;
+      const map = hooks.encounterMap?.();
+      const [stage, expectedNpc] = pydeonStages[map?.mapId] || [];
+      // Validated Global Submerged Life Temple stage/NPC pairs.
+      if (!map || at <= map.at || !live(at) || !validId(encounterId) || !validId(entityId) ||
+          expectedNpc !== npcCode ||
+          !validId(npcCode) || hpPercent === 0 || sample.currentHp === 0) {
+        clearPydeon();
+        return;
+      }
+
+      if (pydeonPull?.encounterId !== encounterId || pydeonPull.entityId !== entityId ||
+          pydeonPull.npcCode !== npcCode) {
+        clearPydeon();
+        pydeonPull = { encounterId, entityId, npcCode, consumed: false, wasAbove: false };
+      }
+      if (!Number.isFinite(hpPercent) || hpPercent < 0 || hpPercent > 100) {
+        pydeonPull.wasAbove = false;
+        drop(pydeonWallsKey);
+        return;
+      }
+
+      // 42% is an approximate guide checkpoint. A landing below the narrow
+      // preparation window consumes it and clears any visible stale advice.
+      if (hpPercent < 40) drop(pydeonWallsKey);
+      if (pydeonPull.consumed) return;
+      if (hpPercent > 42) {
+        pydeonPull.wasAbove = true;
+        return;
+      }
+      pydeonPull.consumed = true;
+      if (hpPercent < 40 || !pydeonPull.wasAbove || !pydeonWallsEnabled(stage)) return;
+      const { text, sub } = hooks.pydeonPreparation();
+      show({ key: pydeonWallsKey, kind: "call", text, sub, end: 0, until: at + SHOW_MS });
+    }
+
+    function pydeonWallsEnabled(stage) {
+      const p = prefs();
+      const guide = hooks.guideContext?.();
+      return p.pydeonWallsPrep === true && p.enabled !== false && p.tellMeWhatToDo !== false &&
+        !p.offBoss?.["deep-sea-pydeon"] && guide?.region === "Global" &&
+        (guide.category === "auto" || guide.category === "transcendence") &&
+        (!guide.stage || guide.stage === stage);
+    }
+
     function clearEncounterBoss(at = now()) {
+      clearPydeon();
       bossStateAt = Math.max(bossStateAt, at);
       bossState = null;
     }
@@ -114,12 +169,14 @@
       // The SDK orders clears with snapshots. Keep the last sample time so
       // a newer sample already queued behind a clear can still be accepted.
       if (sample === null) {
+        clearPydeon();
         bossState = null;
         return;
       }
       // The meter only emits a snapshot when the boss state changes.
       if (!sample || !Number.isFinite(sample.at) || sample.at > now() || sample.at <= bossStateAt) return;
       bossStateAt = sample.at;
+      preparePydeon(sample);
       const { encounterId, entityId, npcCode, at } = sample;
       const boss = validId(npcCode) && NIGHTMARE_LEVEL_ONE.get(npcCode - npcCode % 10);
       const sameSpawn = bossState && bossState.encounterId === encounterId &&
@@ -452,6 +509,7 @@
       preview,
       encounterBoss,
       encounterBossFor,
+      dismissPydeonPreparation: () => drop(pydeonWallsKey),
       clearEncounterBoss,
       previewSample,
       cast: (d, at) => trigger("cast", d, at),
@@ -471,6 +529,7 @@
         resetAt = Math.max(resetAt, boundary);
         for (const timer of previewTimers) if (typeof clearTimeout === "function") clearTimeout(timer);
         previewTimers.clear();
+        if (pydeonPull) pydeonPull.wasAbove = false;
         if (!keepBosses) {
           entities.clear();
           phases.clear();

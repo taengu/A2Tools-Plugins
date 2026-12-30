@@ -29,7 +29,7 @@ const DEFAULTS = {
   offBoss: {}, offCall: {}, waves: {}, custom: {},
   // This window's own text size (Look): the whole page scaled, for reduced vision.
   menuSize: "1",
-  guideRegion: "Global",
+  guideRegion: "Global", pydeonWallsPrep: false,
 };
 let prefs = { ...DEFAULTS };
 let lang = "en";
@@ -80,7 +80,12 @@ const T = (i) => {
   const t = DATA.texts[i];
   return (t && (t[lang] || t.en)) || "";
 };
-const save = () => a2.storage.set("prefs", prefs).catch(() => {});
+const save = () => {
+  if (!prefs.pydeonWallsPrep || !prefs.enabled || !prefs.tellMeWhatToDo || prefs.offBoss["deep-sea-pydeon"]) {
+    engine.dismissPydeonPreparation();
+  }
+  return a2.storage.set("prefs", prefs).catch(() => {});
+};
 
 // ---- The voice ---------------------------------------------------------
 
@@ -422,6 +427,9 @@ const engine = BossLogic.create(DATA, {
   now: () => Date.now(),
   prefs: () => prefs,
   lang: () => lang,
+  guideContext,
+  encounterMap: () => encounterContext.snapshot().map,
+  pydeonPreparation: () => ({ text: words.pydeonWallsCue, sub: words.preparationAlert }),
   actions: window.BOSS_ACTIONS,
   instruction: (call, options) => {
     const context = guideContext();
@@ -831,6 +839,24 @@ function callRow(c, description, onChanged) {
   return li;
 }
 
+function pydeonPreparationRow(onChanged) {
+  const card = Object.assign(document.createElement("li"), { className: "callCard" });
+  const row = Object.assign(document.createElement("label"), { className: "call" });
+  const box = Object.assign(document.createElement("input"), { type: "checkbox", checked: prefs.pydeonWallsPrep });
+  const what = Object.assign(document.createElement("span"), { className: "what" });
+  what.append(Object.assign(document.createElement("span"), { className: "act", textContent: words.pydeonWallsPrep }));
+  card.classList.toggle("isOff", !box.checked);
+  box.addEventListener("change", () => {
+    prefs.pydeonWallsPrep = box.checked;
+    card.classList.toggle("isOff", !box.checked);
+    save();
+    onChanged();
+  });
+  row.append(box, what);
+  card.append(row);
+  return card;
+}
+
 // Keep the user's disclosures separate from the temporary search view.
 const openGroups = new Set();
 const openBosses = new Set();
@@ -890,8 +916,12 @@ function renderBosses() {
     const name = T(boss.n);
     const nameHit = !query || matches(groupName(group), name, layer == null ? "" : words[NIGHTMARE_LAYERS[layer].title]);
     const allCalls = [...(callsByBoss.get(key)?.values() || [])];
-    const enabled = () => prefs.offBoss[key] ? 0 : allCalls.filter(call => !prefs.offCall[call.k]).length;
-    const total = allCalls.length;
+    const hasPreparation = key === "deep-sea-pydeon";
+    const enabled = () => prefs.offBoss[key] ? 0 : allCalls.filter(call => !prefs.offCall[call.k]).length +
+      Number(hasPreparation && prefs.pydeonWallsPrep);
+    const total = allCalls.length + Number(hasPreparation);
+    const preparation = hasPreparation && (mode === "all" || (mode === "enabled" && !prefs.offBoss[key] && prefs.pydeonWallsPrep)) &&
+      (nameHit || matches(words.pydeonWallsPrep, words.pydeonWallsCue));
     const calls = [];
     if (mode === "all" || (mode === "enabled" && !prefs.offBoss[key])) {
       for (const call of allCalls) {
@@ -902,12 +932,12 @@ function renderBosses() {
           text?.[lang] || text?.en, outcomeOf(call)?.[lang])) calls.push([call, description]);
       }
     }
-    groups.get(group).push({ key, name, layer, enabled, total, calls });
+    groups.get(group).push({ key, name, layer, enabled, total, calls, preparation });
   }
 
   const out = [];
   for (const [key, bosses] of groups) {
-    const visible = bosses.filter(boss => boss.calls.length)
+    const visible = bosses.filter(boss => boss.calls.length || boss.preparation)
       .sort((x, y) => (x.layer ?? -1) - (y.layer ?? -1) || x.name.localeCompare(y.name, lang));
     if (!visible.length) continue;
     let groupCount;
@@ -950,6 +980,7 @@ function renderBosses() {
           for (const [call, description] of boss.calls.sort(([x], [y]) => !!y.act - !!x.act)) {
             list.append(callRow(call, description || callDescription(call, context), update));
           }
+          if (boss.preparation) list.append(pydeonPreparationRow(update));
           disclosure.append(head, list);
         });
         bossCount = entry.count;
@@ -1199,6 +1230,7 @@ a2.on("widget-message", ({ name, data }) => {
   if (stored && typeof stored === "object") {
     prefs = { ...DEFAULTS, ...stored };
     prefs.tellMeWhatToDo = stored.tellMeWhatToDo !== false;
+    prefs.pydeonWallsPrep = stored.pydeonWallsPrep === true;
     // Themes came in 0.2.2: before, the colours were the look. Colours left
     // as they were (high contrast) get Clean; colours the player changed
     // stay theirs as Custom.

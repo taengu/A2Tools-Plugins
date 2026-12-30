@@ -92,3 +92,15 @@ Talisra’s accumulated sign order stays visible when ordinary boss lines arrive
 Dying Dramata's Nest uses exact Global map metadata to distinguish Normal, Hard and Exploration. Normal and Hard have scoped callouts for Nayatman, Nasium and Durvati. The Durvati rock call has separate Normal and Hard previews.
 
 With Global, Sanctuary and Normal selected, the existing Rahu marker and Ketu cone and spirit cues use updated instructions. The original guidance remains available in its existing scopes.
+
+### Deep Sea Pydeon
+
+The optional rotating-walls preparation card applies to Global Submerged Life Temple Transcendence stages 1?3. The encounter must match the following map and boss IDs.
+
+| Stage | Map | Boss NPC |
+| --- | --- | --- |
+| 1 | 610011 | 2300001 |
+| 2 | 610012 | 2300016 |
+| 3 | 610013 | 2300031 |
+
+The visual cue uses the approximate 42% HP checkpoint as preparation context. Confirmed cast events still drive the existing mechanic instructions.

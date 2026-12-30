@@ -830,3 +830,57 @@ test("closed-game Test falls back on older hosts and respects native cancellatio
   assert.deepEqual(cancelled.spoken, []);
   assert.equal(cancelledStatus.textContent, undefined);
 });
+
+test("Pydeon walls show localized preparation once for each validated Global stage", async () => {
+  for (const [map, npcCode, guideStage] of [[610011, 2300001, 1], [610012, 2300016, 2], [610013, 2300031, 3]]) {
+    const h = await page({ registry: "real", stored: { pydeonWallsPrep: true, guideStage } });
+    const receive = h.handlers.get("encounterBoss");
+    const cue = () => h.engine.items().find(item => item.key === "pydeon-walls-preparation");
+    const sample = async (hpPercent, fields) => {
+      await h.advance();
+      receive(encounterSample(h, { npcCode, hpPercent, ...fields }));
+    };
+    h.handlers.get("language")("ko");
+    h.handlers.get("decoded:boss-map")({ count: 1, map }, { at: h.now() });
+    await sample(43);
+    await h.advance(5000); // The SDK stays silent while the boss state is unchanged.
+    await sample(42);
+    assert.equal(cue()?.text, h.ui.ko.pydeonWallsCue);
+    assert.equal(cue()?.sub, h.ui.ko.preparationAlert);
+    assert.deepEqual(h.spoken, []);
+    await sample(36);
+    assert.equal(cue(), undefined);
+    await sample(44);
+    await sample(42);
+    assert.equal(cue(), undefined);
+    receive(null);
+    await sample(44, { encounterId: 2 });
+    await sample(42, { encounterId: 3 });
+    assert.equal(cue(), undefined);
+    await sample(44, { encounterId: 4 });
+    await sample(42, { encounterId: 4 });
+    assert.ok(cue());
+    await h.advance();
+    h.handlers.get("decoded:boss-map")({ count: 2, map }, { at: h.now() });
+    assert.equal(cue(), undefined);
+  }
+});
+
+test("Pydeon walls suppress skips, late snapshots and out-of-scope encounters", async () => {
+  for (const { map = 610011, npcCode = 2300001, stored = {}, hp = [44, 42] } of [
+    { map: 610012 }, { map: 610010, npcCode: 2301502 }, { map: 610014 }, { map: 0 },
+    { stored: { guideRegion: "KR" } }, { stored: { guideStage: 2 } },
+    { stored: { guideCategory: "nightmare" } }, { stored: { pydeonWallsPrep: false } },
+    { stored: { offBoss: { "deep-sea-pydeon": true } } }, { stored: { tellMeWhatToDo: false } },
+    { hp: [44, 28, 44, 42] }, { hp: [42, 44, 42] }, { hp: [44, null, 42] },
+  ]) {
+    const h = await page({ registry: "real", stored: { pydeonWallsPrep: true, ...stored } });
+    if (map) h.handlers.get("decoded:boss-map")({ count: 1, map }, { at: h.now() });
+    for (const hpPercent of hp) {
+      await h.advance();
+      h.handlers.get("encounterBoss")(encounterSample(h, { npcCode, hpPercent }));
+      assert.equal(h.engine.items().length, 0);
+    }
+    assert.deepEqual(h.spoken, []);
+  }
+});
