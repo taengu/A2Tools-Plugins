@@ -43,12 +43,13 @@ function fit() {
   grid.style.gridTemplateColumns = tracks(data.grid[1], minCol, maxCol);
   const cell = Math.min((view.clientWidth - 4) / (maxCol - minCol + 1),
     (view.clientHeight - 4) / (maxRow - minRow + 1));
-  $("grid").style.setProperty("--cell", Math.max(12, cell * zoom) + "px");
+  $("grid").style.setProperty("--cell", Math.max(1, cell * zoom) + "px");
 }
 
 function render() {
   document.documentElement.lang = lang;
   for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(+el.dataset.t);
+  for (const el of document.querySelectorAll("[data-label]")) el.setAttribute("aria-label", t(+el.dataset.label));
   for (const el of document.querySelectorAll("[data-placeholder]")) {
     el.placeholder = t(+el.dataset.placeholder);
     el.setAttribute("aria-label", el.placeholder);
@@ -69,6 +70,8 @@ function render() {
   }));
   const node = board.nodes.find(item => item.id === focus) || board.nodes.find(item => item.t === "Start");
   const active = planner.reachable(build, board);
+  const picks = planner.picked(build, board);
+  const taken = new Set(picks);
   const route = planner.path(build, board, node.id);
   const pathIds = new Set(route?.ids);
   const totals = planner.totals(build);
@@ -97,20 +100,22 @@ function render() {
     const button = document.createElement("button");
     const grade = data.grades.indexOf(item.g);
     const selected = active.has(item.id);
+    const dormant = !selected && taken.has(item.id);
     button.className = "node " + (item.g?.toLowerCase() || "start");
     button.classList.toggle("active", selected);
+    button.classList.toggle("dormant", dormant);
     const adjacent = board.nodes.some(other => active.has(other.id) &&
       Math.abs(item.r - other.r) + Math.abs(item.c - other.c) === 1);
     const available = adjacent && planner.eligible(board, item, build.level) && item.cost <= availablePoints;
-    button.classList.toggle("locked", !selected && !available);
-    button.classList.toggle("available", !selected && available);
+    button.classList.toggle("locked", !selected && !dormant && !available);
+    button.classList.toggle("available", !selected && !dormant && available);
     button.classList.toggle("route", pathIds.has(item.id));
     button.classList.toggle("focus", item === node);
     button.style.gridArea = item.r + "/" + item.c;
     button.textContent = symbols[grade] || "✦";
     button.title = title(item);
-    button.setAttribute("aria-label", button.title);
-    button.setAttribute("aria-pressed", selected);
+    button.setAttribute("aria-label", dormant ? button.title + " (" + t(51) + ")" : button.title);
+    button.setAttribute("aria-pressed", selected || dormant);
     button.onclick = () => {
       focus = item.id;
       render();
@@ -118,16 +123,15 @@ function render() {
     };
     return button;
   }));
-  $("legend").replaceChildren(...[28,29,30,31,32,33,34].map((index, i) => {
+  $("legend").replaceChildren(...[28,29,30,31,32,33,34,51].map((index, i) => {
     const label = document.createElement("span");
     const swatch = document.createElement("i");
-    swatch.className = "node swatch " + (i < 4 ? data.grades[i].toLowerCase() : ["active", "available", "locked"][i - 4]);
+    swatch.className = "node swatch " + (i < 4 ? data.grades[i].toLowerCase() : ["active", "available", "locked", "dormant"][i - 4]);
     swatch.textContent = symbols[i] || "";
     swatch.setAttribute("aria-hidden", "true");
     label.append(swatch, t(index));
     return label;
   }));
-  const picks = planner.picked(build, board);
   $("poolLabel").textContent = nameOf(data.pools[board.pool].name);
   $("budget").max = data.pools[board.pool].max;
   $("budget").value = budget;

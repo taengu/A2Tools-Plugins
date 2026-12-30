@@ -1,5 +1,7 @@
 # Daevanion Board Planner
 
+Developed by denatril.
+
 Plan Daevanion Boards offline in A2Tools Meter. Choose a class, character level and board. Select a node to see its effects and, when needed, apply the lowest-point route from Start. The board follows the Meter language and theme.
 
 Nezekan through Triniel share a pool. Ariel, Azphel and Marchutan use separate pools. Lowering the level deactivates ineligible picks and their bonuses while reserving their points. Raising the level restores the picks as their requirements are met.
