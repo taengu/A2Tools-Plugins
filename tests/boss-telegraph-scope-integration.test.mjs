@@ -41,16 +41,17 @@ function fixture(data) {
 class Element {
   constructor(type = "") {
     this.type = type; this.value = ""; this.children = []; this.dataset = {}; this.style = {}; this.events = {};
-    this.classList = { toggle() {}, remove() {} };
+    this.classList = { toggle() {}, add() {}, remove() {} };
   }
   addEventListener(name, fn) { this.events[name] = fn; }
   replaceChildren(...children) { this.children = children; }
   append(...children) { this.children.push(...children); }
+  prepend(...children) { this.children.unshift(...children); }
   setAttribute() {}
   focus() {}
 }
 
-async function page({ stored = null, registry = fixture } = {}) {
+async function page({ stored = null, registry = fixture, nightmareBeam = false, running = true, startGame = running, nativePreview } = {}) {
   let time = 100_000, timerId = 0;
   class ClockDate extends Date { static now() { return time; } }
   const elements = new Map(), handlers = new Map(), timers = new Map(), spoken = [], saved = [];
@@ -63,18 +64,21 @@ async function page({ stored = null, registry = fixture } = {}) {
     window: { speechSynthesis: { getVoices: () => [{ name: "Local", voiceURI: "local", lang: "en-US" }], addEventListener() {}, cancel() {}, speak: (utterance) => spoken.push(utterance.text) } },
     document: { documentElement: {}, body: { style: {} }, querySelector: get, querySelectorAll: () => [], createElement: () => new Element(), createTextNode: (text) => text },
     a2: { storage: { get: async () => structuredClone(stored), set: async (key, value) => saved.push({ key, value: structuredClone(value) }) }, on: (event, fn) => handlers.set(event, fn),
-      widgets: { locked: async () => false, open: async () => {}, close: async () => {}, send: async () => {} }, ready() {} },
+      widgets: { preview: nativePreview, locked: async () => false, open: async () => {}, close: async () => {}, send: async () => {} }, ready() {} },
     SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
     setTimeout: (fn, delay) => { const id = ++timerId; timers.set(id, { fn, at: time + delay }); return id; },
     clearTimeout: (id) => timers.delete(id), setInterval() {},
     atob: (encoded) => Buffer.from(encoded, "base64").toString("binary"),
   });
   for (const name of ["bosses.js", "actions.js", "i18n.js", "context.js", "activation.js", "logic.js", "voice.js"]) vm.runInContext(source(name), sandbox);
+  if (nightmareBeam) vm.runInContext(source("nightmare.js"), sandbox);
   if (registry === "real") vm.runInContext(source("mechanics.js"), sandbox);
   else sandbox.window.BOSS_MECHANICS = registry(sandbox.window.BOSS_CALLOUTS);
   for (const name of ["BossLogic", "BossContext", "BossActivation"]) sandbox[name] = sandbox.window[name];
-  vm.runInContext(source("plugin.js") + "\nglobalThis.scopeTest = { ui: UI, engine, context: guideContext, prefs: () => prefs, data: DATA, registry: MECHANICS, activation };", sandbox);
-  await flush(); handlers.get("game")({ running: true }); time += 1;
+  vm.runInContext(source("plugin.js") + "\nglobalThis.scopeTest = { ui: UI, engine, context: guideContext, prefs: () => prefs, data: DATA, registry: MECHANICS, activation, runTest };", sandbox);
+  await flush();
+  if (startGame) handlers.get("game")({ running: true });
+  time += 1;
   const advance = async (ms = 1) => {
     time += ms;
     for (const [id, timer] of [...timers]) if (timer.at <= time) { timers.delete(id); timer.fn(); }
@@ -375,9 +379,9 @@ function search(h, query) {
 test("Nightmare uses existing settings rows, hides empty layers and separates future Gartua", async () => {
   const h = await page({ registry: "real" });
   const groups = search(h, "Nightmare");
-  const group = groups.find(g => g.children[0].textContent === "Nightmare");
+  const group = groups.find(g => g.children[0].children[0].textContent === "Nightmare");
   assert.ok(group);
-  const labels = group.children.map(el => el.className === "boss" ? el.children[0].children[1] : el.textContent);
+  const labels = group.children.map(el => el.children[0]?.children?.[0]?.textContent ?? el.children[0]?.textContent ?? el.textContent);
   assert.deepEqual(labels, ["Nightmare", "Layer II", "Enraged Reda", "Kaisinel's Illusion", "Sealed Sura",
     "Layer III", "Oathbreaker Gartua"]);
   const only = search(h, summary);
@@ -390,7 +394,7 @@ test("Nightmare uses existing settings rows, hides empty layers and separates fu
   assert.ok(!nodes(row).some(n => n.className === "tag isCall" || n.className === "guideInstruction"));
   for (const name of ["Gartua", "Sealed Sura", "Enraged Reda", "Kaisinel's Illusion"]) {
     const hits = search(h, name);
-    assert.equal(hits.filter(g => nodes(g).some(n => typeof n === "string" && n.includes(name))).length, 1);
+    assert.equal(hits.filter(g => nodes(g).some(n => n?.textContent?.includes(name))).length, 1);
   }
   assert.equal(search(h, "Layer III")[0].children.length, 3);
   assert.equal(h.context().category, "auto");
@@ -405,7 +409,7 @@ test("Nightmare recovery and labels are localized in every UI language, includin
       assert.ok(labels[k]?.trim(), locale + " " + k);
     h.handlers.get("language")(locale);
     const group = search(h, labels.suraRecovery)[0];
-    assert.equal(group.children[0].textContent, labels.categoryNightmare);
+    assert.equal(group.children[0].children[0].textContent, labels.categoryNightmare);
     assert.equal(group.children[1].textContent, labels.nightmareII);
     h.engine.preview(recovery);
     assert.equal(h.engine.items()[0].text, labels.suraRecovery);
@@ -482,4 +486,347 @@ test("Nightmare presentation leaves all generated calls, groups and boss identit
     ["cast", 1601540, "enraged-reda", 8000],
     ["cast", 1603600, "kaisinel-s-illusion", 1670],
   ]);
+});
+
+function encounterSample(h, fields = {}) {
+  return { encounterId: 1, entityId: 101, npcCode: 2980010, hpPercent: 100, at: h.now(), ...fields };
+}
+
+test("Nightmare levels share each existing cue and keep HP updates silent", async () => {
+  const manifest = JSON.parse(source("manifest.json"));
+  assert.ok(manifest.permissions.includes("events:encounter-boss"));
+  for (const [npc, key, phrase] of [
+    [2980010, "use:1600390:sealed-sura", "Sura is eating Odylium."],
+    [2980010, recovery, summary],
+    [2980130, "cast:1603600:kaisinel-s-illusion", "Watch the boss"],
+    [2980140, reda, ward],
+  ]) {
+    const h = await page({ registry: "real", stored: { guideCategory: "nightmare" } });
+    const boss = h.data.calls.find(c => c.k === key).b;
+    const receive = h.handlers.get("encounterBoss");
+    for (let offset = 0; offset < 10; offset++) {
+      const npcCode = npc + offset;
+      receive(encounterSample(h, { npcCode }));
+      assert.equal(h.engine.encounterBossFor(101)?.boss, boss);
+      await h.advance();
+      receive(encounterSample(h, { npcCode, hpPercent: 17 }));
+      assert.equal(h.engine.encounterBossFor(101)?.npcCode, npcCode);
+      assert.equal(h.spoken.length, offset);
+      await h.emit(key);
+      await h.emit(key);
+      assert.equal(h.spoken.length, offset + 1);
+      assert.equal(h.spoken.at(-1), phrase);
+      await h.advance(1300);
+    }
+  }
+});
+
+test("Nightmare accepts a fresh startup snapshot sampled before the game notification", async () => {
+  const h = await page({ registry: "real", startGame: false });
+  h.handlers.get("encounterBoss")(encounterSample(h, { at: h.now() - 500, npcCode: 2980149 }));
+  h.handlers.get("encounterBoss")(encounterSample(h, { at: h.now() - 600 }));
+  assert.equal(h.engine.encounterBossFor(101), null);
+  h.handlers.get("game")({ running: true });
+  await h.advance();
+  assert.equal(h.engine.encounterBossFor(101)?.boss, "enraged-reda");
+  await h.emit(recovery);
+  assert.deepEqual(h.spoken, []);
+});
+
+test("a clear before game startup invalidates even a replay of the previous snapshot", async () => {
+  const h = await page({ registry: "real", startGame: false });
+  const snapshot = encounterSample(h);
+  const receive = h.handlers.get("encounterBoss");
+  receive(snapshot);
+  receive(null);
+  receive(snapshot);
+  h.handlers.get("game")({ running: true });
+  receive(snapshot);
+  assert.equal(h.engine.encounterBossFor(101), null);
+});
+
+test("Nightmare matches the caster and retains ordered snapshots until invalidated", async () => {
+  const h = await page({ registry: "real" });
+  const receive = h.handlers.get("encounterBoss");
+  const unrelated = encounterSample(h, { npcCode: 2980149, hpPercent: null });
+  receive(unrelated);
+  assert.equal(h.engine.encounterBossFor(101)?.boss, "enraged-reda");
+  assert.equal(h.engine.encounterBossFor(202), null);
+  await h.emit(recovery); // A snapshot for this caster identifies Reda.
+  assert.deepEqual(h.spoken, []);
+  await h.emit(recovery, { entity: 202 }); // The tracked target is not this caster.
+  assert.deepEqual(h.spoken, [summary]);
+
+  await h.advance();
+  receive(encounterSample(h, { entityId: 202, hpPercent: 101 }));
+  assert.equal(h.engine.encounterBossFor(101), null);
+  assert.equal(h.engine.encounterBossFor(202)?.encounterId, 1);
+  receive(unrelated); // Delayed state from the previous target.
+  assert.equal(h.engine.encounterBossFor(202)?.boss, "sealed-sura");
+
+  await h.advance();
+  receive(encounterSample(h, { npcCode: 2700003 })); // Same name, outside Nightmare.
+  assert.equal(h.engine.encounterBossFor(202), null);
+  await h.advance();
+  receive(encounterSample(h, { npcCode: 2980149 }));
+  await h.advance(3001);
+  assert.equal(h.engine.encounterBossFor(101)?.boss, "enraged-reda");
+  await h.emit(recovery); // The unchanged target still rules out the Sura cue.
+  assert.deepEqual(h.spoken, [summary]);
+
+  await h.advance();
+  const live = encounterSample(h);
+  receive(live);
+  assert.ok(h.engine.encounterBossFor(101));
+  receive(null);
+  receive(live);
+  assert.equal(h.engine.encounterBossFor(101), null);
+
+  await h.advance(100);
+  receive(encounterSample(h, { at: live.at + 1 }));
+  assert.ok(h.engine.encounterBossFor(101));
+  await h.advance();
+  h.handlers.get("decoded:boss-map")({ count: 1, map: 123 }, { at: h.now() });
+  receive(encounterSample(h, { at: h.now() - 1 }));
+  assert.equal(h.engine.encounterBossFor(101), null);
+  await h.advance();
+  receive(encounterSample(h));
+  assert.ok(h.engine.encounterBossFor(101));
+  h.handlers.get("game")({ running: false });
+  assert.equal(h.engine.encounterBossFor(101), null);
+});
+
+test("Nightmare cue deduplication survives delayed decoded events", async () => {
+  const h = await page({ registry: "real" });
+  await h.advance(1000);
+  const at = h.now();
+  await h.emit(recovery, { at });
+  await h.advance(1000);
+  await h.emit(recovery, { at: at - 500 });
+  await h.emit(recovery);
+  assert.deepEqual(h.spoken, [summary]);
+});
+
+
+test("out-of-order casts remain eligible for the same spawn and deduplicate by event time", async () => {
+  const h = await page({ registry: "real", nightmareBeam: true, stored: { guideRegion: "Global" } });
+  const receive = h.handlers.get("encounterBoss");
+  const beam = "cast:1607060:kaisinel-s-illusion";
+  receive(encounterSample(h, { npcCode: 2980130 }));
+  await h.advance(150);
+  const first = h.now();
+  await h.advance(1500);
+  receive(encounterSample(h, { npcCode: 2980130 }));
+  await h.emit(beam);
+  await h.emit(beam, { at: first });
+  await h.emit(beam, { at: first });
+  assert.equal(h.spoken.length, 2);
+});
+
+test("a reused entity cannot apply its new spawn snapshot to an older cast", async () => {
+  const h = await page({ registry: "real", nightmareBeam: true, stored: { guideRegion: "Global" } });
+  const receive = h.handlers.get("encounterBoss");
+  const beam = "cast:1607060:kaisinel-s-illusion";
+  receive(encounterSample(h, { npcCode: 2980130 }));
+  const old = h.now();
+  await h.advance(500);
+  receive(encounterSample(h, { encounterId: 2, npcCode: 2980130 }));
+  await h.emit(beam, { at: old });
+  assert.deepEqual(h.spoken, []);
+  await h.emit(beam);
+  assert.deepEqual(h.spoken, ["Jump over the beams!"]);
+});
+
+test("the beam call still fires 4 s after the last boss change", async () => {
+  const h = await page({ registry: "real", nightmareBeam: true, stored: { guideRegion: "Global" } });
+  h.handlers.get("encounterBoss")(encounterSample(h, { npcCode: 2980130 }));
+  await h.advance(4000);
+  await h.emit("cast:1607060:kaisinel-s-illusion");
+  assert.deepEqual(h.spoken, ["Jump over the beams!"]);
+});
+
+test("a startup snapshot whose state hasn't changed for 4 s is still the boss", async () => {
+  const h = await page({ registry: "real", nightmareBeam: true, stored: { guideRegion: "Global" } });
+  h.handlers.get("encounterBoss")(encounterSample(h, { npcCode: 2980130, at: h.now() - 4000 }));
+  await h.emit("cast:1607060:kaisinel-s-illusion");
+  assert.deepEqual(h.spoken, ["Jump over the beams!"]);
+});
+
+test("Kaisinel beam call requires the confirmed Global Level 1 caster and fires once at cast", async () => {
+  for (const [guideRegion, npcCode, entityId, expected] of [
+    ["Global", 2980130, 101, ["Jump over the beams!"]],
+    ["Global", 2980131, 101, []],
+    ["Global", 2980139, 101, []],
+    ["Global", 2980130, 202, []],
+    ["KR", 2980130, 101, []],
+    ["Global", null, 101, []],
+  ]) {
+    const h = await page({ registry: "real", nightmareBeam: true, stored: { guideRegion } });
+    if (npcCode !== null) h.handlers.get("encounterBoss")(encounterSample(h, { npcCode, entityId, hpPercent: null }));
+    for (const skill of [1607110, 1607150, 1607090]) {
+      h.handlers.get("decoded:boss-cast")({ caster: 101, skill }, { at: h.now() });
+    }
+    assert.deepEqual(h.spoken, []);
+    await h.emit("cast:1607060:kaisinel-s-illusion");
+    await h.emit("cast:1607060:kaisinel-s-illusion");
+    assert.deepEqual(h.spoken, expected);
+    await h.advance(12054);
+    h.handlers.get("decoded:boss-skill")({ caster: 101, skill: 1607060 }, { at: h.now() });
+    assert.deepEqual(h.spoken, expected);
+  }
+});
+
+test("Dramata Global calls distinguish observed Normal, Hard and Exploration maps", async () => {
+  const rock = "cast:1805110:decaying-durvati";
+  const tall = "cast:1805120:decaying-durvati";
+  const helpers = ["use:1604330:decaying-durvati", "cast:1805115:decaying-durvati"];
+  for (const [map, difficulty, rockLine] of [
+    [600042, "normal", "Climb a rock!"], [610044, "hard", "Separate! One player per rock!"],
+  ]) {
+    const h = await page({ registry: "real" });
+    h.handlers.get("decoded:boss-map")({ count: 1, map }, { at: h.now() });
+    await h.advance();
+    assert.equal(h.context().difficulty, difficulty);
+    await h.emit("use:1605370:broodkeeper-nayatman");
+    assert.equal(h.spoken.at(-1), "Separate, then reunite!");
+    await h.emit("cast:1606200:manager-nasium");
+    assert.equal(h.spoken.at(-1), "Hide behind a pillar!");
+    await h.emit(rock);
+    assert.equal(h.spoken.at(-1), rockLine);
+    await h.emit("cast:1604230:decaying-durvati");
+    assert.equal(h.spoken.at(-1), "Poison small eggs first. Keep rocks clear. Return to the boss after the fourth drop!");
+    await h.emit("cast:1604330:decaying-durvati");
+    assert.equal(h.spoken.at(-1), "Kill the small hatchlings first!");
+    const count = h.spoken.length;
+    for (const helper of helpers) await h.emit(helper);
+    assert.deepEqual(h.spoken.slice(count), ["Watch the boss", "Watch the boss"]);
+    await h.emit(tall);
+    if (difficulty === "hard") assert.equal(h.spoken.at(-1), "Climb to the top of a three-step rock!");
+    else assert.equal(h.spoken.at(-1), "Watch the boss");
+  }
+  const exploration = await page({ registry: "real" });
+  exploration.handlers.get("decoded:boss-map")({ count: 1, map: 600041 }, { at: exploration.now() });
+  await exploration.advance();
+  for (const helper of helpers) await exploration.emit(helper);
+  assert.deepEqual(exploration.spoken, ["Destroy the eggs before they hatch.", "Climb to the top of the stone pillar."]);
+  const kr = await page({ registry: "real", stored: { guideRegion: "KR", guideCategory: "conquest", guideDifficulty: "hard" } });
+  await kr.emit(rock);
+  assert.equal(kr.spoken.at(-1), "Climb at least two levels up an edge rock. On Hard, one per rock.");
+});
+
+test("Dramata Global Conquest instructions require context and stay out of all ten Transcendence stages", async () => {
+  const maps = [600043, 600044, 600045, 600046, 600047, 600048, 600049, 610041, 610042, 610043];
+  const keys = [
+    "use:1605370:broodkeeper-nayatman", "cast:1606200:manager-nasium",
+    "cast:1604230:decaying-durvati", "cast:1604330:decaying-durvati",
+    "cast:1805110:decaying-durvati", "cast:1805120:decaying-durvati",
+    "use:1604330:decaying-durvati", "cast:1805115:decaying-durvati",
+  ];
+  async function expectNeutral(h) {
+    for (const key of keys) {
+      const call = h.data.calls.find(row => row.k === key);
+      assert.equal(h.activation.resolve(call, h.context(), { uncertain: false }).eligible, false, key);
+      await h.emit(key);
+    }
+    assert.deepEqual(h.spoken, Array(keys.length).fill("Watch the boss"));
+  }
+  for (const [index, map] of maps.entries()) {
+    for (const stored of [{}, { guideCategory: "conquest", guideDifficulty: "hard" }]) {
+      const h = await page({ registry: "real", stored });
+      h.handlers.get("decoded:boss-map")({ count: 1, map }, { at: h.now() });
+      await h.advance();
+      assert.equal(h.context().category, "transcendence");
+      assert.equal(h.context().stage, index + 1);
+      await expectNeutral(h);
+    }
+  }
+  for (const stored of [{}, { guideDifficulty: "hard" }, { guideCategory: "conquest" },
+    { guideCategory: "transcendence", guideDifficulty: "hard" }]) {
+    await expectNeutral(await page({ registry: "real", stored }));
+  }
+  const manual = await page({ registry: "real", stored: { guideCategory: "conquest", guideDifficulty: "hard" } });
+  await manual.emit(keys[0]);
+  assert.equal(manual.spoken.at(-1), "Separate, then reunite!");
+});
+
+test("Durvati fallback calls survive unknown maps and observed Global map variants", async () => {
+  const keys = ["use:1604330:decaying-durvati", "cast:1805115:decaying-durvati", "cast:1805120:decaying-durvati"];
+  const cases = [
+    ...["en", "ko", "zh-Hant"].flatMap(locale => [null, 999999].map(map => ({ locale, map }))),
+    { locale: "ko", region: "KR", map: 999999 },
+    { map: 600043 },
+    { map: 610043 },
+    { map: 600041, difficulty: "hard" },
+    { map: 600042, difficulty: "exploration" },
+    { map: 610044, difficulty: "exploration" },
+  ];
+  for (const { locale = "en", region, map, difficulty } of cases) {
+    const h = await page({ registry: "real", stored: {
+      tellMeWhatToDo: false, style: "line", guideRegion: region, guideDifficulty: difficulty,
+    } });
+    h.handlers.get("language")(locale);
+    assert.equal(h.context().region, region || "Global");
+    if (map) {
+      h.handlers.get("decoded:boss-map")({ count: 1, map }, { at: h.now() });
+      await h.advance();
+    }
+    for (const key of keys) await h.emit(key);
+    assert.deepEqual(h.spoken, keys.map(key => {
+      const line = h.data.texts[h.data.calls.find(call => call.k === key).line];
+      return line[locale] || line.en;
+    }), `${locale} / ${map}`);
+  }
+});
+
+test("Bosses tab includes the localized fair-play boundary", async () => {
+  const h = await page();
+  const bosses = source("index.html").match(/<section[^>]*id="pane-bosses"[\s\S]*?<\/section>/)?.[0];
+  assert.match(bosses, /data-t="boundary">Only what the game shows a sighted player:/);
+  for (const locale of locales) assert.ok(h.ui[locale].boundary.trim(), locale);
+});
+
+test("Dramata Global wording has ten locales and matching embedded Opus clips", async () => {
+  const h = await page({ registry: "real" });
+  const voice = source("voice.js");
+  const clips = JSON.parse(voice.slice(voice.indexOf("{"), voice.lastIndexOf("}") + 1));
+  const entries = h.registry.entries.filter(e => e.review.basis === "BC-DRAMATA.1 Global cue review");
+  assert.equal(entries.length, 6);
+  for (const entry of entries) {
+    for (const text of [entry.text, entry.scopedText?.text].filter(Boolean)) {
+      for (const locale of locales) assert.ok(text[locale]?.trim(), entry.k + " " + locale);
+      assert.equal(Buffer.from(clips[text.en], "base64").toString("ascii", 0, 4), "OggS", text.en);
+    }
+  }
+});
+
+
+test("Global Normal Rahu and Ketu use their scoped text on existing cues", async () => {
+  const h = await page({ registry: "real", stored: { guideRegion: "Global", guideCategory: "sanctuary", guideDifficulty: "normal" } });
+  const expected = [
+    ["cast:1802900:isolation-specialist-rahu", "Stack on the marked player. Rotate together!"],
+    ["cast:1801970:abyssal-wings-ketu", "Stack the cones. Break a soul stone just before the hit!"],
+    ["abnormal:18019631:abyssal-wings-ketu", "Dodge the south laser. Clear spirits northward, then regroup in the center!"],
+  ];
+  for (const [key, text] of expected) {
+    await h.emit(key);
+    assert.equal(h.spoken.at(-1), text);
+    await h.advance();
+  }
+});
+
+test("closed-game Test falls back on older hosts and respects native cancellation", async () => {
+  const key = "cast:1805110:decaying-durvati";
+  const old = await page({ registry: "real", running: false });
+  const status = {};
+  await old.runTest(status, old.engine.previewSample(key, "hard"));
+  assert.equal(old.spoken.at(-1), "Separate! One player per rock!");
+  assert.match(status.textContent, /Hard/);
+  assert.deepEqual(old.saved, []);
+  const cancelled = await page({
+    registry: "real", running: false, nativePreview: async () => ({ status: "cancelled" }),
+  });
+  const cancelledStatus = {};
+  await cancelled.runTest(cancelledStatus, cancelled.engine.previewSample(key, "normal"));
+  assert.deepEqual(cancelled.spoken, []);
+  assert.equal(cancelledStatus.textContent, undefined);
 });

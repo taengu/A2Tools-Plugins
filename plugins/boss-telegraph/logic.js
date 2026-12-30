@@ -29,6 +29,26 @@
   const ORDER_SHOW_MS = 12000; // the order stays up while it plays out
   const ORDER_VOICE_GAP_MS = 2500; // let the roughly two-second sign cadence finish
 
+  // Each Nightmare NPC code family spans ten levels. See the plugin README
+  // for the narrower, verified scope of the Kaisinel beam cue.
+  const NIGHTMARE_LEVEL_ONE = new Map([
+    [2980010, "sealed-sura"],
+    [2980040, "gatekeeper-pinopi"],
+    [2980070, "sharp-aulak"],
+    [2980120, "mutated-ulgorn"],
+    [2980130, "kaisinel-s-illusion"],
+    [2980140, "enraged-reda"],
+    [2980150, "furious-feruk"],
+    [2980160, "soulreaper-rathman"],
+    [2980170, "fortress-guardian-notun"],
+    [2980180, "warden-santras"],
+    [2980210, "mutated-gerod"],
+    [2980220, "zikel-s-apparition"],
+    [2980240, "fafnir-s-poison-blood"],
+    [2980250, "wraith-giselle"],
+  ]);
+  const NIGHTMARE_BOSSES = new Set(NIGHTMARE_LEVEL_ONE.values());
+
   function create(data, hooks) {
     const D = data;
     const byTrigger = new Map(); // "cast:id" -> [call]
@@ -42,7 +62,7 @@
         if (!byPhase.has(c.phase.a)) byPhase.set(c.phase.a, []);
         byPhase.get(c.phase.a).push(c);
       }
-      if (c.t !== "abnormal") addSkill(c.id, c.b);
+      if (c.t !== "abnormal" && !c.npcCodes) addSkill(c.id, c.b);
     }
     for (const [b, x] of Object.entries(D.bosses)) for (const s of x.s || []) addSkill(s, b);
     function addSkill(s, b) {
@@ -51,7 +71,7 @@
     }
 
     const entities = new Map(); // entity -> { boss: Set, at }
-    const recent = new Map(); // "entity:t:id" -> at
+    const recent = new Map(); // "entity:t:id" -> recent event timestamps
     const phases = new Map(); // "entity:instance" -> { call, end, item }
     const waveFrom = new Map(); // "entity:skill" -> { call, at, last }
     const lastCall = new Map(); // "entity:call.k" -> at
@@ -59,6 +79,8 @@
     const previewTimers = new Set();
     let generation = 0;
     let resetAt = -Infinity;
+    let bossStateAt = -Infinity;
+    let bossState = null;
     let items = []; // on the widget: { id, kind, text, sub, end, until }
     let seq = 0;
 
@@ -82,6 +104,36 @@
       return p.enabled !== false && !(p.offBoss || {})[c.b] && !(p.offCall || {})[c.k];
     };
     const wavesOn = (c) => c.waves && (prefs().waves || {})[c.k] !== false;
+
+    function clearEncounterBoss(at = now()) {
+      bossStateAt = Math.max(bossStateAt, at);
+      bossState = null;
+    }
+
+    function encounterBoss(sample) {
+      // The SDK orders clears with snapshots. Keep the last sample time so
+      // a newer sample already queued behind a clear can still be accepted.
+      if (sample === null) {
+        bossState = null;
+        return;
+      }
+      // The meter only emits a snapshot when the boss state changes.
+      if (!sample || !Number.isFinite(sample.at) || sample.at > now() || sample.at <= bossStateAt) return;
+      bossStateAt = sample.at;
+      const { encounterId, entityId, npcCode, at } = sample;
+      const boss = validId(npcCode) && NIGHTMARE_LEVEL_ONE.get(npcCode - npcCode % 10);
+      const sameSpawn = bossState && bossState.encounterId === encounterId &&
+        bossState.entityId === entityId && bossState.npcCode === npcCode;
+      bossState = boss && validId(encounterId) && validId(entityId) ? {
+        encounterId, entityId, npcCode, boss, at,
+        since: sameSpawn ? bossState.since : at,
+      } : null;
+    }
+
+    function encounterBossFor(entity, at = now()) {
+      return bossState?.entityId === entity && bossState.since <= at
+        ? { ...bossState } : null;
+    }
 
     function learn(entity, skill, at) {
       const b = skillBoss.get(skill);
@@ -128,7 +180,7 @@
     const actions = hooks.actions || {};
     // What the call says and shows, by the player's call style; the player's
     // own words for it instead, whatever the style.
-    function words(c, preview = false) {
+    function words(c, preview = false, previewDifficulty) {
       const mine = own(c);
       if (mine) return { big: mine, sub: "", say: [mine] };
       const style = prefs().style || "both";
@@ -136,7 +188,7 @@
       const act = T(c.act);
       const buff = c.t === "abnormal" ? T(c.n) : "";
       if (actionMode()) {
-        const resolved = hooks.instruction?.(c, { preview, uncertain: !!c.uncertain });
+        const resolved = hooks.instruction?.(c, { preview, uncertain: !!c.uncertain, previewDifficulty });
         // The registry decides when a shared trigger's instruction is safe.
         const instruction = actionText(resolved?.text) || (!c.uncertain && !hooks.instruction && actionText(actions.calls?.[c.k]));
         // No instruction and no short call: a neutral call, never the boss's
@@ -189,21 +241,22 @@
       const instruction = shortSign ? actionText(actions.calls?.[c.k]) : actionText(resolved?.text) || actionText(actions.calls?.[c.k]);
       hooks.say(own(c) || (actionMode() && instruction) || word, "high");
       const sub = [preview ? resolved?.scopeLabel : "", actionMode() ? actionText(actions.order) : ""].filter(Boolean).join(" · ");
-      show({ key: `m:${c.mark}:${entity}`, kind: "call", sequence: true, text: order.words.join(" → "), sub, end: 0, until: at + ORDER_SHOW_MS });
+      return show({ key: `m:${c.mark}:${entity}`, kind: "call", sequence: true, text: order.words.join(" → "), sub, end: 0, until: at + ORDER_SHOW_MS });
     }
 
-    function fire(c, entity, at, preview = false) {
+    function fire(c, entity, at, preview = false, previewDifficulty) {
       if (!fresh(at)) return;
       if (c.mark) {
         const resolved = actionMode() && !own(c) ? hooks.instruction?.(c, { preview, uncertain: !!c.uncertain }) : null;
         return mark(c, entity, at, preview, resolved);
       }
-      const w = words(c, preview);
+      const w = words(c, preview, previewDifficulty);
       lastCall.set(callKey(c, entity), at);
       for (let i = 0; i < w.say.length; i++) if (w.say[i]) hooks.say(w.say[i], i === 0 ? "high" : "low");
       const end = c.lead ? at + c.lead : 0;
-      show({ key: `c:${c.k}:${entity}`, kind: "call", text: w.big, sub: w.sub, end, until: Math.max(end, at + SHOW_MS) });
+      const item = show({ key: `c:${c.k}:${entity}`, kind: "call", text: w.big, sub: w.sub, start: at, end, until: Math.max(end, at + SHOW_MS) });
       if (c.waves) waveFrom.set(`${entity}:${c.id}`, { call: c, at, last: 0 });
+      return item;
     }
 
     function trigger(t, d, at) {
@@ -213,13 +266,29 @@
       if (t !== "abnormal") learn(entity, skill, at);
       const list = byTrigger.get(`${t}:${skill}`);
       if (!list) return;
-      const c = pick(list, entity);
+      // The encounter feed follows the meter's target. Only a snapshot for
+      // this caster can rule out a conflicting Nightmare cue. HP movement
+      // does not establish that a mechanic actually happened.
+      const tracked = encounterBossFor(entity, at);
+      const candidates = list.filter((c) => {
+        if (c.npcCodes && (prefs().guideRegion !== c.region || !c.npcCodes.includes(tracked?.npcCode))) return false;
+        return !tracked || c.b === tracked.boss || !NIGHTMARE_BOSSES.has(c.b);
+      });
+      const c = (tracked && candidates.find((c) => c.b === tracked.boss)) || pick(candidates, entity);
       if (!c || !on(c)) return;
-      const key = `${entity}:${t}:${skill}`;
-      const last = recent.get(key);
-      recent.set(key, at);
-      if (recent.size > 300) for (const [k, v] of recent) if (at - v > 60_000) recent.delete(k);
-      if (last != null && at - last < REPEAT_MS) return;
+      const key = c.npcCodes
+        ? `${tracked.encounterId}:${entity}:${t}:${skill}`
+        : `${entity}:${t}:${skill}`;
+      const cutoff = now() - STALE_MS - REPEAT_MS;
+      const times = (recent.get(key) || []).filter((stamp) => stamp >= cutoff);
+      const duplicate = times.some((stamp) => Math.abs(at - stamp) < REPEAT_MS);
+      recent.set(key, [...times, at]);
+      if (recent.size > 300) {
+        for (const [k, stamps] of recent) {
+          if (stamps.every((stamp) => stamp < cutoff)) recent.delete(k);
+        }
+      }
+      if (duplicate) return;
       // Shared skills and reused entity IDs cannot safely establish which
       // boss-specific action to take. Keep their live advisory neutral; the
       // explicitly selected per-boss preview can still demonstrate its call.
@@ -335,35 +404,60 @@
       previewTimers.add(timer);
     }
 
+    // The first frame and its speech, independent of encounter items and
+    // timers. The page starts this sample only when its preview is authorized.
+    function previewSample(k, difficulty) {
+      const c = k == null
+        ? D.calls.find((x) => x.k === "thamon-violet") || D.calls.find((x) => x.act) || D.calls[0]
+        : D.calls.find((x) => x.k === k);
+      if (!c) return;
+      if (c.mark) {
+        const resolved = actionMode() && !own(c) ? hooks.instruction?.(c, { preview: true, uncertain: !!c.uncertain }) : null;
+        const shortSign = c.k === "talisra-dark-spear" || c.k === "talisra-light-spear";
+        const instruction = (!shortSign && actionText(resolved?.text)) || actionText(actions.calls?.[c.k]);
+        const text = own(c) || T(c.act);
+        const sub = [resolved?.scopeLabel, actionMode() ? actionText(actions.order) : ""].filter(Boolean).join(" \u00b7 ");
+        return { kind: "call", text, sub, speech: [own(c) || (actionMode() && instruction) || text] };
+      }
+      const w = words(c, true, difficulty);
+      return { kind: "call", text: w.big, sub: w.sub, lead: k == null ? 1800 : c.lead, speech: w.say };
+    }
+
     // The test button: a made-up purple phase lasting 5 s.
     function test() {
       const c = D.calls.find((x) => x.k === "thamon-violet") || D.calls.find((x) => x.act) || D.calls[0];
       const at = now();
       const w = words(c, true);
       w.say.forEach((s, i) => s && hooks.say(s, i === 0 ? "high" : "low"));
-      show({ key: "test", kind: "call", text: w.big, sub: w.sub, end: at + 1800, until: at + 1800 });
+      const item = show({ key: "test", kind: "call", text: w.big, sub: w.sub, start: at, end: at + 1800, until: at + 1800 });
       if (c.phase) {
         lastCall.set(callKey(c, -1), at);
         schedulePreview(() => startPhase(c, -1, -1, now(), 5000, true), 1800);
       }
+      return item;
     }
 
     // ▶ on a call in the list: that call as a fight would bring it (its
     // words, the player's own if set, its countdown), and its phase after,
     // shortened to 5 s. Ignores the call being ticked off.
-    function preview(k) {
+    function preview(k, difficulty) {
       const c = D.calls.find((x) => x.k === k);
       if (!c) return;
       const at = now();
-      fire(c, -1, at, true);
+      const item = fire(c, -1, at, true, difficulty);
       if (c.phase) {
         lastCall.set(callKey(c, -1), at);
         schedulePreview(() => startPhase(c, -1, -1, now(), 5000, true), Math.min(c.lead || 1800, 3000));
       }
+      return item;
     }
 
     return {
       preview,
+      encounterBoss,
+      encounterBossFor,
+      clearEncounterBoss,
+      previewSample,
       cast: (d, at) => trigger("cast", d, at),
       use: (d, at) => trigger("use", d, at),
       wave,

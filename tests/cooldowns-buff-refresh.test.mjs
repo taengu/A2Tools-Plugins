@@ -14,7 +14,7 @@ function parser() {
     setTimeout: () => 1, clearTimeout() {}, setInterval() {},
   });
   vm.runInContext(`${source("plugin.js").split("// ---- The page")[0]}
-    globalThis.api = { onBuffAdded, onBuffChanged, live };`, context);
+    globalThis.api = { onBuffAdded, onBuffChanged, live, freshest };`, context);
   return context.api;
 }
 
@@ -88,4 +88,43 @@ test("changes remain ignored until the server clock is known", () => {
   const p = parser();
   p.onBuffChanged(buff(16000), 6000);
   assert.equal(p.live.buffs.size, 0);
+});
+
+// Furor's two stacks, as a capture of 2026-12-29 had them: each stack an
+// instance of its own with one end, a refresh restarting one while the
+// other's interval runs on from its first application.
+const stack = (instance, end, length) => ({ instance, abnormal: 42, flags: 0, length, end: SERVER_OFFSET + end });
+const shown = (p) => [...p.live.buffs.values()].reduce((cur, b) => (p.freshest(cur, b) ? b : cur), undefined);
+
+test("of a buff's stacks ending together, the bar shows the one begun last", () => {
+  const p = parser();
+  const draw = icon();
+  p.onBuffAdded(stack(603, 6000, 5000), 1000);
+  // The second stack: both end at 11.55 s; the first now runs 10.55 s.
+  p.onBuffChanged(stack(603, 11550, 10550), 1550);
+  p.onBuffAdded(stack(608, 11550, 10000), 1550);
+  assert.equal(shown(p).start, 1550);
+  // Refreshed at 8.5 s: the later stack runs on from 1.55 s, the earlier restarts.
+  p.onBuffChanged(stack(608, 18500, 16950), 8500);
+  p.onBuffChanged(stack(603, 18500, 10000), 8500);
+  assert.deepEqual(draw(shown(p), 8500), { ring: "360deg", text: "10" });
+  assert.deepEqual(draw(shown(p), 13500), { ring: "180deg", text: "5.0" });
+});
+
+test("a window opened mid-fight still shows the refreshed stack full", () => {
+  const p = parser();
+  p.live.clock = SERVER_OFFSET;
+  // Only the refresh's records, the running one first, as they come.
+  p.onBuffChanged(stack(608, 18500, 16950), 8500);
+  p.onBuffChanged(stack(603, 18500, 10000), 8500);
+  assert.equal(shown(p).start, 8500);
+  assert.deepEqual(icon()(shown(p), 8500), { ring: "360deg", text: "10" });
+});
+
+test("a stack lasting longer still wins over one begun later", () => {
+  const p = parser();
+  p.live.clock = SERVER_OFFSET;
+  p.onBuffChanged(stack(1, 20000, 10000), 9000);
+  p.onBuffChanged(stack(2, 15000, 5000), 9500);
+  assert.equal(shown(p).end, 20000);
 });

@@ -6,10 +6,11 @@ An accessibility plugin, asked for by Nyx, a visually impaired player. Some boss
 
 - **Calls:** speaks and displays boss mechanics, with cast and buff countdowns. The original “Safe to attack” cue returns when a tracked countdown ends or its effect is removed, provided no overlapping tracked phase remains. Countdown completion is an estimate, not proof of the boss’s actual state. A page resuming more than three seconds late stays quiet.
 - **Call mode:** Instructions is the default. Matching scoped guides replace the spoken call; otherwise the original short call is spoken, or "Watch the boss" when there is none, with the boss line on screen. Boss lines restores the saved Call style. Custom wording takes priority in both modes.
-- **Bosses:** every boss and mechanic can be turned off, grouped by dungeon. Each call has **▶ to play it** as a fight would (its words, countdown and phase), and can have **your own words** (✎), said and shown instead of it, whatever the call style; the built-in English voice has only its own words, so yours are said by the computer's voice. Vakron's jump can beep on each wave.
+- **Bosses:** Turn individual bosses and mechanics on or off. Each mechanic's **Test** button previews its call. Open **Advanced** to enter your own words, which are spoken by the computer's voice and shown in place of the call. Vakron's jump can beep on each wave.
 - **Look:** text size (32 to 80 px), text, "safe" and background colours (yellow on black by default; **High contrast colours** puts them back), background opacity. **Big text on screen** off: spoken only. **Lock in place**: clicks go through to the game.
 - **Voice:** volume (for the beep too), voice (any of your computer's voices, or **Built-in**; Default is the first in the meter's language), speech speed. A computer with no voices (Linux) uses the built-in voice: every line in English, made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (voice `af_heart`; the model and its voices are Apache 2.0) by `tools/boss-telegraph/voice.py`. Calls that come together queue, two at most; a new mechanic cuts off a boss's line still being read.
-- **Test** previews a purple phase with its five-second countdown and completion cue.
+- **Look** includes an in-page appearance preview, Tactical theme and an optional countdown progress bar. **Audio** includes a voice sample.
+- **Test** shows and speaks a sample instruction. On a compatible Windows Meter, confirm to preview the sample at the saved widget position for up to five seconds, including when the game is closed. With older Meter versions, Linux or unavailable widget geometry, Test shows the instruction in settings and plays the audio sample.
 
 ## What it does and doesn't do
 
@@ -52,7 +53,15 @@ All decoders are in `manifest.json`, none with `"self"`: a boss's casts and buff
 
 A boss's lines aren't in its traffic: the client plays them itself from its NpcBehaviorCase table (`Casting <skill>`, `SkillUse <skill>`, `Abnormal <id>`). So the plugin hears the trigger and says the line the game shows for it. An entity is remembered (for half an hour) only once it casts one of a boss's own skills, to tell which boss got a buff any monster can get (Frenzy, Stagger). Events more than 3 s old (queued while the window was shut) are not spoken. Nothing is sent anywhere: no network, settings in the meter's storage.
 
-Map loads and game-process transitions clear encounter observations, phases, sign sequences, pending previews and queued audio. Explicit guide settings are preserved. Disabling Callouts cancels pending audio. Region, activity, stage, HP percentage and assignments are not automatically detected; exact map metadata can supply difficulty.
+Map loads and game-process transitions clear encounter observations, phases, sign sequences, pending previews and queued audio. Explicit guide settings are preserved. Disabling Callouts cancels pending audio. Exact map metadata can supply difficulty. Region, activity and stage remain explicit guide choices.
+
+Meters that support `encounterBoss` supply a permissioned snapshot of their tracked boss. Boss Callouts matches the current Nightmare snapshot (kept until the meter clears it) to the event's runtime entity and resolves catalog Levels 1 to 10 to their shared boss definitions. Casts and skill uses still drive the existing dialogue callouts. HP changes alone produce no announcements. Older meters continue to use the existing dialogue triggers.
+
+## Kaisinel beam callout
+
+User-confirmed in Global Season 2 Level 1. The call uses cast `1607060` and the current encounter snapshot for the same caster with NPC code `2980130`. HP and stagger do not gate the call. Levels 2 through 10 await evidence of equivalent trigger behavior. Cast `1607110` and skills `1607150` and `1607090` remain research candidates. The shorter Kokoro clip is prepared when the matching boss is tracked. Live cast-to-audio latency is unmeasured.
+
+The [encounter boss permission](../../CONTRIBUTING.md#encounter-boss-state) requires a published Meter with the encounter boss SDK. The visible cast is defined in [the scoped cue](nightmare.js), matched to the caster's current spawn in [the callout engine](logic.js), and covered by the [scope integration tests](../../tests/boss-telegraph-scope-integration.test.mjs).
 
 ## Data
 
@@ -77,3 +86,9 @@ It keeps NpcBehaviorCase rows of named bosses whose Casting, SkillUse or Abnorma
 Open an issue at https://github.com/taengu/A2Tools-Plugins/issues with the dungeon, the boss, what the game shows (the line, the colour, the buff) and, if you can, a packet log of that fight (turn on **Packet logging** in the meter's settings before it).
 
 Talisra’s accumulated sign order stays visible when ordinary boss lines arrive. After a 2.5-second pause between signs, action mode also speaks the matching-shield instruction once per sequence. This pause does not confirm the sequence is complete or predict the first pulse. Encounter resets and expired or disabled calls cancel the pending instruction.
+
+## Global dungeon and raid instructions
+
+Dying Dramata's Nest uses exact Global map metadata to distinguish Normal, Hard and Exploration. Normal and Hard have scoped callouts for Nayatman, Nasium and Durvati. The Durvati rock call has separate Normal and Hard previews.
+
+With Global, Sanctuary and Normal selected, the existing Rahu marker and Ketu cone and spirit cues use updated instructions. The original guidance remains available in its existing scopes.

@@ -1,5 +1,44 @@
 [
   {
+    "version": "0.2.12",
+    "en": "New settings: search and filter bosses, a Tactical look with a countdown bar, and Test on every call (shown over the game for 5 s with meter 2.1.31 on Windows). On Global, Dying Dramata's Nest calls follow its difficulty, and Rahu's and Ketu's instructions are updated.",
+    "ko": "설정을 새로 꾸몄습니다: 보스 검색과 필터, 카운트다운 바가 있는 전술 테마, 모든 알림의 테스트 버튼(미터 2.1.31 Windows에서는 게임 위에 5초간 표시). 글로벌에서는 죽은 드라마타의 둥지 알림이 난이도를 따르고, 라후와 케투의 안내가 갱신되었습니다.",
+    "ja": "設定画面を一新：ボスの検索と絞り込み、カウントダウンバー付きの「戦術」テーマ、すべての案内に「テスト」ボタン（メーター2.1.31のWindowsではゲーム上に5秒表示）。グローバルでは死んだドラマタの巣の案内が難易度に合わせて出て、ラフとケトゥの案内を更新しました。",
+    "de": "Neue Einstellungen: Bosse suchen und filtern, ein taktischer Look mit Countdown-Balken und Test an jeder Ansage (mit Meter 2.1.31 unter Windows 5 s über dem Spiel). Auf Global folgen die Ansagen im Nest des Toten Dramatha dem Schwierigkeitsgrad, und Rahu und Ketu haben neue Anweisungen.",
+    "fr": "Réglages repensés : recherche et filtre des boss, style Tactique avec barre de compte à rebours, et Tester sur chaque annonce (5 s par-dessus le jeu avec le meter 2.1.31 sous Windows). Sur Global, le Nid du Dramata Mort suit sa difficulté, et les consignes de Rahu et Ketu sont à jour.",
+    "es": "Ajustes rediseñados: busca y filtra jefes, estilo Táctico con barra de cuenta atrás y Probar en cada aviso (5 s sobre el juego con el medidor 2.1.31 en Windows). En Global, los avisos del Nido del Dramata Muerto siguen su dificultad, y las instrucciones de Rahu y Ketu están al día.",
+    "pt": "Configurações redesenhadas: busque e filtre chefes, visual Tático com barra de contagem regressiva e Testar em cada aviso (5 s sobre o jogo com o medidor 2.1.31 no Windows). No Global, os avisos do Ninho de Dramata Morto seguem a dificuldade, e as instruções de Rahu e Ketu foram atualizadas.",
+    "ru": "Новые настройки: поиск и фильтр боссов, тактическая тема с полосой отсчёта и «Проверить» у каждой подсказки (с метром 2.1.31 на Windows: 5 с поверх игры). На Global подсказки Гнезда мертвой драматы учитывают сложность, а указания для Раху и Кету обновлены.",
+    "zh-Hant": "設定頁全新設計：可搜尋與篩選首領、附倒數進度條的「戰術」主題，每個提示都有「測試」按鈕（Windows 上 2.1.31 版統計器會在遊戲畫面上顯示 5 秒）。國際版中，死亡德拉瑪塔巢穴的提示會依難度出現，拉胡與凱圖的指示也已更新。",
+    "zh-Hans": "设置页全新设计：可搜索和筛选首领、带倒计时进度条的“战术”主题，每个提示都有“测试”按钮（Windows 上 2.1.31 版统计器会在游戏画面上显示 5 秒）。国际服中，死亡德拉玛塔巢穴的提示会按难度出现，拉胡与凯图的指示也已更新。"
+  },
+  {
+    "version": "0.2.11",
+    "en": "The callout box grows to fit a call that wraps onto more lines or has a countdown, instead of cutting it off.",
+    "ko": "알림 상자가 여러 줄로 넘어가거나 카운트다운이 있는 알림에 맞게 커져서 더 이상 잘리지 않습니다.",
+    "ja": "通知ボックスが、複数行に折り返す案内やカウントダウン付きの案内に合わせて大きくなり、切れなくなりました。",
+    "de": "Das Hinweisfeld wächst mit einer Ansage, die umbricht oder einen Countdown hat, statt sie abzuschneiden.",
+    "fr": "La zone d'annonce s'agrandit pour une annonce sur plusieurs lignes ou avec un compte à rebours, au lieu de la couper.",
+    "es": "El recuadro de avisos crece para que quepa un aviso de varias líneas o con cuenta atrás, en vez de cortarlo.",
+    "pt": "A caixa de avisos cresce para caber um aviso com várias linhas ou contagem regressiva, em vez de cortá-lo.",
+    "ru": "Окно подсказки увеличивается под подсказку в несколько строк или с отсчётом, а не обрезает её.",
+    "zh-Hant": "提示框會隨換行或含倒數的提示變大，不再被截斷。",
+    "zh-Hans": "提示框会随换行或含倒数的提示变大，不再被截断。"
+  },
+  {
+    "version": "0.2.10",
+    "en": "Kaisinel's Illusion (Global Nightmare, level 1): \"Jump over the beams!\" as its beams start. With meter 2.1.31, Nightmare calls follow the boss you're fighting, so another Nightmare boss's call no longer plays for a skill they share.",
+    "ko": "카이시넬의 환영(글로벌 악몽 1단계): 광선이 시작되면 \"광선을 뛰어넘으세요!\"라고 알립니다. 미터 2.1.31부터 악몽 알림이 싸우는 보스를 따르므로, 같은 스킬을 쓰는 다른 악몽 보스의 알림이 더 이상 나오지 않습니다.",
+    "ja": "カイジネルの幻影（グローバル悪夢 1段階）：ビームが始まると「ビームをジャンプで飛び越えて！」と知らせます。メーター2.1.31以降、悪夢の案内は戦っているボスに合わせるため、同じスキルを使う別の悪夢ボスの案内は流れなくなりました。",
+    "de": "Kaisinels Illusion (Global-Albtraum, Stufe 1): „Spring über die Strahlen!“, wenn die Strahlen beginnen. Ab Meter 2.1.31 folgen die Albtraum-Ansagen dem Boss, den du bekämpfst: Die Ansage eines anderen Albtraum-Bosses mit derselben Fertigkeit kommt nicht mehr.",
+    "fr": "Illusion de Kaisinel (Cauchemar Global, niveau 1) : « Sautez par-dessus les rayons ! » quand les rayons commencent. Avec le compteur 2.1.31, les annonces de Cauchemar suivent le boss que vous combattez : celle d'un autre boss de Cauchemar ayant la même compétence ne passe plus.",
+    "es": "Ilusión de Kaisinel (Pesadilla Global, nivel 1): «¡Salta por encima de los rayos!» cuando empiezan los rayos. Con el medidor 2.1.31, los avisos de Pesadilla siguen al jefe que combates: ya no suena el de otro jefe de Pesadilla con la misma habilidad.",
+    "pt": "Ilusão de Kaisinel (Pesadelo Global, nível 1): \"Pule por cima dos feixes!\" quando os feixes começam. Com o medidor 2.1.31, os avisos de Pesadelo seguem o chefe que você enfrenta: o de outro chefe de Pesadelo com a mesma habilidade não toca mais.",
+    "ru": "Иллюзия Кайсинеля (глобальный Кошмар, уровень 1): «Перепрыгните через лучи!», когда начинаются лучи. Со счётчиком 2.1.31 подсказки Кошмара следуют за боссом, с которым вы сражаетесь: подсказка другого босса Кошмара с тем же умением больше не звучит.",
+    "zh-Hant": "凱西內爾幻影（全球版惡夢第1階段）：光束開始時提示「跳過光束！」。計量器2.1.31起，惡夢提示會跟隨你正在對戰的首領，不再播放使用相同技能的其他惡夢首領的提示。",
+    "zh-Hans": "凯西内尔幻影（全球版噩梦第1阶段）：光束开始时提示“跳过光束！”。计量器2.1.31起，噩梦提示会跟随你正在对战的首领，不再播放使用相同技能的其他噩梦首领的提示。"
+  },
+  {
     "version": "0.2.9",
     "en": "More Global instructions (Ludra, Kromede, Vakron, Durvati and others) when you pick the activity and stage under Guide context; Pydeon's waves and blue stone in Global Transcendence; Nightmare bosses grouped in Settings, with Sura's recovery called.",
     "ko": "글로벌 안내가 늘었습니다(루드라, 크로메데, 바크론, 두르바티 등). 가이드에서 콘텐츠와 단계를 고르면 안내합니다. 글로벌 초월에서 심해의 파이데온의 파도와 푸른 돌을 알려 주고, 설정에서 악몽 보스를 묶어 보여 주며 수라의 회복을 알립니다.",
@@ -24,44 +63,5 @@
     "ru": "«Безопасно» в конце отсчёта и следующая подсказка звучат вовремя: раньше они могли опаздывать до секунды.",
     "zh-Hant": "倒數結束時的「安全」與後續提示準時播報：先前可能晚一秒。",
     "zh-Hans": "倒数结束时的“安全”与后续提示准时播报：之前可能晚一秒。"
-  },
-  {
-    "version": "0.2.7",
-    "en": "Boss and dungeon names and lines in the game's updated translations from the December 16 patch.",
-    "ko": "12월 16일 패치에서 바뀐 보스·던전 이름과 대사 번역을 반영했습니다.",
-    "ja": "12月16日のパッチで更新されたボス名・ダンジョン名・台詞の翻訳を反映しました。",
-    "de": "Boss- und Dungeonnamen und Sätze in den aktualisierten Übersetzungen des Patches vom 16. Dezember.",
-    "fr": "Noms des boss et des donjons et répliques selon les traductions mises à jour du patch du 16 décembre.",
-    "es": "Nombres de jefes y mazmorras y frases con las traducciones actualizadas del parche del 16 de diciembre.",
-    "pt": "Nomes de chefes e masmorras e falas com as traduções atualizadas do patch de 16 de dezembro.",
-    "ru": "Имена боссов, названия подземелий и реплики в обновлённых переводах патча 16 декабря.",
-    "zh-Hant": "依 12 月 16 日改版更新的翻譯顯示首領、副本名稱與台詞。",
-    "zh-Hans": "按 12 月 16 日更新后的翻译显示首领、副本名称与台词。"
-  },
-  {
-    "version": "0.2.6",
-    "en": "Much lighter in crowds: with meter 2.1.25 or later, only monsters' casts and buffs reach the plugin, plus buffs on you and your party. Abyss and field boss crowds no longer slow the meter down. Calls work as before.",
-    "ko": "군중 속에서 훨씬 가벼워졌습니다: 미터 2.1.25 이상에서는 몬스터의 시전과 버프, 그리고 나와 파티원의 버프만 플러그인에 전달됩니다. 어비스와 필드 보스의 인파가 더 이상 미터를 느리게 하지 않습니다. 알림은 이전과 같습니다.",
-    "ja": "混雑時の負荷を大幅に軽減：メーター2.1.25以降では、モンスターの詠唱とバフ、自分とパーティーのバフだけがプラグインに届きます。アビスやフィールドボスの人混みでメーターが重くなりません。コールは今まで通りです。",
-    "de": "Viel leichter im Gedränge: Ab Meter 2.1.25 erreichen nur Zauber und Buffs von Monstern das Plugin, dazu Buffs auf dir und deiner Gruppe. Menschenmengen im Abyss und bei Feldbossen bremsen das Meter nicht mehr. Ansagen funktionieren wie bisher.",
-    "fr": "Bien plus léger dans la foule : avec le meter 2.1.25 ou plus récent, seuls les sorts et effets des monstres parviennent au plugin, ainsi que ceux sur vous et votre groupe. Les foules de l'Abysse et des boss de terrain ne ralentissent plus le meter. Les alertes restent les mêmes.",
-    "es": "Mucho más ligero entre multitudes: con el medidor 2.1.25 o posterior, solo los lanzamientos y efectos de monstruos llegan al plugin, además de los efectos sobre ti y tu grupo. Las multitudes del Abismo y de los jefes de campo ya no ralentizan el medidor. Los avisos siguen igual.",
-    "pt": "Muito mais leve em multidões: com o medidor 2.1.25 ou mais recente, só as conjurações e efeitos de monstros chegam ao plugin, além dos efeitos em você e no seu grupo. Multidões no Abismo e em chefes de campo não deixam mais o medidor lento. Os avisos continuam iguais.",
-    "ru": "Гораздо легче в толпе: с метром 2.1.25 и новее в плагин приходят только касты и эффекты монстров, а также эффекты на вас и вашу группу. Толпы в Бездне и у полевых боссов больше не тормозят метр. Подсказки работают как раньше.",
-    "zh-Hant": "人多時負擔大幅減輕：使用 2.1.25 以上版本的統計器時，只有怪物的施法與增益效果，以及你和隊伍的增益效果會傳給外掛。深淵與野外首領的人潮不再拖慢統計器。提示功能不變。",
-    "zh-Hans": "人多时负担大幅减轻：使用 2.1.25 及以上版本的统计器时，只有怪物的施法与增益效果，以及你和队伍的增益效果会传给插件。深渊与野外首领的人潮不再拖慢统计器。提示功能不变。"
-  },
-  {
-    "version": "0.2.5",
-    "en": "New Text effect setting (Look): pulse, glitch, shimmer, fire, neon border and more on the callout's headline. Calls read \"Dodge the wave: 9.0 s\", without dashes.",
-    "ko": "새 텍스트 효과 설정(모양): 알림 제목에 맥동, 글리치, 반짝임, 불꽃, 네온 테두리 등을 적용합니다. 알림이 대시 없이 \"웨이브 피하기: 9.0 s\" 형식으로 표시됩니다.",
-    "ja": "新しい「文字エフェクト」設定（見た目）：コールの見出しにパルス、グリッチ、きらめき、炎、ネオン枠などを付けられます。 コールはダッシュなしで「波をよけて: 9.0 s」と表示されます。",
-    "de": "Neue Einstellung Texteffekt (Aussehen): Pulsieren, Glitch, Schimmer, Feuer, Neon-Rahmen und mehr für die Überschrift der Ansage. Ansagen lauten \"Welle ausweichen: 9.0 s\", ohne Gedankenstriche.",
-    "fr": "Nouveau réglage Effet de texte (Apparence) : pulsation, glitch, miroitement, feu, contour néon et plus sur le titre de l'alerte. Les alertes s'affichent « Esquivez la vague : 9.0 s », sans tirets.",
-    "es": "Nuevo ajuste Efecto de texto (Aspecto): pulso, glitch, destello, fuego, borde de neón y más en el titular del aviso. Los avisos se leen \"Esquiva la ola: 9.0 s\", sin guiones.",
-    "pt": "Nova opção Efeito do texto (Aparência): pulsar, glitch, brilho, fogo, borda neon e mais no título do alerta. Os alertas aparecem \"Desvie da onda: 9.0 s\", sem travessões.",
-    "ru": "Новая настройка «Эффект текста» (Вид): пульсация, глитч, блеск, огонь, неоновая рамка и другое для заголовка подсказки. Подсказки выглядят как «Увернитесь от волны: 9.0 s», без тире.",
-    "zh-Hant": "新增「文字特效」設定（外觀）：提示標題可加上脈動、故障閃爍、閃光、火焰、霓虹邊框等效果。提示改為「躲開波動: 9.0 s」，不再使用破折號。",
-    "zh-Hans": "新增“文字特效”设置（外观）：提示标题可加上脉动、故障闪烁、闪光、火焰、霓虹边框等效果。提示改为“躲开波动: 9.0 s”，不再使用破折号。"
   }
 ]
