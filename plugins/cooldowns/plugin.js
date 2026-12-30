@@ -1069,6 +1069,14 @@ function setBarOrder(bar, keys) {
 
 const buffOrder = (a) => mine.buffs[a].seen || mine.buffs[a].added || 0;
 const buffOnSkill = (b, o) => prefs.ownBuffs && b.skill && (o?.show !== false || o.skill);
+// Which of a buff's instances its icon shows: the one lasting longest, and of
+// those ending together the one begun last. Each stack is an instance of its
+// own sharing one end, and a refresh restarts one of them while the other's
+// interval runs on from its first application (Furor's 2B 38 lengths 10.5,
+// 16.6, 20.6 s for a 10 s buff, 2026-12-29): showing that one, a refreshed
+// buff's bar started lower each time, at 30% and falling, its time right.
+const SAME_END_MS = 50;
+const freshest = (cur, b) => !cur || b.end > cur.end + SAME_END_MS || (Math.abs(b.end - cur.end) <= SAME_END_MS && b.start > cur.start);
 function slots() {
   const now = Date.now();
   const skills = [];
@@ -1079,11 +1087,9 @@ function slots() {
     if (b.end <= now) continue;
     const o = mine.buffs[b.a];
     if (o?.show) {
-      const cur = onBuff.get(b.a);
-      if (!cur || cur.end < b.end) onBuff.set(b.a, b);
+      if (freshest(onBuff.get(b.a), b)) onBuff.set(b.a, b);
     } else if (buffOnSkill(b, o)) {
-      const cur = onSkill.get(b.skill);
-      if (!cur || cur.end < b.end) onSkill.set(b.skill, b);
+      if (freshest(onSkill.get(b.skill), b)) onSkill.set(b.skill, b);
     }
   }
   const counts = stackCounts(now);

@@ -50,8 +50,8 @@
       if (!variant) return entry;
       if (!object(variant) || !object(variant.scope) || !object(context)
           || !object(variant.text) || LOCALES.some((locale) => !string(variant.text[locale]))) return null;
-      // A known mismatch rules the override out. Missing facts alone
-      // cannot safely select either the old advice or its replacement.
+      // A known mismatch rules the override out. With incomplete context,
+      // only an explicitly context-gated override permits the shared parent wording.
       let incomplete = false;
       for (const [plural, singular] of Object.entries(DIMENSIONS)) {
         const allowed = variant.scope[plural];
@@ -61,9 +61,9 @@
         if (value == null) incomplete = true;
         else if (!allowed.map(normalized).includes(value)) return entry;
       }
-      if (incomplete) return null;
+      if (incomplete) return variant.requireContext === true && !entry.requireContext ? entry : null;
       return { ...entry, text: variant.text, actionId: variant.actionId,
-        scope: variant.scope, informational: variant.informational === true };
+        scope: variant.scope, requireContext: variant.requireContext ?? entry.requireContext, informational: variant.informational === true };
     }
 
     function resolve(call, context = {}, { preview = false, uncertain = false } = {}) {
