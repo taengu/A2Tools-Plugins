@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.3",
+    "en": "Abyss time left on the PvP tab: the Lower, Middle and Outer Abyss, with the time Rift Stones added, counting down in the zone you're in. And an alert when it runs low (Settings: 5 to 60 minutes; off at first). Needs meter 2.1.7.",
+    "ko": "PvP 탭에 어비스 남은 시간: 하층·중층·표층과 균열석으로 추가된 시간을 표시하며, 지금 있는 층은 실시간으로 줄어듭니다. 시간이 얼마 남지 않으면 알림이 옵니다(설정: 5~60분, 처음에는 꺼짐). 미터 2.1.7이 필요합니다.",
+    "ja": "PvPタブにアビスの残り時間：下層・中層・表層と亀裂石で追加された時間を表示し、いる層はその場でカウントダウンします。残りが少なくなると通知します（設定：5～60分、最初はオフ）。メーター2.1.7が必要です。",
+    "de": "Abyss-Zeit übrig im PvP-Tab: Untere und Mittlere Ebene und Äußeres Reshanta, mit der von Rissteinen hinzugefügten Zeit; die Ebene, in der du bist, zählt herunter. Dazu eine Warnung, wenn sie knapp wird (Einstellungen: 5 bis 60 Minuten; anfangs aus). Benötigt Meter 2.1.7.",
+    "fr": "Temps d'Abysse restant dans l'onglet PvP : Abysse inférieur, intermédiaire et extérieur, avec le temps ajouté par les Pierres de faille ; la zone où vous êtes s'écoule en direct. Et une alerte quand il devient bas (Paramètres : 5 à 60 min ; désactivée au départ). Nécessite le meter 2.1.7.",
+    "es": "Tiempo del Abismo restante en la pestaña PvP: Abismo inferior, intermedio y exterior, con el tiempo añadido por Piedras de grieta; la zona en la que estás cuenta hacia atrás. Y un aviso cuando queda poco (Ajustes: de 5 a 60 minutos; desactivado al principio). Requiere el medidor 2.1.7.",
+    "pt": "Tempo do Abismo restante na aba PvP: Abismo Inferior, Intermediário e Exterior, com o tempo adicionado por Pedras da Fenda; a zona em que você está faz a contagem regressiva. E um aviso quando estiver acabando (Configurações: 5 a 60 minutos; desligado no início). Requer o medidor 2.1.7.",
+    "ru": "Оставшееся время в Бездне на вкладке PvP: Нижняя, Средняя и Внешняя Бездна, со временем от камней разлома; время зоны, в которой вы находитесь, идёт вживую. И предупреждение, когда оно на исходе (Настройки: от 5 до 60 минут; сначала выключено). Нужен метр 2.1.7.",
+    "zh-Hant": "PvP 分頁新增深淵剩餘時間：下層、中層、表層，以及裂縫石增加的時間；你所在的層會即時倒數。時間不多時會提醒（設定：5 到 60 分鐘，預設關閉）。需要計量器 2.1.7。",
+    "zh-Hans": "PvP 页新增深渊剩余时间：下层、中层、表层，以及裂缝石增加的时间；你所在的层会实时倒数。时间不多时会提醒（设置：5 到 60 分钟，默认关闭）。需要计量器 2.1.7。"
+  },
+  {
     "version": "0.8.2",
     "en": "Russian: the Brawler class is now Кулачник, as the game names it.",
     "ko": "러시아어: 권성이 게임과 같이 Кулачник로 표시됩니다.",
@@ -50,18 +63,5 @@
     "ru": "Оповещение о найденном матче арены теперь и для Арены стратегии.",
     "zh-Hant": "戰略競技場也會提示競技場配對成功。",
     "zh-Hans": "战略竞技场也会提示竞技场匹配成功。"
-  },
-  {
-    "version": "0.7.1",
-    "en": "Arena match found uses the sound options: the Volume slider (70 % while it is at 0), and your own sound file in Your own sounds.",
-    "ko": "투기장 매칭 알림이 소리 설정을 따릅니다: 음량 슬라이더(0일 때는 70%)와 '내 소리'의 소리 파일.",
-    "ja": "闘技場のマッチング通知が音の設定に従います：音量スライダー（0のときは70%）と「自分の音」の音声ファイル。",
-    "de": "Arena-Match gefunden nutzt die Toneinstellungen: den Lautstärkeregler (70 %, solange er auf 0 steht) und deine eigene Tondatei unter Eigene Töne.",
-    "fr": "Match d'arène trouvé suit les réglages de son : le curseur Volume (70 % s'il est à 0) et votre propre fichier son dans Vos propres sons.",
-    "es": "Partida de arena encontrada usa las opciones de sonido: el control de Volumen (70 % si está en 0) y tu propio archivo en Tus propios sonidos.",
-    "pt": "Partida de arena encontrada usa as opções de som: o controle de Volume (70% se estiver em 0) e seu próprio arquivo em Seus próprios sons.",
-    "ru": "Уведомление о матче на арене использует настройки звука: ползунок громкости (70 %, если он на 0) и ваш звуковой файл в разделе «Свои звуки».",
-    "zh-Hant": "找到競技場對戰的提示改用聲音設定：音量滑桿（為 0 時用 70%），以及「自己的聲音」中的音效檔。",
-    "zh-Hans": "找到竞技场对战的提示改用声音设置：音量滑块（为 0 时用 70%），以及“自己的声音”中的音效文件。"
   }
 ]
