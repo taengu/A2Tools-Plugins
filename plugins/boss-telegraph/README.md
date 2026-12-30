@@ -95,7 +95,7 @@ With Global, Sanctuary and Normal selected, the existing Rahu marker and Ketu co
 
 ### Deep Sea Pydeon
 
-The optional rotating-walls preparation card applies to Global Submerged Life Temple Transcendence stages 1?3. The encounter must match the following map and boss IDs.
+The optional rotating-walls preparation card applies to Global Submerged Life Temple Transcendence stages 1 through 3. The encounter must match the following map and boss IDs.
 
 | Stage | Map | Boss NPC |
 | --- | --- | --- |
