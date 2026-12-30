@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.2.14",
+    "en": "Eternal Ludra Hard: its Hard calls play once the Hard map and boss are seen; picking Hard by hand alone keeps most Ludra calls on \"Watch the boss\". Rows with more than one wording show each with its own Test button, named with its call (thanks denatril).",
+    "ko": "영겁의 루드라 어려움: 어려움 지도와 보스가 확인되면 어려움 알림이 나옵니다. 어려움을 직접 고르기만 하면 루드라 알림 대부분은 \"보스를 주시하세요\"로 남습니다. 문구가 여럿인 줄은 각 문구와 그 알림 이름이 붙은 테스트 버튼을 따로 보여 줍니다 (denatril님 감사합니다).",
+    "ja": "永劫のルドラ（難しい）：難しいのマップとボスが確認されると、難しい用のコールが流れます。難しいを手動で選ぶだけでは、ルドラのコールの多くは「ボスをよく見て」のままです。文言が複数ある行は、それぞれにコール名付きのテストボタンを表示します（denatrilさんに感謝）。",
+    "de": "Ludra der Ewigkeit (Schwer): Die Ansagen für Schwer kommen, sobald Karte und Boss von Schwer erkannt sind; Schwer nur von Hand gewählt lässt die meisten Ludra-Ansagen bei „Achte auf den Boss“. Zeilen mit mehreren Formulierungen zeigen jede mit eigenem Test-Knopf samt Ansage (danke denatril).",
+    "fr": "Ludra de perpétuité (Difficile) : ses annonces Difficile passent une fois la carte et le boss Difficile reconnus ; choisir Difficile à la main ne suffit pas, la plupart restent sur « Surveillez le boss ». Chaque formulation d'une ligne a son bouton Test, nommé avec son annonce (merci denatril).",
+    "es": "Ludra de la eternidad (Difícil): sus avisos de Difícil suenan cuando se reconocen el mapa y el jefe de Difícil; elegir Difícil a mano no basta y la mayoría siguen en «Vigila al jefe». Cada redacción de una fila tiene su botón Probar, con su aviso en el nombre (gracias, denatril).",
+    "pt": "Ludra da Eternidade (Difícil): os avisos de Difícil tocam quando o mapa e o chefe de Difícil são reconhecidos; escolher Difícil à mão não basta e a maioria fica em \"Observe o chefe\". Cada redação de uma linha tem seu botão Testar, com o aviso no nome (obrigado, denatril).",
+    "ru": "Бессмертный Рудра (Сложный): подсказки сложного режима звучат, когда распознаны его карта и босс; если только выбрать сложный вручную, большинство подсказок Рудры остаются «Следите за боссом». У каждой формулировки строки своя кнопка «Тест» с текстом подсказки (спасибо denatril).",
+    "zh-Hans": "永劫卢德莱（困难）：识别到困难地图与首领后才会播放困难提示；只手动选择困难时，卢德莱的大多数提示仍为「注意首领动作」。有多种措辞的行，每种措辞都有自己的测试按钮，并以其提示命名（感谢 denatril）。",
+    "zh-Hant": "永劫盧德萊（困難）：辨識到困難地圖與首領後才會播放困難提示；只手動選擇困難時，盧德萊的大多數提示仍為「注意首領動作」。有多種措辭的行，每種措辭都有自己的測試按鈕，並以其提示命名（感謝 denatril）。"
+  },
+  {
     "version": "0.2.13",
     "en": "\"Safe to attack\" ends with its phase again, in Test and in play, even with live callouts off; the green widget text and the voice match, and its countdown keeps going when the widget redraws (thanks denatril).",
     "ko": "'공격해도 안전'이 테스트와 실제 전투에서, 실시간 알림을 꺼 두어도 다시 단계와 함께 끝납니다. 위젯의 초록 글자와 음성이 일치하고, 위젯을 다시 그려도 카운트다운이 이어집니다 (denatril님 감사합니다).",
@@ -50,18 +63,5 @@
     "ru": "Иллюзия Кайсинеля (глобальный Кошмар, уровень 1): «Перепрыгните через лучи!», когда начинаются лучи. Со счётчиком 2.1.31 подсказки Кошмара следуют за боссом, с которым вы сражаетесь: подсказка другого босса Кошмара с тем же умением больше не звучит.",
     "zh-Hant": "凱西內爾幻影（全球版惡夢第1階段）：光束開始時提示「跳過光束！」。計量器2.1.31起，惡夢提示會跟隨你正在對戰的首領，不再播放使用相同技能的其他惡夢首領的提示。",
     "zh-Hans": "凯西内尔幻影（全球版噩梦第1阶段）：光束开始时提示“跳过光束！”。计量器2.1.31起，噩梦提示会跟随你正在对战的首领，不再播放使用相同技能的其他噩梦首领的提示。"
-  },
-  {
-    "version": "0.2.9",
-    "en": "More Global instructions (Ludra, Kromede, Vakron, Durvati and others) when you pick the activity and stage under Guide context; Pydeon's waves and blue stone in Global Transcendence; Nightmare bosses grouped in Settings, with Sura's recovery called.",
-    "ko": "글로벌 안내가 늘었습니다(루드라, 크로메데, 바크론, 두르바티 등). 가이드에서 콘텐츠와 단계를 고르면 안내합니다. 글로벌 초월에서 심해의 파이데온의 파도와 푸른 돌을 알려 주고, 설정에서 악몽 보스를 묶어 보여 주며 수라의 회복을 알립니다.",
-    "ja": "グローバル向けの案内が増えました（ルドラ、クロメデ、バクロン、ドゥルバティなど）。ガイドでコンテンツと段階を選ぶと案内します。グローバルの超越で深海のパイデオンの波と青い石を知らせ、設定では悪夢のボスをまとめて表示し、スラの回復を知らせます。",
-    "de": "Mehr Global-Anweisungen (Ludra, Kromede, Vakron, Durvati …), wenn du im Guide Inhalt und Stufe wählst; Wellen und blauer Stein von Pydeon in der globalen Transzendenz; Albtraum-Bosse in den Einstellungen gruppiert, Suras Erholung wird angesagt.",
-    "fr": "Plus d'instructions Global (Ludra, Kromede, Vakron, Durvati…) si vous choisissez l'activité et l'étape dans le guide ; vagues et pierre bleue de Pydeon en Transcendance Global ; boss de Cauchemar regroupés dans les réglages, rétablissement de Sura annoncé.",
-    "es": "Más instrucciones Global (Ludra, Kromede, Vakron, Durvati…) al elegir actividad y etapa en la guía; olas y piedra azul de Pydeon en Trascendencia Global; jefes de Pesadilla agrupados en Ajustes, con aviso de la recuperación de Sura.",
-    "pt": "Mais instruções Global (Ludra, Kromede, Vakron, Durvati…) ao escolher atividade e etapa no guia; ondas e pedra azul de Pydeon na Transcendência Global; chefes de Pesadelo agrupados nas Configurações, com aviso da recuperação de Sura.",
-    "ru": "Больше подсказок для Global (Лудра, Кромеде, Вакрон, Дурвати…), если выбрать занятие и этап в гиде; волны и синий камень Пидеона в глобальном Превосходстве; боссы Кошмара сгруппированы в настройках, восстановление Суры объявляется.",
-    "zh-Hant": "新增更多全球版指示（盧德萊、克羅美德、巴克隆、杜爾巴蒂等），在指南中選擇內容與階段後提供；全球版超越中提示深海派迪恩的波浪與藍色石頭；設定中將惡夢首領分組，並提示蘇拉恢復。",
-    "zh-Hans": "新增更多全球版指示（卢德莱、克罗美德、巴克隆、杜尔巴蒂等），在指南中选择内容与阶段后提供；全球版超越中提示深海派迪恩的波浪与蓝色石头；设置中将噩梦首领分组，并提示苏拉恢复。"
   }
 ]
