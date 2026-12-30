@@ -62,7 +62,7 @@ body.locked.farmEditing .bar {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.bar button:not([hidden]) {
+.bar button {
   flex: none;
   display: grid;
   place-items: center;
@@ -75,6 +75,9 @@ body.locked.farmEditing .bar {
   color: rgba(255, 255, 255, 0.8);
   font: 600 14px/1 system-ui, sans-serif;
   cursor: pointer;
+}
+.bar button[hidden] {
+  display: none;
 }
 .bar button:hover {
   border-color: var(--accent);
