@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daevanion Board Planner</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<header><img class="crest" src="icon.svg" width="26" height="26" alt=""><h1 data-t="0"></h1></header>
+<div class="planner-controls">
+  <div class="character-controls">
+    <label><span data-t="1"></span> <select id="class"></select></label>
+    <label><span data-t="2"></span> <input id="level" type="number" min="1" max="999"></label>
+  </div>
+  <section class="budget"><label id="poolLabel" for="budget"></label> <input id="budget" type="number" min="0"><progress id="progress"></progress><div id="points"></div><div id="kinah"></div><div class="reset-controls"><button id="reset" data-t="4"></button><button id="resetAll" data-t="35"></button><button id="undo" data-t="36"></button></div></section>
+  <nav id="boards"></nav>
+</div>
+<main>
+  <section class="canvas">
+    <div class="zoom"><button id="plus" data-label="52">＋</button><button id="minus" data-label="53">−</button><button id="fit" data-t="3"></button></div>
+    <div id="viewport"><div id="grid"></div></div>
+    <div id="legend"></div>
+  </section>
+  <aside>
+    <section class="node-detail"><h2 id="nodeName"></h2><div id="effects"></div><p id="requirement"></p><button id="apply"></button></section>
+    <section class="builds"><h2 data-t="7"></h2><div class="controls">
+      <input id="name" maxlength="80" data-placeholder="8"><button id="save" data-t="9"></button>
+      <select id="saved" aria-label="Saved builds"></select><button id="load" data-t="10"></button><button id="delete" data-t="11"></button>
+    </div><div class="controls"><input id="code" maxlength="32000" data-placeholder="12"><button id="export" data-t="13"></button><button id="import" data-t="14"></button></div>
+    <p id="status" role="status"></p><p id="warnings" role="status"></p></section>
+    <section class="comparison"><details open><summary data-t="5"></summary><button id="capture" data-t="6"></button><table><thead><tr><th></th><th data-t="39"></th><th data-t="40"></th><th>Δ</th></tr></thead><tbody id="bonuses"></tbody></table></details></section>
+  </aside>
+
+</main>
+<dialog id="resetDialog" aria-labelledby="resetTitle">
+  <div>
+    <h2 id="resetTitle"></h2>
+    <p data-t="38"></p>
+    <p id="resetEstimate"></p>
+    <ul id="resetNodes"></ul>
+    <div class="controls">
+      <button type="button" id="cancelReset" autofocus data-t="37"></button>
+      <button type="button" id="confirmReset"></button>
+    </div>
+  </div>
+</dialog>
+<script src="/_sdk/a2.js"></script>
+<script src="daevanion.js"></script>
+<script src="logic.js"></script><script src="reset.js"></script>
+<script src="locale.js"></script>
+<script src="plugin.js"></script>
+</html>

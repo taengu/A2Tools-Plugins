@@ -1,0 +1,10 @@
+{
+  "id": "daevanion-planner",
+  "name": "Daevanion Board Planner",
+  "version": "0.1.0",
+  "apiVersion": 2,
+  "author": "denatril",
+  "description": "Plan Daevanion boards and compare and save builds offline.",
+  "permissions": ["storage"],
+  "ui": { "panel": { "width": 960, "height": 640 } }
+}
