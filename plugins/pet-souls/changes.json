@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.0",
+    "en": "Drop alerts on the Drops tab: a sound and a card on screen when an item you want drops, is gathered or comes as an event reward. Turn on defaults (Unique and above, Unique gear from an item level, Epic refining stones, skins, pet souls) or make your own by grade, category, item level, name or item.",
+    "ko": "드롭 탭에 드롭 알림 추가: 원하는 아이템이 드롭되거나 채집되거나 이벤트 보상으로 나오면 소리와 화면 카드로 알립니다. 기본 알림(유일 이상, 정한 아이템 레벨 이상의 유일 장비, 전승 이상 제련석, 외형, 펫 영혼)을 켜거나 등급·분류·아이템 레벨·이름·아이템으로 직접 만들 수 있습니다.",
+    "ja": "ドロップタブにドロップ通知を追加：欲しいアイテムがドロップ・採集・イベント報酬で出ると、サウンドと画面のカードで知らせます。既定の通知（唯一以上、指定アイテムレベル以上の唯一装備、伝承以上の精錬石、外見、ペットの魂）をオンにするか、等級・分類・アイテムレベル・名前・アイテムで自分で作れます。",
+    "de": "Beute-Alarme im Tab Beute: Ton und Karte auf dem Bildschirm, wenn ein gewünschter Gegenstand fällt, gesammelt wird oder als Event-Belohnung kommt. Standards (Einzigartig und höher, Einzigartig-Ausrüstung ab Gegenstandsstufe, Veredelungssteine ab Episch, Aussehen, Seelen) oder eigene Alarme.",
+    "fr": "Alertes de butin (onglet Butin) : un son et une carte à l'écran quand un objet voulu tombe, est récolté ou vient en récompense d'événement. Alertes par défaut (Unique et plus, équipement Unique dès un niveau d'objet, pierres d'affinage Épique et plus, apparences, âmes) ou les vôtres.",
+    "es": "Alertas de botín (pestaña Botín): sonido y tarjeta en pantalla cuando cae, recolectas o recibes como recompensa de evento un objeto que quieres. Predeterminadas (Único o superior, equipo Único desde un nivel de objeto, piedras de refinamiento Legendario o superior, apariencias, almas) o las tuyas.",
+    "pt": "Alertas de saque na aba Saque: um som e um cartão na tela quando cai um item que você quer, é coletado ou vem como recompensa de evento. Ligue os padrão (Único ou acima, equipamento Único a partir de um nível de item, pedras de refino Épico ou acima, aparências, almas de mascote) ou crie os seus.",
+    "ru": "Оповещения о добыче на вкладке «Добыча»: звук и карточка на экране, когда выпадает, собирается или приходит наградой события нужный предмет. Включите стандартные (Уник. и выше, уник. снаряжение от уровня предмета, камни очищения от Легенд., облики, души питомцев) или создайте свои.",
+    "zh-Hant": "掉落分頁新增掉落提醒:想要的物品掉落、採集到或從活動獎勵獲得時,以音效和畫面卡片提醒。可開啟預設提醒(獨特以上、指定物品等級以上的獨特裝備、傳承以上的精煉石、外觀、寵物靈魂),或依等級、分類、物品等級、名稱、物品自訂。",
+    "zh-Hans": "掉落分页新增掉落提醒:想要的物品掉落、采集到或从活动奖励获得时,以音效和画面卡片提醒。可开启默认提醒(独特以上、指定物品等级以上的独特装备、传承以上的精炼石、外观、宠物灵魂),或依等级、分类、物品等级、名称、物品自定义。"
+  },
+  {
     "version": "0.8.24",
     "en": "Standalone farming widget (under Filters; thanks denatril): soul gains in a small window of their own, recently farmed pets first, with its own filters, sort and size. It takes the farming pop-up's place; close it from Shugo's Ledger.",
     "ko": "독립 파밍 위젯(필터에서 켜기, denatril 님 감사합니다): 영혼 획득을 별도의 작은 창에 보여 주며, 최근 파밍한 펫이 먼저 나오고 필터·정렬·크기를 따로 정할 수 있습니다. 파밍 팝업 대신 열리며, Shugo's Ledger에서 닫을 수 있습니다.",
@@ -50,18 +63,5 @@
     "ru": "Уникальная добыча учитывает и новое снаряжение, которое Корея и Тайвань получают раньше Global (данные тайваньского клиента от 26 декабря).",
     "zh-Hant": "獨特掉落也會計入韓國與台灣比國際版更早推出的新裝備（台灣用戶端12月26日的資料）。",
     "zh-Hans": "独特掉落也会计入韩国与台湾比国际版更早推出的新装备（台湾客户端12月26日的资料）。"
-  },
-  {
-    "version": "0.8.20",
-    "en": "Unique drops now count fist weapons (such as Fantasy Fist) and the newest dungeon gear. Skins and monsters' drop lists come from the game's 23 December data.",
-    "ko": "유일 획득에 권갑(환상의 권갑 등)과 최신 던전 장비가 집계됩니다. 외형과 몬스터 드롭 목록은 12월 23일 게임 데이터로 갱신됩니다.",
-    "ja": "唯一入手に拳甲（幻想の拳甲など）と最新のダンジョン装備が数えられるようになりました。外見とモンスターのドロップ一覧は12月23日のゲームデータに更新されます。",
-    "de": "Einzigartige Beute zählt jetzt Fäuste (etwa Faust der Fantasie) und die neueste Dungeon-Ausrüstung. Aussehen und die Beutelisten der Monster stammen aus den Spieldaten vom 23. Dezember.",
-    "fr": "Le butin unique compte désormais les gantelets (comme Gantelets de rêverie) et le dernier équipement de donjon. Les apparences et les listes de butin des monstres viennent des données du jeu du 23 décembre.",
-    "es": "El botín único ahora cuenta los guanteletes (como Guanteletes de fantasía) y el equipo de mazmorra más reciente. Los aspectos y las listas de botín de los monstruos vienen de los datos del juego del 23 de diciembre.",
-    "pt": "O saque único agora conta as manoplas (como Manopla da Fantasia) e o equipamento de masmorra mais recente. Visuais e listas de saque dos monstros vêm dos dados do jogo de 23 de dezembro.",
-    "ru": "Уникальная добыча теперь учитывает боевые перчатки (например, «Боевые перчатки видения») и новейшее снаряжение подземелий. Облики и списки добычи монстров взяты из данных игры от 23 декабря.",
-    "zh-Hant": "獨特掉落現在會計入拳甲（如幻象拳甲）與最新的副本裝備。外觀與怪物掉落清單依12月23日的遊戲資料更新。",
-    "zh-Hans": "独特掉落现在会计入拳甲（如幻象拳甲）与最新的副本装备。外观与怪物掉落清单依12月23日的游戏资料更新。"
   }
 ]

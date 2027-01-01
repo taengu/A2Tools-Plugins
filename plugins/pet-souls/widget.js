@@ -3,6 +3,8 @@
 const $ = (s) => document.querySelector(s);
 const bar = $(".bar");
 const farmingWidget = a2.widget.name === "farming";
+// A drop alert's card (drop-alerts.js opens it and sends its rows).
+const dropWidget = a2.widget.name === "drops";
 let farmEditing = false;
 if (farmingWidget) {
   const toggle = $(".size");
@@ -334,6 +336,33 @@ if (farmingWidget) {
     document.addEventListener(type, used, { passive: true });
   }
   setInterval(() => { if (!locked && panel.matches(":hover")) used(); }, 1000);
+} else if (dropWidget) {
+  // The drops that alerted, the latest first: each item's name in its
+  // grade's colour, how many, where it came from and which alert it met.
+  document.body.classList.add("dropWidget");
+  const rows = $(".dropRows");
+  rows.hidden = false;
+  $(".title").textContent = "";
+  a2.on("widget", (card) => {
+    if (!card || typeof card !== "object") return;
+    $(".title").textContent = card.title || "";
+    if (card.labels?.drag) bar.title = card.labels.drag;
+    if (card.labels?.close) {
+      $(".dock").title = card.labels.close;
+      $(".dock").setAttribute("aria-label", card.labels.close);
+    }
+    rows.replaceChildren(...(Array.isArray(card.rows) ? card.rows : []).map((r) => {
+      const li = document.createElement("li");
+      li.className = `g${Math.max(0, Math.min(6, Number(r.grade) || 0))}`;
+      const name = document.createElement("b");
+      name.textContent = `${r.name || ""}${Number(r.count) > 1 ? ` ×${Number(r.count).toLocaleString()}` : ""}`;
+      const sub = document.createElement("span");
+      sub.textContent = [r.source, r.label].filter(Boolean).join(" · ");
+      li.append(name, sub);
+      return li;
+    }));
+    reportArea();
+  });
 } else {
   const where = $(".where");
   let zoomFromWindow = false;
@@ -394,7 +423,9 @@ function reportArea() {
   if (!several && typeof a2.widget.area !== "function") return;
   const parts = !locked ? [$(".pop")] : farmingWidget
     ? [farmEditing ? bar : $(".dock")]
-    : [...document.querySelectorAll(".bar button, .mapButtons button:not([hidden]), .mapCredit")];
+    : dropWidget
+      ? [$(".dock")]
+      : [...document.querySelectorAll(".bar button, .mapButtons button:not([hidden]), .mapCredit")];
   const boxes = parts.map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height).map((r) => ({
     x: Math.max(0, Math.floor(r.left)),
     y: Math.max(0, Math.floor(r.top)),

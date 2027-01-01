@@ -578,3 +578,57 @@ body.locked.farmEditing .bar {
   align-items: center;
   gap: 4px;
 }
+
+/* ---- A drop alert's card (name "drops") ---------------------------------- */
+.dropWidget :is(.mapBox, .size, .farmSizeShortcut, .where, .count) {
+  display: none;
+}
+.dropWidget .title {
+  color: #f5c542;
+}
+.dropRows {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+.dropRows li {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 6px;
+  border-left: 3px solid var(--gc, rgba(255, 255, 255, 0.5));
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.dropRows li + li {
+  margin-top: 3px;
+}
+.dropRows li:first-child {
+  background: color-mix(in srgb, var(--gc, #fff) 12%, transparent);
+}
+.dropRows b {
+  overflow: hidden;
+  color: var(--gc, #fff);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dropRows span {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dropRows .g0 { --gc: rgba(255, 255, 255, 0.92); }
+.dropRows .g1 { --gc: #74d99a; }
+.dropRows .g2 { --gc: #6aa8f0; }
+.dropRows .g3 { --gc: #f5c542; }
+.dropRows .g4 { --gc: #ff9f40; }
+.dropRows .g5 { --gc: #ff6b8b; }
+.dropRows .g6 { --gc: #c8a2ff; }
+.dropWidget .dock {
+  margin-left: auto;
+}

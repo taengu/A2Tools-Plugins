@@ -648,6 +648,9 @@
     a2.storage.set(DROPS_KEY, dropStats).catch(() => {});
   }, 5_000);
 
+  // Each drop, as it is counted, to the drop alerts (drop-alerts.js).
+  const alertDrop = (item, count, kind, source, at) => globalThis.ledgerAlerts?.drop({ item, count, kind, source, at });
+
   function noteLoot(e, meta) {
     const ck = characterKey(meta?.character) || me();
     if (!ck || !e) return;
@@ -658,7 +661,9 @@
       if (!e.byYou || !e.mob) return;
       bump(s.kills, e.mob);
     } else if (e.kind === "drops") {
-      const mine = (e.drops || []).filter((d) => d.owner === "you" && d.mob);
+      const yours = (e.drops || []).filter((d) => d.owner === "you");
+      for (const d of yours) alertDrop(d.item, d.count || 1, "monsters", d.mob ? mobName(d.mob) : "", at);
+      const mine = yours.filter((d) => d.mob);
       if (!mine.length) return;
       for (const d of mine) bump(s.mob, `${d.mob}:${d.item}`, d.count || 1);
     } else if (e.kind === "gather") {
@@ -672,6 +677,8 @@
       if (g.status !== 2) bump(s.got, g.item, count + (bonus > 0 ? Math.max(bonus, count) : 0));
       if (g.bonus > 0) bump(s.bonus, g.item);
       if (g.extraItem) bump(s.extras, `${g.item}:${g.extraItem}`, g.extraCount || 1);
+      if (g.status !== 2 && count > 0) alertDrop(g.item, count + (bonus > 0 ? Math.max(bonus, count) : 0), "gathering", t("gathering"), at);
+      if (g.extraItem) alertDrop(g.extraItem, g.extraCount || 1, "gathering", itemName(g.item), at);
     } else if (e.kind === "cards") {
       const place = e.atPlace || {};
       if (place.contentState === 3 && CONTENTS[place.content]) cardsAt[place.content] = at;
@@ -690,6 +697,7 @@
       }
       dropStats.lastRun[key] = at;
       for (const i of gained) {
+        alertDrop(i.item, i.gained, CONTENTS[key], t(CONTENTS[key]), at);
         bump(s.reward, `${key}:${i.item}`, i.gained);
         if (!runItems[key]?.has(i.item)) {
           (runItems[key] ||= new Set()).add(i.item);

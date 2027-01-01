@@ -25,6 +25,17 @@ The game counts the Kinah each character gains in a day, up to 1,000,000, and re
 
 Search by item or monster, pick a source, sort by the most seen, the luckiest (your rate against the listed chance) or the name, and choose the period (today, the last 7 or 30 days, or all kept). **Unique and above only** and **This character only** narrow the list. Counts are kept per character and day, for 90 days.
 
+### Drop alerts
+
+**Drop alerts**, at the top of the tab, play a sound and show a card on screen when an item you want drops for you (in a party, your own drops), as you gather it, or with a Shugo Festival or Dimensional Invasion reward. Items you buy, craft or receive don't alert, and neither do drops from before the window opened.
+
+- **Default alerts**, each on or off: Unique and above (on to start), Heroic and above, Unique gear from an item level (86 to start, yours to change), Epic refining stones and above (Artisan's and Artisan's Ultimate, the Bound ones too), skins (Poko's Skin Bundle and the skin vouchers that drop) and pet souls.
+- **Your alerts**: any of grades, a category and type (the game's inventory groups: Weapons › Greatsword, Crafting Materials, Supplies › Reward Chest, ...), an item level, words in the name (in your language or English) and chosen items. An item must meet everything an alert names; each alert says how many items it covers, with a few named. Blue refining stones, for one: grade Epic, words "Refining Stone".
+- Each alert can have its own sound; the first alert an item meets, defaults first, picks it. The sound, its volume and the card are set at the top, and **Test** plays it with a sample card. The card is a widget: place it with the meter's Edit Layout. **Alert for** chooses monster drops, gathering and event rewards.
+- **Recent alerts** lists the last ones.
+
+The grades, categories and names are the game's own words, in `item-kinds.js`: every item that drops from monsters, dungeons and raids, is gathered, or comes from a timed event or a Hidden Cube. Build it with `python tools/game-souls/itemkinds.py --tables <Output>/AION2/Content/Data/Table --tw-tables <OutputTW>/AION2/Content/Data/Table`, after `collection.py`: the names `collection.js` has are left out of it (the plugin must stay under the catalog's 8 MB), and the tests check each item is named in one or the other.
+
 ## Gathering
 
 **Gathering** shows what you gathered in the last 15 or 30 minutes, the last 1, 2, 4 or 8 hours, your latest session (back to a 15-minute break), today, yesterday or a longer period: every item with how many you got and about how many per hour of gathering (breaks of 15 minutes or more left out), the Plentiful Harvest copies and extras included. Each node shows its gathers and the materials they gave, and the chance of each quality as a gather starts (how often it starts Fine or Pure). Below it, how often each node's gathers came out upgraded, by Herb Appraiser and at the start, and how often they failed; and every gather, 20 to a page, with a search by item.
@@ -116,13 +127,13 @@ Every name in a pet's sources (monsters, zones, maps, Kibelisks, chests) shows i
 
 - `decoder:pet-list`, `decoder:soul-gained`, `decoder:level-up`: read your own pets' levels and soul gains.
 - `events:character`: keep a separate list per server.
-- `events:loot`, `events:inventory`: your items and currencies as they change (drop rates, gathering, the spending log), and your bag at login (each currency's count before it first changes).
+- `events:loot`, `events:inventory`: your items and currencies as they change (drop rates, drop alerts, gathering, the spending log), and your bag at login (each currency's count before it first changes).
 - `window`: show the window when you pick up a soul for a pet you are farming, fitted to that list, and hide it again (only with **Pop up while farming** on).
 - `decoder:npc-spawn`, `decoder:npc-gone`: the monsters coming into and leaving your range, for the map.
 - `decoder:map-load`, `decoder:teleport`: the map you're on and where it or a teleport puts you.
 - `decoder:own-position`, `decoder:mantra-tick`: your own position, from your effects landing on you and your mantras (filtered to you by the meter).
-- `widgets`: the popped-out map and the standalone farming widget.
-- `storage`: save the counts (with the last 200 changes per server, to trace a count that drifts from the game's), your pet names, the sort order, pins, region choice, filters, layout and the pets you are farming on this computer.
+- `widgets`: the popped-out map, the standalone farming widget and the drop alerts' card.
+- `storage`: save the counts (with the last 200 changes per server, to trace a count that drifts from the game's), your pet names, the sort order, pins, region choice, filters, layout, the pets you are farming, and your drop alerts with the last ones, on this computer.
 
 ## Try it (developer mode)
 
