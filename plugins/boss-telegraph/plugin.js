@@ -426,6 +426,12 @@ const engine = BossLogic.create(DATA, {
   lang: () => lang,
   actions: window.BOSS_ACTIONS,
   instruction: (call, options) => {
+    // Grandios also uses Absorb. Only give the summon advice for a
+    // matching Nightmare Gartua caster. Previews have no live entity.
+    if (!options.preview && call.k === "use:1600490:oathbreaker-gartua") {
+      const boss = engine.encounterBossFor(options.entity, options.at);
+      if (boss?.boss !== call.b || boss.currentHp === 0) return null;
+    }
     const context = guideContext();
     if (options.preview && options.previewDifficulty) {
       context.category = "conquest";

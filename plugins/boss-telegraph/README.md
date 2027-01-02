@@ -19,6 +19,12 @@ It only puts into words what a sighted player sees or hears in game: the boss's 
 
 It knows only the bosses in its list (`bosses.js`). A boss or a mechanic that isn't there is silent.
 
+## Conditional instructions
+
+Some shouts warn of more than one possible pattern. The plugin speaks the condition and the action together. For example, only move a fire ring away from allies if the ring is on you. Boss Callouts hears the boss event but cannot see your marker, the floor or your role. You can preview or mute individual reminders under **Bosses**.
+
+Gartua’s Absorb shares a skill ID with another enemy. Its summon instruction needs the meter to identify the caster as Nightmare Gartua. Without that match the ordinary fallback remains in effect.
+
 ## Guide context
 
 Global is the default region; select Korea (KR) for the Korean game. Display language never changes region. Explicit activity, difficulty and stage choices are saved until changed, including across map and game-process resets. Auto difficulty uses only exact observed map metadata and does not infer activity or stage.

@@ -21391,6 +21391,1246 @@
         "region": "Global",
         "liveVerified": false
       }
+    },
+    {
+      "k": "cast:1808880:basilus-the-false",
+      "bossKey": "basilus-the-false",
+      "t": "cast",
+      "id": 1808880,
+      "source": {
+        "field": "line",
+        "en": "O Corruption! Devour this judgment!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-12e812fe97b54c51",
+      "text": {
+        "en": "Corruption! Dodge if your aura differs.",
+        "ko": "침식! 내 기운이 다르면 피하세요.",
+        "ja": "侵食！自分のオーラが違ったら避けて。",
+        "de": "Verderbnis! Weich aus, wenn deine Aura anders ist.",
+        "fr": "Corruption ! Esquivez si votre aura est différente.",
+        "es": "¡Corrupción! Si tu aura es distinta, esquiva.",
+        "pt": "Corrupção! Se sua aura for diferente, desvie.",
+        "ru": "Скверна! Если у вас другая аура, уклонитесь.",
+        "zh-Hant": "腐化！光環不同就閃開。",
+        "zh-Hans": "腐化！光环不同就躲开。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/citadel-of-the-fallen-daeva/guide",
+          "support": "Corrupted Sword Aura. The paired tutorial warns that a different aura is lethal. No fixed player color is assumed."
+        },
+        {
+          "url": "https://aion2.gg/database/skills/corrupted-sword-aura-1808880"
+        },
+        {
+          "url": "https://aion2.gg/database/abnormals/suppressed-sword-aura-18088809"
+        }
+      ],
+      "review": {
+        "decision": "scoped"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1808885:basilus-the-false",
+      "bossKey": "basilus-the-false",
+      "t": "cast",
+      "id": 1808885,
+      "source": {
+        "field": "line",
+        "en": "O Judgment! Smite this corruption!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-cb524fd151d1aab8",
+      "text": {
+        "en": "Judgment! Dodge if your aura differs.",
+        "ko": "시련! 내 기운이 다르면 피하세요.",
+        "ja": "試練！自分のオーラが違ったら避けて。",
+        "de": "Urteil! Weich aus, wenn deine Aura anders ist.",
+        "fr": "Jugement ! Esquivez si votre aura est différente.",
+        "es": "¡Juicio! Si tu aura es distinta, esquiva.",
+        "pt": "Julgamento! Se sua aura for diferente, desvie.",
+        "ru": "Суд! Если у вас другая аура, уклонитесь.",
+        "zh-Hant": "審判！光環不同就閃開。",
+        "zh-Hans": "审判！光环不同就躲开。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/citadel-of-the-fallen-daeva/guide",
+          "support": "Judgment Sword Aura is the opposite sword cast. Compare against this cast rather than always dodging the same color."
+        },
+        {
+          "url": "https://aion2.gg/database/skills/judgment-sword-aura-1808885"
+        },
+        {
+          "url": "https://aion2.gg/database/abnormals/suppressed-sword-aura-18088809"
+        }
+      ],
+      "review": {
+        "decision": "scoped"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1806350:willful-turgen",
+      "bossKey": "willful-turgen",
+      "t": "cast",
+      "id": 1806350,
+      "source": {
+        "field": "line",
+        "en": "Sword of Will! Strike down!"
+      },
+      "verification": "guide-conditional",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-d274fe01fb826afc",
+      "text": {
+        "en": "Sword mark? Drop it at the edge, then move clear.",
+        "ko": "검 표식이 뜨면 외곽에 검을 놓고 빠지세요.",
+        "ja": "剣のマークがついたら、外周に剣を置いて離れて。",
+        "de": "Schwertmarkierung? Leg das Schwert am Rand ab, dann geh weg.",
+        "fr": "Marque de l’épée ? Posez l’épée au bord, puis écartez-vous.",
+        "es": "¿Marca de espada? Coloca la espada en el borde y aléjate.",
+        "pt": "Marca da espada? Coloque a espada na borda e se afaste.",
+        "ru": "Метка меча? Поставьте меч у края и отойдите.",
+        "zh-Hant": "中了劍的標記就到場邊放劍，放完快離開！",
+        "zh-Hans": "中了剑的标记就去场边放剑，放完快离开！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/citadel-of-the-fallen-daeva/guide",
+          "support": "Sword of Will shout. The placement reminder applies to the sword marker, separate from the line attack on 1806360."
+        },
+        {
+          "url": "https://aion2codex.com/dungeons/citadel-fallen-daeva"
+        }
+      ],
+      "review": {
+        "decision": "conditional",
+        "condition": "Sword marker on the player"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1808662:gargaum",
+      "bossKey": "gargaum",
+      "t": "cast",
+      "id": 1808662,
+      "source": {
+        "field": "line",
+        "en": "Sate my hunger, or I'll feast on you!"
+      },
+      "verification": "guide-conditional",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-ccf0fe8ce6d2fe49",
+      "text": {
+        "en": "Heavy hit! If targeted, use a defensive.",
+        "ko": "강타! 대상자는 생존기를 쓰세요.",
+        "ja": "強攻撃！狙われたら防御スキルを使って。",
+        "de": "Harter Treffer! Bist du das Ziel, nutz eine Schutzfertigkeit.",
+        "fr": "Coup puissant ! Si vous êtes la cible, utilisez une compétence défensive.",
+        "es": "¡Golpe fuerte! Si eres el objetivo, usa una habilidad defensiva.",
+        "pt": "Golpe forte! Se for o alvo, use uma habilidade defensiva.",
+        "ru": "Мощный удар! Если вы цель, используйте защитное умение.",
+        "zh-Hant": "重擊！被點名就開減傷。",
+        "zh-Hans": "重击！被点名就开减伤。"
+      },
+      "scope": {
+        "regions": [
+          "KR",
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          4
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://aion2.gg/database/skills/azure-energy-1808662",
+          "support": "Azure Energy triggers the heavy 1808672 hit. Defend if targeted. Do not assume the orb interception pattern from 1808509."
+        },
+        {
+          "url": "https://aion2.gg/database/skills/attack-1808672"
+        },
+        {
+          "url": "https://aion2data.com/dungeons/abyssal-horn-den/guide"
+        },
+        {
+          "url": "https://www.inven.co.kr/board/aion2/6444/2036"
+        }
+      ],
+      "review": {
+        "decision": "conditional",
+        "condition": "Player targeted by the heavy hit"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1603600:kaisinel-s-illusion",
+      "bossKey": "kaisinel-s-illusion",
+      "t": "cast",
+      "id": 1603600,
+      "source": {
+        "field": "line",
+        "en": "Seeker of the Core, prove your worth!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-5ee0785be0d02c13",
+      "text": {
+        "en": "Move out of the crystal circles.",
+        "ko": "수정의 원형 장판에서 벗어나세요.",
+        "ja": "水晶の円から出て。",
+        "de": "Raus aus den Kristallkreisen!",
+        "fr": "Sortez des cercles des cristaux.",
+        "es": "Sal de los círculos de los cristales.",
+        "pt": "Saia dos círculos dos cristais.",
+        "ru": "Выйдите из кругов вокруг кристаллов.",
+        "zh-Hant": "快離開水晶圈！",
+        "zh-Hans": "快出水晶圈！"
+      },
+      "scope": {
+        "regions": [
+          "KR",
+          "Global"
+        ],
+        "categories": [
+          "nightmare"
+        ],
+        "difficulties": [],
+        "stages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://aion2.gg/database/skills/attack-1603600",
+          "support": "Summons three Odylium Ore objects (2920225). Avoid the crystal detonations. The beam jump uses 1607060."
+        },
+        {
+          "url": "https://aion2.gg/database/npcs/odylium-ore-2920225"
+        },
+        {
+          "url": "https://aion2t.com/ko/guides/nightmare-kaisinel"
+        }
+      ],
+      "review": {
+        "decision": "scoped"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "use:1600490:oathbreaker-gartua",
+      "bossKey": "oathbreaker-gartua",
+      "t": "use",
+      "id": 1600490,
+      "source": {
+        "field": "line",
+        "en": "It's absorbing my power!"
+      },
+      "verification": "guide-conditional",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-230ce39e84e4314e",
+      "text": {
+        "en": "Dodge any blasts from the summons.",
+        "ko": "소환수의 폭발을 피하세요.",
+        "ja": "召喚物の爆発はすべて避けて。",
+        "de": "Weich allen Explosionen der beschworenen Wesen aus.",
+        "fr": "Esquivez les explosions des invocations.",
+        "es": "Esquiva las explosiones de las invocaciones.",
+        "pt": "Desvie das explosões das criaturas invocadas.",
+        "ru": "Уклоняйтесь от взрывов призванных существ.",
+        "zh-Hant": "閃開召喚物的爆炸攻擊！",
+        "zh-Hans": "躲开召唤物的爆炸攻击！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "nightmare"
+        ],
+        "difficulties": [],
+        "stages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://aion2.gg/database/skills/absorb-1600490",
+          "support": "Absorb summons 2920374 and 2920375, which have damaging follow-ups. This is a use event, with no assumed warning time or interrupt."
+        },
+        {
+          "url": "https://aion2pedia.com/db/npc/2920374/"
+        },
+        {
+          "url": "https://aion2pedia.com/db/npc/2920375/"
+        },
+        {
+          "url": "https://aion2.gg/database/skills/absorb-1600491"
+        },
+        {
+          "url": "https://aion2.gg/database/skills/absorb-1600492"
+        }
+      ],
+      "review": {
+        "decision": "conditional",
+        "condition": "Blast from a summon"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1806180:awakened-alturadon",
+      "bossKey": "awakened-alturadon",
+      "t": "cast",
+      "id": 1806180,
+      "source": {
+        "field": "line",
+        "en": "The Azure Breath is overflowing. Shatter under the impact!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-c67e515390ed501c",
+      "text": {
+        "en": "Full power! Next pull, catch small orbs early.",
+        "ko": "힘이 가득 찼어요! 다음 시도엔 작은 구슬을 일찍 챙기세요.",
+        "ja": "ボスの力が最大！次の挑戦では小さな玉を早めに取って。",
+        "de": "Volle Kraft! Fang beim nächsten Versuch die kleinen Kugeln früh ab.",
+        "fr": "Pleine puissance ! Au prochain essai, attrapez les petits orbes dès le début.",
+        "es": "¡Poder máximo! En el próximo intento, recoge los orbes pequeños desde el principio.",
+        "pt": "Poder máximo! Na próxima tentativa, pegue os orbes pequenos logo no início.",
+        "ru": "Полная сила! В следующей попытке ловите малые сферы сразу.",
+        "zh-Hant": "力量全滿！下次開打，提早接小球。",
+        "zh-Hans": "力量已满！下次开打，提前接小球。"
+      },
+      "scope": {
+        "regions": [
+          "KR",
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/azure-breath-island/guide",
+          "support": "Azure Lightning Wave at full power. Small orbs prevent the overload before this cast. No last-second rescue is promised."
+        },
+        {
+          "url": "https://www.inven.co.kr/board/aion2/6444/1710"
+        },
+        {
+          "url": "https://aion2codex.com/dungeons/azure-breath-island"
+        }
+      ],
+      "review": {
+        "decision": "scoped"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "abnormal:18060805:awakened-alturadon",
+      "bossKey": "awakened-alturadon",
+      "t": "abnormal",
+      "id": 18060805,
+      "source": {
+        "field": "line",
+        "en": "Breath, condense into lightning."
+      },
+      "verification": "guide-conditional",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-c1ee45859d9484b4",
+      "text": {
+        "en": "Small orbs? Split them among the team before the boss absorbs them.",
+        "ko": "작은 구슬이 보이면 보스가 흡수하기 전에 나눠서 드세요.",
+        "ja": "小さな玉が出たら、ボスに吸われる前に分担して取って。",
+        "de": "Kleine Kugeln? Teilt sie unter euch auf, bevor der Boss sie absorbiert.",
+        "fr": "Petits orbes ? Répartissez-les entre vous avant que le boss les absorbe.",
+        "es": "¿Orbes pequeños? Repartíoslos antes de que el jefe los absorba.",
+        "pt": "Orbes pequenos? Dividam entre vocês antes que o chefe os absorva.",
+        "ru": "Малые сферы? Разберите их всей группой, пока босс их не поглотил.",
+        "zh-Hant": "看到小球就分工接球，別讓首領吸收！",
+        "zh-Hans": "看到小球就分工接球，别让首领吸收！"
+      },
+      "scope": {
+        "regions": [
+          "KR",
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/azure-breath-island/guide",
+          "support": "Lightning buildup is a reminder only. The small orbs are collectible, unlike the large exploding ones. The buff does not prove orbs are present."
+        },
+        {
+          "url": "https://www.inven.co.kr/board/aion2/6444/1710"
+        },
+        {
+          "url": "https://aion2-meta.com/dungeons/azure-breath-island/"
+        },
+        {
+          "url": "https://lounge.plaync.com/feed/66480?country=KR&locale=ko-KR"
+        }
+      ],
+      "review": {
+        "decision": "conditional",
+        "condition": "Small collectible orbs present"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "use:1804160:solemn-valkan",
+      "bossKey": "solemn-valkan",
+      "t": "use",
+      "id": 1804160,
+      "source": {
+        "field": "line",
+        "en": "Witness the might of Bakarma!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-68a9f2b5fa882e64",
+      "text": {
+        "en": "Move away from the summoned weapon.",
+        "ko": "소환된 무기에서 멀리 떨어지세요.",
+        "ja": "召喚された武器から離れて。",
+        "de": "Weg von der beschworenen Waffe!",
+        "fr": "Éloignez-vous de l’arme invoquée.",
+        "es": "Aléjate del arma invocada.",
+        "pt": "Afaste-se da arma invocada.",
+        "ru": "Отойдите от призванного оружия.",
+        "zh-Hant": "遠離召喚出來的武器！",
+        "zh-Hans": "远离召唤出来的武器！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/cradle-of-nihility/guide",
+          "support": "The helper for skill 1804160 identifies a summoned weapon. Stay clear of it without inferring a fixed safe direction."
+        },
+        {
+          "url": "https://mobalytics.gg/gamebase/guides/aion-2-cradle-of-nihility"
+        }
+      ],
+      "review": {
+        "decision": "scoped"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1804420:black-blood-blatt",
+      "bossKey": "black-blood-blatt",
+      "t": "cast",
+      "id": 1804420,
+      "source": {
+        "field": "line",
+        "en": "Only mine own blood can withstand this venom!"
+      },
+      "verification": "guide-conditional",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-6bebffda227ae828",
+      "text": {
+        "en": "Slimes? Keep yours low. Kill it late in Toxic Wave. Stay in the shield.",
+        "ko": "슬라임 체력을 낮게 유지하고 독성 파동 시전이 끝나기 직전에 잡으세요. 보호막 안에 계세요.",
+        "ja": "スライムが出たら削っておいて。毒の波の詠唱が終わる直前に倒して、盾の中にいて。",
+        "de": "Schleime? Halte deinen schwach. Töte ihn kurz vor Ende der Giftwelle und bleib im Schild.",
+        "fr": "Des slimes ? Gardez le vôtre bas en vie. Achevez-le en fin d’incantation de la vague toxique. Restez sous le bouclier.",
+        "es": "¿Limos? Deja al tuyo con poca vida. Mátalo justo antes de que se lance la Ola tóxica. Quédate en el escudo.",
+        "pt": "Gosmas? Deixe a sua com pouca vida. Mate-a no fim da conjuração da Onda Tóxica e fique no escudo.",
+        "ru": "Слизни? Оставьте своему мало здоровья. Добейте перед самым ударом ядовитой волны и стойте под щитом.",
+        "zh-Hant": "有史萊姆就先把自己的打殘。毒浪快詠唱完再擊殺，留在護盾裡！",
+        "zh-Hans": "有史莱姆就先把自己的打残。毒浪快读条完再击杀，留在护盾里！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "sanctuary"
+        ],
+        "difficulties": [
+          "normal"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/corroded-decontamination-facility/guide",
+          "support": "The venom warning precedes Toxic Wave. Hold the killing hit for the shield window, not the 1804420 shout."
+        },
+        {
+          "url": "https://mobalytics.gg/gamebase/guides/aion-2-corroded-decontamination-facility"
+        },
+        {
+          "url": "https://lounge.plaync.com/feed/66495?country=TW&locale=zh-TW"
+        },
+        {
+          "url": "https://lounge.plaync.com/feed/61855"
+        }
+      ],
+      "review": {
+        "decision": "conditional",
+        "condition": "Assigned slime present, then Toxic Wave"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "use:1805810:devouring-klawfly",
+      "bossKey": "devouring-klawfly",
+      "t": "use",
+      "id": 1805810,
+      "source": {
+        "field": "line",
+        "en": "Nish! Nish'qua!"
+      },
+      "verification": "guide-conditional",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-8f624d22b0f5058f",
+      "text": {
+        "en": "Numbered? Bait jumps onto rocks. Save one for cover.",
+        "ko": "번호가 뜨면 바위 위로 보스의 점프를 유도하세요. 엄폐용 바위 하나는 남기세요.",
+        "ja": "番号がついたら、ジャンプを岩に誘導して。隠れる岩を一つ残して。",
+        "de": "Nummer bekommen? Lenk die Sprünge auf die Felsen. Lass einen als Deckung stehen.",
+        "fr": "Un numéro ? Faites sauter le boss sur les rochers. Gardez-en un pour vous abriter.",
+        "es": "¿Tienes número? Haz que el jefe salte sobre las rocas. Deja una para cubrirte.",
+        "pt": "Recebeu um número? Faça o chefe pular nas rochas. Deixe uma para se proteger.",
+        "ru": "Над вами номер? Направляйте прыжки босса на камни. Оставьте один для укрытия.",
+        "zh-Hant": "有編號的引首領跳到岩石上，留一塊當掩護！",
+        "zh-Hans": "有编号的引首领跳到岩石上，留一块当掩体！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "sanctuary"
+        ],
+        "difficulties": [
+          "normal"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/corroded-decontamination-facility/guide",
+          "support": "Instant shout. The number indicator determines who baits jumps. The shout alone does not identify a jump."
+        },
+        {
+          "url": "https://lounge.plaync.com/feed/66495?country=TW&locale=zh-TW"
+        },
+        {
+          "url": "https://aion2now.com/en/articles/corroded-decontamination-facility-guide/"
+        }
+      ],
+      "review": {
+        "decision": "conditional",
+        "condition": "Number marker for the jump sequence"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1805840:devouring-klawfly",
+      "bossKey": "devouring-klawfly",
+      "t": "cast",
+      "id": 1805840,
+      "source": {
+        "field": "line",
+        "en": "Veno'shi! Jirt'ra!"
+      },
+      "verification": "guide-conditional",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-71e51c812174f6f6",
+      "text": {
+        "en": "If adds spawn, group and kill them. Avoid their webs.",
+        "ko": "쫄이 나오면 모아서 잡고 거미줄은 피하세요.",
+        "ja": "雑魚が出たら集めて倒して。クモの巣は避けて。",
+        "de": "Tauchen Gegner auf, zieht sie zusammen und tötet sie. Meidet ihre Netze.",
+        "fr": "Si des monstres apparaissent, regroupez-les et tuez-les. Évitez leurs toiles.",
+        "es": "Si aparecen enemigos, agrúpalos y mátalos. Evita sus telarañas.",
+        "pt": "Se surgirem inimigos, junte-os e mate-os. Evite as teias.",
+        "ru": "Если появятся мобы, соберите их в кучу и убейте. Избегайте паутины.",
+        "zh-Hant": "小怪出現就集中擊殺，閃開牠們的網！",
+        "zh-Hans": "小怪出现就聚到一起击杀，躲开它们的网！"
+      },
+      "scope": {
+        "regions": [
+          "KR",
+          "Global"
+        ],
+        "categories": [
+          "sanctuary"
+        ],
+        "difficulties": [
+          "normal"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/corroded-decontamination-facility/guide",
+          "support": "Wriggling Poison Fluid. Guides agree on grouping the adds to contain webs, but differ on location. Only act if adds appear."
+        },
+        {
+          "url": "https://www.inven.co.kr/webzine/news/?iskin=aion2&news=314522&site=aion2"
+        },
+        {
+          "url": "https://aion2.fyi/guides/corroded-decontamination-facility"
+        }
+      ],
+      "review": {
+        "decision": "conditional",
+        "condition": "Web-producing adds appear"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1803825:terminator-bargott",
+      "bossKey": "terminator-bargott",
+      "t": "cast",
+      "id": 1803825,
+      "source": {
+        "field": "line",
+        "en": "Boom, boom!"
+      },
+      "verification": "guide-conditional",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-56a99fdc61361882",
+      "text": {
+        "en": "Numbered? Bait rolls through bombs in order.",
+        "ko": "번호가 뜨면 순서대로 보스가 폭탄 위로 구르게 유도하세요.",
+        "ja": "番号がついたら、番号順にボスの転がりを爆弾に誘導して。",
+        "de": "Nummer bekommen? Lenk die Rollen der Reihe nach durch die Bomben.",
+        "fr": "Un numéro ? Faites rouler le boss sur les bombes dans l’ordre.",
+        "es": "¿Tienes número? Haz que el jefe ruede sobre las bombas en orden.",
+        "pt": "Recebeu um número? Faça o chefe rolar sobre as bombas na ordem.",
+        "ru": "Над вами номер? По очереди направляйте перекаты босса через бомбы.",
+        "zh-Hant": "有編號的依序引導首領滾過炸彈！",
+        "zh-Hans": "有编号的按顺序引首领滚过炸弹！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "sanctuary"
+        ],
+        "difficulties": [
+          "normal"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/corroded-decontamination-facility/guide",
+          "support": "Explosion shout. Only the numbered pattern calls for baiting the rolls. The separate Time Bomb skill is 1242860."
+        },
+        {
+          "url": "https://mobalytics.gg/gamebase/guides/aion-2-corroded-decontamination-facility"
+        },
+        {
+          "url": "https://aion2.gg/database/skills/bargott-make-boom-boom-1242860"
+        }
+      ],
+      "review": {
+        "decision": "conditional",
+        "condition": "Number marker during bomb rolls"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1803860:terminator-bargott",
+      "bossKey": "terminator-bargott",
+      "t": "cast",
+      "id": 1803860,
+      "source": {
+        "field": "line",
+        "en": "Argh! Angry!!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-64936f8343ec025b",
+      "text": {
+        "en": "Frenzy! Get your defenses ready.",
+        "ko": "광폭화! 생존기 준비하세요.",
+        "ja": "狂暴化！防御スキルを準備して。",
+        "de": "Raserei! Mach deine Abwehr bereit.",
+        "fr": "Frénésie ! Préparez vos défenses.",
+        "es": "¡Frenesí! Prepara tus defensas.",
+        "pt": "Frenesi! Prepare suas defesas.",
+        "ru": "Бешенство! Приготовьте защитные умения.",
+        "zh-Hant": "狂暴了！準備好防禦技能。",
+        "zh-Hans": "狂暴了！准备好防御技能。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "sanctuary"
+        ],
+        "difficulties": [
+          "normal"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/corroded-decontamination-facility/guide",
+          "support": "The anger shout applies Frenzy, increasing movement speed and damage. Distinct from the shared enrage buff."
+        }
+      ],
+      "review": {
+        "decision": "scoped"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1805750:terminator-bargott",
+      "bossKey": "terminator-bargott",
+      "t": "cast",
+      "id": 1805750,
+      "source": {
+        "field": "line",
+        "en": "Playtime is over. Now you die!"
+      },
+      "verification": "guide-conditional",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-b088841c97ed1fc6",
+      "text": {
+        "en": "If he jumps off, grab a bomb, target him and throw.",
+        "ko": "보스가 발판 밖으로 뛰면 폭탄을 들고 보스를 지정해 던지세요.",
+        "ja": "ボスが足場から飛び降りたら、爆弾を拾い、ボスを選んで投げて。",
+        "de": "Springt er von der Plattform, nimm eine Bombe, visiere ihn an und wirf.",
+        "fr": "S’il saute hors de la plateforme, prenez une bombe, ciblez-le et lancez-la.",
+        "es": "Si salta fuera de la plataforma, toma una bomba, selecciónalo y lánzasela.",
+        "pt": "Se ele pular para fora da plataforma, pegue uma bomba, selecione o chefe e jogue a bomba nele.",
+        "ru": "Если босс спрыгнет с платформы, возьмите бомбу, выберите босса целью и бросьте.",
+        "zh-Hant": "首領跳下平台就拿炸彈，鎖定首領再丟！",
+        "zh-Hans": "首领跳下平台就拿炸弹，锁定首领再扔！"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "sanctuary"
+        ],
+        "difficulties": [
+          "normal"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/corroded-decontamination-facility/guide",
+          "support": "General threat. Wait for the off-platform position before throwing. The direct bomb call is 1805761."
+        },
+        {
+          "url": "https://aion2t.com/guides/sanctuary-corroded-decontamination"
+        },
+        {
+          "url": "https://lounge.plaync.com/feed/61884"
+        }
+      ],
+      "review": {
+        "decision": "conditional",
+        "condition": "Boss jumps off the platform"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1802154:ferocious-horn-nuakum",
+      "bossKey": "ferocious-horn-nuakum",
+      "t": "cast",
+      "id": 1802154,
+      "source": {
+        "field": "line",
+        "en": "Only I have the power to quell the abyss!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-98cfc656d63db90d",
+      "text": {
+        "en": "Targeted? Keep the orb between you and the boss.",
+        "ko": "대상자는 보스와 자신 사이에 구슬을 두세요.",
+        "ja": "狙われたら、ボスとの間に玉を挟んで。",
+        "de": "Im Visier? Halt die Kugel zwischen dir und dem Boss.",
+        "fr": "Vous êtes la cible ? Gardez l’orbe entre vous et le boss.",
+        "es": "¿Eres el objetivo? Mantén el orbe entre el jefe y tú.",
+        "pt": "Você é o alvo? Mantenha o orbe entre você e o chefe.",
+        "ru": "Вы цель? Держите сферу между собой и боссом.",
+        "zh-Hant": "被點名就讓光球一直擋在你和首領之間。",
+        "zh-Hans": "被点名就让光球一直挡在你和首领之间。"
+      },
+      "scope": {
+        "regions": [
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2.gg/guides/ferocious-horn-den-guide",
+          "support": "Hard variant of the Fafnite energy attack. The targeted player draws the attack through the orb. Normal uses 1802150."
+        },
+        {
+          "url": "https://aion2data.com/dungeons/ferocious-horn-den/guide"
+        },
+        {
+          "url": "https://aion2vault.com/builds/expedition-hard-mode/"
+        }
+      ],
+      "review": {
+        "decision": "scoped"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1608120:rotar",
+      "bossKey": "rotar",
+      "t": "cast",
+      "id": 1608120,
+      "source": {
+        "field": "line",
+        "en": "What a lovely couple... of vermin!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-72ec9a8d6475a362",
+      "text": {
+        "en": "Linked pair, dodge! You share damage.",
+        "ko": "연결된 두 분, 피하세요! 피해를 같이 받아요.",
+        "ja": "つながった二人は避けて！ダメージは二人で共有。",
+        "de": "Ihr zwei seid verbunden! Weicht aus, ihr teilt euch den Schaden.",
+        "fr": "Joueurs liés, esquivez ! Vous partagez les dégâts.",
+        "es": "¡Si están vinculados, esquiven los dos! Comparten el daño.",
+        "pt": "Dupla vinculada, desviem! Vocês dividem o dano.",
+        "ru": "Связаны? Оба уклоняйтесь! Урон общий.",
+        "zh-Hant": "連線的兩人快閃！你們會分攤傷害。",
+        "zh-Hans": "连线的两人快躲！你们会分摊伤害。"
+      },
+      "scope": {
+        "regions": [
+          "KR",
+          "Global"
+        ],
+        "categories": [
+          "transcendence"
+        ],
+        "difficulties": [],
+        "stages": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/mirror-of-scarlet-desire/guide",
+          "support": "The paired-player shout matches the Korean link guide. Both players share damage. This is separate from orb handling."
+        },
+        {
+          "url": "https://vortexgaming.io/postdetail/1164898"
+        },
+        {
+          "url": "https://vortexgaming.io/postdetail/947588"
+        }
+      ],
+      "review": {
+        "decision": "scoped"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1808130:iscariel",
+      "bossKey": "iscariel",
+      "t": "cast",
+      "id": 1808130,
+      "source": {
+        "field": "line",
+        "en": "Haaaaaaah!"
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-48abce30da01304b",
+      "text": {
+        "en": "Dodge out right after the pull.",
+        "ko": "끌려가자마자 바깥으로 회피하세요.",
+        "ja": "引き寄せられたら、すぐ外へ回避して。",
+        "de": "Hat der Boss dich herangezogen, weich sofort nach außen aus.",
+        "fr": "Juste après l’attraction du boss, esquivez vers l’extérieur.",
+        "es": "En cuanto el jefe te atraiga, esquiva hacia fuera.",
+        "pt": "Assim que o chefe puxar você, esquive para fora.",
+        "ru": "Как только босс вас притянет, уклонитесь в сторону.",
+        "zh-Hant": "被拉過去後立刻往外閃！",
+        "zh-Hans": "被拉过去后立刻往外闪！"
+      },
+      "scope": {
+        "regions": [
+          "KR",
+          "Global"
+        ],
+        "categories": [
+          "sanctuary"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/chalice-of-muspel/guide",
+          "support": "Inquisition applies pull effect 16044201. Time the outward dodge from the pull, not from the start of the shout."
+        },
+        {
+          "url": "https://aion2.gg/database/skills/inquisition-1808130"
+        },
+        {
+          "url": "https://aion2.gg/database/abnormals/abnormal-16044201"
+        },
+        {
+          "url": "https://aion2t.com/guides/sanctuary-3-hard"
+        },
+        {
+          "url": "https://vortexgaming.io/postdetail/1040773"
+        }
+      ],
+      "review": {
+        "decision": "scoped"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1806660:kaldrix",
+      "bossKey": "kaldrix",
+      "t": "cast",
+      "id": 1806660,
+      "source": {
+        "field": "line",
+        "en": "You cannot escape the flames!"
+      },
+      "verification": "guide-conditional",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-21077e44e8f95499",
+      "text": {
+        "en": "Fire ring on you? Keep it away from allies.",
+        "ko": "내게 불고리가 생기면 아군과 거리를 두세요.",
+        "ja": "自分に炎の輪がついたら、味方から離れて。",
+        "de": "Feuerring um dich? Halte Abstand zu deinen Mitspielern.",
+        "fr": "Un anneau de feu autour de vous ? Éloignez-vous des alliés.",
+        "es": "¿Te rodea un anillo de fuego? Aléjate de tus aliados.",
+        "pt": "Um anel de fogo ao seu redor? Afaste-se dos aliados.",
+        "ru": "Вокруг вас огненное кольцо? Отойдите от союзников.",
+        "zh-Hant": "身上有火圈就遠離隊友！",
+        "zh-Hans": "身上有火圈就远离队友！"
+      },
+      "scope": {
+        "regions": [
+          "KR",
+          "Global"
+        ],
+        "categories": [
+          "sanctuary"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/chalice-of-muspel/guide",
+          "support": "Encircling Flames. Only separate with a personal fire ring. The shout does not identify the affected players."
+        },
+        {
+          "url": "https://aion2t.com/zh/guides/sanctuary-3-hard"
+        },
+        {
+          "url": "https://www.inven.co.kr/board/aion2/6444/1904"
+        }
+      ],
+      "review": {
+        "decision": "conditional",
+        "condition": "Fire ring around the player"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "cast:1806730:kaldrix",
+      "bossKey": "kaldrix",
+      "t": "cast",
+      "id": 1806730,
+      "source": {
+        "field": "line",
+        "en": "Everywhere you tread, that earth belongs to me!"
+      },
+      "verification": "guide-conditional",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-c94b13c582c2561c",
+      "text": {
+        "en": "If the floor turns to lava, fly and dodge three breaths.",
+        "ko": "바닥이 용암으로 변하면 날아올라 브레스를 세 번 피하세요.",
+        "ja": "床が溶岩になったら、飛んでブレスを三回避けて。",
+        "de": "Wird der Boden zu Lava, flieg hoch und weich drei Atemangriffen aus.",
+        "fr": "Si le sol se change en lave, envolez-vous et esquivez trois souffles.",
+        "es": "Si el suelo se vuelve lava, vuela y esquiva tres ataques de aliento.",
+        "pt": "Se o chão virar lava, voe e desvie de três sopros.",
+        "ru": "Если пол станет лавой, взлетите и уклонитесь от трёх выдохов.",
+        "zh-Hant": "地面一變成熔岩就飛起來，閃過三次吐息！",
+        "zh-Hans": "地面一变成熔岩就飞起来，躲过三次吐息！"
+      },
+      "scope": {
+        "regions": [
+          "KR",
+          "Global"
+        ],
+        "categories": [
+          "sanctuary"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/chalice-of-muspel/guide",
+          "support": "Scourged Land. Confirm the lava floor before flying. Inven section 4 shows the flight pattern, separate from the outer cores at 1806690."
+        },
+        {
+          "url": "https://lounge.plaync.com/feed/72966?country=TW&locale=zh-TW"
+        },
+        {
+          "url": "https://www.inven.co.kr/board/aion2/6444/1904"
+        },
+        {
+          "url": "https://aion2t.com/zh/guides/sanctuary-3-hard"
+        }
+      ],
+      "review": {
+        "decision": "conditional",
+        "condition": "Floor turns to lava"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
+    },
+    {
+      "k": "use:1805250:glassvein",
+      "bossKey": "glassvein",
+      "t": "use",
+      "id": 1805250,
+      "source": {
+        "field": "line",
+        "en": "Heed... the call..."
+      },
+      "verification": "guide-exact",
+      "enabled": true,
+      "referenceOnly": false,
+      "actionId": "mechanic-cb8a06c43d2ff966",
+      "text": {
+        "en": "Illusions! Dodge each marked attack.",
+        "ko": "환영 등장! 표시된 공격을 하나씩 피하세요.",
+        "ja": "幻影！攻撃の予兆が出るたびに避けて。",
+        "de": "Illusionen! Weich jedem markierten Angriff aus.",
+        "fr": "Illusions ! Esquivez chaque attaque marquée.",
+        "es": "¡Ilusiones! Esquiva cada ataque marcado.",
+        "pt": "Ilusões! Desvie de cada ataque marcado.",
+        "ru": "Иллюзии! Уклоняйтесь от каждой отмеченной атаки.",
+        "zh-Hant": "幻象！每次標記的攻擊都要閃。",
+        "zh-Hans": "幻象！每次标记的攻击都要躲。"
+      },
+      "scope": {
+        "regions": [
+          "KR",
+          "Global"
+        ],
+        "categories": [
+          "conquest"
+        ],
+        "difficulties": [
+          "normal",
+          "hard"
+        ],
+        "stages": []
+      },
+      "evidence": [
+        {
+          "url": "https://aion2data.com/dungeons/hall-of-illusion/guide",
+          "support": "The illusion summon helper warns of repeated strikes. Dodge each telegraph. The pull belongs to a different skill."
+        },
+        {
+          "url": "https://expcarry.com/aion-2-hall-of-illusion-guide"
+        },
+        {
+          "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=107680"
+        }
+      ],
+      "review": {
+        "decision": "scoped"
+      },
+      "provenance": {
+        "liveVerified": false
+      }
     }
   ],
   "managedKeys": {

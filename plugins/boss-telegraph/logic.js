@@ -33,6 +33,7 @@
   // for the narrower, verified scope of the Kaisinel beam cue.
   const NIGHTMARE_LEVEL_ONE = new Map([
     [2980010, "sealed-sura"],
+    [2980020, "oathbreaker-gartua"],
     [2980040, "gatekeeper-pinopi"],
     [2980070, "sharp-aulak"],
     [2980120, "mutated-ulgorn"],
