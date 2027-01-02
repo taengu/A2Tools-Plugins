@@ -1,6 +1,6 @@
-// Alert sounds, made on the spot with the Web Audio API (no sound files): the
-// Hidden Cube Alert's five, four more, and eight built on FM synthesis and a
-// reverb. Each is a list of notes:
+// Alert sounds, made on the spot with the Web Audio API (no sound files; the
+// Ledger's copy also plays the player's own, playClip): nine plain ones, and
+// eight built on FM synthesis and a reverb. Each is a list of notes:
 // [frequency Hz, start s, length s, wave, volume, extras?].
 // The extras, all optional: attack (s, from 0.02); glide (Hz to slide to);
 // detune (cents); lp/lpEnd (a low-pass cut-off, Hz, closing from lp to lpEnd
@@ -240,6 +240,33 @@ async function playSound(name) {
         src.onended = () => sounding.delete(src);
       }
     }
+  } catch {}
+}
+
+// A decoded sound file (the player's own, drop-alerts.js): at the Volume, as
+// the notes are, but not through the limiter, which would squash a file
+// mastered loud. A new one cuts off the one still playing.
+let clipPlaying = null;
+function playClip(buffer) {
+  if (!buffer) return;
+  try {
+    audio ||= new AudioContext();
+    audioUsed();
+    if (audio.state !== "running") audio.resume().catch(() => {});
+    const out = outputs(audio);
+    try {
+      clipPlaying?.stop();
+    } catch {}
+    const src = audio.createBufferSource();
+    src.buffer = buffer;
+    src.connect(out.master);
+    src.onended = () => {
+      sounding.delete(src);
+      if (clipPlaying === src) clipPlaying = null;
+    };
+    src.start();
+    sounding.add(src);
+    clipPlaying = src;
   } catch {}
 }
 

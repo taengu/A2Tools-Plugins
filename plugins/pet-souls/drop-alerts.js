@@ -10,7 +10,9 @@
 // alert an item meets, defaults first, picks the sound.
 //
 // collection-ui.js tells it each drop (ledgerAlerts.drop), as it counts it;
-// item-kinds.js knows every item that can drop, with the game's words.
+// item-kinds.js knows every item that can drop, with the game's words. A
+// sound is a built-in (sounds.js) or one of the player's own files
+// (own-sounds.js), chosen in any alert's Sound menu.
 //
 // In a function of its own: plugin.js's names (language, ...) are global.
 (() => {
@@ -44,6 +46,9 @@
     en: {
       title: "Drop alerts", nOn: (n) => (n === 1 ? "1 on" : `${n} on`), off: "Off", alertMe: "Alerts on",
       sound: "Sound", volume: "Volume", test: "Test", noSound: "No sound", defaultSound: (s) => `Default (${s})`, card: "Card on screen",
+      ownFiles: "Your sound files", addFile: "Add a sound file", play: "Play", removeFile: "Remove this file", full: "4 files at most: remove one first.",
+      fileHelp: "Add MP3, OGG or WAV files (up to 2 MB each, or drop one here) to choose them in a Sound menu. An alert plays the first 10 seconds.",
+      tooBig: "That file is over 2 MB.", notAudio: "That file isn't a sound that can be played.", saveFailed: "The sound couldn't be saved.",
       from: "Alert for", monsters: "Monster drops", gathering: "Gathering", rewards: "Event rewards",
       defaults: "Default alerts", yours: "Your alerts", add: "New alert", noneYet: "None yet: add one for the items you want.",
       andAbove: (g) => `${g} and above`, gear: (g) => `${g} gear from item level`, refining: (stone, g) => `${stone}: ${g} and above`,
@@ -59,6 +64,9 @@
     ko: {
       title: "드롭 알림", nOn: (n) => `${n}개 켜짐`, off: "꺼짐", alertMe: "알림 켜기",
       sound: "소리", volume: "음량", test: "테스트", noSound: "소리 없음", defaultSound: (s) => `기본 (${s})`, card: "화면에 카드 표시",
+      ownFiles: "내 소리 파일", addFile: "소리 파일 추가", play: "재생", removeFile: "이 파일 삭제", full: "파일은 최대 4개입니다. 먼저 하나를 삭제하세요.",
+      fileHelp: "MP3, OGG, WAV 파일(각 최대 2MB, 여기에 끌어다 놓아도 됨)을 추가하면 소리 메뉴에서 고를 수 있습니다. 알림은 처음 10초를 재생합니다.",
+      tooBig: "2MB가 넘는 파일입니다.", notAudio: "재생할 수 있는 소리 파일이 아닙니다.", saveFailed: "소리를 저장하지 못했습니다.",
       from: "알림 대상", monsters: "몬스터 드롭", gathering: "채집", rewards: "이벤트 보상",
       defaults: "기본 알림", yours: "내 알림", add: "새 알림", noneYet: "아직 없음: 원하는 아이템 알림을 추가하세요.",
       andAbove: (g) => `${g} 이상`, gear: (g) => `${g} 장비, 아이템 레벨`, refining: (stone, g) => `${stone}: ${g} 이상`,
@@ -74,6 +82,9 @@
     ja: {
       title: "ドロップ通知", nOn: (n) => `${n}件オン`, off: "オフ", alertMe: "通知をオン",
       sound: "サウンド", volume: "音量", test: "テスト", noSound: "サウンドなし", defaultSound: (s) => `既定 (${s})`, card: "画面にカードを表示",
+      ownFiles: "自分のサウンドファイル", addFile: "サウンドファイルを追加", play: "再生", removeFile: "このファイルを削除", full: "ファイルは4つまでです。先に1つ削除してください。",
+      fileHelp: "MP3・OGG・WAVファイル（各2MBまで、ここにドロップも可）を追加すると、サウンドのメニューで選べます。通知では最初の10秒が鳴ります。",
+      tooBig: "2MBを超えるファイルです。", notAudio: "再生できる音声ファイルではありません。", saveFailed: "音を保存できませんでした。",
       from: "通知の対象", monsters: "モンスタードロップ", gathering: "採集", rewards: "イベント報酬",
       defaults: "既定の通知", yours: "自分の通知", add: "新しい通知", noneYet: "まだありません。欲しいアイテムの通知を追加しましょう。",
       andAbove: (g) => `${g}以上`, gear: (g) => `${g}装備 アイテムレベル`, refining: (stone, g) => `${stone}: ${g}以上`,
@@ -89,6 +100,9 @@
     de: {
       title: "Beute-Alarme", nOn: (n) => `${n} an`, off: "Aus", alertMe: "Alarme an",
       sound: "Ton", volume: "Lautstärke", test: "Testen", noSound: "Kein Ton", defaultSound: (s) => `Standard (${s})`, card: "Karte auf dem Bildschirm",
+      ownFiles: "Eigene Sounddateien", addFile: "Sounddatei hinzufügen", play: "Abspielen", removeFile: "Diese Datei entfernen", full: "Höchstens 4 Dateien: entferne zuerst eine.",
+      fileHelp: "Füge MP3-, OGG- oder WAV-Dateien hinzu (je bis 2 MB, oder zieh eine hierher), um sie in einem Ton-Menü zu wählen. Ein Alarm spielt die ersten 10 Sekunden.",
+      tooBig: "Die Datei ist größer als 2 MB.", notAudio: "Diese Datei ist kein abspielbarer Sound.", saveFailed: "Der Sound konnte nicht gespeichert werden.",
       from: "Alarm für", monsters: "Monsterbeute", gathering: "Sammeln", rewards: "Event-Belohnungen",
       defaults: "Standard-Alarme", yours: "Deine Alarme", add: "Neuer Alarm", noneYet: "Noch keine: füge einen für die Gegenstände hinzu, die du willst.",
       andAbove: (g) => `${g} und höher`, gear: (g) => `${g}-Ausrüstung ab Gegenstandsstufe`, refining: (stone, g) => `${stone}: ${g} und höher`,
@@ -104,6 +118,9 @@
     fr: {
       title: "Alertes de butin", nOn: (n) => `${n} activée${n === 1 ? "" : "s"}`, off: "Désactivées", alertMe: "Alertes activées",
       sound: "Son", volume: "Volume", test: "Tester", noSound: "Aucun son", defaultSound: (s) => `Par défaut (${s})`, card: "Carte à l'écran",
+      ownFiles: "Vos fichiers son", addFile: "Ajouter un fichier son", play: "Écouter", removeFile: "Retirer ce fichier", full: "4 fichiers au plus : retirez-en un d'abord.",
+      fileHelp: "Ajoutez des fichiers MP3, OGG ou WAV (2 Mo max. chacun, ou déposez-en un ici) pour les choisir dans un menu Son. Une alerte joue les 10 premières secondes.",
+      tooBig: "Ce fichier dépasse 2 Mo.", notAudio: "Ce fichier n'est pas un son lisible.", saveFailed: "Le son n'a pas pu être enregistré.",
       from: "Alerter pour", monsters: "Butin de monstres", gathering: "Récolte", rewards: "Récompenses d'événement",
       defaults: "Alertes par défaut", yours: "Vos alertes", add: "Nouvelle alerte", noneYet: "Aucune pour l'instant : ajoutez-en une pour les objets voulus.",
       andAbove: (g) => `${g} et plus`, gear: (g) => `Équipement ${g} dès le niveau d'objet`, refining: (stone, g) => `${stone} : ${g} et plus`,
@@ -119,6 +136,9 @@
     es: {
       title: "Alertas de botín", nOn: (n) => `${n} activa${n === 1 ? "" : "s"}`, off: "Desactivadas", alertMe: "Alertas activadas",
       sound: "Sonido", volume: "Volumen", test: "Probar", noSound: "Sin sonido", defaultSound: (s) => `Predeterminado (${s})`, card: "Tarjeta en pantalla",
+      ownFiles: "Tus archivos de sonido", addFile: "Añadir un archivo de sonido", play: "Reproducir", removeFile: "Quitar este archivo", full: "4 archivos como máximo: quita uno primero.",
+      fileHelp: "Añade archivos MP3, OGG o WAV (hasta 2 MB cada uno, o suelta uno aquí) para elegirlos en un menú de Sonido. Una alerta reproduce los primeros 10 segundos.",
+      tooBig: "El archivo supera los 2 MB.", notAudio: "Ese archivo no es un sonido que se pueda reproducir.", saveFailed: "No se pudo guardar el sonido.",
       from: "Alertar por", monsters: "Botín de monstruos", gathering: "Recolección", rewards: "Recompensas de evento",
       defaults: "Alertas predeterminadas", yours: "Tus alertas", add: "Nueva alerta", noneYet: "Aún ninguna: añade una para los objetos que quieras.",
       andAbove: (g) => `${g} o superior`, gear: (g) => `Equipo ${g} desde nivel de objeto`, refining: (stone, g) => `${stone}: ${g} o superior`,
@@ -134,6 +154,9 @@
     pt: {
       title: "Alertas de saque", nOn: (n) => `${n} ativo${n === 1 ? "" : "s"}`, off: "Desligados", alertMe: "Alertas ligados",
       sound: "Som", volume: "Volume", test: "Testar", noSound: "Sem som", defaultSound: (s) => `Padrão (${s})`, card: "Cartão na tela",
+      ownFiles: "Seus arquivos de som", addFile: "Adicionar arquivo de som", play: "Tocar", removeFile: "Remover este arquivo", full: "No máximo 4 arquivos: remova um primeiro.",
+      fileHelp: "Adicione arquivos MP3, OGG ou WAV (até 2 MB cada, ou solte um aqui) para escolhê-los em um menu de Som. Um alerta toca os primeiros 10 segundos.",
+      tooBig: "O arquivo passa de 2 MB.", notAudio: "Esse arquivo não é um som que possa ser tocado.", saveFailed: "Não foi possível salvar o som.",
       from: "Alertar para", monsters: "Saque de monstros", gathering: "Coleta", rewards: "Recompensas de evento",
       defaults: "Alertas padrão", yours: "Seus alertas", add: "Novo alerta", noneYet: "Nenhum ainda: adicione um para os itens que você quer.",
       andAbove: (g) => `${g} ou acima`, gear: (g) => `Equipamento ${g} a partir do nível de item`, refining: (stone, g) => `${stone}: ${g} ou acima`,
@@ -149,6 +172,9 @@
     ru: {
       title: "Оповещения о добыче", nOn: (n) => `Вкл.: ${n}`, off: "Выкл.", alertMe: "Оповещения вкл.",
       sound: "Звук", volume: "Громкость", test: "Проверить", noSound: "Без звука", defaultSound: (s) => `По умолчанию (${s})`, card: "Карточка на экране",
+      ownFiles: "Свои звуковые файлы", addFile: "Добавить звуковой файл", play: "Прослушать", removeFile: "Удалить этот файл", full: "Не больше 4 файлов: сначала удалите один.",
+      fileHelp: "Добавьте файлы MP3, OGG или WAV (до 2 МБ каждый, можно перетащить сюда), чтобы выбрать их в меню «Звук». Оповещение играет первые 10 секунд.",
+      tooBig: "Файл больше 2 МБ.", notAudio: "Этот файл нельзя воспроизвести как звук.", saveFailed: "Не удалось сохранить звук.",
       from: "Оповещать о", monsters: "Добыча с монстров", gathering: "Сбор", rewards: "Награды событий",
       defaults: "Стандартные оповещения", yours: "Ваши оповещения", add: "Новое оповещение", noneYet: "Пока нет: добавьте оповещение для нужных предметов.",
       andAbove: (g) => `${g} и выше`, gear: (g) => `Снаряжение «${g}» от уровня предмета`, refining: (stone, g) => `${stone}: ${g} и выше`,
@@ -164,6 +190,9 @@
     "zh-Hant": {
       title: "掉落提醒", nOn: (n) => `已開啟 ${n} 個`, off: "關閉", alertMe: "開啟提醒",
       sound: "音效", volume: "音量", test: "測試", noSound: "無音效", defaultSound: (s) => `預設(${s})`, card: "在畫面上顯示卡片",
+      ownFiles: "自訂音效檔", addFile: "新增音效檔", play: "播放", removeFile: "移除此檔案", full: "最多 4 個檔案:請先移除一個。",
+      fileHelp: "新增 MP3、OGG 或 WAV 檔(每個最大 2 MB,也可拖入此處),即可在音效選單中選用。提醒會播放前 10 秒。",
+      tooBig: "檔案超過 2 MB。", notAudio: "此檔案不是可播放的音訊。", saveFailed: "無法儲存音效。",
       from: "提醒來源", monsters: "怪物掉落", gathering: "採集", rewards: "活動獎勵",
       defaults: "預設提醒", yours: "我的提醒", add: "新增提醒", noneYet: "尚無:為想要的物品新增提醒。",
       andAbove: (g) => `${g}以上`, gear: (g) => `${g}裝備,物品等級`, refining: (stone, g) => `${stone}:${g}以上`,
@@ -179,6 +208,9 @@
     "zh-Hans": {
       title: "掉落提醒", nOn: (n) => `已开启 ${n} 个`, off: "关闭", alertMe: "开启提醒",
       sound: "音效", volume: "音量", test: "测试", noSound: "无音效", defaultSound: (s) => `默认(${s})`, card: "在画面上显示卡片",
+      ownFiles: "自定义音效文件", addFile: "添加音效文件", play: "播放", removeFile: "移除此文件", full: "最多 4 个文件:请先移除一个。",
+      fileHelp: "添加 MP3、OGG 或 WAV 文件(每个最大 2 MB,也可拖入此处),即可在音效菜单中选用。提醒会播放前 10 秒。",
+      tooBig: "文件超过 2 MB。", notAudio: "该文件不是可播放的音频。", saveFailed: "无法保存音效。",
       from: "提醒来源", monsters: "怪物掉落", gathering: "采集", rewards: "活动奖励",
       defaults: "默认提醒", yours: "我的提醒", add: "新增提醒", noneYet: "尚无:为想要的物品新增提醒。",
       andAbove: (g) => `${g}以上`, gear: (g) => `${g}装备,物品等级`, refining: (stone, g) => `${stone}:${g}以上`,
@@ -217,22 +249,36 @@
   };
   const code = () => (typeof language === "string" ? language : "en");
   const kindText = (i) => (i == null || i < 0 ? "" : inLanguage(KIND_TEXT[i], code()));
-  // An item's name in every language: its own, or collection.js's (-1).
+  // An item's name in every language: its own, or collection.js's (-1);
+  // else the Ledger's other lists' (currencies, coin shop and shop items: an
+  // event's reward can be any of them), for the Drops tab.
+  const has = (table, id) => table && Object.prototype.hasOwnProperty.call(table, id);
   function nameOf(id) {
     const i = ALERT_ITEMS[id]?.[3];
     if (i >= 0) return KIND_TEXT[i];
     const listed = (typeof DROP_ITEMS !== "undefined" && DROP_ITEMS[id]) || (typeof UNIQUE_ITEMS !== "undefined" && UNIQUE_ITEMS[id]);
-    return listed && typeof COLLECTION_TEXT !== "undefined" ? COLLECTION_TEXT[listed[1]] : null;
+    if (listed && typeof COLLECTION_TEXT !== "undefined" && COLLECTION_TEXT[listed[1]]) return COLLECTION_TEXT[listed[1]];
+    if (typeof COIN_NAMES !== "undefined" && has(COIN_NAMES, id)) return COIN_NAMES[id];
+    if (typeof COIN_ITEMS !== "undefined" && has(COIN_ITEMS, id) && typeof COIN_TEXT !== "undefined") return COIN_TEXT[COIN_ITEMS[id][1]];
+    if (typeof SHOP_ITEMS !== "undefined" && has(SHOP_ITEMS, id) && typeof SHOP_TEXT !== "undefined") return SHOP_TEXT[SHOP_ITEMS[id][2]];
+    return null;
   }
-  // The name without the game's last bracket ("(Bound)"), as the Drops tab lists it.
-  const plain = (s) => String(s || "").replace(/\s*[(（][^()（）]*[)）]\s*$/, "");
-  const itemName = (id) => plain(inLanguage(nameOf(id), code())) || `#${id}`;
+  const knownName = (id) => inLanguage(nameOf(id), code());
+  const itemName = (id) => knownName(id) || `#${id}`;
   const gradeName = (g) => kindText(ITEM_GRADE_NAMES[g]);
   const groupKeyOf = (kind) => ITEM_GROUPS[ITEM_KINDS[kind]?.[0]]?.[0];
   const kindKeyOf = (kind) => ITEM_KINDS[kind]?.[2];
   const groupName = (key) => kindText(ITEM_GROUPS.find(([k]) => k === key)?.[1]);
   const kindName = (key) => kindText(ITEM_KINDS.find((k) => k[2] === key)?.[1]);
-  const soundName = (s) => SOUND_WORDS[lang()]?.[s] ?? SOUND_WORDS.en[s] ?? s;
+  const Own = globalThis.LedgerSounds;
+  // The player's own sound files ({ id, name, size, pieces }).
+  let files = [];
+  const soundName = (s) => {
+    const id = Own.fileOf(s);
+    // Short, so a long name doesn't widen every Sound menu.
+    if (id) return Own.shortName(files.find((f) => f.id === id)?.name, 18);
+    return SOUND_WORDS[lang()]?.[s] ?? SOUND_WORDS.en[s] ?? s;
+  };
   const num = (n) => Math.round(n).toLocaleString(typeof language === "string" ? language : "en");
 
   // ---- Which items an alert is for ------------------------------------------
@@ -355,12 +401,105 @@
   }
 
   function play(sound) {
-    if (!sound || sound === "off" || typeof playSound !== "function") return;
+    if (!sound || sound === "off") return;
     const now = Date.now();
     if (now - lastSoundAt < SOUND_GAP_MS) return;
     lastSoundAt = now;
+    soundNow(sound);
+  }
+  // A built-in sound or one of the player's files, at the Volume. A file that
+  // can't be read plays the chime: the alert isn't silent.
+  function soundNow(sound) {
     if (typeof setSoundVolume === "function") setSoundVolume(cfg.volume);
-    playSound(sound);
+    const id = Own.fileOf(sound);
+    if (!id) {
+      if (typeof playSound === "function") playSound(sound);
+      return;
+    }
+    clip(id).then((buffer) => {
+      if (buffer && typeof playClip === "function") playClip(buffer);
+      else if (typeof playSound === "function") playSound("chime");
+    });
+  }
+
+  // ---- The player's own sound files (own-sounds.js) --------------------------
+  // Each file decoded once, when an alert uses it or it is played.
+  const clips = new Map();
+  // Why the last file wasn't added (a word), shown under the files.
+  let fileSay = null;
+  let adding = false;
+  const decodeClip = async (bytes) => Own.trimmed(
+    await new OfflineAudioContext(1, 1, 44100).decodeAudioData(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)),
+    (o) => new AudioBuffer(o));
+  function clip(id) {
+    if (!clips.has(id)) clips.set(id, readFile(id).then((bytes) => (bytes ? decodeClip(bytes) : null)).catch(() => null));
+    return clips.get(id);
+  }
+  async function readFile(id) {
+    const f = files.find((x) => x.id === id);
+    if (!f) return null;
+    const parts = [];
+    for (let i = 0; i < f.pieces; i++) parts.push(await a2.storage.get(Own.pieceKey(id, i)));
+    return parts.every((x) => typeof x === "string") ? Own.fromBase64(parts.join("")) : null;
+  }
+  // The files alerts use, decoded ahead, so an alert needn't wait for it.
+  function warm() {
+    const used = [cfg.sound, ...Object.values(cfg.presets).map((x) => x?.sound), ...cfg.custom.map((c) => c?.sound)];
+    for (const id of new Set(used.map(Own.fileOf).filter(Boolean))) if (files.some((f) => f.id === id)) clip(id);
+  }
+  // An alert whose file is gone plays the default (the default, the chime).
+  function forgetGone() {
+    const gone = (s) => !!Own.fileOf(s) && !files.some((f) => f.id === Own.fileOf(s));
+    if (gone(cfg.sound)) cfg.sound = "chime";
+    for (const x of Object.values(cfg.presets)) if (x && gone(x.sound)) x.sound = "";
+    for (const c of cfg.custom) if (c && gone(c.sound)) c.sound = "";
+  }
+  function fileNote(word) {
+    fileSay = word;
+    renderPanel();
+  }
+  // A file chosen or dropped: checked, decoded, kept in pieces, then listed
+  // (the list last, so a file half saved is never in it).
+  async function addFile(file) {
+    if (!file || adding) return;
+    if (files.length >= Own.MAX_FILES) return fileNote("full");
+    if (!(file.size <= Own.MAX_BYTES)) return fileNote("tooBig");
+    adding = true;
+    try {
+      let bytes, buffer;
+      try {
+        bytes = new Uint8Array(await file.arrayBuffer());
+        buffer = await decodeClip(bytes);
+      } catch {
+        return fileNote("notAudio");
+      }
+      const id = Own.newId(files.map((f) => f.id));
+      const parts = Own.pieces(Own.toBase64(bytes));
+      const entry = { id, name: Own.shortName(file.name, 120), size: bytes.length, pieces: parts.length };
+      try {
+        for (let i = 0; i < parts.length; i++) await a2.storage.set(Own.pieceKey(id, i), parts[i]);
+        await a2.storage.set(Own.LIST_KEY, [...files, entry]);
+      } catch {
+        for (let i = 0; i < parts.length; i++) a2.storage.set(Own.pieceKey(id, i), null).catch(() => {});
+        return fileNote("saveFailed");
+      }
+      files = [...files, entry];
+      clips.set(id, Promise.resolve(buffer));
+      fileNote(null);
+    } finally {
+      adding = false;
+    }
+  }
+  async function removeFile(id) {
+    if (!files.some((f) => f.id === id)) return;
+    files = files.filter((f) => f.id !== id);
+    clips.delete(id);
+    forgetGone();
+    save();
+    fileNote(null);
+    // The list first, then the pieces are emptied.
+    await a2.storage.set(Own.LIST_KEY, files).catch(() => {});
+    for (let i = 0; i < Own.MAX_PIECES; i++) await a2.storage.set(Own.pieceKey(id, i), null).catch(() => {});
   }
 
   // ---- The card (a widget: widget.js draws it) ------------------------------
@@ -417,13 +556,18 @@
   const loaded = Promise.all([
     a2.storage.get(KEY).catch(() => null),
     a2.storage.get(LOG_KEY).catch(() => null),
-  ]).then(([saved, savedLog]) => {
+    a2.storage.get(Own.LIST_KEY).catch(() => null),
+  ]).then(([saved, savedLog, savedFiles]) => {
     if (saved && typeof saved === "object") {
       cfg = { ...cfg, ...saved, sources: { ...cfg.sources, ...(saved.sources || {}) }, presets: { ...(saved.presets || {}) },
         custom: Array.isArray(saved.custom) ? saved.custom : [] };
     }
     if (Array.isArray(savedLog)) log = savedLog.slice(0, LOG_KEEP);
+    files = Own.list(savedFiles);
+    forgetGone();
     renderPanel();
+    // After the Ledger's own start (some 55 reads).
+    setTimeout(warm, 3_000);
   });
 
   // ---- The panel, above the Drops list --------------------------------------
@@ -448,6 +592,7 @@
     const sel = h("select", { class: `kChar daSound${withDefault && !value ? " isDefault" : ""}`, ...data });
     if (withDefault) sel.append(h("option", { value: "", text: w("defaultSound")(cfg.sound === "off" ? w("noSound") : soundName(cfg.sound)) }));
     for (const s of SOUNDS_IN_ORDER) sel.append(h("option", { value: s, text: soundName(s) }));
+    if (files.length) sel.append(h("optgroup", { label: w("ownFiles") }, ...files.map((f) => h("option", { value: Own.soundOf(f.id), title: f.name, text: soundName(Own.soundOf(f.id)) }))));
     sel.append(h("option", { value: "off", text: w("noSound") }));
     sel.value = value ?? "";
     return sel;
@@ -466,6 +611,21 @@
     return svg;
   }
   const bellIcon = () => icon("daBell", "M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0");
+
+  // The player's sound files: each with Play and Remove, and Add; and a line
+  // on what a file may be, or why the last one wasn't added.
+  function filesRow() {
+    const row = h("div", { class: "sRow daFiles" },
+      h("span", { class: "muted dLabel", text: w("ownFiles") }),
+      ...files.map((f) => h("span", { class: "daFile", title: f.name },
+        h("span", { class: "daFileName", text: Own.shortName(f.name, 28) }),
+        h("button", { type: "button", class: "iconBtn", title: w("play"), "aria-label": `${w("play")}: ${f.name}`, "data-act": "playFile", "data-file": f.id },
+          icon("daIcon", "M8 5.5v13l10.5-6.5z")),
+        h("button", { type: "button", class: "iconBtn", title: w("removeFile"), "aria-label": `${w("removeFile")}: ${f.name}`, "data-act": "removeFile", "data-file": f.id, text: "×" }))),
+      files.length < Own.MAX_FILES ? h("button", { type: "button", class: "chipBtn", "data-act": "addFile", disabled: adding, text: `+ ${w("addFile")}` }) : null);
+    const note = h("p", { class: `daFileNote${fileSay ? " bad" : " muted"}`, role: fileSay ? "alert" : null, text: w(fileSay || "fileHelp") });
+    return [row, note];
+  }
 
   function renderPanel() {
     if (!view) return;
@@ -500,7 +660,7 @@
       tick("", cfg.card, w("card"), { "data-set": "card" }),
       h("span", { class: "muted dLabel", text: w("from") }),
       ...["monsters", "gathering", "rewards"].map((s) => tick("", cfg.sources?.[s] !== false, w(s), { "data-source": s })));
-    box.append(top, opts);
+    box.append(top, opts, ...filesRow());
     if (!cfg.on) box.classList.add("off");
 
     // The default alerts.
@@ -637,8 +797,44 @@
 
   let volumeSave = null;
   if (view) {
+    // The file picker (hidden; Add opens it), and a file dropped on the panel.
+    const picker = h("input", { type: "file", accept: Own.ACCEPT, hidden: true, class: "daPick" });
+    document.body.append(picker);
+    picker.addEventListener("change", () => {
+      const file = picker.files?.[0];
+      picker.value = "";
+      addFile(file);
+    });
+    const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
+    view.addEventListener("dragover", (e) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      view.classList.add("daDrop");
+    });
+    view.addEventListener("dragleave", (e) => {
+      if (!view.contains(e.relatedTarget)) view.classList.remove("daDrop");
+    });
+    view.addEventListener("drop", (e) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      view.classList.remove("daDrop");
+      if (!cfg.open) {
+        cfg.open = true;
+        save();
+      }
+      addFile(e.dataTransfer.files?.[0]);
+    });
+
     view.addEventListener("click", (e) => {
       const act = e.target.closest("[data-act]")?.dataset.act;
+      const file = e.target.closest("[data-file]")?.dataset.file;
+      if (act === "addFile") {
+        fileSay = null;
+        picker.click();
+        return;
+      }
+      if (act === "playFile") return soundNow(Own.soundOf(file));
+      if (act === "removeFile") return void removeFile(file);
       const id = e.target.closest("[data-id]")?.dataset.id;
       const grade = e.target.closest("[data-grade]")?.dataset.grade;
       const pick = e.target.closest("[data-pick]")?.dataset.pick;
@@ -656,8 +852,7 @@
         cfg.open = !cfg.open;
         save();
       } else if (act === "test") {
-        if (typeof setSoundVolume === "function") setSoundVolume(cfg.volume);
-        if (cfg.sound !== "off" && typeof playSound === "function") playSound(cfg.sound);
+        if (cfg.sound !== "off") soundNow(cfg.sound);
         if (cfg.card) showCard(sampleBurst(), { sample: true });
         return;
       } else if (act === "add") {
@@ -727,6 +922,7 @@
       } else if (draft && d.draft === "kind") draft.kinds = t.value ? [t.value] : [];
       else if (draft && d.draft === "minLevel") draft.minLevel = Math.max(0, Math.round(Number(t.value)) || 0);
       else return;
+      if (d.set === "sound" || d.presetSound || d.customSound) warm();
       if (!draft || !d.draft) save();
       renderPanel();
     });
@@ -737,5 +933,11 @@
     sendCard();
   });
 
-  globalThis.ledgerAlerts = { drop, matches, alertFor, summary, coverage, presets: PRESETS, get config() { return cfg; }, set config(v) { cfg = v; }, flush, loaded };
+  // name, grade: for the Drops tab's items collection.js doesn't list ("" and
+  // undefined when unknown).
+  globalThis.ledgerAlerts = {
+    drop, matches, alertFor, summary, coverage, presets: PRESETS, get config() { return cfg; }, set config(v) { cfg = v; }, flush, loaded,
+    name: knownName, grade: (id) => ALERT_ITEMS[id]?.[0],
+    sounds: { add: addFile, remove: removeFile, play: soundNow, get files() { return files; }, get note() { return fileSay; } },
+  };
 })();

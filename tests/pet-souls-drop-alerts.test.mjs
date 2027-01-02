@@ -10,6 +10,9 @@ const read = (f) => readFileSync(new URL(`../plugins/pet-souls/${f}`, import.met
 const COLLECTION = read("collection.js");
 const KINDS = read("item-kinds.js");
 const ALERTS = read("drop-alerts.js");
+const OWN = read("own-sounds.js");
+// The Ledger's other names (currencies, coin shop and shop items), loaded before it.
+const OTHER_NAMES = `${read("coins-data.js")}\n${read("shop.js")}`;
 
 const UNIQUE_86 = 110130051; // Enraged Kromede Claymore, Unique, item level 86
 const HEROIC_110 = 110120011; // Ancient Spirit Greatsword, Heroic, 110
@@ -21,21 +24,52 @@ const ARTISAN_STONE = 610530008; // Epic
 const ARTISAN_BOUND = 630530003; // Epic, Bound
 const ULTIMATE_STONE = 610530010; // Unique
 
-function fresh(saved = null) {
+// A decoded sound, as Web Audio's AudioBuffer: `channels` of `length` samples.
+class FakeBuffer {
+  constructor({ length, numberOfChannels, sampleRate }) {
+    Object.assign(this, { length, numberOfChannels, sampleRate });
+    this.data = Array.from({ length: numberOfChannels }, () => new Float32Array(length));
+  }
+  getChannelData(c) { return this.data[c]; }
+}
+// A "sound file" here: "R", then its length in seconds (at 100 samples a
+// second, stereo, every sample 1); anything else isn't a sound.
+const soundBytes = (seconds) => new Uint8Array([0x52, seconds, 7, 7]);
+class FakeOffline {
+  decodeAudioData(ab) {
+    const b = new Uint8Array(ab);
+    if (b[0] !== 0x52) return Promise.reject(new Error("not audio"));
+    const buffer = new FakeBuffer({ length: b[1] * 100, numberOfChannels: 2, sampleRate: 100 });
+    buffer.data.forEach((d) => d.fill(1));
+    return Promise.resolve(buffer);
+  }
+}
+const fakeFile = (name, bytes, size = bytes.length) => ({ name, size, arrayBuffer: async () => bytes.slice().buffer });
+
+// `stored`: the plugin's other saved keys; `refuse`: keys whose saving fails.
+function fresh(saved = null, before = "", { stored = {}, refuse = null } = {}) {
   const timers = [];
-  const calls = { sounds: [], opened: [], sent: [], closed: 0, stored: {} };
+  const calls = { sounds: [], clips: [], opened: [], sent: [], closed: 0, stored: {} };
   const context = vm.createContext({
-    Date, Math, JSON, Promise, Number, String, Array, Object, Set, console,
+    Date, Math, JSON, Promise, Number, String, Array, Object, Set, console, btoa, atob,
     setTimeout: (fn) => { timers.push(fn); return timers.length; },
     clearTimeout: () => {},
     language: "en",
     playSound: (s) => calls.sounds.push(s),
+    playClip: (b) => calls.clips.push(b),
     setSoundVolume: () => {},
+    OfflineAudioContext: FakeOffline,
+    AudioBuffer: FakeBuffer,
     a2: {
       on: () => {},
       storage: {
-        get: async (k) => (k === "dropAlerts" ? saved : null),
-        set: async (k, v) => { calls.stored[k] = v; },
+        get: async (k) => (k === "dropAlerts" ? saved : (stored[k] ?? null)),
+        set: async (k, v) => {
+          if (refuse?.test(k)) throw new Error("storage full");
+          calls.stored[k] = v;
+          if (v === null) delete stored[k];
+          else stored[k] = v;
+        },
       },
       widgets: {
         open: async (name, size) => { calls.opened.push([name, size]); },
@@ -44,12 +78,12 @@ function fresh(saved = null) {
       },
     },
   });
-  vm.runInContext(`${COLLECTION}\n${KINDS}\n${ALERTS}\nglobalThis.api = ledgerAlerts;`, context);
+  vm.runInContext(`${before}\n${COLLECTION}\n${KINDS}\n${OWN}\n${ALERTS}\nglobalThis.api = ledgerAlerts;`, context);
   const run = async () => {
     while (timers.length) timers.shift()();
     await new Promise((r) => setImmediate(r));
   };
-  return { api: context.api, calls, run };
+  return { api: context.api, calls, run, context, stored };
 }
 const on = (api, presets, extra = {}) => { api.config = { ...api.config, presets, ...extra }; };
 
@@ -68,6 +102,39 @@ test("every item an alert can name has a name, its own or collection.js's", () =
   assert.deepEqual(unnamed, []);
   assert.equal(KIND_LANGS[0], "en");
   assert.ok(Object.keys(ALERT_ITEMS).length > 2000);
+});
+
+// A Shugo Festival's or Dimensional Invasion's reward can be an item no
+// monster drops (crafted and quest gear) or a currency: the Drops tab showed
+// those as "#930100031" (0.9.1).
+test("event rewards and currencies have names for the Drops tab", async () => {
+  const { api } = fresh(null, OTHER_NAMES);
+  await api.loaded;
+  assert.equal(api.name(930100031), "Kinah");
+  assert.equal(api.name(930100001), "Kinah (Bound)");
+  assert.equal(api.name(930100023), "Enhance Stone");
+  assert.equal(api.name(110660032), "Forgotten Orb"); // a festival reward, Common gear no monster drops
+  assert.equal(api.grade(110660032), 0);
+  assert.equal(api.name(210750080), "Rainy Forest Cloak");
+  assert.ok(api.name(563700004)); // a coin shop item (Growth Manastone Chest)
+  assert.equal(api.name(1), "");
+  assert.equal(api.grade(1), undefined);
+  assert.equal(api.alertFor(930100031), null); // currencies are named only: no alert
+});
+
+test("names leave out the game's (Bound) in every language, and keep their other brackets", async () => {
+  const { api, context } = fresh();
+  await api.loaded;
+  assert.equal(api.name(515810050), "Welkin Echo (Skin: Breastplate)");
+  const d = vm.runInContext("({ ALERT_ITEMS, KIND_TEXT })", context);
+  const own = Object.values(d.ALERT_ITEMS).filter((r) => r[3] >= 0).map((r) => d.KIND_TEXT[r[3]]);
+  const ends = (i, tail) => own.filter((t) => (t[i] || "").endsWith(tail)).length;
+  assert.equal(ends(0, "(Bound)"), 0);
+  assert.equal(ends(1, "(각인)"), 0);
+  assert.equal(ends(3, "(Gebunden)"), 0);
+  assert.equal(ends(4, "(liée)") + ends(4, "(lié)") + ends(4, "(liés)") + ends(4, "(liées)"), 0);
+  context.language = "ko";
+  assert.equal(api.name(503700120), "작은 오드 에너지"); // Small Odyle Energy (Bound)
 });
 
 test("out of the box, Unique and above alerts, and nothing below it", async () => {
@@ -174,8 +241,176 @@ test("an alert with No sound shows its card in silence", async () => {
   assert.equal(calls.opened.length, 1);
 });
 
+// ---- The player's own sound files (0.9.1) -----------------------------------
+test("own-sounds.js keeps a file of the most allowed in pieces the meter's storage takes", () => {
+  const context = vm.createContext({ btoa, atob });
+  vm.runInContext(`${OWN}\nglobalThis.S = LedgerSounds;`, context);
+  const S = context.S;
+  const big = new Uint8Array(S.MAX_BYTES).map((_, i) => (i * 7) & 255);
+  const parts = S.pieces(S.toBase64(big));
+  assert.ok(parts.length <= S.MAX_PIECES);
+  assert.ok(parts.every((x) => x.length < 1024 * 1024), "each piece under the meter's 1 MB a value");
+  assert.deepEqual([...S.fromBase64(parts.join(""))], [...big]);
+  // Keys are letters, digits, '-' and '_' (the meter refuses others).
+  const id = S.newId(["old"]);
+  for (const key of [S.LIST_KEY, S.pieceKey(id, S.MAX_PIECES - 1)]) assert.match(key, /^[A-Za-z0-9_-]+$/);
+  assert.notEqual(S.newId([S.newId([], 5)], 5), S.newId([], 5));
+  assert.equal(S.fileOf(S.soundOf(id)), id);
+  assert.equal(S.fileOf("chime"), null);
+  assert.equal(S.shortName("C:\\fakepath\\Loot Goblin Scream.mp3"), "Loot Goblin Scream.mp3");
+  assert.equal(S.shortName("a".repeat(50), 10), `${"a".repeat(9)}…`);
+  const listed = S.list([{ id: "a1", name: "x.mp3", size: 3, pieces: 1 }, { id: "a1", name: "twin", pieces: 1 }, { id: "BAD!", pieces: 1 },
+    { id: "b2", pieces: 99 }, null, { id: "c3", pieces: 1 }, { id: "d4", pieces: 1 }, { id: "e5", pieces: 1 }, { id: "f6", pieces: 1 }]);
+  assert.deepEqual(listed.map((f) => f.id), ["a1", "c3", "d4", "e5"]);
+});
+
+test("an alert plays only a file's first 10 seconds, its end faded", () => {
+  const context = vm.createContext({});
+  vm.runInContext(`${OWN}\nglobalThis.S = LedgerSounds;`, context);
+  const S = context.S;
+  const long = new FakeBuffer({ length: 3000, numberOfChannels: 2, sampleRate: 100 });
+  long.data.forEach((d) => d.fill(1));
+  const cut = S.trimmed(long, (o) => new FakeBuffer(o));
+  assert.equal(cut.length, S.MAX_SECONDS * 100);
+  assert.equal(cut.numberOfChannels, 2);
+  assert.equal(cut.getChannelData(1)[0], 1);
+  assert.equal(cut.getChannelData(1).at(-1), 0);
+  assert.ok(cut.getChannelData(0).at(-10) < 1);
+  const short = new FakeBuffer({ length: 500, numberOfChannels: 1, sampleRate: 100 });
+  assert.equal(S.trimmed(short, () => assert.fail("not cut")), short);
+});
+
+test("a sound file chosen is kept, listed in the Sound menus' choices, and plays for its alert", async () => {
+  const { api, calls, run, stored } = fresh({ on: true, sound: "chime", card: false, presets: {}, custom: [] });
+  await api.loaded;
+  await api.sounds.add(fakeFile("C:\\fakepath\\my drop.mp3", soundBytes(30)));
+  assert.equal(api.sounds.note, null);
+  assert.equal(api.sounds.files.length, 1);
+  const [f] = api.sounds.files;
+  assert.equal(f.name, "my drop.mp3");
+  assert.deepEqual(JSON.parse(JSON.stringify(stored.alertSoundFiles)), [f].map((x) => ({ ...x })));
+  assert.equal(typeof stored[`alertSound-${f.id}-0`], "string");
+  api.config = { ...api.config, presets: { unique: { on: true, sound: `file:${f.id}` } } };
+  api.drop({ item: UNIQUE_86, count: 1, kind: "monsters", at: Date.now() });
+  await run();
+  assert.deepEqual(calls.sounds, []);
+  assert.equal(calls.clips.length, 1);
+  assert.equal(calls.clips[0].length, 1000, "cut to 10 seconds");
+});
+
+test("a saved file is read back and decoded for its alert; one that's gone plays the default", async () => {
+  const bytes = soundBytes(2);
+  const context = vm.createContext({ btoa, atob });
+  vm.runInContext(`${OWN}\nglobalThis.S = LedgerSounds;`, context);
+  const stored = {
+    alertSoundFiles: [{ id: "k1", name: "gong.ogg", size: bytes.length, pieces: 1 }],
+    "alertSound-k1-0": context.S.toBase64(bytes),
+  };
+  const { api, calls, run } = fresh({ on: true, sound: "file:k1", card: false,
+    presets: { unique: { on: true, sound: "" }, heroic: { on: true, sound: "file:gone" } }, custom: [{ id: "c1", on: true, grades: [0], sound: "file:gone2" }] }, "", { stored });
+  await api.loaded;
+  assert.equal(api.config.presets.heroic.sound, "", "a file no longer listed: the default");
+  assert.equal(api.config.custom[0].sound, "");
+  assert.equal(api.config.sound, "file:k1");
+  api.drop({ item: UNIQUE_86, count: 1, kind: "monsters", at: Date.now() });
+  await run();
+  assert.equal(calls.clips.length, 1);
+  assert.equal(calls.clips[0].length, 200);
+});
+
+test("a listed file whose pieces can't be read plays the chime", async () => {
+  const stored = { alertSoundFiles: [{ id: "k1", name: "lost.wav", size: 9, pieces: 2 }], "alertSound-k1-0": "UgI=" };
+  const { api, calls, run } = fresh({ on: true, sound: "file:k1", card: false, presets: {}, custom: [] }, "", { stored });
+  await api.loaded;
+  api.drop({ item: UNIQUE_86, count: 1, kind: "monsters", at: Date.now() });
+  await run();
+  assert.deepEqual(calls.sounds, ["chime"]);
+  assert.equal(calls.clips.length, 0);
+});
+
+test("removing a file empties its pieces and puts its alerts back on the default sound", async () => {
+  const { api, stored } = fresh({ on: true, sound: "chime", card: false, presets: {}, custom: [] });
+  await api.loaded;
+  await api.sounds.add(fakeFile("a.mp3", soundBytes(1)));
+  const id = api.sounds.files[0].id;
+  api.config = { ...api.config, sound: `file:${id}`, presets: { unique: { on: true, sound: `file:${id}` } }, custom: [{ id: "c1", on: true, grades: [3], sound: `file:${id}` }] };
+  await api.sounds.remove(id);
+  assert.equal(api.sounds.files.length, 0);
+  assert.equal(api.config.sound, "chime");
+  assert.equal(api.config.presets.unique.sound, "");
+  assert.equal(api.config.custom[0].sound, "");
+  assert.deepEqual([...stored.alertSoundFiles], []);
+  assert.ok(!Object.keys(stored).some((k) => k.startsWith("alertSound-")), Object.keys(stored).join());
+});
+
+test("a file too big, not a sound, past the fourth, or that can't be saved isn't added, and says why", async () => {
+  const { api } = fresh();
+  await api.loaded;
+  await api.sounds.add(fakeFile("huge.wav", soundBytes(1), 2 * 1024 * 1024 + 1));
+  assert.equal(api.sounds.note, "tooBig");
+  await api.sounds.add(fakeFile("notes.txt", new Uint8Array([1, 2, 3])));
+  assert.equal(api.sounds.note, "notAudio");
+  for (let i = 0; i < 4; i++) await api.sounds.add(fakeFile(`s${i}.mp3`, soundBytes(1)));
+  assert.equal(api.sounds.files.length, 4);
+  assert.equal(new Set(api.sounds.files.map((f) => f.id)).size, 4);
+  await api.sounds.add(fakeFile("fifth.mp3", soundBytes(1)));
+  assert.equal(api.sounds.note, "full");
+  assert.equal(api.sounds.files.length, 4);
+
+  const refused = fresh(null, "", { refuse: /^alertSoundFiles$/ });
+  await refused.api.loaded;
+  await refused.api.sounds.add(fakeFile("a.mp3", soundBytes(1)));
+  assert.equal(refused.api.sounds.note, "saveFailed");
+  assert.equal(refused.api.sounds.files.length, 0);
+  assert.ok(!Object.keys(refused.stored).some((k) => k.startsWith("alertSound-")), "its pieces emptied again");
+});
+
+test("the sound file words are in every language, with the limits own-sounds.js sets", () => {
+  const context = vm.createContext({});
+  vm.runInContext(`${OWN}\nglobalThis.S = LedgerSounds;`, context);
+  const S = context.S;
+  const words = ALERTS.slice(ALERTS.indexOf("const WORDS = {"), ALERTS.indexOf("// Event Timers' names"));
+  const blocks = words.split(/\n    (?:"?[a-zA-Z-]+"?): \{\n/).slice(1);
+  assert.equal(blocks.length, 10);
+  for (const b of blocks) {
+    for (const k of ["ownFiles", "addFile", "play", "removeFile", "full", "fileHelp", "tooBig", "notAudio", "saveFailed"]) assert.ok(b.includes(`${k}: "`), k);
+    const help = b.match(/fileHelp: "([^"]+)"/)[1];
+    assert.ok(help.includes(String(S.MAX_BYTES / 1024 / 1024)) && help.includes(String(S.MAX_SECONDS)), help);
+    assert.ok(b.match(/full: "([^"]+)"/)[1].includes(String(S.MAX_FILES)));
+  }
+});
+
 // The Drops tab tells the alerts each drop it counts: yours only, gathering's
 // extras, and an event's rewards with its cards.
+test("the Drops tab names and grades items collection.js doesn't list from drop-alerts.js", () => {
+  const ui = read("collection-ui.js");
+  const logic = ui.slice(ui.indexOf("  const DROPS_KEY = "), ui.indexOf("  const pct = (x) =>"));
+  const context = vm.createContext({ setInterval: () => 0, Date });
+  vm.runInContext(`
+const DAY_MS = 86400000;
+const dayOf = (ms) => Math.floor(ms / DAY_MS) * DAY_MS;
+const words = (w) => w;
+const DROP_ITEMS = { 5: [3, "Listed Sword"] }, UNIQUE_ITEMS = {}, MOB_NAMES = {}, MOB_LISTS = {}, DROP_LISTS = {};
+const characterKey = () => "me"; const me = () => "me";
+const cprefs = { dropPeriod: "all" };
+const renderDrops = () => {};
+const ready = Promise.resolve();
+const a2 = { on: () => {}, storage: { set: async () => {} } };
+const t = (k) => k;
+const num = (n) => String(n);
+const own = { 6: ["Kinah", undefined], 7: ["Mythic Wings", 5], 8: ["Pet Soul", 6] };
+globalThis.ledgerAlerts = { drop: () => {}, name: (id) => own[id]?.[0] ?? "", grade: (id) => own[id]?.[1] };
+${logic}
+globalThis.api = { itemName, gradeOf, uniqueUp };`, context);
+  const { itemName, gradeOf, uniqueUp } = context.api;
+  assert.equal(itemName(5), "Listed Sword");
+  assert.equal(itemName(6), "Kinah");
+  assert.equal(itemName(9), "#9");
+  assert.deepEqual([5, 6, 7, 8, 9].map(gradeOf), [3, 0, 5, 6, 0]);
+  // Unique and above only: Unique, Heroic, Mythic; not Special (boxes, souls).
+  assert.deepEqual([5, 6, 7, 8].map(uniqueUp), [true, false, true, false]);
+});
+
 test("collection-ui.js passes on your drops, gathering and rewards", () => {
   const ui = read("collection-ui.js");
   const logic = ui.slice(ui.indexOf("  const DROPS_KEY = "), ui.indexOf("  const pct = (x) =>"));
@@ -216,4 +451,40 @@ globalThis.api = { noteLoot };`, context);
     [533700110, 1, "gathering", "#10"],
     [21, 5, "invasion", "invasion"],
   ]);
+});
+
+// sounds.js's playClip: a file plays at the Volume (the master gain, past the
+// limiter), and a new one cuts off the one still playing.
+test("sounds.js plays a decoded file at the Volume, one at a time", () => {
+  const sources = [];
+  const node = (extra = {}) => ({ to: [], connect(n) { this.to.push(n); return n; }, ...extra });
+  const param = () => ({ value: 0, setValueAtTime() {}, exponentialRampToValueAtTime() {} });
+  class FakeContext {
+    constructor() { Object.assign(this, { state: "running", sampleRate: 100, currentTime: 0, destination: node() }); }
+    resume() { return Promise.resolve(); }
+    close() { return Promise.resolve(); }
+    createDynamicsCompressor() { return node({ threshold: param(), knee: param(), ratio: param(), attack: param(), release: param() }); }
+    createGain() { return node({ gain: param() }); }
+    createConvolver() { return node({ buffer: null }); }
+    createBuffer(channels, length) { return { getChannelData: () => new Float32Array(length) }; }
+    createBufferSource() {
+      const s = node({ started: 0, stopped: 0, start() { this.started += 1; }, stop() { this.stopped += 1; } });
+      sources.push(s);
+      return s;
+    }
+  }
+  const context = vm.createContext({ AudioContext: FakeContext, setTimeout: () => 0, clearTimeout: () => {}, Math, Promise, Float32Array });
+  vm.runInContext(read("sounds.js"), context);
+  context.setSoundVolume(50);
+  context.playClip({ id: 1 });
+  context.playClip({ id: 2 });
+  const master = vm.runInContext("output.master", context);
+  assert.equal(master.gain.value, 0.25);
+  assert.equal(sources.length, 2);
+  assert.equal(sources[0].stopped, 1, "the first cut off");
+  assert.deepEqual([sources[1].started, sources[1].stopped], [1, 0]);
+  assert.equal(sources[1].buffer.id, 2);
+  assert.equal(sources[1].to[0], master, "past the limiter, at the Volume");
+  context.playClip(null);
+  assert.equal(sources.length, 2);
 });

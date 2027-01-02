@@ -1,6 +1,7 @@
 """The items Shugo's Ledger's drop alerts know: every item that drops from
 monsters, dungeons and raids, is gathered, or comes from a timed event or a
-Hidden Cube (the game's "where to get it" lists), with the items the Ledger
+Hidden Cube (the game's "where to get it" lists), or that a Shugo Festival's
+or Dimensional Invasion's reward cube can give, with the items the Ledger
 already lists (collection.js). For each, its grade, the game's inventory group
 and kind of item, its item level (gear) and its name in each language; the
 groups', kinds' and grades' names as the game words them; and the families
@@ -10,12 +11,15 @@ the default alerts use. Writes plugins/pet-souls/item-kinds.js.
 
 --tw-tables adds the Taiwan client's items (Korea and Taiwan get content
 first), named in its English and Korean where Global has no name yet, and
-gives zh-Hant (zh-TW) and zh-Hans (OpenCC t2s), as collection.py.
+gives zh-Hant (zh-TW) and zh-Hans (OpenCC t2s), as collection.py. Names
+leave out the game's "(Bound)" in each language, as collection.js's do.
+Currencies are left to coins-data.js.
 """
 import argparse
 import json
 import os
 import re
+from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "plugins", "pet-souls", "item-kinds.js")
@@ -72,6 +76,46 @@ def in_order(t):
     return row
 
 
+# The last bracket of a name ("(Bound)", "(각인)").
+LAST_BRACKET = re.compile(r"\s*[(（][^()（）]*[)）]\s*$")
+REWARD_TABLES = ("FieldEvent", "RewardDataMonsterCube", "RewardItem", "RewardPackage", "RewardPackageItem")
+
+
+def event_rewards(tables):
+    """The items (internal names) the timed events' reward cubes can give:
+    each FieldEvent's RewardMonsterCube, its RewardDataMonsterCube rows (a
+    level band each), their RewardKey and RewardCommon lists in RewardItem and
+    RewardPackage, and the packages' items (RewardPackageItem). The Ledger
+    counts these rewards, and many are gear no monster drops. Empty when the
+    tables weren't extracted (the Taiwan client's lack the reward ones)."""
+    if not all(os.path.exists(os.path.join(tables, n + ".json")) for n in REWARD_TABLES):
+        return set()
+    cubes = {r["RewardMonsterCube"] for r in load(tables, "FieldEvent")
+             if r.get("RewardMonsterCube") not in (None, "", "None")}
+    lists = {r[k] for r in load(tables, "RewardDataMonsterCube") if r["GroupName"] in cubes
+             for k in ("RewardKey", "RewardCommon") if r.get(k) not in (None, "", "None")}
+    items = {r["Name"]: r["Items"] for r in load(tables, "RewardItem")}
+    packages = {r["Name"]: r["PackageItems"] for r in load(tables, "RewardPackage")}
+    package_items = {r["PackageName"]: r["Items"] for r in load(tables, "RewardPackageItem")}
+    names, opened = set(), set()
+
+    def open_package(name):
+        if name in opened:
+            return
+        opened.add(name)
+        for i in package_items.get(name, []):
+            if i["ItemName"] in package_items:
+                open_package(i["ItemName"])
+            else:
+                names.add(i["ItemName"])
+
+    for name in lists:
+        names |= {i["ItemName"] for i in items.get(name, [])}
+        for p in packages.get(name, []):
+            open_package(p["Item"])
+    return names
+
+
 def looted(route):
     if any(route.get(k) for k in ROUTE_LISTS):
         return True
@@ -99,10 +143,12 @@ def main():
         tw_names = {code: strings(tw_l10n, LANG_DIRS[code]) for code in ("en", "ko")}
 
     texts, text_index, by_content = [], {}, {}
+    bound_words = {}
 
-    def text(key, tw=False):
+    def text(key, tw=False, unbound=False):
         """The index of a string in every language that has it, or None.
-        `tw`: a key Global has no English for takes the Taiwan client's."""
+        `tw`: a key Global has no English for takes the Taiwan client's.
+        `unbound`: an item's name, without its "(Bound)" (bound_words)."""
         en = langs["en"].get(key)
         fallback = {}
         if tw and (not en or en == key):
@@ -110,18 +156,24 @@ def main():
             en = fallback.get("en")
         if not en or en == key:
             return None
-        if key not in text_index:
+        cached = (key, unbound)
+        if cached not in text_index:
             t = {"en": en}
             for code, entries in langs.items():
                 x = entries.get(key) or fallback.get(code)
                 if code != "en" and x and x != key and x != en:
                     t[code] = x
+            if unbound and en.endswith("(Bound)"):
+                for code, x in t.items():
+                    m = LAST_BRACKET.search(x)
+                    if m and m.group(0).strip() in bound_words.get(code, ()):
+                        t[code] = x[: m.start()]
             same = json.dumps(t, ensure_ascii=False, sort_keys=True)
             if same not in by_content:
                 by_content[same] = len(texts)
                 texts.append(t)
-            text_index[key] = by_content[same]
-        return text_index[key]
+            text_index[cached] = by_content[same]
+        return text_index[cached]
 
     # Global's rows first; the Taiwan client's for the items Global lacks.
     items = {i["ID"]["Value"]: (i, False) for i in load(T, "Item")}
@@ -136,6 +188,26 @@ def main():
     wanted = set(named_there)
     for source in (routes, tw_routes):
         wanted |= {iid for iid, r in source.items() if looted(r)}
+    by_name = {}
+    for iid, (row, _) in items.items():
+        by_name.setdefault(row["Name"], iid)
+    rewarded = {by_name[n] for tables in (T, args.tw_tables) if tables
+                for n in event_rewards(tables) if n in by_name}
+    wanted |= rewarded
+
+    # Each language's words for "(Bound)" ("(각인)", "(Gebunden)", "(liée)",
+    # "(liés)", ...): the last brackets of the names whose English ends so,
+    # those at least one in fifty of them end with.
+    bound_names = []
+    for row, from_tw in items.values():
+        key = "String_%s_body" % row["Desc"]["Key"]
+        en = langs["en"].get(key) or (tw_names.get("en", {}).get(key) if from_tw else None)
+        if en and en.endswith("(Bound)"):
+            bound_names.append(key)
+    for code, entries in list(langs.items()) + [(c, e) for c, e in tw_names.items()]:
+        tails = Counter(m.group(0).strip() for key in bound_names
+                        for m in [LAST_BRACKET.search(entries.get(key) or "")] if m)
+        bound_words.setdefault(code, set()).update(tail for tail, n in tails.items() if n * 50 >= len(bound_names))
 
     # The game's inventory groups (its filter tabs, in its order) and the
     # kinds of item in each.
@@ -176,9 +248,11 @@ def main():
         # file, and the plugin must stay under the catalog's 8 MB: so too,
         # Common and Rare gear only as collection.js lists it (the rest is
         # low-level gear from dungeons and quests no one alerts for).
-        if not named_there.get(iid) and item_type == "Equip" and GRADES.get(item.get("ItemGrade"), 0) <= 1:
+        # Event rewards stay: the Drops tab lists them.
+        if (not named_there.get(iid) and iid not in rewarded and item_type == "Equip"
+                and GRADES.get(item.get("ItemGrade"), 0) <= 1):
             continue
-        name = -1 if named_there.get(iid) else text("String_%s_body" % item["Desc"]["Key"], tw=True)
+        name = -1 if named_there.get(iid) else text("String_%s_body" % item["Desc"]["Key"], tw=True, unbound=True)
         if name is None:
             continue
         category = (item.get(CATEGORY_FIELD.get(item_type, "")) or "None").split("::")[-1]
@@ -231,11 +305,11 @@ def main():
             "// The items Shugo's Ledger's drop alerts know, and the game's words for them.\n"
             "// Generated by tools/game-souls/itemkinds.py from the game's tables: don't\n"
             "// edit by hand.\n"
-            "// Each item that drops, is gathered or comes from a timed event or a Hidden\n"
-            "// Cube (item id -> [grade 0 Common, 1 Rare, 2 Epic, 3 Unique, 4 Heroic,\n"
+            "// Each item that drops, is gathered, comes from a timed event or a Hidden\n"
+            "// Cube or from an event's reward cube (item id -> [grade 0 Common, 1 Rare, 2 Epic, 3 Unique, 4 Heroic,\n"
             "// 5 Mythic, 6 Special; kind (index into ITEM_KINDS); item level (gear, else\n"
-            "// 0); name (index into KIND_TEXT, or -1: collection.js's DROP_ITEMS or\n"
-            "// UNIQUE_ITEMS names it)]).\n"
+            "// 0); name (index into KIND_TEXT, without its \"(Bound)\", or -1:\n"
+            "// collection.js's DROP_ITEMS or UNIQUE_ITEMS names it)]).\n"
             f"const ALERT_ITEMS = {{\n{lines(rows)},\n}};\n"
             "// The game's inventory groups, in its order: [key, name (index into KIND_TEXT)].\n"
             f"const ITEM_GROUPS = {json.dumps(group_rows)};\n"
@@ -250,7 +324,8 @@ def main():
             f"const KIND_LANGS = {json.dumps(TEXT_LANGS)};\n"
             "const KIND_TEXT = [\n" + ",\n".join(js(in_order(t)) for t in texts) + ",\n];\n"
         )
-    print(f"{len(rows)} items, {len(group_rows)} groups, {len(kind_rows)} kinds, {len(texts)} texts, "
+    print(f"bound words: { {c: sorted(w) for c, w in bound_words.items()} }")
+    print(f"{len(rows)} items ({len(rewarded & set(rows))} event rewards), {len(group_rows)} groups, {len(kind_rows)} kinds, {len(texts)} texts, "
           f"{len(families['refining'])} refining stones, {len(families['skins'])} skin items -> {args.out} "
           f"({os.path.getsize(args.out):,} bytes)")
 

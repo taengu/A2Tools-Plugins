@@ -12,8 +12,8 @@
 //   out; `42 36` any entity going, players too.
 // - `2a 38` a record about you as an effect of your own lands on you
 //   (fighting, mounting, gliding: 6 in a minute of moving, 2026-10-25), and
-//   `2b 38` your mantras ticking on you once a second (both as Hidden Cube
-//   Finder reads them). Running alone sends nothing. The meter passes on only
+//   `2b 38` your mantras ticking on you once a second. Running alone sends
+//   nothing. The meter passes on only
 //   your own ("self"), once it knows which entity is you: from the game's
 //   record about you (at login and each map change, a few seconds after the
 //   map loads), or a while after it started mid-session.

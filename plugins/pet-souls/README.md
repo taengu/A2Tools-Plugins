@@ -32,9 +32,10 @@ Search by item or monster, pick a source, sort by the most seen, the luckiest (y
 - **Default alerts**, each on or off: Unique and above (on to start), Heroic and above, Unique gear from an item level (86 to start, yours to change), Epic refining stones and above (Artisan's and Artisan's Ultimate, the Bound ones too), skins (Poko's Skin Bundle and the skin vouchers that drop) and pet souls.
 - **Your alerts**: any of grades, a category and type (the game's inventory groups: Weapons › Greatsword, Crafting Materials, Supplies › Reward Chest, ...), an item level, words in the name (in your language or English) and chosen items. An item must meet everything an alert names; each alert says how many items it covers, with a few named. Blue refining stones, for one: grade Epic, words "Refining Stone".
 - Each alert can have its own sound; the first alert an item meets, defaults first, picks it. The sound, its volume and the card are set at the top, and **Test** plays it with a sample card. The card is a widget: place it with the meter's Edit Layout. **Alert for** chooses monster drops, gathering and event rewards.
+- **Your sound files**: add up to four MP3, OGG or WAV files (2 MB each; or drop one on the panel) and choose one in any alert's Sound menu, the top one too. An alert plays a file's first 10 seconds, at the Volume; a file that can't be read plays the Chime. Removing a file puts its alerts back on the default sound.
 - **Recent alerts** lists the last ones.
 
-The grades, categories and names are the game's own words, in `item-kinds.js`: every item that drops from monsters, dungeons and raids, is gathered, or comes from a timed event or a Hidden Cube. Build it with `python tools/game-souls/itemkinds.py --tables <Output>/AION2/Content/Data/Table --tw-tables <OutputTW>/AION2/Content/Data/Table`, after `collection.py`: the names `collection.js` has are left out of it (the plugin must stay under the catalog's 8 MB), and the tests check each item is named in one or the other.
+The grades, categories and names are the game's own words, in `item-kinds.js`: every item that drops from monsters, dungeons and raids, is gathered, comes from a timed event or a Hidden Cube, or can come from a Shugo Festival's or Dimensional Invasion's reward cube (crafted and quest gear too), named without the game's "(Bound)". The Drops tab names the rest from there and from the currencies and shop items (`coins-data.js`, `shop.js`). Build it with `python tools/game-souls/itemkinds.py --tables <Output>/AION2/Content/Data/Table --tw-tables <OutputTW>/AION2/Content/Data/Table`, after `collection.py`: the names `collection.js` has are left out of it (the plugin must stay under the catalog's 8 MB), and the tests check each item is named in one or the other.
 
 ## Gathering
 
@@ -133,7 +134,7 @@ Every name in a pet's sources (monsters, zones, maps, Kibelisks, chests) shows i
 - `decoder:map-load`, `decoder:teleport`: the map you're on and where it or a teleport puts you.
 - `decoder:own-position`, `decoder:mantra-tick`: your own position, from your effects landing on you and your mantras (filtered to you by the meter).
 - `widgets`: the popped-out map, the standalone farming widget and the drop alerts' card.
-- `storage`: save the counts (with the last 200 changes per server, to trace a count that drifts from the game's), your pet names, the sort order, pins, region choice, filters, layout, the pets you are farming, and your drop alerts with the last ones, on this computer.
+- `storage`: save the counts (with the last 200 changes per server, to trace a count that drifts from the game's), your pet names, the sort order, pins, region choice, filters, layout, the pets you are farming, and your drop alerts with the last ones and your sound files, on this computer.
 
 ## Try it (developer mode)
 

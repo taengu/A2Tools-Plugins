@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.1",
+    "en": "Drop alerts can play your own sound files (MP3, OGG or WAV): add them under Your sound files and choose one in any alert's Sound menu. Drops: Shugo Festival and Dimensional Invasion rewards show their names instead of numbers (Kinah, Abyss Points, Enhance Stones, reward gear).",
+    "ko": "드롭 알림에서 내 소리 파일(MP3, OGG, WAV)을 재생할 수 있습니다. 내 소리 파일에 추가하고 알림의 소리 메뉴에서 고르세요. 드롭: 슈고 축제와 차원 침공 보상이 번호 대신 이름으로 표시됩니다(키나, 어비스 포인트, 강화석, 보상 장비).",
+    "ja": "ドロップ通知で自分のサウンドファイル（MP3・OGG・WAV）を鳴らせます。自分のサウンドファイルに追加し、通知のサウンドのメニューで選んでください。ドロップ：シュゴ祭りと次元侵攻の報酬が番号ではなく名前で表示されます（ギーナ、アビス ポイント、強化石、報酬の装備）。",
+    "de": "Beute-Alarme spielen auf Wunsch eigene Sounddateien (MP3, OGG, WAV): unter Eigene Sounddateien hinzufügen und im Ton-Menü eines Alarms wählen. Beute: Belohnungen von Shugo-Fest und Dimensionsinvasion zeigen ihren Namen statt einer Nummer (Kinah, Abysspunkte, Verstärkungssteine, Ausrüstung).",
+    "fr": "Les alertes de butin peuvent jouer vos propres fichiers son (MP3, OGG, WAV) : ajoutez-les sous Vos fichiers son et choisissez-en un dans le menu Son d'une alerte. Butin : les récompenses du Festival Shugo et de l'Invasion dimensionnelle affichent leur nom au lieu d'un numéro (Kinah, équipement...).",
+    "es": "Las alertas de botín pueden reproducir tus propios archivos de sonido (MP3, OGG, WAV): añádelos en Tus archivos de sonido y elige uno en el menú Sonido de una alerta. Botín: las recompensas del Festival Shugo y la Invasión dimensional muestran su nombre en vez de un número (Kinah, equipo...).",
+    "pt": "Os alertas de saque podem tocar seus próprios arquivos de som (MP3, OGG, WAV): adicione-os em Seus arquivos de som e escolha um no menu Som de um alerta. Saque: as recompensas do Festival Shugo e da Invasão Dimensional mostram o nome em vez de um número (Kinah, Pontos do Abismo, equipamento).",
+    "ru": "Оповещения о добыче могут играть ваши звуковые файлы (MP3, OGG, WAV): добавьте их в «Свои звуковые файлы» и выберите в меню «Звук» оповещения. Добыча: награды Фестиваля шугов и Пространственного вторжения показывают названия вместо номеров (кинары, очки Бездны, снаряжение).",
+    "zh-Hant": "掉落提醒可播放你自己的音效檔(MP3、OGG、WAV):在「自訂音效檔」新增後,於提醒的音效選單中選用。掉落:修果慶典與次元侵略的獎勵改為顯示名稱而非編號(基納、深淵點數、強化石、獎勵裝備)。",
+    "zh-Hans": "掉落提醒可播放你自己的音效文件(MP3、OGG、WAV):在“自定义音效文件”添加后,在提醒的音效菜单中选用。掉落:修果庆典与次元侵略的奖励改为显示名称而非编号(基纳、深渊点数、强化石、奖励装备)。"
+  },
+  {
     "version": "0.9.0",
     "en": "Drop alerts on the Drops tab: a sound and a card on screen when an item you want drops, is gathered or comes as an event reward. Turn on defaults (Unique and above, Unique gear from an item level, Epic refining stones, skins, pet souls) or make your own by grade, category, item level, name or item.",
     "ko": "드롭 탭에 드롭 알림 추가: 원하는 아이템이 드롭되거나 채집되거나 이벤트 보상으로 나오면 소리와 화면 카드로 알립니다. 기본 알림(유일 이상, 정한 아이템 레벨 이상의 유일 장비, 전승 이상 제련석, 외형, 펫 영혼)을 켜거나 등급·분류·아이템 레벨·이름·아이템으로 직접 만들 수 있습니다.",
@@ -50,18 +63,5 @@
     "ru": "Питомцы: с включённым показом питомцев только из сундуков они снова видны, даже если вы сами выбрали регионы.",
     "zh-Hant": "寵物：勾選顯示只來自寶箱的寵物時，即使自行選擇了地區，只能從寶箱取得的寵物也會再次列出。",
     "zh-Hans": "宠物：勾选显示只来自宝箱的宠物时，即使自行选择了地区，只能从宝箱获得的宠物也会再次列出。"
-  },
-  {
-    "version": "0.8.21",
-    "en": "Unique drops also count the newer gear Korea and Taiwan get before Global, from the Taiwan client's 26 December data.",
-    "ko": "유일 획득에 한국과 대만에서 글로벌보다 먼저 나온 최신 장비도 집계됩니다(대만 클라이언트 12월 26일 데이터).",
-    "ja": "唯一入手に、韓国と台湾でグローバルより先に登場した新しい装備も数えられるようになりました（台湾クライアントの12月26日のデータ）。",
-    "de": "Einzigartige Beute zählt auch die neuere Ausrüstung, die Korea und Taiwan vor Global bekommen (aus den Daten des taiwanischen Clients vom 26. Dezember).",
-    "fr": "Le butin unique compte aussi l'équipement plus récent que la Corée et Taïwan reçoivent avant Global (données du client taïwanais du 26 décembre).",
-    "es": "El botín único también cuenta el equipo más reciente que Corea y Taiwán reciben antes que Global (datos del cliente taiwanés del 26 de diciembre).",
-    "pt": "O saque único também conta o equipamento mais recente que Coreia e Taiwan recebem antes do Global (dados do cliente taiwanês de 26 de dezembro).",
-    "ru": "Уникальная добыча учитывает и новое снаряжение, которое Корея и Тайвань получают раньше Global (данные тайваньского клиента от 26 декабря).",
-    "zh-Hant": "獨特掉落也會計入韓國與台灣比國際版更早推出的新裝備（台灣用戶端12月26日的資料）。",
-    "zh-Hans": "独特掉落也会计入韩国与台湾比国际版更早推出的新装备（台湾客户端12月26日的资料）。"
   }
 ]

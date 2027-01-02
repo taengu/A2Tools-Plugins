@@ -638,8 +638,13 @@
   // gotOf: of how many gathers (days kept before 0.8.8 have only gathers).
   const emptyStat = () => ({ kills: {}, mob: {}, gathers: {}, got: {}, gotOf: {}, bonus: {}, extras: {}, runs: {}, reward: {}, rewardRuns: {} });
   const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
-  const gradeOf = (item) => (DROP_ITEMS[item] || UNIQUE_ITEMS[item] || [0])[0];
-  const itemName = (item) => words((DROP_ITEMS[item] || UNIQUE_ITEMS[item] || [])[1]) || `#${item}`;
+  // collection.js's grade and name, else drop-alerts.js's (item-kinds.js,
+  // currencies, shop items): an event's reward can be an item collection.js
+  // doesn't list (Kinah, crafted gear). Grades: 0 Common to 4 Heroic, 5 Mythic,
+  // 6 Special (boxes, souls).
+  const gradeOf = (item) => (DROP_ITEMS[item] || UNIQUE_ITEMS[item])?.[0] ?? globalThis.ledgerAlerts?.grade?.(item) ?? 0;
+  const itemName = (item) => words((DROP_ITEMS[item] || UNIQUE_ITEMS[item] || [])[1]) || globalThis.ledgerAlerts?.name?.(item) || `#${item}`;
+  const uniqueUp = (item) => { const g = gradeOf(item); return g >= 3 && g <= 5; };
   const mobName = (mob) => words(MOB_NAMES[mob]) || `#${mob}`;
   let dropsDirty = false;
   setInterval(() => {
@@ -826,7 +831,7 @@
     const all = dropRows();
     const rows = all
       .filter((r) => kind === "all" || r.kind === kind || (kind === "festival" && r.kind === "event"))
-      .filter((r) => !cprefs.dropUnique || gradeOf(r.item) >= 3)
+      .filter((r) => !cprefs.dropUnique || uniqueUp(r.item))
       .filter((r) => !q || itemName(r.item).toLowerCase().includes(q) || r.source.toLowerCase().includes(q))
       .sort((a, b) => {
         const sort = cprefs.dropSort || "seen";

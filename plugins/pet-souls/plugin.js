@@ -1679,7 +1679,7 @@ a2.on("decoded:map-load", (d, meta) => {
   queueNearby();
 });
 // A record about you (kind 11), or one of your effects landing on you (kind
-// 13: 4 more bytes before q, as Hidden Cube Finder reads it). One decoder
+// 13: 4 more bytes before q). One decoder
 // reads both as kind 11 lays them out, so each record comes once: in a kind
 // 13, x holds q in its top byte and y and z hold its x and y (its height
 // isn't read; the map doesn't use it). The meter passes on only records

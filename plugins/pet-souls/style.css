@@ -1431,6 +1431,26 @@ body.tab-drops:not(.popped) .dropAlerts { display: block; }
 .daBody { padding: 2px 10px 10px; border-top: 1px solid var(--line); }
 .daBody.off :is(.daOpts, .daList, .daAdd) { opacity: 0.45; }
 .daTop, .daOpts { flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 0; }
+/* The player's own sound files: a pill each (name, play, remove), and Add. */
+.daFiles { flex-wrap: wrap; gap: 6px 8px; margin: 8px 0 0; }
+.daFile {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 2px 0 9px;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+.daFileName { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.daFile .iconBtn { width: 20px; height: 20px; }
+.daFile .daIcon { width: 12px; height: 12px; }
+.daFileNote { margin: 4px 0 0; font-size: 11px; line-height: 1.35; }
+.daFileNote.bad { color: #ff8a7a; }
+.dropAlerts.daDrop { outline: 2px dashed var(--accent); outline-offset: -2px; }
 .daVolume { width: 84px; margin: 0; accent-color: var(--accent); }
 .daTitle { margin: 12px 0 4px; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.55); }
 .daList { display: flex; flex-direction: column; gap: 1px; }
