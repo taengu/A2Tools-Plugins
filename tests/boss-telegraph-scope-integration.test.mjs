@@ -446,9 +446,9 @@ test("Nightmare preserves Global and KR instructions, original timings and gener
     await h.emit(reda);
     assert.equal(h.spoken.at(-1), ward);
     assert.equal(h.engine.items()[0].end, h.now() + 8000);
-    // Sura's 1600390 has a Global instruction since #63; the others stay generic.
+    // Without a matching Nightmare caster, Gartua's shared Absorb stays generic.
     const sura = guideRegion === "Global" ? "Sura is eating Odylium." : "Watch the boss";
-    for (const [key, lead, said] of [["cast:1603600:kaisinel-s-illusion", 1670, "Watch the boss"],
+    for (const [key, lead, said] of [["cast:1603600:kaisinel-s-illusion", 1670, "Move out of the crystal circles."],
       ["use:1600390:sealed-sura", 0, sura], ["use:1600490:oathbreaker-gartua", 0, "Watch the boss"]]) {
       await h.advance(5000);
       await h.emit(key);
@@ -497,13 +497,75 @@ function encounterSample(h, fields = {}) {
   return { encounterId: 1, entityId: 101, npcCode: 2980010, hpPercent: 100, at: h.now(), ...fields };
 }
 
+test("Global instructions speak and display the 21 added responses in every language", async () => {
+  const h = await page({ registry: "real" });
+  const ids = [
+    1808880, 1808885, 1806350, 1808662, 1603600, 1600490, 1806180, 18060805, 1804160,
+    1804420, 1805810, 1805840, 1803825, 1803860, 1805750, 1802154, 1608120, 1808130,
+    1806660, 1806730, 1805250,
+  ];
+  const voice = vm.runInNewContext(source("voice.js") + "\nwindow.BOSS_VOICE", { window: {} });
+  for (const id of ids) {
+    const call = h.data.calls.find(c => c.id === id);
+    const entry = h.registry.entries.find(e => e.k === call.k && e.scope.regions.includes("Global"));
+    assert.ok(entry, call.k);
+    const clip = Buffer.from(voice[entry.text.en], "base64");
+    assert.equal(clip.subarray(0, 4).toString(), "OggS", call.k);
+    assert.ok(clip.includes("OpusHead"), call.k);
+    if (id === 1600490) h.handlers.get("encounterBoss")(encounterSample(h, { npcCode: 2980020 }));
+    for (const locale of locales) {
+      const expected = entry.text[locale];
+      if (locale !== "en") assert.notEqual(expected, entry.text.en, call.k);
+      h.handlers.get("language")(locale);
+      await h.advance(6000);
+      const count = h.spoken.length;
+      await h.emit(call.k);
+      await h.emit(call.k);
+      assert.deepEqual(h.spoken.slice(count), [expected], call.k + " " + locale);
+      assert.equal(h.engine.items()[0].text, expected);
+      assert.equal(h.engine.items()[0].end, call.lead ? h.now() + call.lead : 0);
+    }
+    h.handlers.get("encounterBoss")(null);
+  }
+});
+
+test("conditional instructions respect the selected stage, difficulty and region", async () => {
+  const h = await page({ registry: "real" });
+  const resolve = (id, ctx) => h.activation.resolve(h.data.calls.find(c => c.id === id), { region: "Global", ...ctx });
+  assert.equal(resolve(1808662, { stage: 3 }).eligible, false);
+  assert.equal(resolve(1808662, { stage: 4 }).text.en, "Heavy hit! If targeted, use a defensive.");
+  assert.equal(resolve(1803825, { difficulty: "hard" }).eligible, false);
+  assert.equal(resolve(1803825, { region: "KR" }).eligible, false);
+  assert.equal(resolve(1802154, { difficulty: "normal" }).eligible, false);
+  assert.equal(resolve(1802154, { difficulty: "hard" }).text.en, "Targeted? Keep the orb between you and the boss.");
+  assert.equal(resolve(1608120, { stage: 5 }).eligible, false);
+});
+
+test("Gartua summon advice needs a living Nightmare caster for the shared skill", async () => {
+  const h = await page({ registry: "real" });
+  const key = "use:1600490:oathbreaker-gartua";
+  const receive = h.handlers.get("encounterBoss");
+  receive(encounterSample(h, { npcCode: 2980029, currentHp: 10 }));
+  await h.emit(key, { entity: 202 });
+  assert.deepEqual(h.spoken, ["Watch the boss"]);
+  await h.advance(5000);
+  receive(encounterSample(h, { npcCode: 2980029, currentHp: 0 }));
+  await h.emit(key);
+  assert.equal(h.spoken.at(-1), "Watch the boss");
+  await h.advance(5000);
+  receive(encounterSample(h, { npcCode: 2980140 }));
+  await h.emit(key);
+  assert.equal(h.spoken.length, 2);
+});
+
 test("Nightmare levels share each existing cue and keep HP updates silent", async () => {
   const manifest = JSON.parse(source("manifest.json"));
   assert.ok(manifest.permissions.includes("events:encounter-boss"));
   for (const [npc, key, phrase] of [
     [2980010, "use:1600390:sealed-sura", "Sura is eating Odylium."],
     [2980010, recovery, summary],
-    [2980130, "cast:1603600:kaisinel-s-illusion", "Watch the boss"],
+    [2980020, "use:1600490:oathbreaker-gartua", "Dodge any blasts from the summons."],
+    [2980130, "cast:1603600:kaisinel-s-illusion", "Move out of the crystal circles."],
     [2980140, reda, ward],
   ]) {
     const h = await page({ registry: "real", stored: { guideCategory: "nightmare" } });

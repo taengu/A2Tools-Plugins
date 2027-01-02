@@ -53,6 +53,21 @@ function fixture(t) {
   return { paths, data, entry, source, run, rejects, scoped };
 }
 
+test("conditional advice requires a sourced line, a reviewed condition and a bounded scope", (t) => {
+  const f = fixture(t);
+  f.scoped();
+  f.entry.verification = "guide-conditional";
+  f.rejects(/reviewed condition/);
+  f.entry.review.condition = "Visible marker";
+  f.entry.source = { field: "act", en: f.data.texts[1].en };
+  f.rejects(/needs a line/);
+  f.entry.source = { field: "line", en: f.data.texts[0].en };
+  f.entry.scope.difficulties = [];
+  f.rejects(/known difficulty/);
+  f.entry.scope.difficulties = ["normal"];
+  assert.equal(f.run().status, 0);
+});
+
 test("builder preserves runtime rules and checks freshness without writing", (t) => {
   const f = fixture(t);
   assert.equal(f.run().status, 0);

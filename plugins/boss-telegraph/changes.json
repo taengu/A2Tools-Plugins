@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.2.15",
+    "en": "In Instructions mode, hear and see what to do for 21 more triggers across 15 bosses. When a shout is ambiguous, act only if you see the mechanic described.",
+    "ko": "행동 안내 모드에서 보스 15종의 발동 조건 21개에 음성 및 화면 안내를 추가했습니다. 보스 대사만으로 패턴을 구분하기 어려울 때는 해당 기믹이 실제로 보일 때만 안내를 따르세요.",
+    "ja": "「行動指示」にボス15体の発動条件を新たに21件追加しました。音声と画面表示で対処法を案内します。ボスの台詞だけではギミックを特定できない場合は、案内どおりのギミックを確認できたときだけ指示に従ってください。",
+    "de": "Im Modus „Anweisungen“ gibt es jetzt für 21 weitere Auslöser bei 15 Bossen gesprochene Hinweise und Einblendungen. Bei mehrdeutigen Bossrufen folge dem Hinweis nur, wenn du die beschriebene Mechanik siehst.",
+    "fr": "Le mode Consignes donne désormais des conseils à voix haute et à l’écran pour 21 déclencheurs de plus chez 15 boss. Si une réplique est ambiguë, ne suivez la consigne que si vous voyez la mécanique décrite.",
+    "es": "El modo Instrucciones ahora da consejos por voz y en pantalla para 21 activadores más de 15 jefes. Si el grito es ambiguo, sigue el aviso solo cuando veas la mecánica descrita.",
+    "pt": "O modo Instruções agora dá dicas por voz e na tela para mais 21 gatilhos de 15 chefes. Se o grito for ambíguo, siga o aviso só quando vir a mecânica descrita.",
+    "ru": "В режиме «Инструкции» появились голосовые и экранные подсказки ещё для 21 события у 15 боссов. Если одной реплике соответствуют разные механики, следуйте подсказке, только когда видите описанную механику.",
+    "zh-Hant": "「行動指引」為 15 位首領新增 21 個觸發條件，提供語音和畫面提示。若同一句台詞可能對應多種機制，請先確認畫面上出現了提示所說的機制，再照著做。",
+    "zh-Hans": "“行动指引”为 15 位首领新增 21 个触发条件，提供语音和画面提示。若同一句台词可能对应多种机制，请先确认画面上出现了提示所说的机制，再按提示行动。"
+  },
+  {
     "version": "0.2.14",
     "en": "Eternal Ludra Hard: its Hard calls play once the Hard map and boss are seen; picking Hard by hand alone keeps most Ludra calls on \"Watch the boss\". Rows with more than one wording show each with its own Test button, named with its call (thanks denatril).",
     "ko": "영겁의 루드라 어려움: 어려움 지도와 보스가 확인되면 어려움 알림이 나옵니다. 어려움을 직접 고르기만 하면 루드라 알림 대부분은 \"보스를 주시하세요\"로 남습니다. 문구가 여럿인 줄은 각 문구와 그 알림 이름이 붙은 테스트 버튼을 따로 보여 줍니다 (denatril님 감사합니다).",
@@ -50,18 +63,5 @@
     "ru": "Окно подсказки увеличивается под подсказку в несколько строк или с отсчётом, а не обрезает её.",
     "zh-Hant": "提示框會隨換行或含倒數的提示變大，不再被截斷。",
     "zh-Hans": "提示框会随换行或含倒数的提示变大，不再被截断。"
-  },
-  {
-    "version": "0.2.10",
-    "en": "Kaisinel's Illusion (Global Nightmare, level 1): \"Jump over the beams!\" as its beams start. With meter 2.1.31, Nightmare calls follow the boss you're fighting, so another Nightmare boss's call no longer plays for a skill they share.",
-    "ko": "카이시넬의 환영(글로벌 악몽 1단계): 광선이 시작되면 \"광선을 뛰어넘으세요!\"라고 알립니다. 미터 2.1.31부터 악몽 알림이 싸우는 보스를 따르므로, 같은 스킬을 쓰는 다른 악몽 보스의 알림이 더 이상 나오지 않습니다.",
-    "ja": "カイジネルの幻影（グローバル悪夢 1段階）：ビームが始まると「ビームをジャンプで飛び越えて！」と知らせます。メーター2.1.31以降、悪夢の案内は戦っているボスに合わせるため、同じスキルを使う別の悪夢ボスの案内は流れなくなりました。",
-    "de": "Kaisinels Illusion (Global-Albtraum, Stufe 1): „Spring über die Strahlen!“, wenn die Strahlen beginnen. Ab Meter 2.1.31 folgen die Albtraum-Ansagen dem Boss, den du bekämpfst: Die Ansage eines anderen Albtraum-Bosses mit derselben Fertigkeit kommt nicht mehr.",
-    "fr": "Illusion de Kaisinel (Cauchemar Global, niveau 1) : « Sautez par-dessus les rayons ! » quand les rayons commencent. Avec le compteur 2.1.31, les annonces de Cauchemar suivent le boss que vous combattez : celle d'un autre boss de Cauchemar ayant la même compétence ne passe plus.",
-    "es": "Ilusión de Kaisinel (Pesadilla Global, nivel 1): «¡Salta por encima de los rayos!» cuando empiezan los rayos. Con el medidor 2.1.31, los avisos de Pesadilla siguen al jefe que combates: ya no suena el de otro jefe de Pesadilla con la misma habilidad.",
-    "pt": "Ilusão de Kaisinel (Pesadelo Global, nível 1): \"Pule por cima dos feixes!\" quando os feixes começam. Com o medidor 2.1.31, os avisos de Pesadelo seguem o chefe que você enfrenta: o de outro chefe de Pesadelo com a mesma habilidade não toca mais.",
-    "ru": "Иллюзия Кайсинеля (глобальный Кошмар, уровень 1): «Перепрыгните через лучи!», когда начинаются лучи. Со счётчиком 2.1.31 подсказки Кошмара следуют за боссом, с которым вы сражаетесь: подсказка другого босса Кошмара с тем же умением больше не звучит.",
-    "zh-Hant": "凱西內爾幻影（全球版惡夢第1階段）：光束開始時提示「跳過光束！」。計量器2.1.31起，惡夢提示會跟隨你正在對戰的首領，不再播放使用相同技能的其他惡夢首領的提示。",
-    "zh-Hans": "凯西内尔幻影（全球版噩梦第1阶段）：光束开始时提示“跳过光束！”。计量器2.1.31起，噩梦提示会跟随你正在对战的首领，不再播放使用相同技能的其他噩梦首领的提示。"
   }
 ]

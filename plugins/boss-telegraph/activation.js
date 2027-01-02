@@ -118,7 +118,9 @@
       }
       if (entry.enabled !== true) return result("disabled");
       if (entry.referenceOnly !== false) return result("reference-only");
-      if (!["game-explicit", "guide-exact"].includes(entry.verification)
+      if (!["game-explicit", "guide-exact", "guide-conditional"].includes(entry.verification)
+          || (entry.verification === "guide-conditional"
+            && (entry.source?.field !== "line" || !string(entry.review?.condition)))
           || !object(entry.source) || !string(entry.source.field)
           || !/^[a-z][a-z0-9_]*$/.test(entry.source.field) || !string(entry.source.en)
           || !object(entry.text) || LOCALES.some((locale) => !string(entry.text[locale]))) return result("invalid-entry");

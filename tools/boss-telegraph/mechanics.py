@@ -81,7 +81,7 @@ def _validate_scope(entry, location):
     if entry["verification"] == "game-explicit":
         return
     if not categories:
-        raise ValueError(f"{location}: guide-exact scope requires explicit categories")
+        raise ValueError(f"{location}: {entry['verification']} scope requires explicit categories")
     if any(category in {"conquest", "sanctuary"} for category in categories) and not difficulties:
         raise ValueError(f"{location}: conquest/sanctuary requires a known difficulty")
     if any(category in RANKED for category in categories) and not stages:
@@ -180,7 +180,7 @@ def validate_mechanics(source, data):
         _validate_wording(entry, location)
         if type(entry.get("requireContext", False)) is not bool:
             raise ValueError(f"{location}: requireContext must be boolean")
-        if not isinstance(entry.get("verification"), str) or entry["verification"] not in {"game-explicit", "guide-exact"}:
+        if not isinstance(entry.get("verification"), str) or entry["verification"] not in {"game-explicit", "guide-exact", "guide-conditional"}:
             raise ValueError(f"{location}: unsupported verification")
         if type(entry.get("enabled")) is not bool or type(entry.get("referenceOnly")) is not bool:
             raise ValueError(f"{location}: enabled and referenceOnly must be explicit booleans")
@@ -190,6 +190,12 @@ def validate_mechanics(source, data):
             raise ValueError(f"{location}: evidence must contain non-empty provenance")
         if not isinstance(entry.get("review"), dict) or not entry["review"]:
             raise ValueError(f"{location}: review metadata is required")
+        # The guide establishes the response to a visible cue. A shout
+        # alone may not establish that the cue is present or who has it.
+        if entry["verification"] == "guide-conditional":
+            condition = entry["review"].get("condition")
+            if field != "line" or not isinstance(condition, str) or not condition.strip():
+                raise ValueError(f"{location}: conditional guidance needs a line and a reviewed condition")
         _reject_flags(entry, location)
         _validate_scope(entry, location)
         if "scopedText" in entry:
