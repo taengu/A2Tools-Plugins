@@ -5,21 +5,27 @@ import vm from "node:vm";
 
 const source = readFileSync(new URL("../plugins/cooldowns/plugin.js", import.meta.url), "utf8");
 const loader = source.slice(source.indexOf("async function loadCharacter("), source.indexOf("// ---- What is happening"));
+const bar = source.slice(source.indexOf("let skillBar ="), source.indexOf("function takeCdr("));
 const turn = () => new Promise((resolve) => setImmediate(resolve));
 
 function setup(initial = "Example@1") {
   const reads = new Map(), writes = [];
-  const live = Object.fromEntries(["cd", "used", "unsure", "changed", "charges", "samples", "early", "buffs", "res"]
+  const live = Object.fromEntries(["cd", "used", "unsure", "changed", "charges", "samples", "early", "buffs", "res", "debuffs"]
     .map((key) => [key, new Map([[1, 1]])]));
+  live.target = 555;
   const ctx = vm.createContext({ live, clearTimeout() {}, charStoreKey: (key) => key, fresh: (value) => value,
     async storeMine(key, value) { writes.push([key, value.id]); },
-    takeClass() {}, takeCdr() {}, takeSkillBar() {}, renderAll() {}, vitalsSoon() {}, $() { return {}; },
+    takeClass() {}, takeCdr() {}, renderAll() {}, vitalsSoon() {}, $() { return {}; },
+    prefs: { barOnly: true }, SKILLS: new Map(), groupOf: (id) => id, placeWidgets() {},
     a2: { storage: { get: (key) => new Promise((resolve) => reads.set(key, resolve)) } },
   });
   vm.runInContext(`let charKey = ${JSON.stringify(initial)}, charName = "Example", saving = null,
-    loadingCharacter = null, mine = { id: "old" }; ${loader}`, ctx);
+    loadingCharacter = null, mine = { id: "old" }; ${bar}
+    takeSkillBar({ skillBar: [11] });
+    globalThis.shown = (id) => skillShown(id, { show: true });
+    ${loader}`, ctx);
   return { reads, writes, live, load: ctx.loadCharacter, key: () => vm.runInContext("charKey", ctx),
-    profile: () => vm.runInContext("mine.id", ctx) };
+    shown: ctx.shown, profile: () => vm.runInContext("mine.id", ctx) };
 }
 
 test("the same name with another server stays the same character and profile", async () => {
@@ -30,6 +36,9 @@ test("the same name with another server stays the same character and profile", a
   assert.equal(h.reads.size, 0);
   assert.deepEqual(h.writes, []);
   assert.equal(h.live.used.size, 1);
+  assert.equal(h.live.target, 555);
+  assert.equal(h.live.debuffs.size, 1);
+  assert.equal(h.shown(12), false);
 });
 
 test("the same name with another server while it loads stays the character being loaded", async () => {
@@ -53,7 +62,19 @@ test("another character restores its own profile and clears what was happening",
   assert.equal(h.key(), "Other@2");
   assert.equal(h.profile(), "other");
   assert.deepEqual(h.writes, [["Example@1", "old"]]);
+  assert.equal(h.shown(12), true, "no bar known yet for Other");
+  assert.equal(h.live.target, null);
   for (const state of Object.values(h.live)) if (state instanceof Map) assert.equal(state.size, 0);
+});
+
+test("a new character's supplied skill bar replaces the previous filter immediately", async () => {
+  const h = setup();
+  const update = h.load({ name: "Other", serverId: 2, skillBar: [12] });
+  await turn();
+  h.reads.get("Other@2")(null);
+  await update;
+  assert.equal(h.shown(12), true);
+  assert.equal(h.shown(11), false);
 });
 
 test("late reads cannot replace a newer character or undo a return to the current character", async () => {

@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.3.28",
+    "en": "Switching characters clears the previous character’s skill bar filter, target and debuffs on that target. Teleporting with the same character keeps the filter.",
+    "ko": "캐릭터를 바꾸면 이전 캐릭터의 스킬바 필터와 대상, 대상에게 걸었던 약화 효과를 초기화합니다. 같은 캐릭터로 순간이동하면 필터가 유지됩니다.",
+    "ja": "キャラクターを切り替えると、前のキャラクターのスキルバーフィルター、ターゲット、対象に与えた弱体効果をクリアします。同じキャラクターでのテレポートではフィルターを保持します。",
+    "de": "Beim Charakterwechsel werden der Fertigkeitsleistenfilter, das Ziel und die darauf gewirkten Schwächungen des vorherigen Charakters gelöscht. Beim Teleportieren mit demselben Charakter bleibt der Filter erhalten.",
+    "fr": "Changer de personnage efface le filtre de la barre de compétences, la cible et les effets négatifs que le personnage précédent lui a infligés. Le filtre reste actif en cas de téléportation avec le même personnage.",
+    "es": "Al cambiar de personaje se borran el filtro de la barra de habilidades, el objetivo y los efectos negativos que el personaje anterior le aplicó. El filtro se conserva al teletransportarte con el mismo personaje.",
+    "pt": "Ao trocar de personagem, o filtro da barra de habilidades, o alvo e os efeitos negativos que o personagem anterior aplicou nele são limpos. O filtro é mantido ao se teleportar com o mesmo personagem.",
+    "ru": "При смене персонажа сбрасываются фильтр панели умений, цель и наложенные на неё предыдущим персонажем ослабления. При телепортации тем же персонажем фильтр сохраняется.",
+    "zh-Hant": "切換角色時，會清除上一個角色的技能列篩選條件、目標和施加在該目標上的減益效果。同一角色傳送時仍保留篩選條件。",
+    "zh-Hans": "切换角色时，会清除上一个角色的技能栏筛选条件、目标和施加在该目标上的减益效果。同一角色传送时仍保留筛选条件。"
+  },
+  {
     "version": "0.3.27",
     "en": "A buff with two stacks, such as Gladiator's Furor, fills its bar again when refreshed: it started lower each time, though its time was right.",
     "ko": "검성의 광분처럼 2중첩 버프를 갱신하면 막대가 다시 가득 찹니다. 전에는 시간은 맞게 표시되면서 갱신할 때마다 막대가 더 낮게 시작했습니다.",
@@ -50,18 +63,5 @@
     "ru": "Меняйте порядок значков на каждой панели перетаскиванием или с клавиатуры. Выбирайте звук оповещения для каждого умения и баффа. Панели показывают свои названия при редактировании макета (со следующим обновлением метра).",
     "zh-Hant": "可用拖曳或鍵盤調整每列的圖示順序。可為每個技能和增益選擇提醒音效。編輯版面時會顯示各列名稱（需下次計量器更新）。",
     "zh-Hans": "可用拖动或键盘调整每栏的图标顺序。可为每个技能和增益选择提醒音效。编辑布局时会显示各栏名称（需下次计量器更新）。"
-  },
-  {
-    "version": "0.3.23",
-    "en": "Keep resource bars stable when HP is unknown or characters change. Customize HP, mana and flight bar heights and timer colors.",
-    "ko": "HP를 알 수 없거나 캐릭터를 바꿔도 자원 바가 안정적으로 표시됩니다. HP, 마나, 비행 바의 높이와 타이머 색상을 설정할 수 있습니다.",
-    "ja": "HPが不明な場合やキャラクター切替時のリソースバー表示を修正。HP・MP・飛行バーの高さとタイマーの色を設定できます。",
-    "de": "Ressourcenleisten bleiben bei unbekannten LP oder Charakterwechsel stabil. Passe die Höhe der LP-, Mana- und Flugleisten sowie Timerfarben an.",
-    "fr": "L’affichage des barres reste stable si les PV sont inconnus ou si le personnage change. Réglez la hauteur des barres de PV, de mana et de vol et les couleurs des minuteurs.",
-    "es": "Las barras de recursos se mantienen estables con PS desconocidos o al cambiar de personaje. Personaliza la altura de las barras de PS, maná y vuelo y los colores del temporizador.",
-    "pt": "As barras de recursos ficam estáveis com PV desconhecidos ou ao trocar de personagem. Ajuste a altura das barras de PV, mana e voo e as cores dos temporizadores.",
-    "ru": "Полосы ресурсов работают стабильно при неизвестном запасе здоровья и смене персонажа. Настраивайте высоту полос здоровья, маны и полёта, а также цвета таймеров.",
-    "zh-Hant": "修正生命值未知或切換角色時的資源條顯示。可自訂生命、魔力和飛行條的高度與計時器顏色。",
-    "zh-Hans": "修正生命值未知或切换角色时的资源条显示。可自定义生命、魔力和飞行条的高度与计时器颜色。"
   }
 ]
