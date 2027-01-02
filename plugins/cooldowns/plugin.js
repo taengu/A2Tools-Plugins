@@ -303,6 +303,10 @@ async function loadCharacter(c) {
   if (!carry) {
     live.res.clear();
     live.hp = live.hpMax = null;
+    // The next character's quick slots and target can arrive after its name.
+    skillBar = null;
+    live.target = null;
+    live.debuffs.clear();
   }
   if (request.resources.size) onResources({ head: 1, values: [...request.resources.values()] });
   if (request.hp) onHp(...request.hp);
