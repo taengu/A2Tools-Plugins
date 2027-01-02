@@ -212,7 +212,9 @@ summary:hover { background: rgba(255, 255, 255, 0.06); }
   background: rgba(255, 255, 255, 0.04);
 }
 .callCard.hasOwn { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
-.call { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 6px; align-items: start; }
+/* The Bosses list's rows only: a callout card of kind "call" (Look's live
+   preview) has the class too, and laid out so its line got no width. */
+.callCard > .call { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 6px; align-items: start; }
 .call input { margin-top: 2px; }
 .call .what { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .call .act, .call .said, .guideInstruction, .call .mine, .raidInstruction { font-weight: 650; }

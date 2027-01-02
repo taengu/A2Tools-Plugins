@@ -5,7 +5,7 @@ const stack = document.querySelector(".stack");
 const temporary = new URLSearchParams(location.search).get("preview") === "1";
 let previewStart = 0;
 let locked = false;
-let look = { theme: "clean", effect: "none", size: 60, fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 0.85 };
+let look = { theme: "clean", effect: "neon", size: 60, fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 0.85 };
 let items = [];
 let inlinePreview = false;
 let preview = { text: "Boss Callouts", sub: "" };

@@ -26,7 +26,10 @@ const outcomeOf = call => !call.uncertain && outcomes.get(call.k);
 
 const DEFAULTS = {
   enabled: true, widget: true, style: "both", tellMeWhatToDo: true,
-  theme: "clean", countdownProgress: false, effect: "none", size: "60", fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 85,
+  // The stagger card (on), and its "soon" card at this share of the gauge
+  // left (0: off; 25, 20, 15 or 10).
+  stagger: true, staggerSoon: 0,
+  theme: "clean", countdownProgress: false, effect: "neon", size: "60", fg: "#ffff00", safe: "#66ff66", bg: "#000000", bgOpacity: 85,
   volume: 100, voiceName: "", rate: "1",
   offBoss: {}, offCall: {}, waves: {}, custom: {},
   // This window's own text size (Look): the whole page scaled, for reduced vision.
@@ -526,6 +529,7 @@ const els = {
   volume: $(".volume"), voiceName: $(".voiceName"), rate: $(".rate"),
   menuSize: $(".menuSize"),
   countdownProgress: $(".countdownProgress"),
+  stagger: $(".stagger"), staggerSoon: $(".staggerSoon"),
   guideRegion: $(".guideRegion"), guideCategory: $(".guideCategory"),
   guideDifficulty: $(".guideDifficulty"), guideStage: $(".guideStage"),
 };
@@ -543,8 +547,10 @@ const samples = [...document.querySelectorAll("[data-example]")].map(stack => ({
 function showAppearancePreview() {
   const look = currentLook();
   for (const { kind, view } of samples) {
+    const staggered = window.BOSS_ACTIONS?.stagger?.staggered || {};
     const item = kind === "danger" ? { kind: "call", text: words.sampleDanger, sub: words.sampleDialogue } :
       kind === "safe" ? { kind, text: words.sampleSafe } :
+      kind === "stagger" ? { kind, text: staggered[lang] || staggered.en || "" } :
       { kind, text: words.samplePhase, start: 0, end: 8000 };
     // A fixed snapshot uses the live renderer without starting a mechanic or a timer.
     view.render(look, [item], 3500);
@@ -557,6 +563,8 @@ function translate() {
     if (text) el.textContent = text;
   }
   for (const el of document.querySelectorAll("[data-tp]")) el.placeholder = words[el.dataset.tp] || el.placeholder;
+  // A share of the stagger gauge: "{n}% left", in the language's words.
+  for (const el of document.querySelectorAll("[data-tn]")) el.textContent = (words.staggerLeft || "{n}% left").replace("{n}", el.dataset.tn);
   for (const el of document.querySelectorAll("[data-ta]")) el.setAttribute("aria-label", words[el.dataset.ta]);
   showAppearancePreview();
   fillVoices();
@@ -600,6 +608,7 @@ function showPrefs() {
     else el.value = String(prefs[key]);
   }
   els.style.disabled = prefs.tellMeWhatToDo !== false;
+  els.staggerSoon.disabled = prefs.stagger === false;
   showColours();
   sizeMenu();
 }
@@ -1075,7 +1084,7 @@ for (const [key, el] of Object.entries(els)) {
       renderBosses();
       return;
     }
-    if (key === "volume" || key === "bgOpacity") v = Number(v);
+    if (key === "volume" || key === "bgOpacity" || key === "staggerSoon") v = Number(v);
     if (key === "guideRegion" && !["Global", "KR"].includes(v)) return;
     prefs[key] = v;
     if (key === "guideRegion") {
@@ -1089,7 +1098,9 @@ for (const [key, el] of Object.entries(els)) {
     if (key === "theme") showColours();
     if (["theme", "effect", "size", "fg", "safe", "bg", "bgOpacity", "countdownProgress"].includes(key)) showAppearancePreview();
     if (key === "enabled" || key === "volume" || key === "voiceName") showVoiceNote();
+    if (key === "stagger") els.staggerSoon.disabled = !v;
     save();
+    if (key === "stagger" || key === "staggerSoon" || key === "enabled") engine.restagger();
     if (key === "menuSize") return sizeMenu();
     if (key === "size") contentHeight = 0;
     if (key === "enabled" || key === "widget" || key === "size") placeWidget();

@@ -45,6 +45,15 @@ Per-call previews require the selected region. They may demonstrate a supported 
 
 Confirmed in captures on 2026-10-26 (Talisra: 2026-10-27, one spear phase: dark, dark, light). Not called: Bakarma's per-player debuffs 18006910 to 18006914 (2 s; their meaning is not known yet), and Vakron's other casts without a line (1604410, 1604400, 1604370).
 
+## Stagger alerts
+
+From the moment a boss is staggered until it ends: an aqua card (in every theme; a text effect such as Neon draws in it) and "Boss staggered" (Settings → General → **Stagger alerts**, on to start). It comes from the boss's Stagger buff (10000002, whose length is the countdown) or from the meter's stagger gauge for the boss you target (`encounterBoss`, meter 2.1.31 on), whichever comes first, and ends with the buff or when the gauge refills. The Stagger buff itself makes no call any more: at Kromede's Desire in Fire Temple it said "Watch the boss".
+
+**Warn before a stagger** (Off, or 25, 20, 15 or 10% left) shows "Stagger soon" as your target's gauge nears empty, said once a gauge. It hides while the boss can't be staggered, and comes back once it can:
+
+- while the game's stagger-pause effect is on the boss (GroggyPause: 470, 568, 10000007). Kromede's Desire's fire wall puts 568 on it for 19 s, twice a fight, and its gauge takes nothing meanwhile (Fire Temple captures, 2027-01-01);
+- while the meter reports the gauge locked (`staggerLocked`, the gauge's status `03`, meter 2.1.33 on), which also covers a lock with no such buff (Red Spark Ignus's Blazing Speed).
+
 ## What it reads
 
 All decoders are in `manifest.json`, none with `"self"`: a boss's casts and buffs come from the boss. They come for every entity, players too; mechanic processing keeps only the ids `bosses.js` names (see CONTRIBUTING.md, "Monsters' and bosses' data"). A numeric map-load header is also read to reset encounter state.

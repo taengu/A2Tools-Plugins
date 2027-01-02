@@ -6,6 +6,8 @@
 //   03 38  a skill's later hits (Vakron's staff waves): caster, source, skill
 //   2A 38  a buff lands: entity, instance, abnormal, length (ms)
 //   2C 38  a buff ends: entity, the first ended buff's instance
+// and the meter's encounterBoss (the boss you target): its HP and its stagger
+// gauge (staggerPercent, staggerBroken; meter 2.1.31 on).
 // Every entity's, players' too: the decoders can't tell a boss from a player.
 // So nothing is kept but what bosses.js names: a skill or buff id with a
 // boss's line or a curated mechanic. An entity id is remembered only once it
@@ -28,6 +30,16 @@
   const MARK_GAP_MS = 6000; // a sign this long after the last starts a new order
   const ORDER_SHOW_MS = 12000; // the order stays up while it plays out
   const ORDER_VOICE_GAP_MS = 2500; // let the roughly two-second sign cadence finish
+  // The boss staggered: its "Stagger" buff, or the gauge broken. The card
+  // stays until the stagger ends, at most this long when nothing says.
+  const STAGGER_ABNORMAL = 10000002;
+  const STAGGER_MAX_MS = 30_000;
+  const STAGGER_SOON = [25, 20, 15, 10]; // % of the gauge left, the player's pick
+  // The gauge paused (the game's GroggyPause effect): the boss can't be
+  // staggered while one is on it (Kromede's Desire's fire wall, 568 for 19 s;
+  // captures 2027-01-01). The meter's staggerLocked (2.1.33 on, the gauge's
+  // status 03) also covers a lock with no such buff (Red Spark Ignus).
+  const STAGGER_PAUSE = new Set([470, 568, 10000007]);
 
   // Each Nightmare NPC code family spans ten levels. See the plugin README
   // for the narrower, verified scope of the Kaisinel beam cue.
@@ -83,6 +95,12 @@
     let bossStateAt = -Infinity;
     let bossState = null;
     let items = []; // on the widget: { id, kind, text, sub, end, until }
+    // The stagger: the card up ({ entity, instance, source, item }), the
+    // "soon" card, and the targeted boss's gauge as the meter last sent it.
+    let stagger = null;
+    let soon = null;
+    let gauge = null;
+    const pauses = new Map(); // entity -> { instance, until }: its gauge paused
     let seq = 0;
 
     const now = () => hooks.now();
@@ -116,11 +134,13 @@
       // a newer sample already queued behind a clear can still be accepted.
       if (sample === null) {
         bossState = null;
+        gaugeSample(null);
         return;
       }
       // The meter only emits a snapshot when the boss state changes.
       if (!sample || !Number.isFinite(sample.at) || sample.at > now() || sample.at <= bossStateAt) return;
       bossStateAt = sample.at;
+      gaugeSample(sample);
       const { encounterId, entityId, npcCode, at, currentHp } = sample;
       const boss = npcCode === 2300290 ? "eternal-ludra"
         : validId(npcCode) && NIGHTMARE_LEVEL_ONE.get(npcCode - npcCode % 10);
@@ -209,7 +229,8 @@
     function show(item) {
       item.id = ++seq;
       const time = now();
-      const priority = (x) => x.until <= time ? 0 : x.kind === "phase" ? 2 : x.sequence === true ? 1 : 0;
+      // A stagger ranks with a phase: a boss line can't push it off while it lasts.
+      const priority = (x) => x.until <= time ? 0 : x.rank ?? (x.kind === "phase" ? 2 : x.sequence === true ? 1 : 0);
       // The widget shows two items. New boss lines must not push a remembered
       // sign order out of those slots before it expires. A live phase warning
       // still takes precedence; speech continues to announce every new call.
@@ -303,6 +324,12 @@
       const entity = Number(d.entity);
       const instance = Number(d.instance);
       if (!live(at) || !validId(abnormal) || !validId(entity) || !validInstance(instance)) return;
+      if (abnormal === STAGGER_ABNORMAL) return staggerBuff(entity, instance, at, Number(d.length));
+      if (STAGGER_PAUSE.has(abnormal) && knownBoss(entity, at)) {
+        const length = Number(d.length);
+        pauses.set(entity, { instance, until: at + (length > 0 ? Math.min(length, 120_000) : 60_000) });
+        soonCheck(at);
+      }
       // A curated phase: the buff on the boss, and how long it lasts.
       const ph = byPhase.get(abnormal);
       if (ph) {
@@ -356,6 +383,101 @@
       const entity = Number(d.entity), instance = Number(d.instance);
       if (!live(at) || !validId(entity) || !validInstance(instance)) return;
       endPhase(`${entity}:${instance}`, at, true);
+      if (stagger?.entity === entity && stagger.instance === instance) staggerEnd(entity);
+      if (pauses.get(entity)?.instance === instance) {
+        pauses.delete(entity);
+        soonCheck(at);
+      }
+    }
+
+    // ---- The stagger ------------------------------------------------------
+    // Staggered: the boss's "Stagger" buff (its length, when given, is the
+    // card's countdown), or the meter's gauge broken; until the buff ends or
+    // the gauge refills. Soon: the targeted boss's gauge at the player's
+    // share left, hidden while the gauge is locked (a phase the boss can't be
+    // staggered in), shown again once it isn't; said once a gauge.
+    const staggerOn = () => prefs().enabled !== false && prefs().stagger !== false;
+    const soonShare = () => {
+      const n = Number(prefs().staggerSoon);
+      return STAGGER_SOON.includes(n) ? n : 0;
+    };
+    const staggerWords = (k) => actionText(actions.stagger?.[k]);
+    // Only a boss's: players get buffs too. One that cast its boss's skills,
+    // or the boss the meter follows.
+    const knownBoss = (entity, at) => {
+      const e = entities.get(entity);
+      return (e && at - e.at < BIND_MS) || gauge?.entityId === entity || bossState?.entityId === entity;
+    };
+    function staggerBuff(entity, instance, at, length) {
+      if (!knownBoss(entity, at)) return;
+      staggerStart(entity, at, { instance, length: Number.isFinite(length) && length > 0 ? length : 0, source: "buff" });
+    }
+    function staggerStart(entity, at, { instance = null, length = 0, source }) {
+      if (!staggerOn() || !fresh(at)) return;
+      const end = length > 0 ? at + Math.min(length, STAGGER_MAX_MS) : 0;
+      if (stagger?.entity === entity && stagger.item.until > at) {
+        // The buff and the gauge both tell of one stagger: the buff's end wins.
+        if (instance != null) {
+          stagger.instance = instance;
+          stagger.source = "buff";
+          if (end) stagger.item = show({ ...stagger.item, end, until: end });
+        }
+        return;
+      }
+      soonEnd();
+      const text = staggerWords("staggered");
+      const item = show({ key: `st:${entity}`, kind: "stagger", rank: 2, text, sub: "", start: at, end, until: end || at + STAGGER_MAX_MS });
+      stagger = { entity, instance, source, item };
+      if (text) hooks.say(text, "high");
+    }
+    function staggerEnd(entity) {
+      if (!stagger || stagger.entity !== entity) return;
+      drop(stagger.item.key);
+      stagger = null;
+    }
+    function soonEnd() {
+      if (!soon) return;
+      drop(soon.item.key);
+      soon = null;
+    }
+    function gaugeSample(sample) {
+      const percent = sample ? Number(sample.staggerPercent) : NaN;
+      if (!sample || sample.staggerPercent == null || !Number.isFinite(percent) || !validId(sample.entityId)) {
+        if (stagger && stagger.source === "gauge" && stagger.entity === gauge?.entityId) staggerEnd(stagger.entity);
+        gauge = null;
+        soonEnd();
+        return;
+      }
+      const was = gauge && gauge.entityId === sample.entityId && gauge.encounterId === sample.encounterId ? gauge : null;
+      if (!was && stagger?.source === "gauge" && stagger.entity === gauge?.entityId) staggerEnd(stagger.entity);
+      const left = Math.max(0, 100 - percent);
+      gauge = {
+        encounterId: sample.encounterId, entityId: sample.entityId, left, at: sample.at,
+        broken: sample.staggerBroken === true,
+        locked: sample.staggerLocked === true,
+        // Said once a gauge: again after it refills past the share, or breaks.
+        warned: !!was?.warned && !was.broken && left <= soonShare(),
+      };
+      if (gauge.broken && !was?.broken) staggerStart(gauge.entityId, sample.at, { source: "gauge" });
+      if (!gauge.broken && was?.broken && stagger?.entity === gauge.entityId && stagger.source === "gauge") staggerEnd(gauge.entityId);
+      soonCheck(sample.at);
+    }
+    function soonCheck(at) {
+      if (!gauge) return soonEnd();
+      const { left } = gauge;
+      const share = soonShare();
+      const paused = (pauses.get(gauge.entityId)?.until ?? 0) > at;
+      const wanted = staggerOn() && share > 0 && !gauge.broken && !gauge.locked && !paused && left > 0 && left <= share &&
+        stagger?.entity !== gauge.entityId;
+      if (!wanted) return soonEnd();
+      if (soon?.entity === gauge.entityId) return;
+      soonEnd();
+      if (!fresh(at)) return;
+      const text = staggerWords("soon");
+      const item = show({ key: `ss:${gauge.entityId}`, kind: "stagger", rank: 1, soon: true, text, sub: "", start: at, end: 0, until: at + 10 * 60_000 });
+      soon = { entity: gauge.entityId, item };
+      if (!gauge.warned && text) hooks.say(text, "high");
+      gauge.warned = true;
     }
 
     function wave(d, at) {
@@ -392,6 +514,10 @@
         if (instruction) hooks.say(instruction, "high");
       }
       for (const [key, p] of phases) if (p.end <= t) endPhase(key, p.end);
+      if (stagger && stagger.item.until <= t) stagger = null;
+      let unpaused = false;
+      for (const [entity, pause] of pauses) if (pause.until <= t) unpaused = pauses.delete(entity);
+      if (unpaused) soonCheck(t);
       const n = items.length;
       items = items.filter((x) => x.until > t);
       if (items.length !== n) hooks.show(items);
@@ -470,6 +596,13 @@
       tick,
       test,
       items: () => items,
+      stagger: () => ({ up: stagger && { ...stagger, item: undefined }, soon: !!soon, gauge: gauge && { ...gauge } }),
+      // The stagger settings changed: off takes the cards down; a new share
+      // is looked at against the gauge now.
+      restagger() {
+        if (!staggerOn() && stagger) staggerEnd(stagger.entity);
+        soonCheck(now());
+      },
       // `keepBosses`: a guide setting changed mid-fight; which entity is
       // which boss, and its phase, stay known (forgetting them silenced the
       // fight until the boss was seen again).
@@ -488,6 +621,10 @@
         waveFrom.clear();
         lastCall.clear();
         orders.clear();
+        stagger = null;
+        soon = null;
+        pauses.clear();
+        if (!keepBosses) gauge = null;
         seq = 0;
         items = [];
         hooks.show(items);

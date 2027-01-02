@@ -24,6 +24,32 @@
     "zh-Hant": "脈衝開始時，依此順序進入對應的護盾。",
     "zh-Hans": "脉冲开始时，依此顺序进入对应的护盾。"
   },
+  "stagger": {
+    "staggered": {
+      "en": "Boss staggered",
+      "ko": "보스 무력화",
+      "ja": "ボスがよろめいた",
+      "de": "Boss taumelt",
+      "fr": "Boss déséquilibré",
+      "es": "Jefe desequilibrado",
+      "pt": "Chefe desequilibrado",
+      "ru": "Босс потерял равновесие",
+      "zh-Hant": "首領失衡",
+      "zh-Hans": "首领失衡"
+    },
+    "soon": {
+      "en": "Stagger soon",
+      "ko": "곧 무력화",
+      "ja": "まもなくよろめく",
+      "de": "Gleich taumelt er",
+      "fr": "Déséquilibre imminent",
+      "es": "Desequilibrio inminente",
+      "pt": "Desequilíbrio iminente",
+      "ru": "Скоро потеряет равновесие",
+      "zh-Hant": "即將失衡",
+      "zh-Hans": "即将失衡"
+    }
+  },
   "calls": {
     "thamon-violet": {
       "source": {

@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.2.16",
+    "en": "Stagger alerts: an aqua card and \"Boss staggered\" the moment a boss is staggered, until it ends (the Fire Temple boss no longer says \"Watch the boss\" then). Optional warning as your target's stagger gauge nears empty (25 to 10% left), hidden while it can't be staggered. Settings → General.",
+    "ko": "무력화 알림: 보스가 무력화되는 순간부터 끝날 때까지 청록색 카드와 \"보스 무력화\" 음성으로 알립니다(불의 신전 보스에서 더 이상 \"보스를 주시하세요\"라고 하지 않습니다). 대상의 무력화 게이지가 거의 깎이면(25~10% 남음) 미리 알릴 수 있으며, 무력화할 수 없는 동안에는 숨깁니다. 설정 → 일반.",
+    "ja": "よろめき通知：ボスがよろめいた瞬間から終わるまで、水色のカードと「ボスがよろめいた」の音声で知らせます（火の神殿のボスで「ボスをよく見て」と言わなくなりました）。対象のよろめきゲージが残りわずか（25〜10%）になると事前に知らせることもでき、よろめかせられない間は隠します。設定 → 一般。",
+    "de": "Taumel-Alarme: eine türkise Karte und „Boss taumelt“, sobald ein Boss taumelt, bis es endet (statt „Achte auf den Boss“ im Feuertempel). Optional eine Warnung bei fast leerer Taumelleiste deines Ziels (25–10 %), ausgeblendet, solange er nicht taumeln kann. Einstellungen → Allgemein.",
+    "fr": "Alertes de déséquilibre : une carte turquoise et « Boss déséquilibré » dès qu'un boss l'est, jusqu'à la fin (au lieu de « Surveillez le boss » au Temple du Feu). En option, une alerte quand la jauge de la cible est presque vide (25–10 %), masquée tant qu'il ne peut pas l'être. Réglages → Général.",
+    "es": "Alertas de desequilibrio: una tarjeta turquesa y «Jefe desequilibrado» en cuanto lo está, hasta que termina (en vez de «Vigila al jefe» en el Templo del Fuego). Opcional: aviso cuando la barra de tu objetivo casi se vacía (25–10 %), oculto mientras no pueda desequilibrarse. Ajustes → General.",
+    "pt": "Alertas de desequilíbrio: um cartão turquesa e \"Chefe desequilibrado\" assim que ele fica, até acabar (em vez de \"Observe o chefe\" no Templo do Fogo). Opcional: aviso quando a barra do alvo está quase vazia (25–10%), oculto enquanto ele não pode ser desequilibrado. Configurações → Geral.",
+    "ru": "Оповещения о потере равновесия: бирюзовая карточка и «Босс потерял равновесие» до конца эффекта (вместо «Следите за боссом» в Храме Огня). По желанию — предупреждение, когда шкала цели почти исчерпана (25–10%); скрыто, пока босса нельзя вывести из равновесия. Настройки → Основные.",
+    "zh-Hant": "失衡提醒:首領失衡的瞬間起直到結束，顯示水藍色卡片並播報「首領失衡」(火之神殿首領不再說「注意首領動作」)。可選擇在目標的失衡量表快耗盡時(剩餘 25~10%)提前提醒，首領無法失衡時隱藏。設定 → 一般。",
+    "zh-Hans": "失衡提醒:首领失衡的瞬间起直到结束，显示水蓝色卡片并播报“首领失衡”(火之神殿首领不再说“注意首领动作”)。可选择在目标的失衡量表快耗尽时(剩余 25~10%)提前提醒，首领无法失衡时隐藏。设置 → 常规。"
+  },
+  {
     "version": "0.2.15",
     "en": "In Instructions mode, hear and see what to do for 20 more triggers across 15 bosses. When a shout is ambiguous, act only if you see the mechanic described.",
     "ko": "행동 안내 모드에서 보스 15종의 발동 조건 20개에 음성 및 화면 안내를 추가했습니다. 보스 대사만으로 패턴을 구분하기 어려울 때는 해당 기믹이 실제로 보일 때만 안내를 따르세요.",
@@ -50,18 +63,5 @@
     "ru": "Новые настройки: поиск и фильтр боссов, тактическая тема с полосой отсчёта и «Проверить» у каждой подсказки (с метром 2.1.31 на Windows: 5 с поверх игры). На Global подсказки Гнезда мертвой драматы учитывают сложность, а указания для Раху и Кету обновлены.",
     "zh-Hant": "設定頁全新設計：可搜尋與篩選首領、附倒數進度條的「戰術」主題，每個提示都有「測試」按鈕（Windows 上 2.1.31 版統計器會在遊戲畫面上顯示 5 秒）。國際版中，死亡德拉瑪塔巢穴的提示會依難度出現，拉胡與凱圖的指示也已更新。",
     "zh-Hans": "设置页全新设计：可搜索和筛选首领、带倒计时进度条的“战术”主题，每个提示都有“测试”按钮（Windows 上 2.1.31 版统计器会在游戏画面上显示 5 秒）。国际服中，死亡德拉玛塔巢穴的提示会按难度出现，拉胡与凯图的指示也已更新。"
-  },
-  {
-    "version": "0.2.11",
-    "en": "The callout box grows to fit a call that wraps onto more lines or has a countdown, instead of cutting it off.",
-    "ko": "알림 상자가 여러 줄로 넘어가거나 카운트다운이 있는 알림에 맞게 커져서 더 이상 잘리지 않습니다.",
-    "ja": "通知ボックスが、複数行に折り返す案内やカウントダウン付きの案内に合わせて大きくなり、切れなくなりました。",
-    "de": "Das Hinweisfeld wächst mit einer Ansage, die umbricht oder einen Countdown hat, statt sie abzuschneiden.",
-    "fr": "La zone d'annonce s'agrandit pour une annonce sur plusieurs lignes ou avec un compte à rebours, au lieu de la couper.",
-    "es": "El recuadro de avisos crece para que quepa un aviso de varias líneas o con cuenta atrás, en vez de cortarlo.",
-    "pt": "A caixa de avisos cresce para caber um aviso com várias linhas ou contagem regressiva, em vez de cortá-lo.",
-    "ru": "Окно подсказки увеличивается под подсказку в несколько строк или с отсчётом, а не обрезает её.",
-    "zh-Hant": "提示框會隨換行或含倒數的提示變大，不再被截斷。",
-    "zh-Hans": "提示框会随换行或含倒数的提示变大，不再被截断。"
   }
 ]

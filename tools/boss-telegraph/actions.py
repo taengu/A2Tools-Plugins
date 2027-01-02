@@ -29,11 +29,15 @@ def build_actions(data, check=False):
         if not matches or any(data["texts"][c[field]]["en"] != expected for c in matches if field in c) or any(field not in c for c in matches):
             raise ValueError(f"{key}: source changed or missing; review instruction before rebuilding")
         calls[key] = entry["text"]
-    texts = [source["watch"], source["order"], *calls.values()]
+    # The stagger card's words (logic.js): staggered, and soon.
+    stagger = source["stagger"]
+    if set(stagger) != {"staggered", "soon"}:
+        raise ValueError("stagger: needs its staggered and soon words")
+    texts = [source["watch"], source["order"], *stagger.values(), *calls.values()]
     for text in texts:
         if set(text) != LANGS or any(not isinstance(s, str) or not s.strip() for s in text.values()):
             raise ValueError(f"Action text must have ten non-empty locales: {text.get('en')}")
-    payload = {"watch": source["watch"], "order": source["order"], "calls": calls}
+    payload = {"watch": source["watch"], "order": source["order"], "stagger": stagger, "calls": calls}
     body = "// Built by tools/boss-telegraph/actions.py from reviewed actions.json.\n"
     body += "// Original dialogue is checked against bosses.js; do not edit by hand.\n"
     body += "window.BOSS_ACTIONS = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"

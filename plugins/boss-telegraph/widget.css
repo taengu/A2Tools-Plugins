@@ -1,7 +1,7 @@
 /* The callout: big text on a box, the countdown in the same size. The base
    look is High contrast; the themes at the end restyle it. Custom colours
    come from the settings (--fg, --safe, --bg). */
-.calloutSurface { --s: 60px; --fg: #ffff00; --safe: #66ff66; --bg: rgba(0, 0, 0, 0.85); }
+.calloutSurface { --s: 60px; --fg: #ffff00; --safe: #66ff66; --stagger: #33e6e6; --bg: rgba(0, 0, 0, 0.85); }
 html:has(> body.overlay), body.overlay {
   margin: 0;
   height: 100%;
@@ -30,6 +30,9 @@ html:has(> body.overlay), body.overlay {
   text-shadow: 0 0 3px #000, 0 0 3px #000, 0 2px 4px #000;
 }
 .box.safe { color: var(--safe); }
+/* The boss staggered (or about to): aqua, ring and all (the effects draw in
+   the text's colour). */
+.box.stagger { color: var(--stagger); }
 .box.second { opacity: 0.9; }
 .big { font-size: var(--s); line-height: 1.1; overflow-wrap: anywhere; }
 .second .big { font-size: calc(var(--s) * 0.6); }
@@ -47,10 +50,10 @@ html:has(> body.overlay), body.overlay {
 /* Themes (.calloutSurface[data-theme], from the settings' Theme). "contrast" is the look
    above with its fixed yellow on black; "custom" is the look above with the
    player's colours; the others restyle the box. */
-.calloutSurface[data-theme="contrast"] { --fg: #ffff00; --safe: #66ff66; --bg: rgba(0, 0, 0, 0.85); }
+.calloutSurface[data-theme="contrast"] { --fg: #ffff00; --safe: #66ff66; --stagger: #33ffff; --bg: rgba(0, 0, 0, 0.85); }
 
 /* Clean: white text on a soft dark card, a coloured edge for the kind. */
-.calloutSurface[data-theme="clean"] { --fg: #f4f6fa; --safe: #7ee2a8; --bg: rgba(18, 22, 30, 0.78); --edge: #f2b84b; }
+.calloutSurface[data-theme="clean"] { --fg: #f4f6fa; --safe: #7ee2a8; --stagger: #5fdde5; --bg: rgba(18, 22, 30, 0.78); --edge: #f2b84b; }
 .calloutSurface[data-theme="clean"] .box {
   font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, sans-serif;
   font-weight: 600;
@@ -63,11 +66,12 @@ html:has(> body.overlay), body.overlay {
 }
 .calloutSurface[data-theme="clean"] .box.safe { --edge: #7ee2a8; }
 .calloutSurface[data-theme="clean"] .box.phase { --edge: #8fb8ff; }
+.calloutSurface[data-theme="clean"] .box.stagger { --edge: #5fdde5; }
 .calloutSurface[data-theme="clean"] .box.preview { --edge: rgba(255, 255, 255, 0.35); }
 .calloutSurface[data-theme="clean"] .sub { font-weight: 500; color: rgba(244, 246, 250, 0.82); }
 
 /* Minimal: no box, only the words with a soft shadow to keep them readable. */
-.calloutSurface[data-theme="minimal"] { --fg: #ffffff; --safe: #86efac; --bg: transparent; }
+.calloutSurface[data-theme="minimal"] { --fg: #ffffff; --safe: #86efac; --stagger: #67e8f9; --bg: transparent; }
 .calloutSurface[data-theme="minimal"] .box {
   font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, sans-serif;
   font-weight: 600;
@@ -76,7 +80,7 @@ html:has(> body.overlay), body.overlay {
 .calloutSurface[data-theme="minimal"] .sub { font-weight: 500; }
 
 /* Light: dark text on a light card. */
-.calloutSurface[data-theme="light"] { --fg: #15191f; --safe: #0b7a3e; --bg: rgba(250, 251, 253, 0.92); --edge: #d98a00; --preview: #15191f; --dash: rgba(0, 0, 0, 0.35); }
+.calloutSurface[data-theme="light"] { --fg: #15191f; --safe: #0b7a3e; --stagger: #0e9aa6; --bg: rgba(250, 251, 253, 0.92); --edge: #d98a00; --preview: #15191f; --dash: rgba(0, 0, 0, 0.35); }
 .calloutSurface[data-theme="light"] .box {
   font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, sans-serif;
   font-weight: 600;
@@ -87,6 +91,7 @@ html:has(> body.overlay), body.overlay {
 }
 .calloutSurface[data-theme="light"] .box.safe { --edge: #0b7a3e; }
 .calloutSurface[data-theme="light"] .box.phase { --edge: #2f6fd6; }
+.calloutSurface[data-theme="light"] .box.stagger { --edge: #0e9aa6; }
 .calloutSurface[data-theme="light"] .box.preview { --edge: rgba(0, 0, 0, 0.25); }
 .calloutSurface[data-theme="light"] .sub { font-weight: 500; color: #3a414c; }
 
@@ -231,6 +236,7 @@ html:has(> body.overlay), body.overlay {
 }
 .calloutSurface[data-theme="tactical"] .box.safe { --edge: #82dfad; }
 .calloutSurface[data-theme="tactical"] .box.phase { --edge: #a4c6ff; }
+.calloutSurface[data-theme="tactical"] .box.stagger { --edge: #6fe3ea; }
 .calloutSurface[data-theme="tactical"] .box.preparation { --edge: #eed290; }
 .calloutSurface[data-theme="tactical"] .box.preview { --edge: #b7c4d3; }
 .calloutSurface[data-theme="tactical"] .box.second { font-size: calc(var(--s) * 0.7); opacity: 1; }

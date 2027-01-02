@@ -83,6 +83,7 @@
           <div class="stack" data-example="danger"></div>
           <div class="stack" data-example="safe"></div>
           <div class="stack" data-example="phase"></div>
+          <div class="stack" data-example="stagger"></div>
         </div>
       </section>
       <label class="row"><span data-t="theme">Theme</span>
@@ -166,6 +167,17 @@
           <option value="line" data-t="styleLine">The boss's line</option>
         </select>
       </div>
+      <label class="switch"><span data-t="staggerAlerts">Stagger alerts</span><input type="checkbox" class="stagger" aria-describedby="staggerNote" /></label>
+      <label class="row"><span data-t="staggerSoon">Warn before a stagger</span>
+        <select class="staggerSoon" aria-describedby="staggerNote">
+          <option value="0" data-t="staggerSoonOff">Off</option>
+          <option value="25" data-tn="25">25% left</option>
+          <option value="20" data-tn="20">20% left</option>
+          <option value="15" data-tn="15">15% left</option>
+          <option value="10" data-tn="10">10% left</option>
+        </select>
+      </label>
+      <p class="note info" id="staggerNote" data-t="staggerNote">A card and a voice when a boss is staggered, until it ends. Before it, a card as the stagger gauge of the boss you target nears empty, hidden while the boss can't be staggered.</p>
       <button type="button" class="btn test" data-t="test">Test</button>
     </section>
 
