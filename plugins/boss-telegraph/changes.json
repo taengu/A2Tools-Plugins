@@ -1,16 +1,16 @@
 [
   {
     "version": "0.2.15",
-    "en": "In Instructions mode, hear and see what to do for 21 more triggers across 15 bosses. When a shout is ambiguous, act only if you see the mechanic described.",
-    "ko": "행동 안내 모드에서 보스 15종의 발동 조건 21개에 음성 및 화면 안내를 추가했습니다. 보스 대사만으로 패턴을 구분하기 어려울 때는 해당 기믹이 실제로 보일 때만 안내를 따르세요.",
-    "ja": "「行動指示」にボス15体の発動条件を新たに21件追加しました。音声と画面表示で対処法を案内します。ボスの台詞だけではギミックを特定できない場合は、案内どおりのギミックを確認できたときだけ指示に従ってください。",
-    "de": "Im Modus „Anweisungen“ gibt es jetzt für 21 weitere Auslöser bei 15 Bossen gesprochene Hinweise und Einblendungen. Bei mehrdeutigen Bossrufen folge dem Hinweis nur, wenn du die beschriebene Mechanik siehst.",
-    "fr": "Le mode Consignes donne désormais des conseils à voix haute et à l’écran pour 21 déclencheurs de plus chez 15 boss. Si une réplique est ambiguë, ne suivez la consigne que si vous voyez la mécanique décrite.",
-    "es": "El modo Instrucciones ahora da consejos por voz y en pantalla para 21 activadores más de 15 jefes. Si el grito es ambiguo, sigue el aviso solo cuando veas la mecánica descrita.",
-    "pt": "O modo Instruções agora dá dicas por voz e na tela para mais 21 gatilhos de 15 chefes. Se o grito for ambíguo, siga o aviso só quando vir a mecânica descrita.",
-    "ru": "В режиме «Инструкции» появились голосовые и экранные подсказки ещё для 21 события у 15 боссов. Если одной реплике соответствуют разные механики, следуйте подсказке, только когда видите описанную механику.",
-    "zh-Hant": "「行動指引」為 15 位首領新增 21 個觸發條件，提供語音和畫面提示。若同一句台詞可能對應多種機制，請先確認畫面上出現了提示所說的機制，再照著做。",
-    "zh-Hans": "“行动指引”为 15 位首领新增 21 个触发条件，提供语音和画面提示。若同一句台词可能对应多种机制，请先确认画面上出现了提示所说的机制，再按提示行动。"
+    "en": "In Instructions mode, hear and see what to do for 20 more triggers across 15 bosses. When a shout is ambiguous, act only if you see the mechanic described.",
+    "ko": "행동 안내 모드에서 보스 15종의 발동 조건 20개에 음성 및 화면 안내를 추가했습니다. 보스 대사만으로 패턴을 구분하기 어려울 때는 해당 기믹이 실제로 보일 때만 안내를 따르세요.",
+    "ja": "「行動指示」にボス15体の発動条件を新たに20件追加しました。音声と画面表示で対処法を案内します。ボスの台詞だけではギミックを特定できない場合は、案内どおりのギミックを確認できたときだけ指示に従ってください。",
+    "de": "Im Modus „Anweisungen“ gibt es jetzt für 20 weitere Auslöser bei 15 Bossen gesprochene Hinweise und Einblendungen. Bei mehrdeutigen Bossrufen folge dem Hinweis nur, wenn du die beschriebene Mechanik siehst.",
+    "fr": "Le mode Consignes donne désormais des conseils à voix haute et à l’écran pour 20 déclencheurs de plus chez 15 boss. Si une réplique est ambiguë, ne suivez la consigne que si vous voyez la mécanique décrite.",
+    "es": "El modo Instrucciones ahora da consejos por voz y en pantalla para 20 activadores más de 15 jefes. Si el grito es ambiguo, sigue el aviso solo cuando veas la mecánica descrita.",
+    "pt": "O modo Instruções agora dá dicas por voz e na tela para mais 20 gatilhos de 15 chefes. Se o grito for ambíguo, siga o aviso só quando vir a mecânica descrita.",
+    "ru": "В режиме «Инструкции» появились голосовые и экранные подсказки ещё для 20 события у 15 боссов. Если одной реплике соответствуют разные механики, следуйте подсказке, только когда видите описанную механику.",
+    "zh-Hant": "「行動指引」為 15 位首領新增 20 個觸發條件，提供語音和畫面提示。若同一句台詞可能對應多種機制，請先確認畫面上出現了提示所說的機制，再照著做。",
+    "zh-Hans": "“行动指引”为 15 位首领新增 20 个触发条件，提供语音和画面提示。若同一句台词可能对应多种机制，请先确认画面上出现了提示所说的机制，再按提示行动。"
   },
   {
     "version": "0.2.14",

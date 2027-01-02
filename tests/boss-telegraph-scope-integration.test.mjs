@@ -497,10 +497,10 @@ function encounterSample(h, fields = {}) {
   return { encounterId: 1, entityId: 101, npcCode: 2980010, hpPercent: 100, at: h.now(), ...fields };
 }
 
-test("Global instructions speak and display the 21 added responses in every language", async () => {
+test("Global instructions speak and display the 20 added responses in every language", async () => {
   const h = await page({ registry: "real" });
   const ids = [
-    1808880, 1808885, 1806350, 1808662, 1603600, 1600490, 1806180, 18060805, 1804160,
+    1808880, 1808885, 1806350, 1808662, 1603600, 1600490, 18060805, 1804160,
     1804420, 1805810, 1805840, 1803825, 1803860, 1805750, 1802154, 1608120, 1808130,
     1806660, 1806730, 1805250,
   ];
@@ -527,6 +527,9 @@ test("Global instructions speak and display the 21 added responses in every lang
     }
     h.handlers.get("encounterBoss")(null);
   }
+  // Awakened Alturadon's full-power cast (1806180) has none: nothing can be
+  // done by then, and "next pull" foretold a wipe rather than what to do.
+  assert.ok(!h.registry.entries.some((e) => e.k.startsWith("cast:1806180:")));
 });
 
 test("conditional instructions respect the selected stage, difficulty and region", async () => {
