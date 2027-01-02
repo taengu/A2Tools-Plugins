@@ -1,6 +1,6 @@
-// Alert sounds, made on the spot with the Web Audio API (no sound files): the
-// Hidden Cube Alert's five, four more, and eight built on FM synthesis and a
-// reverb. Each is a list of notes:
+// Alert sounds, made on the spot with the Web Audio API (no sound files):
+// nine plain ones, and eight built on FM synthesis and a reverb. Each is a
+// list of notes:
 // [frequency Hz, start s, length s, wave, volume, extras?].
 // The extras, all optional: attack (s, from 0.02); glide (Hz to slide to);
 // detune (cents); lp/lpEnd (a low-pass cut-off, Hz, closing from lp to lpEnd
