@@ -23,6 +23,7 @@ const ULTIMATE_STONE = 610530010; // Unique
 
 function fresh(saved = null) {
   const timers = [];
+  const handlers = new Map();
   const calls = { sounds: [], opened: [], sent: [], closed: 0, stored: {} };
   const context = vm.createContext({
     Date, Math, JSON, Promise, Number, String, Array, Object, Set, console,
@@ -32,7 +33,7 @@ function fresh(saved = null) {
     playSound: (s) => calls.sounds.push(s),
     setSoundVolume: () => {},
     a2: {
-      on: () => {},
+      on: (event, fn) => handlers.set(event, fn),
       storage: {
         get: async (k) => (k === "dropAlerts" ? saved : null),
         set: async (k, v) => { calls.stored[k] = v; },
@@ -49,7 +50,7 @@ function fresh(saved = null) {
     while (timers.length) timers.shift()();
     await new Promise((r) => setImmediate(r));
   };
-  return { api: context.api, calls, run };
+  return { api: context.api, calls, run, handlers };
 }
 const on = (api, presets, extra = {}) => { api.config = { ...api.config, presets, ...extra }; };
 
@@ -163,6 +164,25 @@ test("old drops (sent again as the window opens), drops off by source, and alert
   api.drop({ item: HEROIC_110, count: 1, kind: "monsters", at: Date.now() });
   await run();
   assert.deepEqual(calls.sounds, ["chime"]);
+});
+
+test("a real drop replaces sample loot and keeps subsequent real drops together", async () => {
+  const { api, calls, handlers } = fresh();
+  await api.loaded;
+  const settled = () => new Promise((r) => setImmediate(r));
+  handlers.get("layout")({ editing: true });
+  await settled();
+  assert.ok(calls.sent.at(-1)[1].rows.length > 0);
+  for (const item of [HEROIC_110, UNIQUE_86]) {
+    api.drop({ item, count: 1, kind: "monsters", at: Date.now() });
+    api.flush();
+    await settled();
+  }
+  handlers.get("layout")({ editing: false });
+  assert.equal(calls.closed, 0, "leaving the editor keeps the live card");
+  assert.equal(calls.sent.at(-2)[1].rows.length, 1);
+  assert.equal(calls.sent.at(-1)[1].rows.length, 2);
+  assert.equal(calls.stored.dropAlertLog.length, 2);
 });
 
 test("an alert with No sound shows its card in silence", async () => {

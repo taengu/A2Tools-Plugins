@@ -368,11 +368,12 @@
   const cardRow = (a) => ({ name: itemName(a.item), grade: ALERT_ITEMS[a.item]?.[0] ?? 0, count: a.count, source: a.source || "", label: a.label || "" });
   async function showCard(burst, { sample = false, keep = false } = {}) {
     if (!canCard()) return;
+    const previous = sample || cardSample ? [] : cardRows;
     cardSample = sample;
-    cardRows = [...burst.map(cardRow).reverse(), ...(sample ? [] : cardRows)].slice(0, CARD_ROWS);
+    cardRows = [...burst.map(cardRow).reverse(), ...previous].slice(0, CARD_ROWS);
     const height = 34 + cardRows.length * 40 + 8;
     const opened = await a2.widgets.open(CARD, { width: CARD_WIDTH, height, displayName: w("title") }).then(() => true, () => false);
-    if (!opened) return;
+    if (!opened || sample !== cardSample) return;
     cardShown = true;
     sendCard();
     clearTimeout(cardTimer);

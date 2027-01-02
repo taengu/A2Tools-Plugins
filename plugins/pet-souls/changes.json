@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.1",
+    "en": "A real drop now replaces the test or layout preview on the alert card. Sample items no longer appear alongside your loot.",
+    "ko": "실제 아이템을 획득하면 알림 카드의 테스트 또는 배치 미리보기가 교체됩니다. 예시 아이템이 실제 전리품과 섞여 표시되지 않습니다.",
+    "ja": "実際にアイテムがドロップすると、通知カードのテスト表示やレイアウトのプレビューが置き換わります。サンプル品が実際の戦利品と一緒に表示されなくなりました。",
+    "de": "Echte Beute ersetzt auf der Benachrichtigungskarte die Test- oder Layoutvorschau. Beispielgegenstände erscheinen nicht mehr zusammen mit deiner Beute.",
+    "fr": "Le butin réel remplace désormais l’aperçu du test ou de la mise en page sur la carte d’alerte. Les objets d’exemple ne se mélangent plus à votre butin.",
+    "es": "El botín real sustituye la vista previa de prueba o de diseño en la tarjeta de alerta. Los objetos de ejemplo ya no se mezclan con tu botín.",
+    "pt": "O saque real substitui a prévia de teste ou de layout no cartão de alerta. Os itens de exemplo não aparecem mais junto com o seu saque.",
+    "ru": "При получении добычи карточка оповещения заменяет тестовый пример или предварительный просмотр макета. Примеры предметов больше не отображаются вместе с добычей.",
+    "zh-Hant": "實際掉落物會取代通知卡上的測試或版面預覽。範例物品不再與你的戰利品混在一起顯示。",
+    "zh-Hans": "实际掉落物会取代通知卡上的测试或布局预览。示例物品不再与你的战利品混在一起显示。"
+  },
+  {
     "version": "0.9.0",
     "en": "Drop alerts on the Drops tab: a sound and a card on screen when an item you want drops, is gathered or comes as an event reward. Turn on defaults (Unique and above, Unique gear from an item level, Epic refining stones, skins, pet souls) or make your own by grade, category, item level, name or item.",
     "ko": "드롭 탭에 드롭 알림 추가: 원하는 아이템이 드롭되거나 채집되거나 이벤트 보상으로 나오면 소리와 화면 카드로 알립니다. 기본 알림(유일 이상, 정한 아이템 레벨 이상의 유일 장비, 전승 이상 제련석, 외형, 펫 영혼)을 켜거나 등급·분류·아이템 레벨·이름·아이템으로 직접 만들 수 있습니다.",
@@ -50,18 +63,5 @@
     "ru": "Питомцы: с включённым показом питомцев только из сундуков они снова видны, даже если вы сами выбрали регионы.",
     "zh-Hant": "寵物：勾選顯示只來自寶箱的寵物時，即使自行選擇了地區，只能從寶箱取得的寵物也會再次列出。",
     "zh-Hans": "宠物：勾选显示只来自宝箱的宠物时，即使自行选择了地区，只能从宝箱获得的宠物也会再次列出。"
-  },
-  {
-    "version": "0.8.21",
-    "en": "Unique drops also count the newer gear Korea and Taiwan get before Global, from the Taiwan client's 26 December data.",
-    "ko": "유일 획득에 한국과 대만에서 글로벌보다 먼저 나온 최신 장비도 집계됩니다(대만 클라이언트 12월 26일 데이터).",
-    "ja": "唯一入手に、韓国と台湾でグローバルより先に登場した新しい装備も数えられるようになりました（台湾クライアントの12月26日のデータ）。",
-    "de": "Einzigartige Beute zählt auch die neuere Ausrüstung, die Korea und Taiwan vor Global bekommen (aus den Daten des taiwanischen Clients vom 26. Dezember).",
-    "fr": "Le butin unique compte aussi l'équipement plus récent que la Corée et Taïwan reçoivent avant Global (données du client taïwanais du 26 décembre).",
-    "es": "El botín único también cuenta el equipo más reciente que Corea y Taiwán reciben antes que Global (datos del cliente taiwanés del 26 de diciembre).",
-    "pt": "O saque único também conta o equipamento mais recente que Coreia e Taiwan recebem antes do Global (dados do cliente taiwanês de 26 de dezembro).",
-    "ru": "Уникальная добыча учитывает и новое снаряжение, которое Корея и Тайвань получают раньше Global (данные тайваньского клиента от 26 декабря).",
-    "zh-Hant": "獨特掉落也會計入韓國與台灣比國際版更早推出的新裝備（台灣用戶端12月26日的資料）。",
-    "zh-Hans": "独特掉落也会计入韩国与台湾比国际版更早推出的新装备（台湾客户端12月26日的资料）。"
   }
 ]
