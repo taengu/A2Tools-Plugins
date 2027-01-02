@@ -1,11 +1,14 @@
 // The player's own sound files for drop alerts: up to MAX_FILES, each kept in
 // the plugin's storage in pieces (a value there is at most 1 MB), listed in
-// every alert's Sound menu as "file:<id>". The page may load no media, so a
+// every alert's Sound menu as "file:<id>". Chosen in the meter's picker where
+// it has one (a2.pickFile), else the page's own. The page may load no media, so a
 // file is decoded and played through Web Audio (sounds.js's playClip). No
 // page code here, so it can be tried on its own (as Death Recap's sounds.js).
 globalThis.LedgerSounds = (() => {
   const MAX_FILES = 4;
-  const MAX_BYTES = 2 * 1024 * 1024;
+  // As PvP Tracker's, and the meter's picker hands over at most this: four
+  // files kept as base64 come to about 22 MB of the meter's 32 MB a plugin.
+  const MAX_BYTES = 4 * 1024 * 1024;
   // An alert plays at most this much of a file: a whole song, decoded, would
   // keep tens of MB in memory for the Ledger's whole run.
   const MAX_SECONDS = 10;
@@ -77,5 +80,14 @@ globalThis.LedgerSounds = (() => {
     return out;
   }
 
-  return { MAX_FILES, MAX_BYTES, MAX_SECONDS, MAX_PIECES, ACCEPT, LIST_KEY, pieceKey, soundOf, fileOf, newId, list, toBase64, fromBase64, pieces, shortName, trimmed };
+  // A file from the meter's picker (a2.pickFile, meter 2.1.33 on: a frame's
+  // own file input opens nothing in the meter on Windows) as a chosen File:
+  // its name, size and bytes; one too big keeps a size that says so.
+  const fromPicked = (f) => ({
+    name: String(f.name || "?"),
+    size: f.tooBig ? Math.max(Number(f.size) || 0, MAX_BYTES + 1) : f.bytes.length,
+    arrayBuffer: async () => f.bytes.buffer.slice(f.bytes.byteOffset, f.bytes.byteOffset + f.bytes.byteLength),
+  });
+
+  return { MAX_FILES, MAX_BYTES, MAX_SECONDS, MAX_PIECES, ACCEPT, LIST_KEY, pieceKey, soundOf, fileOf, newId, list, toBase64, fromBase64, pieces, shortName, trimmed, fromPicked };
 })();

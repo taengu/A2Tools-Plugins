@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.3",
+    "en": "Drop alerts: Add a sound file opens the system's file picker (needs A2Tools 2.1.33 or later), and sound files can be up to 4 MB. The arrow on the Drop alerts bar is bigger.",
+    "ko": "드롭 알림: 소리 파일 추가가 시스템 파일 선택 창을 엽니다(A2Tools 2.1.33 이상 필요). 소리 파일은 최대 4MB까지 됩니다. 드롭 알림 막대의 화살표가 커졌습니다.",
+    "ja": "ドロップ通知：「サウンドファイルを追加」でシステムのファイル選択画面が開きます（A2Tools 2.1.33 以降が必要）。サウンドファイルは4MBまで使えます。ドロップ通知バーの矢印が大きくなりました。",
+    "de": "Beute-Alarme: „Sounddatei hinzufügen“ öffnet die Dateiauswahl des Systems (ab A2Tools 2.1.33), und Sounddateien dürfen bis 4 MB groß sein. Der Pfeil in der Leiste der Beute-Alarme ist größer.",
+    "fr": "Alertes de butin : « Ajouter un fichier son » ouvre le sélecteur de fichiers du système (A2Tools 2.1.33 ou plus récent), et les fichiers son peuvent faire jusqu'à 4 Mo. La flèche de la barre des alertes est plus grande.",
+    "es": "Alertas de botín: «Añadir un archivo de sonido» abre el selector de archivos del sistema (requiere A2Tools 2.1.33 o posterior) y los archivos pueden ocupar hasta 4 MB. La flecha de la barra de alertas es más grande.",
+    "pt": "Alertas de saque: \"Adicionar arquivo de som\" abre o seletor de arquivos do sistema (requer A2Tools 2.1.33 ou mais recente) e os arquivos podem ter até 4 MB. A seta da barra de alertas está maior.",
+    "ru": "Оповещения о добыче: «Добавить звуковой файл» открывает системный выбор файла (нужна версия A2Tools 2.1.33 или новее), звуковые файлы — до 4 МБ. Стрелка на панели оповещений стала больше.",
+    "zh-Hant": "掉落提醒:「新增音效檔」會開啟系統的檔案選擇視窗(需 A2Tools 2.1.33 以上),音效檔最大可達 4 MB。掉落提醒列的箭頭變大了。",
+    "zh-Hans": "掉落提醒:“添加音效文件”会打开系统的文件选择窗口(需 A2Tools 2.1.33 以上),音效文件最大可达 4 MB。掉落提醒栏的箭头变大了。"
+  },
+  {
     "version": "0.9.2",
     "en": "A real drop now replaces the test or layout preview on the alert card. Sample items no longer appear alongside your loot.",
     "ko": "실제 아이템을 획득하면 알림 카드의 테스트 또는 배치 미리보기가 교체됩니다. 예시 아이템이 실제 전리품과 섞여 표시되지 않습니다.",
@@ -50,18 +63,5 @@
     "ru": "Отдельный виджет фарма (в фильтрах; спасибо denatril): полученные души в собственном небольшом окне, недавно фармленные питомцы первыми, со своими фильтрами, сортировкой и размером. Заменяет всплывающее окно фарма; закрывается из Shugo's Ledger.",
     "zh-Hans": "独立刷宠小工具（在筛选中开启；感谢 denatril）：在单独的小窗口显示获得的灵魂，最近刷的宠物排在前面，可单独设置筛选、排序和大小。它取代刷宠弹窗，可在 Shugo's Ledger 中关闭。",
     "zh-Hant": "獨立刷寵小工具（在篩選中開啟；感謝 denatril）：在獨立的小視窗顯示獲得的靈魂，最近刷的寵物排在前面，可單獨設定篩選、排序與大小。它取代刷寵彈窗，可在 Shugo's Ledger 中關閉。"
-  },
-  {
-    "version": "0.8.23",
-    "en": "Drops: rewards from every Dimensional Invasion and Shugo Festival count, the Asmodians' too (only one invasion and Taiwan's festival did), and loot you pick up after one no longer counts as its reward.",
-    "ko": "드롭: 모든 차원 침공과 슈고 축제의 보상이 마족 쪽까지 집계됩니다(전에는 침공 하나와 대만 축제만). 끝난 뒤 주운 아이템은 더 이상 보상으로 세지 않습니다.",
-    "ja": "ドロップ：すべての次元侵攻とシュゴ祭りの報酬が魔族側も含めて集計されます（以前は侵攻1種と台湾の祭りのみ）。終了後に拾ったアイテムは報酬として数えなくなりました。",
-    "de": "Beute: Belohnungen jeder Dimensionsinvasion und jedes Shugo-Fests zählen, auch die der Asmodier (bisher nur eine Invasion und Taiwans Fest); Beute, die du danach aufhebst, zählt nicht mehr als Belohnung.",
-    "fr": "Butin : les récompenses de chaque Invasion dimensionnelle et de chaque Festival Shugo comptent, côté asmodien aussi (seuls une invasion et le festival de Taïwan comptaient) ; le butin ramassé ensuite ne compte plus comme récompense.",
-    "es": "Botín: cuentan las recompensas de cada Invasión dimensional y cada Festival Shugo, también las de los asmodianos (antes solo una invasión y el festival de Taiwán); el botín que recoges después ya no cuenta como recompensa.",
-    "pt": "Saque: as recompensas de toda Invasão Dimensional e todo Festival Shugo contam, também as dos Asmodianos (antes só uma invasão e o festival de Taiwan); o saque recolhido depois não conta mais como recompensa.",
-    "ru": "Добыча: учитываются награды каждого пространственного вторжения и фестиваля шугов, в том числе у асмодиан (раньше только одно вторжение и тайваньский фестиваль); добыча, поднятая после, больше не считается наградой.",
-    "zh-Hant": "掉落：所有次元侵略與修果慶典的獎勵都會計入，魔族也是（之前只有一種侵略與台灣的慶典）；結束後撿到的物品不再算作獎勵。",
-    "zh-Hans": "掉落：所有次元侵略与修果庆典的奖励都会计入，魔族也是（之前只有一种侵略与台湾的庆典）；结束后捡到的物品不再算作奖励。"
   }
 ]

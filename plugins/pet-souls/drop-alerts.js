@@ -47,8 +47,8 @@
       title: "Drop alerts", nOn: (n) => (n === 1 ? "1 on" : `${n} on`), off: "Off", alertMe: "Alerts on",
       sound: "Sound", volume: "Volume", test: "Test", noSound: "No sound", defaultSound: (s) => `Default (${s})`, card: "Card on screen",
       ownFiles: "Your sound files", addFile: "Add a sound file", play: "Play", removeFile: "Remove this file", full: "4 files at most: remove one first.",
-      fileHelp: "Add MP3, OGG or WAV files (up to 2 MB each, or drop one here) to choose them in a Sound menu. An alert plays the first 10 seconds.",
-      tooBig: "That file is over 2 MB.", notAudio: "That file isn't a sound that can be played.", saveFailed: "The sound couldn't be saved.",
+      fileHelp: "Add MP3, OGG or WAV files (up to 4 MB each) to choose them in a Sound menu. An alert plays the first 10 seconds.",
+      tooBig: "That file is over 4 MB.", notAudio: "That file isn't a sound that can be played.", saveFailed: "The sound couldn't be saved.",
       from: "Alert for", monsters: "Monster drops", gathering: "Gathering", rewards: "Event rewards",
       defaults: "Default alerts", yours: "Your alerts", add: "New alert", noneYet: "None yet: add one for the items you want.",
       andAbove: (g) => `${g} and above`, gear: (g) => `${g} gear from item level`, refining: (stone, g) => `${stone}: ${g} and above`,
@@ -65,8 +65,8 @@
       title: "드롭 알림", nOn: (n) => `${n}개 켜짐`, off: "꺼짐", alertMe: "알림 켜기",
       sound: "소리", volume: "음량", test: "테스트", noSound: "소리 없음", defaultSound: (s) => `기본 (${s})`, card: "화면에 카드 표시",
       ownFiles: "내 소리 파일", addFile: "소리 파일 추가", play: "재생", removeFile: "이 파일 삭제", full: "파일은 최대 4개입니다. 먼저 하나를 삭제하세요.",
-      fileHelp: "MP3, OGG, WAV 파일(각 최대 2MB, 여기에 끌어다 놓아도 됨)을 추가하면 소리 메뉴에서 고를 수 있습니다. 알림은 처음 10초를 재생합니다.",
-      tooBig: "2MB가 넘는 파일입니다.", notAudio: "재생할 수 있는 소리 파일이 아닙니다.", saveFailed: "소리를 저장하지 못했습니다.",
+      fileHelp: "MP3, OGG, WAV 파일(각 최대 4MB)을 추가하면 소리 메뉴에서 고를 수 있습니다. 알림은 처음 10초를 재생합니다.",
+      tooBig: "4MB가 넘는 파일입니다.", notAudio: "재생할 수 있는 소리 파일이 아닙니다.", saveFailed: "소리를 저장하지 못했습니다.",
       from: "알림 대상", monsters: "몬스터 드롭", gathering: "채집", rewards: "이벤트 보상",
       defaults: "기본 알림", yours: "내 알림", add: "새 알림", noneYet: "아직 없음: 원하는 아이템 알림을 추가하세요.",
       andAbove: (g) => `${g} 이상`, gear: (g) => `${g} 장비, 아이템 레벨`, refining: (stone, g) => `${stone}: ${g} 이상`,
@@ -83,8 +83,8 @@
       title: "ドロップ通知", nOn: (n) => `${n}件オン`, off: "オフ", alertMe: "通知をオン",
       sound: "サウンド", volume: "音量", test: "テスト", noSound: "サウンドなし", defaultSound: (s) => `既定 (${s})`, card: "画面にカードを表示",
       ownFiles: "自分のサウンドファイル", addFile: "サウンドファイルを追加", play: "再生", removeFile: "このファイルを削除", full: "ファイルは4つまでです。先に1つ削除してください。",
-      fileHelp: "MP3・OGG・WAVファイル（各2MBまで、ここにドロップも可）を追加すると、サウンドのメニューで選べます。通知では最初の10秒が鳴ります。",
-      tooBig: "2MBを超えるファイルです。", notAudio: "再生できる音声ファイルではありません。", saveFailed: "音を保存できませんでした。",
+      fileHelp: "MP3・OGG・WAVファイル（各4MBまで）を追加すると、サウンドのメニューで選べます。通知では最初の10秒が鳴ります。",
+      tooBig: "4MBを超えるファイルです。", notAudio: "再生できる音声ファイルではありません。", saveFailed: "音を保存できませんでした。",
       from: "通知の対象", monsters: "モンスタードロップ", gathering: "採集", rewards: "イベント報酬",
       defaults: "既定の通知", yours: "自分の通知", add: "新しい通知", noneYet: "まだありません。欲しいアイテムの通知を追加しましょう。",
       andAbove: (g) => `${g}以上`, gear: (g) => `${g}装備 アイテムレベル`, refining: (stone, g) => `${stone}: ${g}以上`,
@@ -101,8 +101,8 @@
       title: "Beute-Alarme", nOn: (n) => `${n} an`, off: "Aus", alertMe: "Alarme an",
       sound: "Ton", volume: "Lautstärke", test: "Testen", noSound: "Kein Ton", defaultSound: (s) => `Standard (${s})`, card: "Karte auf dem Bildschirm",
       ownFiles: "Eigene Sounddateien", addFile: "Sounddatei hinzufügen", play: "Abspielen", removeFile: "Diese Datei entfernen", full: "Höchstens 4 Dateien: entferne zuerst eine.",
-      fileHelp: "Füge MP3-, OGG- oder WAV-Dateien hinzu (je bis 2 MB, oder zieh eine hierher), um sie in einem Ton-Menü zu wählen. Ein Alarm spielt die ersten 10 Sekunden.",
-      tooBig: "Die Datei ist größer als 2 MB.", notAudio: "Diese Datei ist kein abspielbarer Sound.", saveFailed: "Der Sound konnte nicht gespeichert werden.",
+      fileHelp: "Füge MP3-, OGG- oder WAV-Dateien hinzu (je bis 4 MB), um sie in einem Ton-Menü zu wählen. Ein Alarm spielt die ersten 10 Sekunden.",
+      tooBig: "Die Datei ist größer als 4 MB.", notAudio: "Diese Datei ist kein abspielbarer Sound.", saveFailed: "Der Sound konnte nicht gespeichert werden.",
       from: "Alarm für", monsters: "Monsterbeute", gathering: "Sammeln", rewards: "Event-Belohnungen",
       defaults: "Standard-Alarme", yours: "Deine Alarme", add: "Neuer Alarm", noneYet: "Noch keine: füge einen für die Gegenstände hinzu, die du willst.",
       andAbove: (g) => `${g} und höher`, gear: (g) => `${g}-Ausrüstung ab Gegenstandsstufe`, refining: (stone, g) => `${stone}: ${g} und höher`,
@@ -119,8 +119,8 @@
       title: "Alertes de butin", nOn: (n) => `${n} activée${n === 1 ? "" : "s"}`, off: "Désactivées", alertMe: "Alertes activées",
       sound: "Son", volume: "Volume", test: "Tester", noSound: "Aucun son", defaultSound: (s) => `Par défaut (${s})`, card: "Carte à l'écran",
       ownFiles: "Vos fichiers son", addFile: "Ajouter un fichier son", play: "Écouter", removeFile: "Retirer ce fichier", full: "4 fichiers au plus : retirez-en un d'abord.",
-      fileHelp: "Ajoutez des fichiers MP3, OGG ou WAV (2 Mo max. chacun, ou déposez-en un ici) pour les choisir dans un menu Son. Une alerte joue les 10 premières secondes.",
-      tooBig: "Ce fichier dépasse 2 Mo.", notAudio: "Ce fichier n'est pas un son lisible.", saveFailed: "Le son n'a pas pu être enregistré.",
+      fileHelp: "Ajoutez des fichiers MP3, OGG ou WAV (4 Mo max. chacun) pour les choisir dans un menu Son. Une alerte joue les 10 premières secondes.",
+      tooBig: "Ce fichier dépasse 4 Mo.", notAudio: "Ce fichier n'est pas un son lisible.", saveFailed: "Le son n'a pas pu être enregistré.",
       from: "Alerter pour", monsters: "Butin de monstres", gathering: "Récolte", rewards: "Récompenses d'événement",
       defaults: "Alertes par défaut", yours: "Vos alertes", add: "Nouvelle alerte", noneYet: "Aucune pour l'instant : ajoutez-en une pour les objets voulus.",
       andAbove: (g) => `${g} et plus`, gear: (g) => `Équipement ${g} dès le niveau d'objet`, refining: (stone, g) => `${stone} : ${g} et plus`,
@@ -137,8 +137,8 @@
       title: "Alertas de botín", nOn: (n) => `${n} activa${n === 1 ? "" : "s"}`, off: "Desactivadas", alertMe: "Alertas activadas",
       sound: "Sonido", volume: "Volumen", test: "Probar", noSound: "Sin sonido", defaultSound: (s) => `Predeterminado (${s})`, card: "Tarjeta en pantalla",
       ownFiles: "Tus archivos de sonido", addFile: "Añadir un archivo de sonido", play: "Reproducir", removeFile: "Quitar este archivo", full: "4 archivos como máximo: quita uno primero.",
-      fileHelp: "Añade archivos MP3, OGG o WAV (hasta 2 MB cada uno, o suelta uno aquí) para elegirlos en un menú de Sonido. Una alerta reproduce los primeros 10 segundos.",
-      tooBig: "El archivo supera los 2 MB.", notAudio: "Ese archivo no es un sonido que se pueda reproducir.", saveFailed: "No se pudo guardar el sonido.",
+      fileHelp: "Añade archivos MP3, OGG o WAV (hasta 4 MB cada uno) para elegirlos en un menú de Sonido. Una alerta reproduce los primeros 10 segundos.",
+      tooBig: "El archivo supera los 4 MB.", notAudio: "Ese archivo no es un sonido que se pueda reproducir.", saveFailed: "No se pudo guardar el sonido.",
       from: "Alertar por", monsters: "Botín de monstruos", gathering: "Recolección", rewards: "Recompensas de evento",
       defaults: "Alertas predeterminadas", yours: "Tus alertas", add: "Nueva alerta", noneYet: "Aún ninguna: añade una para los objetos que quieras.",
       andAbove: (g) => `${g} o superior`, gear: (g) => `Equipo ${g} desde nivel de objeto`, refining: (stone, g) => `${stone}: ${g} o superior`,
@@ -155,8 +155,8 @@
       title: "Alertas de saque", nOn: (n) => `${n} ativo${n === 1 ? "" : "s"}`, off: "Desligados", alertMe: "Alertas ligados",
       sound: "Som", volume: "Volume", test: "Testar", noSound: "Sem som", defaultSound: (s) => `Padrão (${s})`, card: "Cartão na tela",
       ownFiles: "Seus arquivos de som", addFile: "Adicionar arquivo de som", play: "Tocar", removeFile: "Remover este arquivo", full: "No máximo 4 arquivos: remova um primeiro.",
-      fileHelp: "Adicione arquivos MP3, OGG ou WAV (até 2 MB cada, ou solte um aqui) para escolhê-los em um menu de Som. Um alerta toca os primeiros 10 segundos.",
-      tooBig: "O arquivo passa de 2 MB.", notAudio: "Esse arquivo não é um som que possa ser tocado.", saveFailed: "Não foi possível salvar o som.",
+      fileHelp: "Adicione arquivos MP3, OGG ou WAV (até 4 MB cada) para escolhê-los em um menu de Som. Um alerta toca os primeiros 10 segundos.",
+      tooBig: "O arquivo passa de 4 MB.", notAudio: "Esse arquivo não é um som que possa ser tocado.", saveFailed: "Não foi possível salvar o som.",
       from: "Alertar para", monsters: "Saque de monstros", gathering: "Coleta", rewards: "Recompensas de evento",
       defaults: "Alertas padrão", yours: "Seus alertas", add: "Novo alerta", noneYet: "Nenhum ainda: adicione um para os itens que você quer.",
       andAbove: (g) => `${g} ou acima`, gear: (g) => `Equipamento ${g} a partir do nível de item`, refining: (stone, g) => `${stone}: ${g} ou acima`,
@@ -173,8 +173,8 @@
       title: "Оповещения о добыче", nOn: (n) => `Вкл.: ${n}`, off: "Выкл.", alertMe: "Оповещения вкл.",
       sound: "Звук", volume: "Громкость", test: "Проверить", noSound: "Без звука", defaultSound: (s) => `По умолчанию (${s})`, card: "Карточка на экране",
       ownFiles: "Свои звуковые файлы", addFile: "Добавить звуковой файл", play: "Прослушать", removeFile: "Удалить этот файл", full: "Не больше 4 файлов: сначала удалите один.",
-      fileHelp: "Добавьте файлы MP3, OGG или WAV (до 2 МБ каждый, можно перетащить сюда), чтобы выбрать их в меню «Звук». Оповещение играет первые 10 секунд.",
-      tooBig: "Файл больше 2 МБ.", notAudio: "Этот файл нельзя воспроизвести как звук.", saveFailed: "Не удалось сохранить звук.",
+      fileHelp: "Добавьте файлы MP3, OGG или WAV (до 4 МБ каждый), чтобы выбрать их в меню «Звук». Оповещение играет первые 10 секунд.",
+      tooBig: "Файл больше 4 МБ.", notAudio: "Этот файл нельзя воспроизвести как звук.", saveFailed: "Не удалось сохранить звук.",
       from: "Оповещать о", monsters: "Добыча с монстров", gathering: "Сбор", rewards: "Награды событий",
       defaults: "Стандартные оповещения", yours: "Ваши оповещения", add: "Новое оповещение", noneYet: "Пока нет: добавьте оповещение для нужных предметов.",
       andAbove: (g) => `${g} и выше`, gear: (g) => `Снаряжение «${g}» от уровня предмета`, refining: (stone, g) => `${stone}: ${g} и выше`,
@@ -191,8 +191,8 @@
       title: "掉落提醒", nOn: (n) => `已開啟 ${n} 個`, off: "關閉", alertMe: "開啟提醒",
       sound: "音效", volume: "音量", test: "測試", noSound: "無音效", defaultSound: (s) => `預設(${s})`, card: "在畫面上顯示卡片",
       ownFiles: "自訂音效檔", addFile: "新增音效檔", play: "播放", removeFile: "移除此檔案", full: "最多 4 個檔案:請先移除一個。",
-      fileHelp: "新增 MP3、OGG 或 WAV 檔(每個最大 2 MB,也可拖入此處),即可在音效選單中選用。提醒會播放前 10 秒。",
-      tooBig: "檔案超過 2 MB。", notAudio: "此檔案不是可播放的音訊。", saveFailed: "無法儲存音效。",
+      fileHelp: "新增 MP3、OGG 或 WAV 檔(每個最大 4 MB),即可在音效選單中選用。提醒會播放前 10 秒。",
+      tooBig: "檔案超過 4 MB。", notAudio: "此檔案不是可播放的音訊。", saveFailed: "無法儲存音效。",
       from: "提醒來源", monsters: "怪物掉落", gathering: "採集", rewards: "活動獎勵",
       defaults: "預設提醒", yours: "我的提醒", add: "新增提醒", noneYet: "尚無:為想要的物品新增提醒。",
       andAbove: (g) => `${g}以上`, gear: (g) => `${g}裝備,物品等級`, refining: (stone, g) => `${stone}:${g}以上`,
@@ -209,8 +209,8 @@
       title: "掉落提醒", nOn: (n) => `已开启 ${n} 个`, off: "关闭", alertMe: "开启提醒",
       sound: "音效", volume: "音量", test: "测试", noSound: "无音效", defaultSound: (s) => `默认(${s})`, card: "在画面上显示卡片",
       ownFiles: "自定义音效文件", addFile: "添加音效文件", play: "播放", removeFile: "移除此文件", full: "最多 4 个文件:请先移除一个。",
-      fileHelp: "添加 MP3、OGG 或 WAV 文件(每个最大 2 MB,也可拖入此处),即可在音效菜单中选用。提醒会播放前 10 秒。",
-      tooBig: "文件超过 2 MB。", notAudio: "该文件不是可播放的音频。", saveFailed: "无法保存音效。",
+      fileHelp: "添加 MP3、OGG 或 WAV 文件(每个最大 4 MB),即可在音效菜单中选用。提醒会播放前 10 秒。",
+      tooBig: "文件超过 4 MB。", notAudio: "该文件不是可播放的音频。", saveFailed: "无法保存音效。",
       from: "提醒来源", monsters: "怪物掉落", gathering: "采集", rewards: "活动奖励",
       defaults: "默认提醒", yours: "我的提醒", add: "新增提醒", noneYet: "尚无:为想要的物品新增提醒。",
       andAbove: (g) => `${g}以上`, gear: (g) => `${g}装备,物品等级`, refining: (stone, g) => `${stone}:${g}以上`,
@@ -490,6 +490,8 @@
       adding = false;
     }
   }
+  // A file from the meter's picker (null: cancelled).
+  const addPicked = (f) => (f ? addFile(Own.fromPicked(f)) : undefined);
   async function removeFile(id) {
     if (!files.some((f) => f.id === id)) return;
     files = files.filter((f) => f.id !== id);
@@ -636,7 +638,7 @@
     const head = h("button", { type: "button", class: "daHead", "aria-expanded": String(!!cfg.open), "data-act": "toggle" },
       bellIcon(), h("b", { text: w("title") }),
       h("span", { class: `daState${cfg.on && on ? " on" : ""}`, text: cfg.on && on ? w("nOn")(on) : w("off") }),
-      h("span", { class: "daChevron", "aria-hidden": "true", text: cfg.open ? "▴" : "▾" }));
+      icon(`daChevron${cfg.open ? " open" : ""}`, "M6 9l6 6 6-6"));
     const parts = [head];
     if (cfg.open) parts.push(body());
     view.replaceChildren(...parts);
@@ -831,7 +833,10 @@
       const file = e.target.closest("[data-file]")?.dataset.file;
       if (act === "addFile") {
         fileSay = null;
-        picker.click();
+        // The meter's picker where it has one (2.1.33 on): a frame's own file
+        // input opens nothing in the meter on Windows.
+        if (typeof a2.pickFile === "function") a2.pickFile({ accept: "audio" }).then(addPicked, (err) => console.warn(err));
+        else picker.click();
         return;
       }
       if (act === "playFile") return soundNow(Own.soundOf(file));
@@ -939,6 +944,6 @@
   globalThis.ledgerAlerts = {
     drop, matches, alertFor, summary, coverage, presets: PRESETS, get config() { return cfg; }, set config(v) { cfg = v; }, flush, loaded,
     name: knownName, grade: (id) => ALERT_ITEMS[id]?.[0],
-    sounds: { add: addFile, remove: removeFile, play: soundNow, get files() { return files; }, get note() { return fileSay; } },
+    sounds: { add: addFile, addPicked, remove: removeFile, play: soundNow, get files() { return files; }, get note() { return fileSay; } },
   };
 })();

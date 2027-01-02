@@ -1427,7 +1427,22 @@ body.tab-drops:not(.popped) .dropAlerts { display: block; }
 .daBell { flex: none; width: 15px; height: 15px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .daState { padding: 0 7px; font-size: 11px; color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.06); border-radius: 999px; }
 .daState.on { color: #0a0e16; background: var(--gold); }
-.daChevron { margin-left: auto; color: rgba(255, 255, 255, 0.45); font-size: 11px; }
+/* Open or shut: a drawn chevron, turned over while open. */
+.daChevron {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.62);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.15s;
+}
+.daChevron.open { transform: rotate(180deg); }
+.daHead:hover .daChevron, .daHead:focus-visible .daChevron { stroke: #fff; }
+@media (prefers-reduced-motion: reduce) { .daChevron { transition: none; } }
 .daBody { padding: 2px 10px 10px; border-top: 1px solid var(--line); }
 .daBody.off :is(.daOpts, .daList, .daAdd) { opacity: 0.45; }
 .daTop, .daOpts { flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 0; }

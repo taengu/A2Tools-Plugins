@@ -1,7 +1,7 @@
 {
   "id": "pet-souls",
   "name": "Shugo's Ledger",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "apiVersion": 2,
   "author": "A2 Tools",
   "description": "Pets, Kinah, drops and skins in one window. Pets: souls still needed to raise each pet, where each pet's souls drop, the monsters around you that drop them, and the Black Cloud Merchants' pets, skins and Theostones. While you farm, the pets you're gaining souls for, in the window or a small farming widget of their own. Kinah: how long each character takes to reach the daily 1,000,000 and the Unique drops along the way, Kinah and Abyss Points per hour, and a log of what each currency was spent on. Drops: your drop rates beside the game's listed chances, and alerts (a sound and a card on screen) when the items you pick drop: Unique and above, gear from an item level, refining stones, skins or pet souls, or your own by grade, category, item level, name and item. Gathering: how often each gather is upgraded as it starts and how often Appraiser upgrades it. Skins: your Closet against every skin in the game, and where to get the ones you're missing.",

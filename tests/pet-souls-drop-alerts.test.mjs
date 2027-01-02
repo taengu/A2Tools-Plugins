@@ -366,7 +366,7 @@ test("removing a file empties its pieces and puts its alerts back on the default
 test("a file too big, not a sound, past the fourth, or that can't be saved isn't added, and says why", async () => {
   const { api } = fresh();
   await api.loaded;
-  await api.sounds.add(fakeFile("huge.wav", soundBytes(1), 2 * 1024 * 1024 + 1));
+  await api.sounds.add(fakeFile("huge.wav", soundBytes(1), 4 * 1024 * 1024 + 1));
   assert.equal(api.sounds.note, "tooBig");
   await api.sounds.add(fakeFile("notes.txt", new Uint8Array([1, 2, 3])));
   assert.equal(api.sounds.note, "notAudio");
@@ -507,4 +507,22 @@ test("sounds.js plays a decoded file at the Volume, one at a time", () => {
   assert.equal(sources[1].to[0], master, "past the limiter, at the Volume");
   context.playClip(null);
   assert.equal(sources.length, 2);
+});
+
+// a2.pickFile (meter 2.1.33): the page's own file input opens nothing in the
+// meter on Windows, so Add uses the meter's picker; its file goes in as one
+// chosen in the page.
+test("a file from the meter's picker is added as one chosen in the page", async () => {
+  const { api, stored } = fresh();
+  await api.loaded;
+  await api.sounds.addPicked(null);
+  assert.equal(api.sounds.files.length, 0, "cancelled");
+  await api.sounds.addPicked({ name: "Drop Alert.mp3", size: 4, bytes: soundBytes(3) });
+  assert.equal(api.sounds.note, null);
+  assert.equal(api.sounds.files.length, 1);
+  assert.equal(api.sounds.files[0].name, "Drop Alert.mp3");
+  assert.equal(typeof stored[`alertSound-${api.sounds.files[0].id}-0`], "string");
+  await api.sounds.addPicked({ name: "album.flac", size: 9_000_000, tooBig: true });
+  assert.equal(api.sounds.note, "tooBig", "past the meter's 4 MB");
+  assert.equal(api.sounds.files.length, 1);
 });
