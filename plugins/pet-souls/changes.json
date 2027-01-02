@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.9.2",
+    "en": "A real drop now replaces the test or layout preview on the alert card. Sample items no longer appear alongside your loot.",
+    "ko": "실제 아이템을 획득하면 알림 카드의 테스트 또는 배치 미리보기가 교체됩니다. 예시 아이템이 실제 전리품과 섞여 표시되지 않습니다.",
+    "ja": "実際にアイテムがドロップすると、通知カードのテスト表示やレイアウトのプレビューが置き換わります。サンプル品が実際の戦利品と一緒に表示されなくなりました。",
+    "de": "Echte Beute ersetzt auf der Benachrichtigungskarte die Test- oder Layoutvorschau. Beispielgegenstände erscheinen nicht mehr zusammen mit deiner Beute.",
+    "fr": "Le butin réel remplace désormais l’aperçu du test ou de la mise en page sur la carte d’alerte. Les objets d’exemple ne se mélangent plus à votre butin.",
+    "es": "El botín real sustituye la vista previa de prueba o de diseño en la tarjeta de alerta. Los objetos de ejemplo ya no se mezclan con tu botín.",
+    "pt": "O saque real substitui a prévia de teste ou de layout no cartão de alerta. Os itens de exemplo não aparecem mais junto com o seu saque.",
+    "ru": "При получении добычи карточка оповещения заменяет тестовый пример или предварительный просмотр макета. Примеры предметов больше не отображаются вместе с добычей.",
+    "zh-Hant": "實際掉落物會取代通知卡上的測試或版面預覽。範例物品不再與你的戰利品混在一起顯示。",
+    "zh-Hans": "实际掉落物会取代通知卡上的测试或布局预览。示例物品不再与你的战利品混在一起显示。"
+  },
+  {
     "version": "0.9.1",
     "en": "Drop alerts can play your own sound files (MP3, OGG or WAV): add them under Your sound files and choose one in any alert's Sound menu. Drops: Shugo Festival and Dimensional Invasion rewards show their names instead of numbers (Kinah, Abyss Points, Enhance Stones, reward gear).",
     "ko": "드롭 알림에서 내 소리 파일(MP3, OGG, WAV)을 재생할 수 있습니다. 내 소리 파일에 추가하고 알림의 소리 메뉴에서 고르세요. 드롭: 슈고 축제와 차원 침공 보상이 번호 대신 이름으로 표시됩니다(키나, 어비스 포인트, 강화석, 보상 장비).",
@@ -50,18 +63,5 @@
     "ru": "Добыча: учитываются награды каждого пространственного вторжения и фестиваля шугов, в том числе у асмодиан (раньше только одно вторжение и тайваньский фестиваль); добыча, поднятая после, больше не считается наградой.",
     "zh-Hant": "掉落：所有次元侵略與修果慶典的獎勵都會計入，魔族也是（之前只有一種侵略與台灣的慶典）；結束後撿到的物品不再算作獎勵。",
     "zh-Hans": "掉落：所有次元侵略与修果庆典的奖励都会计入，魔族也是（之前只有一种侵略与台湾的庆典）；结束后捡到的物品不再算作奖励。"
-  },
-  {
-    "version": "0.8.22",
-    "en": "Pets: with Show pets only from chests ticked, the pets only chests give are listed again after you pick regions yourself.",
-    "ko": "펫: 상자 전용 펫 표시를 켜면 지역을 직접 고른 뒤에도 상자에서만 얻는 펫이 다시 표시됩니다.",
-    "ja": "ペット：宝箱のみのペットを表示をオンにすると、地域を自分で選んだ後も宝箱でしか手に入らないペットが再び表示されます。",
-    "de": "Begleiter: Mit „Nur Begleiter aus Truhen zeigen“ erscheinen die Begleiter, die es nur aus Truhen gibt, wieder, auch wenn du Regionen selbst gewählt hast.",
-    "fr": "Familiers : avec l'option des familiers issus des coffres cochée, ceux qu'on n'obtient que dans des coffres sont de nouveau listés, même après avoir choisi des régions.",
-    "es": "Mascotas: con la opción de mascotas solo de cofres marcada, las que solo salen de cofres vuelven a listarse aunque hayas elegido regiones.",
-    "pt": "Mascotes: com a opção de mascotes só de baús marcada, os que só vêm de baús voltam à lista mesmo depois de escolher regiões.",
-    "ru": "Питомцы: с включённым показом питомцев только из сундуков они снова видны, даже если вы сами выбрали регионы.",
-    "zh-Hant": "寵物：勾選顯示只來自寶箱的寵物時，即使自行選擇了地區，只能從寶箱取得的寵物也會再次列出。",
-    "zh-Hans": "宠物：勾选显示只来自宝箱的宠物时，即使自行选择了地区，只能从宝箱获得的宠物也会再次列出。"
   }
 ]
