@@ -54,3 +54,15 @@ test("a file's name is shown without its folder and cut short", () => {
   assert.equal(S.shortName(String.raw`C:\sounds\headshot.mp3`), "headshot.mp3");
   assert.equal(S.shortName("a".repeat(60) + ".wav").length, 38);
 });
+
+// a2.pickFile (meter 2.1.33): File… uses the meter's picker; its file goes
+// in as one chosen in the page.
+test("a file from the meter's picker reads as a chosen File", async () => {
+  const S = context.KdaSounds;
+  const picked = S.fromPicked({ name: "Kill.mp3", size: 3, bytes: new Uint8Array([1, 2, 3]) });
+  assert.equal(picked.name, "Kill.mp3");
+  assert.equal(picked.size, 3);
+  assert.deepEqual([...new Uint8Array(await picked.arrayBuffer())], [1, 2, 3]);
+  const big = S.fromPicked({ name: "album.flac", size: 9_000_000, tooBig: true });
+  assert.ok(big.size > S.MAX_BYTES);
+});

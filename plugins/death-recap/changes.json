@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.5",
+    "en": "Your own sounds: File… opens the system's file picker (needs A2Tools 2.1.33 or later).",
+    "ko": "내 소리: 파일… 버튼이 시스템 파일 선택 창을 엽니다(A2Tools 2.1.33 이상 필요).",
+    "ja": "自分のサウンド：「ファイル…」でシステムのファイル選択画面が開きます（A2Tools 2.1.33 以降が必要）。",
+    "de": "Eigene Sounds: „Datei…“ öffnet die Dateiauswahl des Systems (ab A2Tools 2.1.33).",
+    "fr": "Vos propres sons : « Fichier… » ouvre le sélecteur de fichiers du système (A2Tools 2.1.33 ou plus récent).",
+    "es": "Tus propios sonidos: «Archivo…» abre el selector de archivos del sistema (requiere A2Tools 2.1.33 o posterior).",
+    "pt": "Seus próprios sons: \"Arquivo…\" abre o seletor de arquivos do sistema (requer A2Tools 2.1.33 ou mais recente).",
+    "ru": "Свои звуки: «Файл…» открывает системный выбор файла (нужна версия A2Tools 2.1.33 или новее).",
+    "zh-Hant": "自訂音效:「檔案…」會開啟系統的檔案選擇視窗(需 A2Tools 2.1.33 以上)。",
+    "zh-Hans": "自定义音效:“文件…”会打开系统的文件选择窗口(需 A2Tools 2.1.33 以上)。"
+  },
+  {
     "version": "0.8.4",
     "en": "Wanderer's Coin from the Outland: the PvP tab shows your coins and what your characters on the server earned this week of the game's 15,000, counted from their balances. Asks to read your inventory for this.",
     "ko": "아웃랜드의 방랑자의 주화: PvP 탭에 보유 주화와 서버의 캐릭터들이 이번 주에 얻은 주화(게임 한도 15,000)를 보유량으로 세어 표시합니다. 이를 위해 인벤토리 읽기 권한을 요청합니다.",
@@ -50,18 +63,5 @@
     "ru": "Метка цели: показывает ранг Бездны цели, скрывается, когда цель уходит из вида, и сначала открывается на экране игры. У метки и окна смерти свой ползунок прозрачности фона (Настройки); текст и значки остаются непрозрачными.",
     "zh-Hant": "目標圖釘：顯示目標的深淵階級，目標離開視野時隱藏，並先在遊戲所在的螢幕開啟。圖釘與死亡彈窗各有背景不透明度滑桿（設定）；文字與圖示保持不變。",
     "zh-Hans": "目标图钉：显示目标的深渊军衔，目标离开视野时隐藏，并先在游戏所在的屏幕打开。图钉和死亡弹窗各有背景不透明度滑块（设置）；文字和图标保持不变。"
-  },
-  {
-    "version": "0.8.0",
-    "en": "Target pin: the combat power and gear score of the player you select, beside the game's target at the top of the screen. For any player, enemies only, or off (Settings). Needs meter 2.1.25.",
-    "ko": "대상 핀: 선택한 플레이어의 전투력과 장비 점수를 화면 위쪽, 게임의 대상 옆에 표시합니다. 모든 플레이어, 적만, 끔 중에서 고를 수 있습니다(설정). 미터 2.1.25가 필요합니다.",
-    "ja": "ターゲットピン：選択したプレイヤーの戦闘力と装備スコアを、画面上部のゲームのターゲット表示の横に出します。すべてのプレイヤー・敵のみ・オフから選べます（設定）。メーター2.1.25が必要です。",
-    "de": "Ziel-Pin: Kampfkraft und Ausrüstungswert des ausgewählten Spielers, oben am Bildschirm neben dem Ziel des Spiels. Für alle Spieler, nur Feinde oder aus (Einstellungen). Benötigt Meter 2.1.25.",
-    "fr": "Épingle de cible : la puissance de combat et le score d'équipement du joueur sélectionné, à côté de la cible du jeu en haut de l'écran. Pour tous les joueurs, les ennemis seulement, ou désactivée (Paramètres). Nécessite le meter 2.1.25.",
-    "es": "Pin del objetivo: el poder de combate y la puntuación de equipo del jugador seleccionado, junto al objetivo del juego arriba en la pantalla. Para cualquier jugador, solo enemigos o desactivado (Ajustes). Requiere el medidor 2.1.25.",
-    "pt": "Pin do alvo: o poder de combate e a pontuação de equipamento do jogador selecionado, ao lado do alvo do jogo no topo da tela. Para qualquer jogador, só inimigos ou desligado (Configurações). Requer o medidor 2.1.25.",
-    "ru": "Метка цели: боевая мощь и оценка снаряжения выбранного игрока рядом с целью в игре, вверху экрана. Для любых игроков, только врагов или выключено (Настройки). Нужен метр 2.1.25.",
-    "zh-Hant": "目標圖釘：在畫面上方、遊戲目標旁顯示你選取的玩家的戰鬥力與裝備評分。可選任何玩家、僅敵人或關閉（設定）。需要計量器 2.1.25。",
-    "zh-Hans": "目标图钉：在屏幕上方、游戏目标旁显示你选中的玩家的战斗力和装备评分。可选任何玩家、仅敌人或关闭（设置）。需要计量器 2.1.25。"
   }
 ]

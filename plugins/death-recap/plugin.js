@@ -1052,7 +1052,7 @@ function drawClips() {
     name.textContent = clipNames[slot] ? Snd.shortName(clipNames[slot]) : kdaWords.builtIn;
     name.title = clipNames[slot] || "";
     name.classList.toggle("own", Boolean(clipNames[slot]));
-    const parts = [name, clipButton(kdaWords.choose, null, () => { clipSlot = slot; K(".kdaClipPick").click(); })];
+    const parts = [name, clipButton(kdaWords.choose, null, () => chooseClip(slot))];
     if (clipBuffers[slot]) {
       parts.push(clipButton("▶", "play", () => {
         audio ||= new AudioContext();
@@ -1073,6 +1073,17 @@ function drawClips() {
     spree.dataset.lang = lang;
   }
   spree.value = String(kdaPrefs.spreeAt);
+}
+
+// The meter's picker where it has one (2.1.33 on): a frame's own file input
+// opens nothing in the meter on Windows.
+function chooseClip(slot) {
+  clipSlot = slot;
+  if (typeof a2.pickFile === "function") {
+    a2.pickFile({ accept: "audio" }).then((f) => f && setClip(slot, Snd.fromPicked(f)), (e) => console.warn(e));
+  } else {
+    K(".kdaClipPick").click();
+  }
 }
 
 async function setClip(slot, file) {

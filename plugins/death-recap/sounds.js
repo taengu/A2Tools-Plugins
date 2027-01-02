@@ -58,5 +58,14 @@ globalThis.KdaSounds = (() => {
     return base.length > 40 ? `${base.slice(0, 37)}…` : base;
   };
 
-  return { SLOTS, MAX_BYTES, MAX_PIECES, SPREE_MIN, SPREE_MAX, SPREE_DEFAULT, slotFor, spreeAt, toBase64, fromBase64, pieces, metaKey, pieceKey, shortName };
+  // A file from the meter's picker (a2.pickFile, meter 2.1.33 on: a frame's
+  // own file input opens nothing in the meter on Windows) as a chosen File:
+  // its name, size and bytes; one too big keeps a size that says so.
+  const fromPicked = (f) => ({
+    name: String(f.name || "?"),
+    size: f.tooBig ? Math.max(Number(f.size) || 0, MAX_BYTES + 1) : f.bytes.length,
+    arrayBuffer: async () => f.bytes.buffer.slice(f.bytes.byteOffset, f.bytes.byteOffset + f.bytes.byteLength),
+  });
+
+  return { SLOTS, MAX_BYTES, MAX_PIECES, SPREE_MIN, SPREE_MAX, SPREE_DEFAULT, slotFor, spreeAt, toBase64, fromBase64, pieces, metaKey, pieceKey, shortName, fromPicked };
 })();
