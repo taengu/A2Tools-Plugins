@@ -150,6 +150,8 @@ async function warmPin() {
   warmed = true;
   const height = 30 + 3 * 23;
   await a2.widgets.open(PIN, { width: PIN_WIDTH, height }).catch(() => {});
+  // A live warning or layout preview may have taken over during the open.
+  if (pinOpen) return;
   await a2.widgets.send(PIN, { rows: [], alerting: false, hidden: true }).catch(() => {});
   setTimeout(() => {
     // Not if an alert (or the layout editor) has opened it meanwhile.
